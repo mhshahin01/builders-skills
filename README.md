@@ -8,7 +8,7 @@ Seven skills that take a product from a raw idea to built, audited code. Five au
 - [Shared conventions](#shared-conventions)
 - [How the skills link together](#how-the-skills-link-together)
 - [1. pre-BRD](#1-pre-brd-pre-brd-unifier) · [2. BRD](#2-brd-brd-unifier) · [3. Pre-SDD](#3-pre-sdd-pre-sdd-unifier) · [4. SDD](#4-sdd-sdd-unifier) · [5. LLD](#5-lld-lld-unifier) · [6. Business reviewer](#6-business-reviewer-business-reviewer-unifier) · [7. Implementation tracker](#7-implementation-tracker-impl-unifier)
-- [Companion skill: tutorialize-unifier](#companion-skill-tutorialize-unifier)
+- [Companion skills: tutorialize-unifier](#companion-skill-tutorialize-unifier) · [proposal-unifier](#companion-skill-proposal-unifier)
 - [Installation and usage](#installation-and-usage)
 - [Suggested workflow](#suggested-workflow) · [Known gaps](#known-gaps)
 
@@ -774,6 +774,12 @@ Side states: `Blocked` (a new blocker gap or a dependency regression), `Stale` (
 
 **Usage:** describe the scenario or concept in plain words, or call it by name (`/tutorialize-unifier`, `$tutorialize-unifier`, `/skill:tutorialize-unifier`). Its `SKILL.md` maps the tools for each agent in § Running in different agents. It acts as the Mentor / assistant, reads `unifier-status.md` for context only, and keeps no row on it. More detail: [`tutorialize-unifier/README.md`](tutorialize-unifier/README.md).
 
+## Companion skill: proposal-unifier
+
+**Purpose:** outside the product chain, on the bid side. It prepares, drafts, revises, validates, and combines technical and financial proposals, and optionally a client presentation deck, from an RFP and its tender annexes or from a statement of work or BRD (chunked or combined), with approved bidder inputs. Technical and financial drafts stay in separate files under `<RFP>/proposal/`, with the master, sources, and registers under `internal/`. It writes drafts and internal records only: it never submits, sends, signs, or approves a bid. An optional `brd-handoff` writes an internal BRD input for `brd-unifier`.
+
+**Usage:** `proposal-unifier [from-rfp|from-sow] [chunks|combined] [parts|whole] [technical|financial|both] [brd-handoff] [deck]`; with no options it runs `from-rfp chunks parts both`. It does not read or write `unifier-status.md`. More detail: [`proposal-unifier/README.md`](proposal-unifier/README.md).
+
 ---
 
 ## Installation and usage
@@ -810,7 +816,7 @@ Both scan `~/.agents/skills` for user-level skills (Kimi also reads `~/.kimi-cod
 
 ```powershell
 $src = "$env:USERPROFILE\.claude\skills"; $dst = "$env:USERPROFILE\.agents\skills"
-foreach ($s in 'pre-brd-unifier','brd-unifier','pre-sdd-unifier','sdd-unifier','lld-unifier','business-reviewer-unifier','impl-unifier','tutorialize-unifier') {
+foreach ($s in 'pre-brd-unifier','brd-unifier','pre-sdd-unifier','sdd-unifier','lld-unifier','business-reviewer-unifier','impl-unifier','tutorialize-unifier','proposal-unifier') {
   New-Item -ItemType Junction -Path "$dst\$s" -Target "$src\$s"
 }
 ```
@@ -839,6 +845,7 @@ Call a skill by name with its arguments, or just describe the task in plain word
 | Business reviewer | `[panel\|walkthrough\|apply\|verify] [light]` | `/business-reviewer-unifier panel` | `$business-reviewer-unifier panel` | `/skill:business-reviewer-unifier panel` | "Review the BRD and SDD from different angles" |
 | Implementation tracker | `<command> [target] [flags]` | `/impl-unifier next` | `$impl-unifier next` | `/skill:impl-unifier next` | "Plan the REFUNDS feature from its LLD", then "what's next?" |
 | Tutorial (companion) | plain words | `/tutorialize-unifier` | `$tutorialize-unifier` | `/skill:tutorialize-unifier` | "Tutorialize this system design question: ..." |
+| Proposal (companion) | `[from-rfp\|from-sow] [chunks\|combined] [parts\|whole] [technical\|financial\|both] [brd-handoff] [deck]` | `/proposal-unifier from-rfp chunks` | `$proposal-unifier from-rfp chunks` | `/skill:proposal-unifier from-rfp chunks` | "Draft the technical proposal for this RFP and its annexes" |
 
 Tips:
 

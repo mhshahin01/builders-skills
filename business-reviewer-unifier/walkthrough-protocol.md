@@ -6,6 +6,11 @@ rejected; do not regress to either.
 
 ## The contract
 
+A light run presents no point and asks nothing (SKILL.md § Light run,
+item 3). It keeps one point in flight, tracker order (contract item 1, with no
+offer of another order), the reading of the raw findings (contract item 4),
+and the record of what was decided (contract item 7).
+
 1. **One point in flight at a time.** Do not present point N+1 until point
    N has a recorded decision. Points go in tracker order unless the user
    picks another; offer that choice once, when the walkthrough starts.

@@ -28,10 +28,10 @@ The embedded templates are the authoritative source: `TEMPLATE-COMBINED.md` for 
 - **Business language only, enforced.** The BRD states the WHAT in plain language. Technical content is never spread into the body; it is parked verbatim in the appendix for the SDD, so nothing is lost and nothing leaks.
 - **User-journey first.** Requirements are per-persona use cases (UC-NN) with numbered steps, alternate and exception flows, business rules, and acceptance criteria, not abstract feature statements. Every persona gets a journey, a use-case chunk, and a column in the matrix. Every use case carries a Phase, a Priority, and a Complexity; chunk 05 opens with UC Stats that count them.
 - **A real review, not a confirmation.** Every full generation ends with a cleared-context adversarial reviewer subagent that writes chunk 13 (Open Items and Clarifications). Each item carries options with tradeoffs, a paste-ready Recommended Answer, and the Why. The skill then walks the user through accept, adjust, defer, or reject, and applies accepted answers to the body. The reviewer also returns a coverage record, one row per risk area: a review with no findings is valid when every area was checked, and it is re-dispatched only when an area is unchecked, a finding lacks evidence, or the author holds a finding wrong. A re-dispatch never changes an item's status: a finding the reviewer keeps after the author showed it wrong carries a `No change: <evidence>` Recommended Answer that the acceptance loop decides.
-- **Parts by default, with a real stop.** In chunks mode the BRD is written in three parts, stopping after parts 1 and 2 so scope, personas, and the use-case list are agreed before the detail is written.
+- **Parts by default, with a real stop.** In chunks mode the BRD is written in three parts, stopping after parts 1 and 2 so scope, personas, and the use-case list are agreed before the detail is written. A light run passes these stops.
 - **The matrix is derived, never authored.** The Users & Use Cases Matrix is built from the completed use cases and cross-checked both directions; a contradiction means the use case is fixed first, never the matrix.
 - **Gaps are flagged, never papered over.** Anything the source does not cover becomes `**[NEEDS CLARIFICATION: ...]**`; nothing is invented to fill a table.
-- **Delivery chunks are earned.** Chunks 15-17 (implementation plan, UAT/BAT test cases, presentation brief) are locked behind a delivery gate (conditions G1-G5): every to-do step in chunk 14 complete with evidence and every item resolved. `Deferred` does not count, and there is no override.
+- **Delivery chunks are earned.** Chunks 15-17 (implementation plan, UAT/BAT test cases, presentation brief) are locked behind a delivery gate (conditions G1-G5): every to-do step in chunk 14 complete with evidence and every item resolved. `Deferred` does not count, and there is no override. A light run reads a smaller gate, G1 and G2 (SKILL.md § Light run).
 - **Answer policy and stand-ins.** The user can set an answer policy for a run, for example to accept the recommended option. It answers only questions that carry a recommended option or a stated default, and never supplies a fact only a person or a provider can give. It can also name stand-ins for the Product Owner, Mockup and Approver tasks. The rules are in SKILL.md step 8 (Answer policy, Stand-ins).
 - **The chain runs both ways.** A change to a use case, rule, persona, integration or screen goes down the chain in the same request (the Pre-SDD when the project has one, the SDD, each child LLD, and the implementation tracker when one exists). A decision taken downstream that changes a BRD-owned fact comes back up through this skill. See SKILL.md core principle 17.
 - **One fact, one home.** UC IDs, persona names, and integration partner names stay stable across revisions so the downstream SDD and LLD can reference them (`INT-NN` IDs belong to the SDD, not the BRD); nothing is restated across chunks. Decision history lives in `decision-log.md`, the companion register, never in the body.
@@ -48,12 +48,12 @@ brd-unifier [chunks|combined] [parts|whole] [light]
 | -------- | ------ |
 | `chunks` | Multi-file chunked output, one `.md` per template section grouping, in `./brd-[project-slug]/`. Default. |
 | `combined` | Single consolidated file `BRD-[ProjectName]-v[X.X].md`. |
-| `parts` | Write the BRD in three parts (00-05, then `06*` and 07, then 08-14), stopping for the user's review after parts 1 and 2. Default in chunks mode. |
+| `parts` | Parts (with checkpoints): write the BRD in three parts (00-05, then `06*` and 07, then 08-14), stopping for the user's review after parts 1 and 2. Default in chunks mode. |
 | `whole` | Write chunks 00-14 in one run. Always used in combined mode and for pure conversions and targeted updates. |
-| `light` | A light run: no chunk 17, no Miro board, and only the consistency reruns the delivery gate needs; the reviewer and plain-language passes still run (SKILL.md § Light run). |
+| `light` | A light run with no stops: the part checkpoints are passed, and each question answers itself from a source fact, then an earlier answer, then its recommended option. A fact only a person or a provider can give stays open and is listed under "Facts only you can give". No grill-me, no Figma (an offline HTML prototype instead, built but not approved), no use-case diagrams or flowcharts, no Miro board, no chunk 17, and only the consistency reruns the delivery gate needs. The gate is G1 and G2, and chunks 15 and 16 follow in the same run. The reviewer and plain-language passes still run. A later run without `light` restores the full rules (SKILL.md § Light run). |
 | (empty) | Resume check first: if `[project-slug]-brd-master.md` shows a part Pending or In progress, continue it; a finished BRD is updated in its own mode without the prompt; otherwise prompt for the mode (chunks is the default). |
 
-Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Code, `$brd-unifier chunks parts` in Codex, `/skill:brd-unifier chunks parts` in Kimi Code. Or describe the task in plain words ("turn this SoW into a BRD") and the agent picks the skill from its description. Words count as arguments too: "in one go" means `whole`, "part by part" means `parts`, and "light run" means `light`. `phase=N` is retired: every use case of every phase is detailed and carries its own Phase (SKILL.md § Use-case attributes).
+Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Code, `$brd-unifier chunks parts` in Codex, `/skill:brd-unifier chunks parts` in Kimi Code. Or describe the task in plain words ("turn this SoW into a BRD") and the agent picks the skill from its description. Words count as arguments too: "in one go" means `whole`, "part by part" means `parts` (with checkpoints), and "light run" means `light`. `phase=N` is retired: every use case of every phase is detailed and carries its own Phase (SKILL.md § Use-case attributes).
 
 ### The workflow
 
@@ -74,8 +74,9 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 - Combined: `./BRD-[ProjectName]-v[X.X].md`, with `14-todo.md`, `17-for-ppt.md`, and `decision-log.md` kept as separate files in `./brd-[project-slug]/`.
 - Merged (on request): `./brd-[project-slug]/BRD-[ProjectName]-v[X.X]-MERGED.md`, next to the chunks, which are kept.
 - Delivery chunks, once the gate opens: `15-implementation.md`, `16-uat-bat-test-cases.md`, `17-for-ppt.md` (in combined mode, 15 and 16 are appended as the last two sections).
+- Light run only: `./brd-[project-slug]/prototype/[project-slug]-prototype.html`, the offline HTML prototype of to-do step 4 (built, not approved).
 - Status board: `unifier-status.md` in the project root, shared by every chain skill. This skill keeps its own row (Product manager), raises its handoff requests, and takes the requests addressed to it (SKILL.md § Status board).
-- Markdown only, UTF-8, pipe tables, no hard line wrap. No `.docx` or `.pdf` unless explicitly requested.
+- Markdown only, UTF-8, pipe tables, no hard line wrap. No `.docx` or `.pdf` unless explicitly requested. A light run adds its one HTML prototype.
 
 ### Reference files
 
@@ -94,5 +95,5 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 | `use-case-quality.md` | The bar for a substantive use case, flowchart quality, matrix consistency rules |
 | `writing-style.md` | The plain-language style: rules, word list, and the mandatory plain-language pass |
 | `decision-log.md` | The companion decision register: what belongs there, its structure, the companion-file rules |
-| `delivery-chunks.md` | The rulebook for chunks 14-17: the delivery gate (G1-G5), to-do evidence rule, consistency check, task and test-case formats, refresh rules |
+| `delivery-chunks.md` | The rulebook for chunks 14-17: the delivery gate (G1-G5), to-do evidence rule, consistency check, task and test-case formats, refresh rules, and the light run's to-do, gate, and prototype |
 | `chunks/14-todo.md`, `chunks/15-implementation.md`, `chunks/16-uat-bat-test-cases.md`, `chunks/17-for-ppt.md` | The delivery chunk skeletons, used in both modes |

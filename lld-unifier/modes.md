@@ -5,7 +5,7 @@ This skill has **two orthogonal dimensions**:
 1. **Output mode** (CHUNKS / COMBINED): the file layout of the deliverable.
 2. **Direction** (FROM-CODE / FROM-SDD / HYBRID / PARTIAL): the source of truth for the content.
 
-The skill always asks for the direction at the start of any invocation. The output mode is set by argument or interactive prompt, with CHUNKS as default. An existing LLD keeps its own mode without a prompt (SKILL.md § Interactive mode prompt). A third setting, the generation option (`parts` or `whole`), decides how much of a first build is written before the user reviews it (`parts-mode.md`).
+The skill always asks for the direction at the start of any invocation (a light run answers it itself: SKILL.md § Light run). The output mode is set by argument or interactive prompt, with CHUNKS as default. An existing LLD keeps its own mode without a prompt (SKILL.md § Interactive mode prompt). A third setting, the generation option (`parts` or `whole`), decides how much of a first build is written before the user reviews it (`parts-mode.md`).
 
 ---
 
@@ -65,7 +65,7 @@ PART OF: LLD - [Project Name]
 
 See `chunking.md` for the canonical chunk map and per-service split rules.
 
-**Generation option.** A first build in CHUNKS mode is written in three parts by default, with a stop after parts 1 and 2 (`parts-mode.md`). `whole` writes chunks 00-18 in one run. COMBINED mode is always written whole: `combined parts` is not available.
+**Generation option.** A first build in CHUNKS mode is written in three parts (with checkpoints) by default, with a stop after parts 1 and 2 (`parts-mode.md`; a light run passes the stops). `whole` writes chunks 00-18 in one run. COMBINED mode is always written whole: `combined parts` is not available.
 
 **When to prefer CHUNKS:**
 

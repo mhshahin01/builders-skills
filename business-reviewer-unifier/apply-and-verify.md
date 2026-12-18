@@ -22,7 +22,10 @@ For each clarification marker added, ask one independently answerable question. 
    replaced, and a `Rule home:` link to the section that now states it.
    When the answer policy decided the point, the record names the policy
    with its decider label and links the tracker, the policy's only home
-   (SKILL.md § Answer policy, rule 7). A
+   (SKILL.md § Answer policy, rule 7). When a light run decided the point,
+   the record carries its decider label
+   (`Light run: <source|earlier answer|recommended option> (<date>)`) and
+   links the tracker (SKILL.md § Light run, item 6). A
    record that replaces an earlier one says so, and the
    earlier record stays as it is. In any other document, a decision that
    overrides an earlier statement in another doc states the supersession
@@ -215,7 +218,8 @@ confirming is fixed the same way and marked as found while confirming. A
 remnant with two or more possible fixes that would make a document say different
 things is put to the user with the options and a recommendation, as in the
 walkthrough, unless the run's answer policy takes the recommendation
-(SKILL.md, Core principle 4 and § Answer policy). Then append the
+(SKILL.md, Core principle 4 and § Answer policy). A light run takes it
+without asking, within the limits of SKILL.md § Light run, item 1. Then append the
 **Verification pass** block to the tracker: date, the hunt's score (taken before the
 fixes; there is no second hunt), remnant count, one line per remnant (its
 fix, the hand-off that takes it, the close-out note of a gated chunk, or
@@ -234,7 +238,7 @@ once with the stale-remnant categories spelled out.
 - [ ] Complete the **Versioning** block in the tracker.
 - [ ] Write the **Hand-offs** block (§ Hand-off).
 - [ ] Present the close-out summary: points by status, structural
-      decisions list, the rejections an answer policy took, skill changes requested, the files the session touched, new
+      decisions list, the rejections an answer policy took, in a light run the lists of SKILL.md § Light run, item 7, skill changes requested, the files the session touched, new
       versions, and the hand-offs with the request to give each skill.
 
 ## Hand-off (the owning skills take the chain back)

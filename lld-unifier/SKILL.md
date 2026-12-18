@@ -10,7 +10,7 @@ description: >-
   with keyed IDs (REFUNDS/UC-04). Also owns the Specs section (Mission, Tech Stack, Roadmap,
   Project Type) used as input for speckit /constitution. Also use to write or refresh the LLD's
   implementation deck brief. Arguments: [chunks|combined] [parts|whole] [light], default chunks
-  in three reviewed parts. Output is Markdown only.
+  in three parts (with checkpoints). Output is Markdown only.
 ---
 
 # LLD Unifier
@@ -61,7 +61,7 @@ The update's Changes Log row carries the review stamp (chunk 00, Changes Log com
 The skill is invoked with up to three optional arguments, in any order: `lld-unifier [chunks|combined] [parts|whole] [light]`. Match each argument by its value:
 
 - `chunks` / `combined` set the **output mode**.
-- `parts` / `whole` set the **generation option** (§ Generation option).
+- `parts` (with checkpoints) / `whole` set the **generation option** (§ Generation option).
 - `light` asks for a light run (§ Light run).
 
 Any of them can be left out.
@@ -70,7 +70,7 @@ Any of them can be left out.
 |---|---|---|
 | `chunks` (or empty / Enter / `y` / `yes` / `default`) | Produce multi-file chunked output | Proceed with CHUNKS mode (the default). |
 | `combined` (or `c` / `single` / `one file` / `merged`) | Produce a single consolidated `.md` file | Proceed with COMBINED mode. |
-| `parts` (or nothing) | Write the LLD in three parts, with a stop after parts 1 and 2 | Proceed per § Generation option. It does not set the output mode. |
+| `parts` (or nothing) | Parts (with checkpoints): write the LLD in three parts, with a stop after parts 1 and 2 | Proceed per § Generation option. It does not set the output mode. |
 | `whole` | Write chunks 00-18 in one run | Proceed per § Generation option. It does not set the output mode. |
 | `light` (the words "light run" or "light-work" in the request count as it) | Run the light set | Proceed per § Light run. It does not set the output mode. |
 | Anything else (not `chunks`, `combined`, `parts`, `whole`, or `light`) | Unrecognised | Re-prompt once with the same question. If still unclear, default to CHUNKS and note the fallback in the handoff summary. |
@@ -92,13 +92,13 @@ Interpretation rules:
 - `combined` / `c` / `single` / `one file` / `merged` → **COMBINED mode**.
 - Anything else → re-prompt once; if still unclear, default to CHUNKS and note the fallback.
 
-Under an answer policy, the policy answers this prompt with `chunks` (step 7a, Answer policy).
+Under an answer policy, the policy answers this prompt with `chunks` (step 7a, Answer policy). A light run answers it the same way (§ Light run).
 
 If the user has already implied a mode ("give me the full LLD as one file" → `combined`; "split it into chunks" → `chunks`), do NOT ask: proceed with the implied mode and confirm in one short line. An existing LLD implies its own mode. A request on an existing `lld-[project-slug]/` folder or `LLD-*.md` file (an update, a refresh, or a re-run) keeps that mode without asking and says so in the same short line. Only an explicit merge or split (step 9) changes it. A folder that holds only `decision-log.md` is not a chunked LLD (a combined LLD keeps its decision log there). For such a folder, the `LLD-*.md` file next to it sets the mode.
 
 ### Light run (`light`)
 
-Without `light`, the run is a full run. A light run changes only this:
+Without `light`, the run is a full run and nothing in this section applies, except the part headed "A later full run on a light-built LLD", and only on an LLD a light run built. A light run changes only this:
 
 - **Operations and performance detail.** The implementation detail beyond the SDD is written as `> TODO: light-work run - detail before release`, indexed in chunk 15 (`confidence-rules.md` § Index-of-flags requirement). This applies to these sub-sections (the same sub-sections in combined mode):
   - `10-operations.md` § 13.6 Dashboards and § 13.8 Runbook Procedures;
@@ -109,13 +109,37 @@ Without `light`, the run is a full run. A light run changes only this:
 - **Reviews.** Both review passes stay (step 7): the full or delta review, and the application check. The reviewer brief says the light-work flags are intentional, not coverage gaps.
 - **Handoff.** The flag count (step 8) gives the light-work flags apart from the other `> TODO:` flags.
 - **No chunk 19.** The implementation deck brief is not written or refreshed. A request for it gets one line: the deck brief is skipped in a light run. A request made while a light build is unfinished (between its parts) belongs to that light run. A request after the build is a new request and follows step 7c. Its state still follows step 7c item 5 (a `Stale` mark is a status mark, not a write).
-- **Parts.** Unchanged. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`), and a resume reads it there.
+- **Parts.** The three parts still exist, and the master records them. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`; a light first build in `whole` writes `whole, light`), and a resume reads it there. A COMBINED-mode LLD has no master: its light build is read from the `Light run` entry of the decision log's Delegation history (below).
+- **No stops.** A light run passes every stop of its own: the part checkpoints after parts 1 and 2 (the part summary is still shown, and the next part starts in the same turn, as if the user said continue), and the "Continue with part N?" question of a resume (`parts-mode.md` § The checkpoint, § Resuming).
+- **Questions answer themselves.** Each question the run would ask takes, in this order: (a) a fact in the sources or the project files; (b) an answer already given (a record, principle 17: the decision log, the SDD and its decision log, an earlier run); (c) the question's recommended option or stated default. This covers:
+  - the output-format prompt: `chunks` (an existing LLD keeps its own mode, as always);
+  - the direction question (step 2): the default the prompt suggests, as the Project Type override in `transform-detection.md` § The mandatory prompt adjusts it, or on an existing LLD the recorded Direction. At the Brownfield friction prompt it takes the stated default and the handoff carries the friction;
+  - the Project Type (step 3a), when a record or a source states it;
+  - the stack approval (step 3a): Approve all, with the limits an answer policy has (step 7a, Answer policy): it never changes or overrides a row, never supplies a stack, and never adopts a reserved dependency or confirms a `Proposed in SDD §6` row. Those rows stay proposals, each with its route;
+  - the refresh offer of step 3c: taken as accepted (the recommended option), as one update. It is not silent: the handoff names it, with what it refreshed;
+  - the Roadmap grouping of step 6b, when it would be asked: the grouping the run recommends;
+  - the acceptance loop (step 7a): an item a record decides closes as Records first says; any other item takes its Recommended Answer. The limits of the answer policy's "It never answers" list bind the light run too, with the exceptions in this section.
 
-### Generation option: `parts` (default) or `whole`
+  The handoff's offers (step 8: the one-time offers and the next-hop offer) stay offers. A light run neither takes nor declines them, and records no decline.
+- **What stays with the user.** A light run does not answer these. It goes on without them where it can, and lists each one in the handoff:
+  - A fact only a person or a provider can give (an intake fact, a figure, a provider limit, a legal basis, a business number, a brand color), by the test of step 7a, Answer policy. Its flag or `Open` item stays as the skill already handles it, and the handoff lists it under **Facts only you can give**. An intake fact the run cannot start without (the project name, a source path that neither the request nor a record gives) is asked, as step 3 says.
+  - A Recommended Answer that makes a decision the user's standing instructions reserve for the user (for example adopting a new dependency), or that sets a business rule a source rules out: the item stays `Open`.
+  - A question that names a disagreement (principle 17): the direction prompt that names a record and the request is asked; a Project Type question that names two records, or one with no record and no source fact, is asked (step 3a); an item whose Recommended Answer differs from a record takes the record (b before c). A later run's stack question on an override whose SDD §6 row changed (step 3a, item 8) is not asked: the override stays as it is, and the handoff lists it for the user.
+  - An item an application check raised, unless its Recommended Answer fixes a defect in the applied text and makes no new design choice (step 7a, Answer policy).
+- **Records.** Each answer the run gives is recorded where that decision is recorded today (the stack approval record, the Clarification register, the Resolution Log row), with the decider written `Light run: <source|earlier answer|recommended option> (<date>)` (in a Resolution Log row, its Outcome ends with `Decided by Light run: <...> (<date>)`). A content chunk never carries the decider (principle 16). The first answer also writes one `Light run` entry in the decision log's Delegation history: the date, what the run answered for the user, and what it left to the user. The direction and the output mode the run chose are named in the handoff with the same label.
+- **A light-built SDD.** The parent SDD may itself be light-built (its master's Generation line has `light`, or its E2E gate line reads `Light run - e2e gate not checked`). A light LLD builds on it. It does not stop a full LLD either, as today: like a `Locked` or `Stale` gate, its state is named in 16 § 19.1 and the handoff (step 3b).
+- **Documents chain.** A hop of step 7b is a run of another skill. It keeps its own stops and asks, as today: a light LLD run does not make it light.
+- **A later full run on a light-built LLD.** This part applies only when the decision log's Delegation history has a `Light run` entry (only a light run under this section writes one), that entry has no `Full rules restored` line, and the run is not light. An LLD with `light` on its Generation line but no `Light run` entry was built light before this section existed: a full run treats it exactly as before, and nothing below applies. The full rules return in the first such run that changes LLD content (not a pure merge or split):
+  - The direction question is asked, as on every full run (principle 3). Its default is the recorded Direction.
+  - The stack approval is not asked again: the rows the light run approved stay approved (principle 17), with the same limits as above. The first full run lists them once in its handoff for the user's review, with the offer to change them (step 9, "change the stack").
+  - The light-work flags are detailed in that run's update: the sub-sections of the cuts above are written as a full run writes them, the flags leave chunk 15, and the Changes Log row lists the chunks (10, 12, 15). The reviewer brief no longer says the flags are intentional.
+  - The answers the light run took stay. The first full run lists them once in its handoff, with their `Light run:` decider, for the user's review. It then adds `Full rules restored: <date>, LLD v<X.X>` to the `Light run` entry, so a later run neither lists them nor details anything again.
+
+### Generation option: `parts` (with checkpoints, default) or `whole`
 
 | Argument received | Meaning | Action |
 |---|---|---|
-| `parts`, or nothing | Write the LLD in three parts and stop for the user's review after parts 1 and 2 | **Default in CHUNKS mode, for a first build.** Part 1 = chunks 00 to 03a, part 2 = the `04-implementation/` files and 05 to 08, part 3 = 09 to 17 and the review (chunk 18). See `parts-mode.md`. |
+| `parts` (with checkpoints), or nothing | Write the LLD in three parts and stop for the user's review after parts 1 and 2 (a light run passes the stops: § Light run) | **Default in CHUNKS mode, for a first build.** Part 1 = chunks 00 to 03a, part 2 = the `04-implementation/` files and 05 to 08, part 3 = 09 to 17 and the review (chunk 18). See `parts-mode.md`. |
 | `whole` | Write chunks 00-18 in one run (one-shot) | Use when asked for, always in COMBINED mode, always for pure conversions (merge, re-chunk), and for every request on an existing LLD (an update, a refresh, a regeneration). |
 
 - Never ask which one. In CHUNKS mode, with nothing said, use `parts` and say so in one line before starting: "Generation: parts (default). Say 'whole' to get everything in one go."
@@ -129,7 +153,7 @@ Without `light`, the run is a full run. A light run changes only this:
 
 1. **Templates are authoritative.** `TEMPLATE-COMBINED.md` and the files under `chunks/` define the section order, naming, and structure. Section headings are never silently renamed.
 2. **Markdown only.** No `.docx`, `.pdf`, `.html` unless the user explicitly asks.
-3. **Direction is always asked.** The direction (from-code / from-sdd / hybrid) is never silently inferred. The prompt is in step 2; `transform-detection.md` has the acceptable answers and the resolution rules (a resume of a `parts` build excepted: the build asked it when it started, step 1).
+3. **Direction is always asked.** The direction (from-code / from-sdd / hybrid) is never silently inferred. The prompt is in step 2; `transform-detection.md` has the acceptable answers and the resolution rules (a resume of a `parts` build excepted: the build asked it when it started, step 1). A light run answers it itself and names the answer in the handoff (§ Light run).
 4. **Bidirectional by design.** The same template fits whether the LLD is reverse-engineered from code (`from-code`), forward-designed from an SDD/BRD (`from-sdd`), or unified across both (`hybrid`).
 5. **Implementation-ready.** The load-bearing chunk is `04-implementation/<service>.md`. Every per-service file must contain enough detail (class signatures, method-level pseudocode, design patterns with rationale, workflow steps) for an AI implementer to scaffold code without further questions.
 6. **Design patterns are first-class.** Every applied pattern carries: name, triggering CLAUDE.md rule, roles played by classes/methods, one-line rationale, Mermaid class diagram, pseudocode skeleton. See `pattern-rules.md`.
@@ -156,8 +180,8 @@ Without `light`, the run is a full run. A light run changes only this:
 14. **Every BRD use case is traced end to end** (from-sdd and hybrid, and from-code when an SDD is given, whenever the SDD derives from brd-unifier BRDs). Each active use case in scope gets one `### KEY/UC-NN: Title` workflow block in its owner's file, with a traceability line citing its BRD heading, SDD §7.3, owner and entry points, UAT/BAT test cases, and the screens and routes that start it. Routes map to the BRD's screens (the ID of their chunk 14 Mockup coverage row, or a screen ID with no row that the BRD text carries). E2e specs are tagged with use case and test case IDs. Entry points carry a `use_case` span and log attribute. `16-references.md` § 19.9 consolidates it all for production-bug triage. Every BRD ID carries the key from the SDD's Source BRDs register. IDs belong to their document: never created, renumbered, or re-titled. Rules: `sdd-to-lld.md` § Use-case traceability.
 15. **The documents chain runs in both directions.** A change this LLD makes that its parent SDD (or a source BRD) states otherwise, or must state (a contract, a port's behaviour, an error rule, a table the SDD lists), goes up the chain in the same request. It goes to sdd-unifier, which hands a change to a business rule, a use case's behaviour or another BRD-owned fact on to brd-unifier (step 7b). A change that starts in the SDD or a BRD reaches this LLD top-down through step 3c. This LLD hands it on to impl-unifier (`sync`, and `plan` for new scope) when an implementation tracker tracks it. An open question in 15 §18.4 is for a question still waiting for its owner, never for a decision already taken.
 16. **Decision history lives in the decision log, not in the body.** The body states the settled design in plain present tense ("Refund events are published through the transactional outbox"), never the decision narrative ("The user selected option B on...", "OI-04 remains partial", "walked through the stack"). The body is the content chunks and the service files. The Changes Log and the chunk 18 Resolution Log and Reviewer Notes are records (step 7). The decision story (the stack approval and its overrides, the clarification answers, which option was chosen, who decided, when, what was delegated, what was superseded) goes into `decision-log.md`, the companion file in `./lld-[project-slug]/` (structure and rules: the `decision-log.md` reference in this skill folder). A rationale a chunk already has a place for (a pattern's rationale, a Source cell) stays in the chunk. The log links it and never restates it. Compact references to stable IDs (OI-NN, OQ-NN, and a use case as its keyed link) inside design text and table cells are allowed; storytelling is not.
-17. **Read the records before asking.** Before any question, read the records that may already answer it: the SDD (§1 Project Type, §6, §8.1 and ADR-01, and its decision log), the project instruction file, this LLD's `decision-log.md`, and the existing LLD. When a decided change from the tracker brought the request (step 9), the records also include its CHG row in the tracker's `tracking/changes.md`. A record is a decision a person or a delegation made: an ADR, a decision log entry, a tracker CHG row's decider quote, or what an earlier run recorded (the Project Type in SDD §1 or in `17-specs.md`, the Direction in `00-metadata.md`). A proposal is not a record: a `Proposed` row, a `> Confirm:` or `> TODO:` flag, and a Recommended Answer nobody accepted set a default at most. A recorded answer is used and named in one short line; it is not asked again. A question is asked only in one of these cases: no record holds the answer, two records disagree, or a record and the request disagree. A question about a disagreement names both sources and what each says, for example: "SDD §1 records Greenfield, but `17-specs.md` § 4 records Brownfield. Which holds?" A record the project does not have is skipped, never requested. Confirmed stack rows are not re-asked. A row stays confirmed on every later run when the project instruction file states it, or when the stack approval record in `decision-log.md` shows it approved. (An Approve all approves every row its table showed, except the rows step 3a item 1 says no path confirms: those stay proposals.) Such a row is asked again only when its records now disagree (step 3a, Later runs). The direction is the one question asked even when a record answers it (principle 3, a resume of a `parts` build excepted): the records set its default. Steps 2, 3, 3a, 3b, 6b, and 7a apply this rule to their own questions.
-18. **Parts by default, with a real stop; one-shot on request.** In CHUNKS mode a first build is written in three parts (00 to 03a, then the `04-implementation/` files and 05 to 08, then 09 to 17 and the review). After parts 1 and 2 the skill shows a short summary, says what to review, and **stops until the user says to continue** (or until an answer policy that names part checkpoints passes the stop: step 7a, Answer policy). The frame, the stack, and the libraries are agreed before any service file is written; the service files and the contracts are agreed before the cross-cutting chunks and the review. `whole` writes everything in one run. Rules: `parts-mode.md`.
+17. **Read the records before asking.** Before any question, read the records that may already answer it: the SDD (§1 Project Type, §6, §8.1 and ADR-01, and its decision log), the project instruction file, this LLD's `decision-log.md`, and the existing LLD. When a decided change from the tracker brought the request (step 9), the records also include its CHG row in the tracker's `tracking/changes.md`. A record is a decision a person or a delegation made: an ADR, a decision log entry, a tracker CHG row's decider quote, or what an earlier run recorded (the Project Type in SDD §1 or in `17-specs.md`, the Direction in `00-metadata.md`). A proposal is not a record: a `Proposed` row, a `> Confirm:` or `> TODO:` flag, and a Recommended Answer nobody accepted set a default at most. A recorded answer is used and named in one short line; it is not asked again. A question is asked only in one of these cases: no record holds the answer, two records disagree, or a record and the request disagree. A question about a disagreement names both sources and what each says, for example: "SDD §1 records Greenfield, but `17-specs.md` § 4 records Brownfield. Which holds?" A record the project does not have is skipped, never requested. Confirmed stack rows are not re-asked. A row stays confirmed on every later run when the project instruction file states it, or when the stack approval record in `decision-log.md` shows it approved. (An Approve all approves every row its table showed, except the rows step 3a item 1 says no path confirms: those stay proposals.) Such a row is asked again only when its records now disagree (step 3a, Later runs). The direction is the one question asked even when a record answers it (principle 3, a resume of a `parts` build excepted): the records set its default. Steps 2, 3, 3a, 3b, 6b, and 7a apply this rule to their own questions. A light run answers its questions from the records first, then the recommended option (§ Light run).
+18. **Parts (with checkpoints) by default, with a real stop; one-shot on request.** In CHUNKS mode a first build is written in three parts (00 to 03a, then the `04-implementation/` files and 05 to 08, then 09 to 17 and the review). After parts 1 and 2 the skill shows a short summary, says what to review, and **stops until the user says to continue** (or until an answer policy that names part checkpoints passes the stop: step 7a, Answer policy; a light run passes it too: § Light run). The frame, the stack, and the libraries are agreed before any service file is written; the service files and the contracts are agreed before the cross-cutting chunks and the review. `whole` writes everything in one run. Rules: `parts-mode.md`.
 19. **Pre-SDD content reaches this LLD only through the SDD.** A value a Pre-SDD settled (a `PSDD/<ID>` value, a locked number, shape, or hosting target) is read from the SDD section that carries it. The LLD cites that SDD section (`../sdd-[sdd-slug]/NN-....md` § heading), never the `PSDD/<ID>` source. This skill never reads a `pre-sdd-*` folder and never writes into one. A Pre-SDD change reaches this LLD as a new SDD version (step 3c). A disagreement with a Pre-SDD value is an SDD matter raised through step 7b. A `PSDD/<ID>` citation or `pre-sdd-*` link that sits in an SDD cell this LLD restates is not copied: the LLD row's Source cell links the SDD section only.
 
 ---
@@ -171,7 +195,7 @@ Per the Argument parsing section above. Default is CHUNKS, in `parts`.
 **Resume check.** If the target folder already holds a `[project-slug]-lld-master.md` whose Generation Progress shows a part that is `Pending` or `In progress`, this is a resume of a `parts` build. Do not start over, and do not rerun the direction question, the intake, or the stack approval. Say which part is next, then act on what the user asked (`parts-mode.md` § Resuming):
 
 - Start that part only when the request says to go on ("continue", "next part", "part 3").
-- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 7a, Answer policy).
+- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, answers it too: § Light run).
 - If the request is something else, do that and name the part that is still waiting.
 
 A master with no Generation Progress section, or one that reads `whole` or shows all three parts `Complete`, is a finished LLD: no resume.
@@ -200,6 +224,8 @@ Read the records for these defaults (principle 17). The question is still asked 
 
 Under an answer policy, the policy answers this prompt with that default (step 7a, Answer policy), except a prompt that names a disagreement.
 
+In a light run the question answers itself, with the same default and the same exception (§ Light run).
+
 See `transform-detection.md` for the full direction resolution rules, including partial-code handling.
 
 ### 3. Intake (short, not a clarification storm)
@@ -221,7 +247,7 @@ For the name and the source material, if an answer is in the conversation or in 
 
 The Specs chunk is **owned by this skill** and written after the body (Step 6b). But two of its inputs steer generation and must be resolved NOW:
 
-- **Project Type**: recorded in the SDD §1 at SDD intake, and in an existing LLD's `17-specs.md` § 4. Consulted by `transform-detection.md` to adjust the suggested direction (greenfield/brownfield steering). Use the record. If the two records differ, ask via AskUserQuestion with both named (principle 17). If neither records it, ask via AskUserQuestion.
+- **Project Type**: recorded in the SDD §1 at SDD intake, and in an existing LLD's `17-specs.md` § 4. Consulted by `transform-detection.md` to adjust the suggested direction (greenfield/brownfield steering). Use the record. If the two records differ, ask via AskUserQuestion with both named (principle 17). If neither records it, ask via AskUserQuestion. A light run also takes it from a source that states it. It asks only when two records disagree or nothing states it (§ Light run).
 - **Tech Stack**: settled by the stack approval below, before any chunk is written. SDD §6 Ecosystem Overview holds the authoritative version pins, read with the architecture style in SDD §8.1 and ADR-01. It steers pattern selection in `pattern-rules.md`. A default never outranks SDD §6: it fills only a row neither SDD §6 nor the project rules pin (principle 10). SDD §6 is read in either table shape. A row whose Status is `Proposed`, or a legacy row whose Notes mark it Proposed in any form, is a proposal, not a confirmed value (`sdd-to-lld.md` field mapping, row 02). A stack row that is already confirmed is not asked again (principle 17).
 
 **Stack approval** (from-sdd; in a hybrid or partial run, only the rows no dependency manifest pins: item 9). One table and one question settle the runtime stack before generation.
@@ -257,13 +283,13 @@ The Specs chunk is **owned by this skill** and written after the body (Step 6b).
    - The drift checks skip it: `sdd-to-lld.md` § One fact, one home, rule 3; the Tech Stack cross-check of step 6b; the reviewer's Specs-body check (step 7); and `hybrid-drift.md`, which compares the code with the override value.
    - `17-specs.md` § 2 Tech Stack states the approved value, and the bullet ends with `(override of SDD §6; see the decision log)`.
    - It goes up the documents chain in the same request (step 7b): sdd-unifier states it in SDD §6, this LLD records the SDD version the hop produced, and the override is then adopted (item 8). This LLD never writes the SDD itself.
-7. **Records.** Every approval is recorded in the stack approval record of `decision-log.md`, Approve all included, so a later run finds the rows it confirmed (principle 17; the record on a first build: `decision-log.md` § Companion file rules). Under an answer policy, the policy takes Approve all (step 7a, Answer policy).
+7. **Records.** Every approval is recorded in the stack approval record of `decision-log.md`, Approve all included, so a later run finds the rows it confirmed (principle 17; the record on a first build: `decision-log.md` § Companion file rules). Under an answer policy, the policy takes Approve all (step 7a, Answer policy). A light run takes Approve all too, with the same limits, and its Outcome line names the decider `Light run: recommended option (<date>)` (§ Light run).
 8. **Later runs** follow principle 17: a row the stack approval record shows approved is not asked again. A row approved as `SDD §6` follows SDD §6: a newer SDD value reaches it through the step 3c refresh, not through a new question. The approval asks only about:
    - a row the run is about to add to §6.3 or §6.5.1 (a layer SDD §6 added, a new Group B row);
    - an override whose SDD §6 row changed since it was approved;
    - a Group B choice the record holds that a newer SDD §6 now states differently.
 
-   The last two are asked with both sources named and the same two options: keep the LLD value as an override (it then goes up through step 7b), or take the new SDD value. When SDD §6 states an override's value and the row is Confirmed or Locked, the override is adopted:
+   The last two are asked with both sources named and the same two options: keep the LLD value as an override (it then goes up through step 7b), or take the new SDD value. A light run does not ask them: the LLD value stays as it is, and the handoff lists the question for the user (§ Light run). When SDD §6 states an override's value and the row is Confirmed or Locked, the override is adopted:
    - its entry closes as `Adopted by SDD vX.X` (a row still `Proposed` reads `Raised in SDD vX.X (Proposed)`: step 7b);
    - its §6.3 (or §6.5.1) Source cell links the SDD §6 row again;
    - its `17-specs.md` note is removed (in the same request when the step 7b hop produced that version).
@@ -284,7 +310,7 @@ If no SDD is reachable (pure from-code), Tech Stack comes from the actual depend
 
 No new question unless a record is missing or two records disagree (principle 17). Per `sdd-to-lld.md` § Use-case traceability › Upstream documents:
 
-- **SDD finished?** If its master shows a part `Pending` or `In progress`, or §7.3 still reads `Pending (part 2)`, stop and name the missing part. A `Locked` or `Stale` E2E gate does not stop the LLD: name its state in 16 § 19.1 and the handoff.
+- **SDD finished?** If its master shows a part `Pending` or `In progress`, or §7.3 still reads `Pending (part 2)`, stop and name the missing part. A `Locked` or `Stale` E2E gate does not stop the LLD: name its state in 16 § 19.1 and the handoff. A light-built SDD (E2E gate `Light run - e2e gate not checked`) does not stop it either, in a light or a full run: name it the same way (§ Light run).
 - **BRDs and keys.** Read the SDD's § Document Lineage: each source BRD, its key, and its location. No register (an older SDD): plain IDs, flagged, and an SDD upgrade suggested in the handoff. No BRD at all (§7.3 reads `Not applicable - no source BRD.`): the trace is not applicable.
 - **BRD delivery state.** Chunk 16 `Up to date`, `Provisional`, `Stale`, or not written (`Pending (BRD 16 not written)`); chunk 14 Mockup coverage (its rows, keyed `MK-NN` or, in a BRD written before `MK-NN`, by a screen ID, are the screen references).
 - **Scope.** The §13 services (and modules, Type `module`) this LLD covers; their §7.3 rows are this LLD's use cases.
@@ -305,7 +331,7 @@ Chunk 14 changes bump no BRD version, so only this row-by-row reading finds them
 
 **Slice order.** When the tracker's slice order (step 3) changed since the 05 § 8.5 Build unit and 13 § 16.8 Runs from cells were filled, the offer includes those cells. The 05 § 8.5 order rules apply.
 
-Accepted, it is one update (step 9). Never refresh silently. The user accepts the refresh, or the LLD keeps its content and the handoff names the SDD and BRD versions it still reflects. A refresh run as a documents-chain hop (sdd-unifier step 9a, or a brd-unifier change passed down through the SDD) is accepted by the decision that started the chain. The handoff names that decision. In a `parts` build the master's **Upstream:** line stands in for 16 § 19.1 until chunk 16 is written, and each part's first step makes this check against it (`parts-mode.md` § What every part does, step 1).
+Accepted, it is one update (step 9). Never refresh silently. The user accepts the refresh, or the LLD keeps its content and the handoff names the SDD and BRD versions it still reflects. A light run takes the offer as accepted and names the refresh in the handoff (§ Light run). A refresh run as a documents-chain hop (sdd-unifier step 9a, or a brd-unifier change passed down through the SDD) is accepted by the decision that started the chain. The handoff names that decision. In a `parts` build the master's **Upstream:** line stands in for 16 § 19.1 until chunk 16 is written, and each part's first step makes this check against it (`parts-mode.md` § What every part does, step 1).
 
 ### 4. Plan internally
 
@@ -353,7 +379,7 @@ For from-sdd direction: skip Phase 1 + 2. Read the SDD chunks and apply the fiel
 | 2 | Every `04-implementation/<service>.md`, then 05, 06, 07, 08; the checks of `sdd-to-lld.md` § API contract blocks; back-fill of 01 to 03a | Exit checklist, part summary, **stop and wait** |
 | 3 | Chunks 09 to 14; back-fill of earlier parts; 16; step 6a; chunk 17 (step 6b); chunk 15; the Child LLDs row (step 6c); exit checklist; then steps 7, 7a, and 7b (chunk 18, the acceptance loop, the documents chain) | Final master and chunk 00, full handoff (step 8) |
 
-Never start the next part in the same turn, and never without the user's go-ahead, unless an answer policy names part checkpoints (step 7a, Answer policy). In `whole`, run steps 6 to 8 straight through, as one run. Chunk 19 is in neither: step 7c writes it on request.
+Never start the next part in the same turn, and never without the user's go-ahead, unless an answer policy names part checkpoints (step 7a, Answer policy) or the run is light (§ Light run). In `whole`, run steps 6 to 8 straight through, as one run. Chunk 19 is in neither: step 7c writes it on request.
 
 **CHUNKS mode (default):**
 
@@ -443,7 +469,7 @@ The body is now written (in `parts`: in part 3, after step 6a). Synthesise the `
 
 1. **Mission**: distil from the SDD §1 Executive Summary. 2-3 sentences: what the product is, who it's for, the single outcome. From-code direction with no SDD: distil from the discovered purpose + `> Confirm:`.
 2. **Tech Stack**: the stack step 3a settled, verbatim with version pins, one bullet per tier (Backend, Frontend, Mobile, Data, Messaging). Cross-check that it equals this LLD's §6.3 Runtime Stack. A mismatch is drift to flag. An approved override is no mismatch: its bullet states the approved value and, while the override is `Active` or `Raised in SDD vX.X (Proposed)`, ends with `(override of SDD §6; see the decision log)` (step 3a). A tier whose SDD §6 row is a proposal keeps the label `(Proposed in SDD §6)`. A version pin missing from the settled stack is never asked for here: §6.3 carries one `> TODO:` that names each missing pin and SDD §6 as its home, the Tech Stack bullet points to that flag, and the handoff suggests pinning it in SDD §6 through sdd-unifier (step 8).
-3. **Roadmap**: group the SDD §13 services (and the BRD UCs each owns) into 3-6 delivery phases. No natural breaks → **AskUserQuestion**, but not when the existing LLD's `17-specs.md` § 3 already records a grouping: keep it, and place the services the SDD added in it (principle 17). When the source BRDs are phase-based (their Use Case Summary has a last column `Phase`, with values `Phase 1`, `Phase 2`, ...; a column that writes `PN` instead is read the same way), use those phases and do not ask for a grouping. In that case, use one row per BRD phase that has services in scope, however many there are (the 3-6 guidance does not apply), labelled `PN - <label>` with the BRD's phase number (`Phase N` in the BRD is `PN` here). `<label>` is a short name for what the phase delivers, taken from the BRD's scope items for that phase (chunk 04). Each row lists only its own phase's use cases, so a service whose use cases span phases is listed in its earliest phase's row and named again in each later-phase row with only that phase's use cases. From-code direction with no SDD: "Not applicable - reverse-engineered LLD."
+3. **Roadmap**: group the SDD §13 services (and the BRD UCs each owns) into 3-6 delivery phases. No natural breaks → **AskUserQuestion**, but not when the existing LLD's `17-specs.md` § 3 already records a grouping: keep it, and place the services the SDD added in it (principle 17). A light run takes the grouping it recommends instead of asking (§ Light run). When the source BRDs are phase-based (their Use Case Summary has a last column `Phase`, with values `Phase 1`, `Phase 2`, ...; a column that writes `PN` instead is read the same way), use those phases and do not ask for a grouping. In that case, use one row per BRD phase that has services in scope, however many there are (the 3-6 guidance does not apply), labelled `PN - <label>` with the BRD's phase number (`Phase N` in the BRD is `PN` here). `<label>` is a short name for what the phase delivers, taken from the BRD's scope items for that phase (chunk 04). Each row lists only its own phase's use cases, so a service whose use cases span phases is listed in its earliest phase's row and named again in each later-phase row with only that phase's use cases. From-code direction with no SDD: "Not applicable - reverse-engineered LLD."
 4. **Project Type**: from Step 3a, verbatim, with the justification line + the LLD direction taken.
 
 Tone: short, precise, declarative (constitution voice). Speckit `/constitution` reads this chunk verbatim. The reviewer in Step 7 reads it too and flags any Specs-body mismatch.
@@ -605,7 +631,7 @@ It never answers:
 - A question that names a disagreement (principle 17): the direction prompt that names a record and the request, a Project Type question that names two records, or an item whose Recommended Answer differs from a record. It stays with the user, and the item stays `Open`.
 - An item an application check raised (an OI ID in the Findings cell of an `application check` row in Reviewer Notes), in that request or any later one, unless its Recommended Answer fixes a defect in the applied text and makes no new design choice (no choice between designs, no new dependency, contract, or scope). Such items verify answers already applied, the policy's own included. Any other such item waits for the user. An answer the policy gives one after the check has run waits as `Decided - pending application` (item 6).
 
-With no answer policy, every question waits for the user. A policy may also cover less than this, for example "accept the recommended option except on multi-tenancy items": a question or item its wording leaves out waits for the user, and the item stays `Open` (items 3 and 5). A hop of the documents chain keeps its own skill's stops and asks (step 7b).
+With no answer policy, every question waits for the user. A light run is the exception: it answers this loop and the questions above as § Light run says, with its own decider label. A policy may also cover less than this, for example "accept the recommended option except on multi-tenancy items": a question or item its wording leaves out waits for the user, and the item stays `Open` (items 3 and 5). A hop of the documents chain keeps its own skill's stops and asks (step 7b).
 
 **Records.** The policy itself is recorded once, as a delegation, in the decision log's Delegation history (`decision-log.md` § Canonical structure), the first time it answers: `Policy: <policy> (set by <name>, <date>)`, with what it covers and what it leaves to the user. That record creates the log if it does not exist yet. Each answer the policy gives is recorded where that decision is recorded (item 7, and the Resolution Log row; a stack approval in the stack approval record), with the decider written `Policy: <policy> (set by <name>, <date>)`. A content chunk never carries the decider (principle 16).
 
@@ -694,6 +720,13 @@ After writing the body, the Specs chunk, and the Open Items chunk, and running t
   - each item a record settled, with the record and the status it closed with (step 7a, Records first);
   - when the user said "later", that the acceptance loop is pending.
 - When an answer policy was set, the policy choices without a source: each Recommended Answer it took that adds behaviour no source states (step 7a, Answer policy), by ID with the behaviour it adds, for the owner's review; `None` when it took none.
+- In a light run (§ Light run):
+  - the output mode, the direction (with any Brownfield friction), the stack approval, the step 3c refresh, and the Roadmap grouping the run answered, each with its `Light run:` decider;
+  - the light run's choices without a source: each recommended option it took that adds behaviour no source states, by ID with the behaviour it adds; `None` when it took none;
+  - **Facts only you can give:** every fact only a person or a provider can give that the run left open, with its flag or OI ID and its location; `None` when there is none;
+  - the questions and items left to the user (§ Light run, What stays with the user), each with the reason;
+  - a light-built parent SDD, with its E2E gate state (step 3b).
+- On the first full run after a light build, when the decision log has a `Light run` entry with no `Full rules restored` line (§ Light run, A later full run): the answers the light run took, with their deciders, the stack rows it approved, and the light-work flags this run detailed.
 - Stack approval (step 3a):
   - the path taken and who answered (the user, or the answer policy);
   - the rows changed;
@@ -889,7 +922,7 @@ Run mode: solo
 ## Things this skill never does
 
 - Never emits `.docx`, `.pdf`, `.xlsx`, or any non-Markdown output unless the user explicitly asks.
-- Never silently picks a direction (from-code / from-sdd / hybrid). Always asks per step 2.
+- Never silently picks a direction (from-code / from-sdd / hybrid). Always asks per step 2. A light run answers it itself, by § Light run, and names the answer in the handoff.
 - Never invents class names, method signatures, table columns, topic names, or version pins to fill a section. Missing detail → confidence flag.
 - Never creates, renumbers, or re-titles a use case, test case, screen ID, or `MK-NN`: they belong to the BRD. Behaviour no BRD use case covers is never a new UC: it gets a `### Workflow:` block when the BRD or SDD asks for it, and is an open question otherwise (`sdd-to-lld.md` § Use-case traceability).
 - Never writes into the SDD, except this LLD's own row in the SDD's Child LLDs table. A change the SDD must state goes through sdd-unifier (step 7b).
@@ -899,8 +932,9 @@ Run mode: solo
 - Never writes the conditional `14-frontend.md` chunk when the target has no UI surface. The chunk is omitted, not stubbed.
 - Never blocks low-confidence sections from emitting. Per `confidence-rules.md`, low confidence emits with a `> TODO:` flag plus best-guess content. The reviewer decides what to keep.
 - Never treats a default as a decision. A rule the project instruction file or the SDD states is applied with attribution. A default no source states is a proposal until it is confirmed: by the stack approval (step 3a), or, for a reserved dependency, only by its decider (step 3a, item 1; principle 10).
-- Never settles the runtime stack silently: the stack approval (step 3a) settles every row in the scope of step 3a, item 9.
+- Never settles the runtime stack silently: the stack approval (step 3a) settles every row in the scope of step 3a, item 9. A light run takes Approve all, records it, and names it in the handoff.
+- Never lets a light run answer a fact only a person or a provider can give. It stays open and is listed under **Facts only you can give** (§ Light run).
 - Never marks an approved stack override as drift. It is an approved deviation, recorded in `decision-log.md` and carried up to SDD §6 through sdd-unifier (step 7b).
 - Never writes or refreshes chunk 19 (the implementation deck brief), not even as a draft, preview, or outline, in a file or in the chat, while chunk 18 is not cleared, and never in a light run. There is no override.
 - Never merges `19-for-ppt.md` into the merged or combined LLD.
-- Never starts the next part in `parts` without the user's go-ahead (or an answer policy that names part checkpoints: step 7a, Answer policy), never skips a part or changes their order, and never rewrites a completed part on a resume (only the back-fill touches it).
+- Never starts the next part in `parts` without the user's go-ahead (or an answer policy that names part checkpoints: step 7a, Answer policy; or a light run: § Light run), never skips a part or changes their order, and never rewrites a completed part on a resume (only the back-fill touches it).

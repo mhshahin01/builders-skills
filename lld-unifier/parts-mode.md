@@ -4,7 +4,7 @@ The generation option controls **how much is written before the user looks at it
 
 | Option | What happens | When |
 |---|---|---|
-| `parts` (**default**) | The LLD is written in three parts. The skill stops after parts 1 and 2 and waits for the user's go-ahead (an answer policy that names part checkpoints passes the stop: § The checkpoint). | CHUNKS mode, a first build in any direction |
+| `parts` (with checkpoints, **default**) | The LLD is written in three parts. The skill stops after parts 1 and 2 and waits for the user's go-ahead (an answer policy that names part checkpoints passes the stop: § The checkpoint; so does a light run). | CHUNKS mode, a first build in any direction |
 | `whole` | Chunks 00-18 are written in one go, as one run (the review and the acceptance loop still run at the end). | When the user asks for it; always in COMBINED mode; always for pure conversions (merge, re-chunk) and for every request on an existing LLD (an update, a refresh, a regeneration, a stack change) |
 
 Chunk 19 (the implementation deck brief) is outside both options. A build never writes it, in `parts` or in `whole`: it is written only on request, after chunk 18 is cleared (SKILL.md step 7c).
@@ -15,7 +15,7 @@ Chunk 19 (the implementation deck brief) is outside both options. A build never 
 - Words in the request: "all at once", "in one go", "one shot", "everything now" mean `whole`. "Part by part", "step by step", "let me review as we go" mean `parts`.
 - Nothing said: `parts`. Do not ask. Say it in one line before starting: "Generation: parts (default). Say 'whole' to get everything in one go."
 - `combined parts` is not available: a combined LLD is always written whole. Say so in one line and continue in `whole`.
-- `light` holds for all three parts. A light first build writes `parts, light` on the master's Generation line (§ The progress record), and a resume reads it there.
+- `light` holds for all three parts. A light first build writes `parts, light` on the master's Generation line (§ The progress record), and a resume reads it there. A light build passes the checkpoints (§ The checkpoint) and answers its own questions (SKILL.md § Light run).
 
 **What counts as a build in progress.** The master's Generation Progress section shows a part that is `Pending` or `In progress`. A master with no Generation Progress section (an LLD written before parts, or re-chunked), with `Generation: whole`, or with all three parts `Complete` is a finished LLD: it never resumes, and every request on it is `whole`.
 
@@ -79,7 +79,7 @@ Show a short part summary:
 - **What to review now**, from the table above, in two or three lines.
 - The next step: "Say 'continue' for part N, or tell me what to change first."
 
-Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 7a, Answer policy). It passes this stop. Under that policy, the next part starts after the summary, in the same turn.
+Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 7a, Answer policy). It passes this stop. Under that policy, the next part starts after the summary, in the same turn. An unfinished light build, its Generation line reading `parts, light` with a part pending, passes the stop the same way (SKILL.md § Light run).
 
 When the user gives corrections: apply them to the existing chunks first, rerun the exit checklist of that part, update the summary, and only then move on if they asked to. Record each decision that settles a question in `decision-log.md` (the Clarification register for an answered question, Delegation history › Direct design instructions for an instruction with no question behind it: `decision-log.md` § Canonical structure). The chunks carry only the resulting design.
 
@@ -162,7 +162,7 @@ Parts mode keeps its state in `[project-slug]-lld-master.md`, so any later sessi
 | 3 | 09-14, 16, 17, 15, 18 | In progress (09-14 written; back-fill next) | - |
 ```
 
-- A first build given `light` writes `**Generation:** parts, light` (SKILL.md § Light run).
+- A first build given `light` writes `**Generation:** parts, light` (SKILL.md § Light run). A light first build in `whole` writes `**Generation:** whole, light`.
 - Write the **Source** line in part 1: the path of every source file (the SDD master or folder, the code path, an imported eco-system file: SKILL.md step 3a, item 5), or "conversation" when there is none. A new session reads the sources from there. If one cannot be found, ask the user for it before writing anything.
 - Write the **Upstream** line in part 1: the SDD version and each source BRD version with the state of its chunks 14 and 16, as the run read them. Update it whenever a part's first step re-reads them (§ What every part does, step 1). Chunk 16 § 19.1 takes over this record when it is written in part 3.
 - Status is `Pending`, `In progress ([last step done])`, or `Complete`. Parts 2 and 3 have several steps, so record each one as it finishes. Part 2: `04 written`, `05 written`, `06 written`, `07 written`, `08 written`, `API checks done`. Part 3: `09-14 written`, `back-fill done`, `16 written`, `trace reconciled`, `17 written`, `15 written`, `Child LLDs row written`, `18 written`, `acceptance loop done`, `application check done`, `documents chain done`. Part 3 becomes `Complete` when the documents chain has run and the handoff is presented, whether or not the acceptance loop left items for a later request.
@@ -173,7 +173,7 @@ Parts mode keeps its state in `[project-slug]-lld-master.md`, so any later sessi
 - PREV / NEXT footers may point at a chunk that does not exist yet. That is expected until its part is written.
 - When part 3 is complete, remove nothing: keep the table with all three parts `Complete`. It is the record of how the LLD was built.
 
-In `whole` runs, **Generation:** reads `whole` and the Part table, Source, and Upstream lines are left out (16 § 19.1 holds the upstream state). The Changes Log's initial row, dated when the run completes, is the record of its completion.
+In `whole` runs, **Generation:** reads `whole` (`whole, light` for a light build) and the Part table, Source, and Upstream lines are left out (16 § 19.1 holds the upstream state). The Changes Log's initial row, dated when the run completes, is the record of its completion.
 
 ---
 
@@ -184,7 +184,7 @@ When the skill is invoked on a folder whose `[project-slug]-lld-master.md` shows
 1. Say what was found: "Part 1 is complete (2026-10-27). Part 2 is next."
 2. Act on what the user asked:
    - The request says to go on ("continue", "next part", "part 2"): start that part.
-   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 7a, Answer policy).
+   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, answers it too: SKILL.md § Light run).
    - The request is something else (a change to a written chunk, a question): do that, then name the part that is still waiting. Do not start it.
 3. Do not ask the direction or run the intake, the stack approval, or the use-case trace inputs again: the master, 00, and `decision-log.md` hold their answers (SKILL.md principle 17). The direction was asked when the build started.
 4. When a part starts, follow "What every part does" from step 1: read the sources (from the **Source** line), `decision-log.md`, and every written chunk first.
@@ -199,4 +199,4 @@ When the skill is invoked on a folder whose `[project-slug]-lld-master.md` shows
 - update chunk 18 by status only (the delta review of SKILL.md step 7 covers the redone part);
 - mark chunk 19 `Stale` if it exists (refresh only through SKILL.md step 7c).
 
-**The user switches to `whole` midway.** Write all remaining parts in one run, with no more checkpoints, and record `Generation: parts, completed whole from part N`.
+**The user switches to `whole` midway.** Write all remaining parts in one run, with no more checkpoints, and record `Generation: parts, completed whole from part N` (a light build keeps `light`: `parts, light, completed whole from part N`).

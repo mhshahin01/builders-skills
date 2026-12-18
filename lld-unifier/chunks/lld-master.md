@@ -36,7 +36,7 @@ MAINTENANCE: When adding or removing services (especially 04-implementation/<ser
 
 ## Generation Progress
 
-<!-- parts: keep this table and update it at the end of every part (parts-mode.md § The progress record). whole: keep only the Generation line, set to whole, and leave out the Source and Upstream lines and the Part table. A master with no Generation Progress section is a finished LLD (written before parts, or re-chunked). The section is a record, not a content change of the LLD. -->
+<!-- parts: keep this table and update it at the end of every part (parts-mode.md § The progress record). whole: keep only the Generation line, set to whole (a light build writes parts, light or whole, light: SKILL.md § Light run), and leave out the Source and Upstream lines and the Part table. A master with no Generation Progress section is a finished LLD (written before parts, or re-chunked). The section is a record, not a content change of the LLD. -->
 
 **Generation:** parts
 **Source:** [path of every source file (the SDD master or folder, the code path, an imported eco-system file: SKILL.md step 3a, item 5), or "conversation"]

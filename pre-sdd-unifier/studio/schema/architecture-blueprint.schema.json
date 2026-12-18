@@ -80,7 +80,8 @@
             "G2",
             "Blocked",
             "G3 Approved",
-            "G3 Approved with conditions"
+            "G3 Approved with conditions",
+            "Light - unsigned"
           ]
         }
       }
@@ -119,7 +120,8 @@
                 "under_review",
                 "approved",
                 "approved_with_conditions",
-                "blocked"
+                "blocked",
+                "light_unsigned"
               ]
             }
           }
@@ -333,7 +335,8 @@
             "provisional",
             "approved",
             "conditionally_approved",
-            "blocked"
+            "blocked",
+            "light_unsigned"
           ]
         },
         "signoffs": {
@@ -358,6 +361,9 @@
           "$ref": "#/$defs/stampOrNull"
         },
         "authorized_to_start_sdd": {
+          "type": "boolean"
+        },
+        "authorized_for_light_sdd": {
           "type": "boolean"
         }
       }

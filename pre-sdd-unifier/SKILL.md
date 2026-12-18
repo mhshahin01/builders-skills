@@ -111,6 +111,16 @@ An empty reply, Enter, `y`, `yes`, `chunks`, or `default` means **CHUNKS**; `com
 
 It never skips the engine run, any of the 70 register rows (`Open` is allowed), the gate, or the handoff guide. The reviewer brief says the run is light, so what it skips is intentional, not a coverage gap. `cli.mjs new --light` records it in the project state. Later, only the `set-run` op changes it, by a person or a fixture owner. The master's **Generation:** line also records it (step 5), so a resume keeps it.
 
+**The common light rule.** A light run also answers its own questions and runs without review stops. A run without `light` does none of this.
+
+1. **No review stops.** A light run passes these without waiting: the input path question and the output mode question (each takes its stated default, `web` and `chunks`, unless the request, the project state, or an existing Pre-SDD already says otherwise); the one confirm per register group ("Confirm all pre-filled values in this group?"); the G1 and G2 review stops; and the "Continue with <stage, group>?" question of a resume. The master's progress table still records each stop as passed. On the web path the skill embeds and offers the Studio as usual, does not wait for a save, and writes the answers it takes through `derive --apply`; a save the person makes later comes back as in step 7.
+2. **Questions answer themselves, in this order:** (a) a fact in the source BRDs or the project files; (b) an answer a person already gave (the project state, `decision-log.md`, an earlier run); (c) the question's recommended option or stated default: "keep" for a pre-filled value, the proposal on a proposal row, an open item's Recommended Answer. This covers the register rows, the `[NEEDS CLARIFICATION: ...]` markers, and the open items of chunk 13.
+3. **Facts only a person gives stay open.** A light run never supplies a fact only a person gives (§ Answer policy rule 3): the rows CAP-01, CAP-03, CAP-04, CAP-05, CAP-06, CAP-10, CAP-12, DAT-02, INT-03, BUS-04, ECO-01, and HDR-01 to HDR-06 when no source gives them; every option cost; the TCO horizon; the criterion weights; an owner name or a due date; an intake fact. Each stays `Open` (or a `[NEEDS CLARIFICATION: ...]` marker), and the handoff summary lists every one under **Facts only you can give**. A business target that a proposal or a Recommended Answer sets with its Why is a choice, not such a fact (the same test as § Answer policy rule 3).
+4. **How it is recorded.** At setup, right after `new --light`, the skill records the light run's built-in answer policy with `set-policy` (label `light run`, no stand-ins), under the name of the person who asked for the light run, since asking for `light` is asking for this policy. Every confirmation the engine records then reads `Policy: light run (set by <name>, <date>)`, and every engine refusal of an answer policy binds the light run (§ Answer policy rules 2 to 4). The policy names the G1 and G2 review stops and the resume question (rule 1), and nothing else. In `decision-log.md` and chunk 13, each self-answer carries the decider label `Light run: <source|earlier answer|recommended option> (<date>)`. The handoff summary lists each answer taken from a recommended option that adds behaviour no source states (§ Answer policy, the policy choices without a source).
+5. **What stays with a person.** The light run never ticks a G3 checklist line, never signs a role, names no Approver stand-in, never grants an exception, and never takes a stage 4 decision (an override or the chosen option), an `N/A`, the overlay switch, an option score, or anything else the engine refuses an answer policy. Each waits for a person and the handoff summary lists it.
+6. **G3 in a light run: `Light - unsigned`.** The run does not wait at the G3 sign-off stop. When G0, G1, and G2 are met and G3 is neither `Blocked` nor approved, the engine's gate label reads `Light - unsigned` and its gate result adds `lightAuthorized: true`: the Pre-SDD may feed a light SDD only. `authorized` keeps its meaning: it is true only once a person signs and G3 reads `Approved` or `Approved with conditions`, which still works in a light run (step 13) and then gives the normal `G3 Approved` label. Chunk 00, chunk 11, chunk 12, and the master's gate line show the label. Chunk 12 lists, from the engine, what G3 still needs before a full SDD may use it: each checklist line, each role to sign, and each critical entry to confirm. In a light run, facts only a person gives may stay open: a missing sponsor (HDR-02) or lead architect (HDR-04), the `DT-01-STOP` that rests on the sponsor alone, and an `Open` entry without an owner name or a due date do not hold G0 or G1. They stay as they are, nothing is invented, and the engine lists each in `lightFacts` and in the table **Facts only you can give**. Rules: `gates-and-signoff.md` § Light - unsigned.
+7. **A later full run restores the full rules.** When a person switches the run to full (`set-run` with `light: false`), G3 needs a real sign-off again, and the label no longer reads `Light - unsigned`. Nothing was signed or ticked in the light run, so nothing carries over as a signature. The answers the light run took stay, with their labels; that full run's handoff summary lists them once for the person's review. The person also clears the light run's policy (`set-policy` with `null`), unless they set an answer policy of their own for the full run.
+
 ---
 
 ## Core principles
@@ -343,6 +353,8 @@ G3 is signed in chat only, at this stop, after the write-up and the review; the 
 
 The skill never signs, never ticks a checklist line, never records a decision for a role that nobody gave, and never grants an exception. When the signers are not ready, the stop waits: the board row says so, and the hand-off (step 14) says what G3 still needs.
 
+A light run does not wait at this stop: with the label `Light - unsigned` it goes on to the hand-off, and a person may still sign here later (§ Light run, rule 6).
+
 ### 14. Hand-off
 
 **When G3 is signed** (the engine reads `Approved` or `Approved with conditions`, and the Pre-SDD is authorized for the SDD):
@@ -353,6 +365,8 @@ The skill never signs, never ticks a checklist line, never records a decision fo
 - With `Run mode: solo` on the board, offer "Next hop: SDD (Software Architect). Start now, or later?". On "now", start `sdd-unifier` in the same session when the runtime can. On "later", the request is set to `Later`. With `Run mode: team`, raise the request and stop: never start another skill.
 
 **When G3 is not signed**, raise no request to the Software Architect. The board row names the stop the Pre-SDD waits at, and the summary says what G3 still needs.
+
+**When the gate reads `Light - unsigned`** (a light run only): set the E2E Architect row to `Done v<X.Y>` with Next step `G3 sign-off (Light - unsigned)`, and raise a handoff request (or reuse its own pending one) to the Software Architect: `Hand-off: Pre-SDD [slug] v<X.Y> is Light - unsigned (light SDD only)`, with the master's absolute path as its Link. A light SDD may load it; a full SDD treats it as not signed. The solo and team rules of the signed hand-off apply. When a person signs later and G3 reads approved, the signed hand-off above follows.
 
 **The handoff summary:**
 
@@ -365,6 +379,7 @@ The skill never signs, never ticks a checklist line, never records a decision fo
 - The open items by status: open, accepted and applied, adjusted, deferred, rejected, decided but pending application, and decided and waiting for a person.
 - The questions only a BRD owner can answer, each raised as a request to `brd-unifier` (the Product manager).
 - When an answer policy was set, the policy choices without a source: each recommended option it took that adds behaviour no source states, by ID with the behaviour it adds, for the owner's review; `None` when it took none.
+- In a light run: **Facts only you can give**, each person-only fact left `Open` with its ID; and, while the gate reads `Light - unsigned`, the G3 checklist lines, the roles, and the critical entries a person gives before a full SDD may use the Pre-SDD (from the engine's G3 problems). In the first full run after a light one: the answers the light run took, listed once for the person's review (§ Light run, rule 7).
 
 ### Answer policy
 

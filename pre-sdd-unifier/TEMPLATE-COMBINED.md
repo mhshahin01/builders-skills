@@ -13,7 +13,7 @@
 
 **Generation:** [full | quick][, light]
 **Source BRDs:** [KEY] v[X.X] ([status]) [one per BRD]
-**Gate:** [Draft | G0 | G1 | G2 | Blocked | G3 Approved | G3 Approved with conditions | Discovery] - G3: [Not signed | Blocked | Review | Approved | Approved with conditions] - SDD authorized: [Yes | No]
+**Gate:** [Draft | G0 | G1 | G2 | Blocked | G3 Approved | G3 Approved with conditions | Discovery | Light - unsigned] - G3: [Not signed | Blocked | Review | Approved | Approved with conditions] - SDD authorized: [Yes | No][ - Light SDD only: Yes, only with the label Light - unsigned]
 **Next:** stage [N], group [GROUP] - [waiting for: the user's answers | "continue" at the G1 review stop | "continue" at the G2 review stop | the signers at the G3 stop | nothing: handed off]
 
 <!-- One row per stage. Status: Pending, In progress, Waiting (at a review or sign-off stop), or Done. Group: the group in hand or next, in the stage 2 order HDR, BUS, SEC, DAT, INT, CAP, REL, OPS, ECO (OVL in stage 3 while the overlay applies). Gate: the engine's result for the stage's gate. Write-up: which chunks were written, at which version. Review: the review stop's state, and in stage 4 the review passes (N of 3; N of 2 in a light run) and the open items still Open. Handoff: the handoff request and its state. A quick Pre-SDD fills only the stage 1 row (its gate reads Discovery, and its Handoff cell gives the board row Done v1.0, with no request to the Software Architect); the other rows read "Not in quick mode". -->
@@ -1513,9 +1513,11 @@ The sizing factors that refine a row (for example the calls per transaction unde
 | G2 Assess | [shortlist / blocker / incomplete] | [What is missing] |
 | G3 Approve | [Not signed / Blocked / Review / Approved / Approved with conditions] | [Problems] |
 
-**Gate label:** [Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions]
+**Gate label:** [Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions / Light - unsigned (light run only)]
 
 **Authorized to start the SDD:** [Yes / No]
+
+**Authorized for a light SDD only (Light - unsigned):** Yes <!-- Only when the gate label reads Light - unsigned (a light run); otherwise the fragment has no such line. -->
 
 **G3 checklist**
 
@@ -1566,15 +1568,17 @@ The sizing factors that refine a row (for example the calls per transaction unde
 |------|-------|
 | Pre-SDD | [Project Name], version [X.X] (this file) |
 | Source BRDs | [KEY] v[X.X] ([status]) [one per BRD, as chunk 00 lists them] |
-| Gate | [the engine's gate label only: Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions] |
+| Gate | [the engine's gate label only: Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions / Light - unsigned (light run only)] |
 | G3 status | [Not signed / Blocked / Review / Approved / Approved with conditions] |
 | Authorized to start the SDD | [Yes / No] |
+| Authorized for a light SDD only | [Yes; only when the Gate reads Light - unsigned: omit the row otherwise] |
 | Signers | [Role: name, decision, YYYY-MM-DD, one per applicable role; a stand-in marked as one; or "Not signed"] |
 | Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.0.0] |
 
 **How the SDD reads this gate:**
 
 - **G3 Approved or Approved with conditions** (authorized `Yes`, and the cover's gate line does not read `Review`): load this Pre-SDD and lock every item in § 12.2.
+- **Gate `Light - unsigned`** (a light run only; G3 still `Not signed` or `Review`): a light SDD may load this Pre-SDD and lock every item in § 12.2 as it stands, and says in its own handoff that the Pre-SDD is unsigned. A full SDD treats it as not signed, as the next point says. Before a full SDD may use it, a person gives what G3 still needs (the list at the end of § 12.2).
 - **Any other G3 status** (`Not signed`, `Blocked`, or `Review`): the Pre-SDD is not signed. Do not load it. Stop, and raise a handoff request to the E2E Architect (`pre-sdd-unifier`) on `unifier-status.md` that lists what G3 still needs (§ 11.1).
 - A content change after G3 sends G3 back to `Review` until every applicable role signs again; until then the SDD treats the new version as not signed: a new SDD waits, and an SDD that loaded an earlier signed version keeps that version locked.
 

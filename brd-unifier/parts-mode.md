@@ -4,7 +4,7 @@ The generation option controls **how much is written before the user looks at it
 
 | Option | What happens | When |
 |---|---|---|
-| `parts` (**default**) | The BRD is written in three parts. The skill stops after each part and waits for the user's go-ahead. | CHUNKS mode, generate or transform from a source (SoW, old BRD, loose spec) |
+| `parts` (with checkpoints, **default**) | The BRD is written in three parts. The skill stops after each part and waits for the user's go-ahead. | CHUNKS mode, generate or transform from a source (SoW, old BRD, loose spec) |
 | `whole` | Chunks 00-14 are written in one go, as one run. | When the user asks for it; always in COMBINED mode; always for pure conversions (merge, re-chunk) and targeted updates |
 
 Chunks 15, 16, and 17 are outside both options. They stay locked behind the delivery gate (`delivery-chunks.md`). "Whole" means 00-14.
@@ -56,7 +56,7 @@ Show a short part summary:
 - **What to review now**, from the table above, in two or three lines.
 - The next step: "Say 'continue' for part N, or tell me what to change first."
 
-Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. Under an answer policy that names part checkpoints (SKILL.md step 8, Answer policy), show the part summary and start the next part at once.
+Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. Under an answer policy that names part checkpoints (SKILL.md step 8, Answer policy), show the part summary and start the next part at once. A light run does the same, and takes the recommended option for what the checkpoint asks (SKILL.md § Light run).
 
 When the user gives corrections: apply them to the existing chunks first (an accepted or adjusted Phase, Priority, or Complexity loses its `(proposed)` tag in 05, in any detailed block that shows it, and in the stats), rerun the exit checklist of that part, update the summary, and only then move on if they asked to.
 
@@ -127,7 +127,7 @@ Parts mode keeps its state in `[project-slug]-brd-master.md`, so any later sessi
 | 3 | 08-14 | In progress (13 written; acceptance loop next) | - |
 ```
 
-- A light build writes `**Generation:** parts, light`, and its later parts stay light (SKILL.md § Light run).
+- A light run writes `light` on the Generation line in either option: `**Generation:** parts, light` or `**Generation:** whole, light`. The later parts of a light build stay light, and the line marks the BRD as light-built (SKILL.md § Light run).
 - Write the **Source** line in part 1: the path of every source file, or "conversation" when there is none. A new session reads the source from there. If it cannot be found, ask the user for it before writing anything.
 - Status is `Pending`, `In progress ([last step done])`, or `Complete`. Part 3 has several steps, so record each one as it finishes: `08-12 written`, `13 written`, `acceptance loop done`. It becomes `Complete` when chunk 14 is written.
 - In the master's chunk tables, a chunk that is not written yet is plain text followed by `Pending (part N)`. It becomes a link when it is written.
@@ -147,7 +147,7 @@ When the skill is invoked on a folder whose `[project-slug]-brd-master.md` shows
 1. Say what was found: "Part 1 is complete (2026-09-17). Part 2 is next."
 2. Act on what the user asked:
    - The request says to go on ("continue", "next part", "part 2"): start that part.
-   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait. An answer policy that names part checkpoints answers yes.
+   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait. An answer policy that names part checkpoints answers yes. So does an unfinished light build, its Generation line reading `parts, light` with a part pending (SKILL.md § Light run).
    - The request is something else (a change to a written chunk, a question): do that, then name the part that is still waiting. Do not start it.
 3. When a part starts, follow "What every part does" from step 1: read the source (from the **Source** line) and every written chunk first.
 4. A part that is `In progress` continues after its last recorded step; a finished step is never redone. In part 3: if chunk 13 exists, the independent reviewer does not run again. Open items still `Open` go through the acceptance loop, then chunk 14 is written.

@@ -34,7 +34,7 @@ PART OF: SDD - [Project Name]
 
 ### Source Pre-SDD
 
-<!-- Rules: brd-to-sdd.md § Source Pre-SDD. One row: the G3-signed Pre-SDD this SDD loaded (SKILL.md step 2a), key PSDD; every Pre-SDD ID this SDD cites is PSDD/<ID> with a link. Version and Gate: the version loaded and the gate its master's Gate line showed then (G3 Approved or G3 Approved with conditions). Link: the Pre-SDD master (chunked) or combined file. With none, one row whose Pre-SDD cell reads "None - <reason>" and the other cells "-": not derived from a BRD; declined, with the decision-log.md link; or not yet run, with the open request (HR-NNN). Checked on every run (SKILL.md step 1): a newer signed Pre-SDD version gets one offer. -->
+<!-- Rules: brd-to-sdd.md § Source Pre-SDD. One row: the G3-signed Pre-SDD this SDD loaded (SKILL.md step 2a), key PSDD; every Pre-SDD ID this SDD cites is PSDD/<ID> with a link. Version and Gate: the version loaded and the gate its master's Gate line showed then (G3 Approved or G3 Approved with conditions; in a light run, also Light - unsigned: SKILL.md § Light run). Link: the Pre-SDD master (chunked) or combined file. With none, one row whose Pre-SDD cell reads "None - <reason>" and the other cells "-": not derived from a BRD; declined, with the decision-log.md link; or not yet run, with the open request (HR-NNN). Checked on every run (SKILL.md step 1): a newer signed Pre-SDD version gets one offer. -->
 
 | Key | Pre-SDD | Version | Gate | Link |
 |-----|---------|---------|------|------|

@@ -37,6 +37,8 @@ This file is the rulebook for those four chunks. The skeletons live in `chunks/1
 
 For G5 evidence, name the missing Step 5 use-case diagrams or qualifying flowcharts precisely. A summary workflow already in chunk 05 is not the Step 5 use-case diagram, and its presence makes "no diagram exists" inaccurate.
 
+**Light run.** A light run reads only G1 and G2, and reads G1 its own way. G3, G4, and G5 read `Skipped (light run)` (§ Light run).
+
 **`Deferred` does not count as closed.** A deferred item keeps the gate shut until a decision is taken. `Resolved` means a decision is recorded and applied to the BRD. It does not mean the outside world has delivered. A pending dependency is resolved when the product manager decides how the BRD treats it (confirmed, replaced, or taken out of scope). While it stays pending, it is resolved when the product manager confirms both its owner and when it is needed. Its `Needed before` cell in chunk 02 records when it is needed: the build of a use case, `Build of UC-NN`, BAT sign-off, or go-live; the body never names a `TASK-NN`.
 
 **Assumptions.** Resolve an assumption when its owner confirms it, replaces it, removes its dependent scope, or accepts it conditionally with the owner, condition and consequence recorded. If a flow or expected result is still undecidable, its TD stays open. A dependency marked Confirmed means its source, owner and treatment are agreed. It does not prove delivery. Build, BAT sign-off and go-live still require evidence that the dependency is in place at the stated milestone.
@@ -141,6 +143,8 @@ A prioritised, living checklist. Five steps, in this fixed order. Every step car
 - `Not started` while the gate is open and the diagram is not drawn yet;
 - then `Drafted`, `Provisional (TD-NN)`, or `Final`.
 
+A light run adds two values: `Skipped (light run)` for steps 3 and 5, and `Built (light run), not approved` for step 4 (§ Light run).
+
 **Owner and priority cells are never guessed.** The Owner of a to-do row is the person the user named, otherwise the BRD author from chunk 00, written as `Proposed: [name]`. While chunk 00 names no author (its Author line is still a clarification marker), write `Proposed: BRD author (not named yet, TD-NN)`, where `TD-NN` is the row that asks who the author is. That row's own Owner is `Proposed: product manager`, the reader of this checklist. `Proposed:` marks an owner nobody has named yet; it is not a recommended answer to the row's question. Mockup priority follows the use case's place on the main journey: `P1` when it sits on the Summarized Workflow of chunk 05, otherwise `P2`.
 Apply this fallback to every live TD row, including owner-only facts. An unnamed Product Owner role is not a named assignment: use the Proposed BRD-author fallback above, while the question itself still asks the actual responsible owner. The assignment proposal supplies no answer or owner attestation.
 
@@ -223,12 +227,16 @@ After corrections, **recheck** with a scoped run within this request's three run
 
 ### Step 3 - Finalise requirements with the grill-me skill
 
+In a light run this step reads `Skipped (light run)` (§ Light run).
+
 - List what goes into the session: open `TD-NN` rows (P1 first), unresolved `CF-NN` findings, and requirements worth stress-testing even though nothing is flagged (use cases carrying a Business Objective, acceptance criteria with numbers, NFR measures). Under an answer policy, the brand or key color row stays in the list, marked "(not asked during a run)": no stand-in answers it (SKILL.md step 8, item 2, and Answer policy, rule 3), and it waits for a session with the product manager.
 - Provide the ready-to-use handoff prompt from the skeleton with real chunk references filled in.
 - **Recommend** `/grill-me`. It is a user-invoked skill: never claim it was executed, never set this step beyond `Not started` without the product manager's confirmation or, under an answer policy that names one, a Product Owner stand-in's (SKILL.md step 8, Stand-ins).
 - When decisions come back, apply confirmed decisions to the affected chunks through the step 8 mechanics: OI status, Resolution Log, `decision-log.md` record (§ Marker register for a marker, § Clarification register otherwise), and Changes Log. A new or changed decision that matches no `OI-NN` gets its own `TD-NN` row, while a confirmation of an unchanged rule is evidence only, with no `TD-NN` (§ Special cases). Then rerun step 2, and revisit steps 1-2 if new questions or inconsistencies appear. A question the session leaves open gets a `TD-NN` row, and also an `OI-NN` when it needs a business choice (§ Special cases, Open items raised after the acceptance loop). The session's own answer ledger (one record per answered question, keyed by the TD row it settles) lives in the grill session record (`decision-log.md` § Grill session record), never in `14-todo.md`. For grill and TD-keyed content, chunk 14 holds only the register rows of § Step 1 and the step 3 evidence.
 
 ### Step 4 - Generate mockups in Figma
+
+In a light run, one offline HTML prototype replaces the Figma mockups (§ Light run).
 
 - **The standard is the global UI/UX constitution.** Mockups are generated in Figma or, if the user names another tool, in that tool. Either way, before any mockup is generated, read the project's `ui-ux-global-constitution.md` (SKILL.md principle 16; the project's AGENTS.md may point to it; never work from memory). In it, read the sections on color and typography tokens, responsive design, mockups and prototypes, and Figma prototypes. Cite them by name, never by number. Its Figma rules apply in full to a Figma deliverable. For another tool, the responsive and the mockups and prototypes sections apply and the Figma prototype rules are applied in their nearest equivalent (playable flow, frames per breakpoint, states as variants, tokens, labeled simulated data, dated play-through). This step never restates those rules; it points to them, so a change to the constitution changes the step. **No constitution in the project:** do not ask for one and do not block the step. The coverage rules below still apply in full (playable flow, breakpoints, states as variants, labelled simulated data, dated play-through); colors and type come from chunk 11, and step 4 records "No UI/UX constitution found; chunk 11 used".
 - Source scope and confirmed project UI rules govern. Treat unstated table behaviour and breakpoints as proposals; resolve a constitution/source conflict with the owner before generating the affected frames.
@@ -266,11 +274,13 @@ Tracked here, **drawn in chunks 05 and `06*`**. See § The gated diagram step be
 
 Miro is an optional later step for collaboration or presentation, and only on explicit request (`mermaid-diagrams.md` § Miro on demand).
 
+In a light run this step reads `Skipped (light run)` (§ Light run).
+
 ---
 
 ## Chunk 15 - `15-implementation.md`
 
-**Written only when the delivery gate is open** (§ The delivery gate). By then the requirements are final, the mockups are approved, and the flowcharts exist: use them.
+**Written only when the delivery gate is open** (§ The delivery gate). By then the requirements are final, the mockups are approved, and the flowcharts exist: use them. In a light run the prototype is not approved and no flowcharts exist (§ Light run).
 
 One actionable plan consolidating every `06*` use case and every stated section capability with no use case, written so another agent knows what to do, in what order, and how completion is assessed. The plan orders the WHAT; the HOW belongs to the SDD and LLD (link them when they exist).
 
@@ -352,7 +362,7 @@ Use the latest narratives and diagrams. When chunks 05 or `06*` change, refresh 
 
 ## Chunk 16 - `16-uat-bat-test-cases.md`
 
-**Written only when the delivery gate is open**, and only after chunk 15 was written without raising a new open item.
+**Written only when the delivery gate is open**, and only after chunk 15 was written without raising a new open item. In a light run, § Light run says how the cases are derived without flowcharts.
 
 **Reference.** The structure, terminology, level of detail, and formatting come from the owner's reference file, encoded in the skeleton `chunks/16-uat-bat-test-cases.md`. Follow the skeleton exactly. If the project holds a newer reference the user points to, read it first.
 
@@ -462,6 +472,8 @@ Per video: title, audience, objective, source use-case references; a timed story
 
 ## The gated diagram step (todo step 5)
 
+A light run skips this step (§ Light run).
+
 **Gate.** Begin only after steps 1-3 are `Complete` with evidence: verify conditions G1-G3 of § The delivery gate against the files. Step 4 (mockups) is not a precondition: steps 4 and 5 run in parallel once G1-G3 hold. If asked for the diagrams while G1-G3 are unmet: list what is missing and stop. The product manager's explicit confirmation, or a Product Owner stand-in's (SKILL.md step 8, Stand-ins), is valid evidence for step 3 (record it with the date); steps 1 and 2 are verified in the files. Never generate on an unconfirmed gate, and there is no override. (The Summarized Workflow in chunk 05 is not gated; it is part of normal generation.)
 
 **What is drawn, and where**
@@ -489,6 +501,69 @@ Notation and syntax rules: `mermaid-diagrams.md` § Use-case diagrams and § Use
 
 ---
 
+## Light run
+
+This section applies only to a light run (SKILL.md § Light run). A run without `light` reads only its last part, A later full run on a light-built BRD. Every other rule of this file holds in a light run unless this section changes it.
+
+### The to-do in a light run
+
+| Step | In a light run |
+|---|---|
+| 1 Resolve open items | Answered in the order of SKILL.md § Light run: a fact in the sources or project files, then an answer the user already gave, then the recommended option or stated default. A person-only fact stays `Open` with its `TD-NN` row, and the step stays `In progress` while one is open. |
+| 2 Consistency check | The first full run, then only the reruns G2 needs (§ Step 2). |
+| 3 Grill-me | Status `Skipped (light run)`. Evidence: `Light run (<date>): not run`. The "Take into the session" list and the handoff prompt are still written, ready for a later run. |
+| 4 Mockups | One offline HTML prototype replaces the Figma mockups (below). Status `Built (light run), not approved`. |
+| 5 Diagrams and flowcharts | Status `Skipped (light run)`. The tracking tables are filled: planned skips read `Skipped`, every other row reads `Skipped (light run)`. No diagram is drawn. |
+
+A step that is already `Complete` from an earlier run keeps its status and evidence. A light run marks only the steps that are not complete.
+
+### The step 4 prototype
+
+- **One file:** `./brd-[project-slug]/prototype/[project-slug]-prototype.html`, in COMBINED mode too.
+- **Self-contained and offline:** every style and script is inside the file. No external font, library, image, or network call. It opens from the file system in a browser.
+- **When:** at the end of the to-do, once G1 and G2 hold. While they do not hold, step 4 reads `Pending gate` and no prototype is built.
+- **Screens:** the screens the use cases need. The expected coverage of § Step 4 decides them, with one `MK-NN` row each in the mockup coverage table. Each screen names its `UC-NN`, or its `MK-NN` and owning report or requirement section when no use case exists. Each Main Flow can be clicked through from one start screen. States and role differences appear as the use cases and the matrix (07) state them. Simulated data is labelled.
+- **Look:** the project's `ui-ux-global-constitution.md` tokens when it exists (its sections cited by name); otherwise the brand or key color of chunk 11 when a source gives it; otherwise neutral tokens. Colors are defined once as named tokens and never as raw hex in components. A missing brand or key color is a person-only fact: its chunk 11 marker and `TD-NN` row stay, and the handoff lists it. Text meets at least 4.5:1 contrast.
+- **No new behaviour:** screen text uses the BRD's terms, and a screen never shows behaviour the BRD does not state. A gap it exposes becomes a `TD-NN`, as in § Step 4.
+- **Coverage table:** each row reads `Built (light run), not approved` in its Status cell and `-` in its Play-through cell. Its Figma link cell holds the prototype path with the screen's anchor (`prototype/[project-slug]-prototype.html#mk-01`). Breakpoints delivered names only the breakpoints the source or a confirmed project rule states. No mockup brief is written.
+- **No approval, no play-through, no stop.** The prototype is never evidence for step 4 or G4.
+
+### The delivery gate in a light run
+
+| # | In a light run |
+|---|---|
+| G1 | As in § The delivery gate, except that open items may remain when each one asks only for a person-only fact (SKILL.md § Light run): an `Open` `TD-NN` row, an `Open` `OI-NN`, or a `[NEEDS CLARIFICATION: ...]` marker. Every other item must be closed: `Deferred` and `Decided - pending application` still count as open. |
+| G2 | Unchanged. |
+| G3, G4, G5 | `Skipped (light run)`. |
+
+The Gate line reads `Open (light run: G1, G2)` or `Shut`. The Downstream outputs row of chunk 17 reads `Locked`, waiting for a run that is not light.
+
+### Chunks 15 and 16 in a light run
+
+Once G1 and G2 hold, the same run writes 15, then 16, right after the to-do (SKILL.md step 8c), by the rules of § Chunk 15 and § Chunk 16, with these changes:
+
+- The gate check before each chunk reads G1 and G2.
+- Content that depends on a person-only fact is labelled `Provisional (TD-NN)` with that fact's row, and its marker stays in the body. This does not stop the next chunk.
+- A new gap found while writing that is not a person-only fact follows the usual rule: a `TD-NN`, `Provisional (TD-NN)` on the affected content, and the next chunk waits.
+- Chunk 15 uses the use cases as input. The prototype may be cited as a visual reference; it is not approved.
+- Chunk 16 takes its cases from the flows in `06*`: each decision point and each outcome of the Main, alternate, and exception flows has at least one case. Its Design reference reads `HTML prototype (light run, not approved): prototype/[project-slug]-prototype.html`. In Coverage gaps, the count of flowchart branches reads `None (light run)`.
+- Chunk 17 is never written.
+
+### A later full run on a light-built BRD
+
+A BRD is light-built when the master's Generation line holds `light`. In COMBINED mode, which has no master, it is light-built when `14-todo.md` holds a `(light run)` status. The first request without `light` that writes or updates `14-todo.md` while it still holds a `(light run)` status restores the full rules in the same run:
+
+- Step 3 reopens `Not started`. Steps 4 and 5 reopen as unstarted steps: `Not started`, or `Pending gate` while G1-G3 do not hold (§ Chunk 14, Step status values). Every mockup row and step 5 row that reads `(light run)` reopens the same way.
+- The prototype stays in the folder as reference input for the step 4 mockups. It is not evidence for step 4, and the Figma mockups are made as usual.
+- The delivery gate goes back to G1-G5, read the full way: a person-only fact still open keeps G1 unmet.
+- Chunks 15 and 16 that the light run wrote are marked `Stale` in the three places of § The delivery gate, Re-lock (a status mark, not a write). They are refreshed once the full gate is open. Chunk 17 stays `Locked` until then.
+- Every answer the light run took stays applied. That request's handoff lists each one once, by ID with its `Light run: ...` decider, for the user's review. Changing one is a normal targeted update.
+- The master's Generation line keeps `light`: it is the record of how the BRD was built.
+
+Restoring the full rules changes only statuses in chunk 14 and the state of 15 and 16. It bumps no version (§ Refresh triggers, Version).
+
+---
+
 ## Refresh triggers
 
 Later confirmed changes must reach the downstream outputs. IDs stay stable; statuses and links are updated; chunk 14 is always updated last. The state of 15-17 is always set in the three places of § The delivery gate, Re-lock.
@@ -508,6 +583,7 @@ Later confirmed changes must reach the downstream outputs. IDs stay stable; stat
 | The project's `AGENTS.md` / `AGENT.md` changes, appears, or is removed | Consistency check rerun | `Stale`, then refresh what it affects |
 | The project's `ui-ux-global-constitution.md` changes, appears, or is removed | Step 4 returns to `In progress` when the Figma or responsive rules changed | 17 `Stale`, then refresh Deck settings, the Design standard line, and the continuity guide |
 | A logo is provided or replaced | Nothing | Refresh the Logo row and end cards in 17 (not a content change) |
+| A request without `light` on a light-built BRD (§ Light run) | Steps 3-5 reopen; the gate goes back to G1-G5 | 15 and 16 `Stale` if the light run wrote them; 17 stays `Locked` |
 
 **A `Complete` step returns to `In progress` when its own inputs change.** Reopen these:
 
@@ -624,3 +700,12 @@ Run the first block whenever chunk 14 is written or updated. Run the second bloc
 - [ ] Every gap found while writing 15-17 has a `TD-NN`, the affected content is labelled `Provisional (TD-NN)`, and the next chunk was not started.
 - [ ] Chunk numbers, filenames, links, PREV/NEXT footers, and `[project-slug]-brd-master.md` reflect 13 -> 14 -> 15 -> 16 -> 17, and the master now links the chunks that were written.
 - [ ] Chunk 14 was updated last (links, `Blocks`, Downstream outputs).
+
+**In a light run** (§ Light run), read the two blocks above with these changes:
+
+- [ ] Chunk 14 keeps the fixed order, with the HTML prototype as step 4. Steps 3 and 5 read `Skipped (light run)` and step 4 reads `Built (light run), not approved`, unless an earlier run completed them. No step reads `Complete` without evidence.
+- [ ] Step 4 records the prototype path, the look it used (the constitution, the chunk 11 color, or neutral tokens with the missing color listed), and its coverage table. No mockup brief is needed.
+- [ ] G1 and G2 were checked against the files before the prototype, before 15, and again before 16. G1 allows only person-only facts to stay open. G3-G5 read `Skipped (light run)`.
+- [ ] Chunk 17 was not written, and its Downstream outputs row reads `Locked`.
+- [ ] Chunk 16 names the prototype in its Design reference, has cases for every decision point and outcome of the `06*` flows, and reads `None (light run)` for flowchart branches.
+- [ ] Every answer the light run took carries its `Light run: ...` decider in `decision-log.md`, and every person-only fact left open has its `TD-NN` row.

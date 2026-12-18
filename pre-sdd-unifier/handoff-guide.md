@@ -12,7 +12,7 @@ The template is `chunks/12-sdd-handoff-guide.md`. In COMBINED mode, it is the §
 - **At every write-up** (SKILL.md step 11), after `compute`, from the new fragments.
 - **After every signing** (SKILL.md step 13): § 12.1 and § 12.5 change with the gate. Writing a signature, a gate line, or a status line into chunk 12 is not a content change: it reopens nothing and bumps nothing.
 - **In every update** that changes content (SKILL.md § Later requests): the locked items may change, and the version does.
-- **A light run keeps it whole.** Nothing in chunk 12 is skipped.
+- **A light run keeps it whole.** Nothing in chunk 12 is skipped. When the gate reads `Light - unsigned` (`gates-and-signoff.md` § Light - unsigned), § 12.1 shows that label and the row "Authorized for a light SDD only: Yes", and § 12.2 ends with the engine's tables **What G3 still needs** (the checklist lines, the roles, and the critical entries) and **Facts only you can give** (the person-only facts the light run left open): what a person gives before a full SDD may use the Pre-SDD.
 
 ---
 
@@ -36,6 +36,8 @@ Every value in chunk 12 comes from an engine fragment or the master. None is res
 ## The lock
 
 Once G3 is signed (`Approved` or `Approved with conditions`, and the master's gate line does not read `Review`), the SDD loads the Pre-SDD and locks every item the lock list names. A Pre-SDD that exists but is not signed makes the SDD stop, wait, and raise a request that lists what G3 still needs. A content change after G3 sends G3 back to `Review`. Until every applicable role signs again, the SDD treats the new version as not signed, and an SDD that loaded an earlier signed version keeps that version locked.
+
+**Light - unsigned** (a light run only): a light SDD may load the Pre-SDD and lock the items as they stand, and says in its own handoff that the Pre-SDD is unsigned. A full SDD treats it as not signed, as above. Chunk 12 § 12.1 states which applies.
 
 **The lock is on numbers and shape, never on the SDD's own questions.** The SDD keeps its Project Type question, its questionnaire (Q1 to Q8), its ecosystem selection, and its design. The Pre-SDD's items arrive as locked evidence and constraints in those places.
 

@@ -49,7 +49,7 @@ Paths in this file are relative to the skill folder.
 | `apply` | Apply all Decided-but-unapplied points chain-wide. |
 | `verify` | Cleared-context consistency re-review, then the close and the hand-offs to the owning skills. |
 | (empty) | **Detect from tracker state:** no `review-comments-tracker.md` means `panel`; Pending points mean `walkthrough`; Decided points not yet applied mean `apply`; every point closed (Applied, Partially applied, Rejected, Deferred) but no Verification pass means offer `verify`; a Verification pass but no Hand-offs block means the close (step 7); Hand-offs rows still `To run` mean offer the next one; otherwise report status and ask. |
-| `light` | A light run: Intake makes no add-on offer, so the panel is the five default personas; an add-on the request names explicitly is still added. It combines with a phase argument in any order, or with none (the phase is then detected as above); the words "light run" and "light-work" count as `light`. Without it, the full run. |
+| `light` | A light run (§ Light run): Intake makes no add-on offer, so the panel is the five default personas; an add-on the request names explicitly is still added. Questions and points answer themselves, with no point-by-point walkthrough. It combines with a phase argument in any order, or with none (the phase is then detected as above); the words "light run" and "light-work" count as `light`. Without it, the full run. |
 
 The empty-argument default runs `panel` then flows into `walkthrough`
 (announce the transition). `apply` happens per point during walkthrough,
@@ -69,7 +69,8 @@ not as a deferred batch, unless the user asks to decide everything first.
    applied point, never in batch at the end.
 4. **Nothing is applied without an explicit decision.** A recommendation is
    not an approval: the user decides, or an answer policy the user set for
-   the run takes the recommendation (§ Answer policy). Partial acceptance is
+   the run takes the recommendation (§ Answer policy). A light run takes it
+   too, within the limits of § Light run. Partial acceptance is
    recorded as Partially applied with the declined parts named.
 5. **Merge duplicates before walkthrough.** Overlapping findings across
    personas are merged under one ID; the user resolves each concern once.
@@ -82,7 +83,8 @@ not as a deferred batch, unless the user asks to decide everything first.
 7. **The SME is domain-bound, never defaulted.** See Intake. A product
    category (PropTech, FinTech, HealthTech) is an invalid SME domain.
 8. **One point in flight at a time** during walkthrough, presented with full
-   context per `walkthrough-protocol.md`.
+   context per `walkthrough-protocol.md`. A light run keeps one point in
+   flight but presents none (§ Light run).
 9. **The owning skill keeps its documents whole.** A pre-BRD, BRD, or SDD
    made by pre-brd-unifier, brd-unifier, or sdd-unifier keeps its template
    structure: a decision changes content, never that structure. An LLD and
@@ -178,6 +180,85 @@ The reviewer/author presents the actual current question and recommendation befo
 
 ---
 
+## Light run
+
+`light` asks for a light run (Argument parsing). Without it, the run is
+full and nothing in this section applies, except item 8 (A later full run),
+and only on a tracker a light run wrote. A light run keeps its one cut: Intake makes no
+add-on offer, so the panel is the five default personas, and an add-on the
+request names explicitly is still added. It also answers its own questions
+and makes no stop for review:
+
+1. **Questions answer themselves**, in this order: (a) a fact in the
+   documents in scope or the project files; (b) an answer the user already
+   gave earlier (in this request, in an earlier tracker, or in a document's
+   decision log); (c) the question's recommended option or stated default.
+   This covers the Intake defaults (the whole chain, no add-ons), the
+   walkthrough order (tracker order, with no offer of another), each
+   point's Recommendation, and the recommended fix of a verify remnant
+   (`apply-and-verify.md` § Verify). § Answer policy rules 2 and 3 bind it
+   too: it never defers, rejects (except the no-change rejection rule 2
+   allows), adjusts, or writes a custom decision; it never supplies a fact
+   only a person or a provider can give (rule 3's test tells a fact from a
+   choice); and it never takes a decision the user's standing instructions
+   reserve for the user, or a business rule a source rules out. A question
+   the request itself keeps for the user (for example "ask me on security
+   points") waits for the user.
+2. **The SME domain** is taken from (a) the invocation, or (b) a domain the
+   user confirmed earlier (the **SME domain** line of an earlier tracker in
+   this project, with no stand-in label). Otherwise it is a fact only the
+   user can confirm (principle 7): the light run asks for it before the
+   panel, the one Intake question it keeps, unless the run's answer policy
+   names an SME stand-in.
+3. **No point-by-point walkthrough.** In tracker order, the light run reads
+   each point's raw findings in `review-panel-findings.md` and decides the
+   point under item 1, without presenting it or asking. A decided point is
+   applied right away (step 5), one point in flight at a time, and its
+   tracker row is updated. A point it cannot decide stays Pending: the light
+   run does not pause there (no `**Paused:**` line) and goes on to the next
+   point. This holds when the run also has an answer policy: the pause of
+   § Answer policy, rule 4 does not apply in a light run.
+4. **No stops for review.** The walkthrough starts after the tracker
+   summary, and after the last point closes the run goes straight on to
+   verify and the close, without an offer. A phase argument still says where
+   the run starts, and `panel` still stops after the tracker, since the user
+   asked for the panel only. The hand-offs (step 7) stay a stop for the
+   user, as § Answer policy, rule 5 says.
+5. **Points left for the user.** Verify and the close run only once every
+   point is closed, so a Pending point holds them. The light run then ends
+   after the walkthrough with its summary (item 7). A later run takes the
+   user's answers on those points; when it is light too, it goes on without
+   stops.
+6. **Records.** Each self-answer carries the decider
+   `Light run: <source|earlier answer|recommended option> (<date>)` where
+   that decision is recorded today: the tracker's Decision cell
+   (`Decided by Light run: ...`), a verify fix in the Verification pass
+   block, and the record in a BRD or SDD `decision-log.md`
+   (`apply-and-verify.md`, Apply rule 3), which links the tracker. The
+   tracker header's **Light run:** line marks the session as light
+   (`tracker-schema.md`).
+7. **Summary.** The summary the light run ends with (the close-out, or the
+   walkthrough summary when points stay Pending) lists:
+   - under "Facts only you can give", each point left Pending because it
+     needs a fact only a person or a provider can give, titled
+     `Point N (ID): <full concern description>`, with the fact it needs;
+   - under "Points only you can decide", every other point left Pending,
+     titled the same way, with the rule that kept it from the light run;
+   - each answer taken from a recommended option that adds behaviour no
+     source states, and each rejection it took (§ Answer policy, rule 2).
+8. **A later full run.** A run without `light` on a tracker whose header has
+   a **Light run:** line follows every rule of this skill: a point still
+   Pending is walked through with the user one at a time, a new panel gets
+   the add-on offer, and verify, the close, and the hand-offs follow their
+   own rules. The decisions the light run took stay as recorded. The first
+   summary that run presents lists them for the user's review, and the run
+   then appends `; listed <date>` to the tracker's **Light run:** line. A
+   full run lists only the light decisions taken after the last `listed`
+   mark on that line, so each is listed once; when the line ends with a
+   `listed` mark, it lists none.
+
+---
+
 ## Workflow
 
 ### 1. Intake (panel phase)
@@ -202,7 +283,8 @@ Ask at most three questions, skipping anything already in context:
   outright. The domain is the CUSTOMER'S business (who operates with this
   product and what they operate), not the product's tech category. Record
   the confirmed domain in the tracker header, with the stand-in's label
-  when the stand-in confirmed it.
+  when the stand-in confirmed it. A light run takes the chain and the
+  domain as § Light run, items 1 and 2 say.
 - **Panel composition**: default five personas (below). Offer optional
   add-ons (Security, Finance/Legal, UX) in one line; add only on request.
   A light run makes no offer (Argument parsing).
@@ -240,11 +322,13 @@ the walkthrough, the user may ask a reviewer for more
 (`panel-orchestration.md` § Merge rules, rule 6). This is an offer, not a
 question with a recommended option, so an answer policy never takes it up
 (§ Answer policy, rule 1): under a policy, the walkthrough starts after the
-tracker summary.
+tracker summary. A light run makes no such offer and starts it the same way
+(§ Light run).
 
 ### 4. Walkthrough (point-by-point)
 
-Follow `walkthrough-protocol.md` exactly. Summary of the contract:
+Follow `walkthrough-protocol.md` exactly. A light run decides the points
+without presenting them (§ Light run, item 3). Summary of the contract:
 
 - One point at a time, titled **"Point N (ID): full description"**, never a
   bare number.
@@ -286,7 +370,7 @@ Versioning block in the tracker. Then write the Hand-offs block: the owning
 skills re-check the changed documents in chain order (`apply-and-verify.md`
 § Hand-off).
 Present the close-out summary: points by status, structural decisions list,
-the rejections an answer policy took (§ Answer policy, rule 2), the choices without a source it took (§ Answer policy, rule 3), skill changes requested, the files the session touched, new versions, and the
+the rejections an answer policy took (§ Answer policy, rule 2), the choices without a source it took (§ Answer policy, rule 3), in a light run the lists of § Light run, item 7, skill changes requested, the files the session touched, new versions, and the
 hand-offs with the request to give each skill. Offer to start the first hand-off; when each
 row runs is set in `apply-and-verify.md` § Hand-off.
 

@@ -80,7 +80,7 @@ node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" derive "D
 
 - `changes` lists each change with its target (an entry ID, a factor, an option, a role, an ID such as `QD-03`). Read new entry IDs here before citing them.
 - `errors` lists each refused op, by its index in the patch, with what to do instead. **A patch is applied whole or not at all:** when any op is refused, nothing in the patch is applied, `counts` and `gate` read `null`, the file is not written, and the exit code is 2. A state the gate cannot read gives its problems as `errors` the same way.
-- `counts` and `gate` are the engine's: the counts by status and the gate result (G0, G1, G2, G3, the label, and whether the SDD is authorized). Summaries quote them, never a count made by hand.
+- `counts` and `gate` are the engine's: the counts by status and the gate result (G0, G1, G2, G3, the label, and whether the SDD is authorized). Summaries quote them, never a count made by hand. In a light run whose label reads `Light - unsigned`, the gate result also holds `lightAuthorized: true` and `lightFacts`, the facts only a person gives that stay open (§ Light runs in the engine).
 - `notes` lists three things, in plain words:
   - the corrections the state gate made on reading (the `STATUS-` advisories);
   - "Sign again" for each sign-off in the patch that no longer matches the content, because later ops in the patch or the defaults and derivations changed it, so G3 does not count it (send each sign-off in a patch of its own, after the content changes);
@@ -132,7 +132,7 @@ node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" validate 
 - **A project state** (and a save file's project state) gets three checks:
   - the state gate in plain words (`register-and-entries.md` § Reading a project state);
   - the JSON schema `studio/schema/project-state.schema.json`;
-  - `compute`, which reports the gate label and whether the SDD is authorized.
+  - `compute`, which reports the gate label and whether the SDD is authorized; with the label `Light - unsigned` the line adds `; Light - unsigned: it may feed a light SDD only`, and one `NOTE` line follows per fact only a person gives that stays open.
 
   The schema check runs on the state after the gate's corrections. When that state matches the schema but the file as saved does not, it prints `PASS <label> schema: the state after the gate's corrections matches schema/project-state.schema.json; the file as saved does not, as the NOTE lines say`. Then it prints one `NOTE <label> schema, file as saved: ...` line per problem. `NOTE` lines do not fail the check.
 - **A save file's blueprint, and a bare blueprint,** are checked against `studio/schema/architecture-blueprint.schema.json`. A blueprint of another schema version (a Studio v2.2 blueprint) gets one `FAIL` line.
@@ -296,6 +296,15 @@ The chunks, the master, and `decision-log.md` sit one level up, in `./pre-sdd-[s
 
 ---
 
+## Light runs in the engine
+
+The engine reads a light run from the state's `run.light`. With `run.light` false the engine's output is unchanged: every light difference below is guarded by `run.light` being `true`.
+
+- **The existing light cut:** the classification fragment and the Studio say the closest worked example is not given in a light run.
+- **`Light - unsigned`:** when the run is light and not quick, G0 and G1 are met, G2 reads `shortlist`, and G3 is neither `Blocked` nor approved, `gateStatus` labels the gate `Light - unsigned` and adds `lightAuthorized: true` and `lightFacts` to its result. In a light run, facts only a person gives (HDR-02 or HDR-04 `Open`, the `DT-01-STOP` that rests on HDR-02 alone, an `Open` entry without an owner name or a due date) do not hold G0 or G1; each is listed in `lightFacts`, shown in the table **Facts only you can give** of `11-gate.md` and `12-locked-items.md`, and printed by `validate` as `NOTE <label> light: a fact only a person gives is open: <fact>`. `derive` prints it in its `gate`. `authorized` keeps its meaning (a real G3 approval, never in quick mode). The key `lightAuthorized`, the blueprint's `governance.authorized_for_light_sdd`, the manifest's `authorized_for_light_sdd`, and the extra fragment lines appear only with this label, so a light run that a person signed writes the same gate, blueprint, and fragments as a full run. The blueprint reads `project_status` `Light - unsigned`, and `approval_status` and `gate_status` `light_unsigned`; the schema lists these values. Rules: `gates-and-signoff.md` § Light - unsigned.
+- **Never an attestation:** the engine ticks no checklist line and signs no role in a light run; the light run's built-in answer policy is an answer policy like any other, so every refusal in § The patch file binds it.
+- **Back to full:** `set-run` with `light: false` (a person or a fixture owner) restores the full output at once. The run fields are outside the content hash, so the switch reopens nothing.
+
 ## The fragments and their markers
 
 `compute` renders each part of the write-up that holds numbers or engine results as a Markdown fragment in `fragments/` (decision 13). It uses the engine's `fragments(state, model, { now })`, so the fragments, the model, and the blueprint of one run carry the same UTC time:
@@ -311,8 +320,8 @@ The chunks, the master, and `decision-log.md` sit one level up, in `./pre-sdd-[s
 | `08-overlay.md` | The migration overlay rows per workload; only while the overlay applies |
 | `09-rule-trace.md` | The rule trace |
 | `10-validation.md` | The blockers, conflicts, advisories, and unknowns |
-| `11-gate.md` | The gate result, the checklist, the sign-offs, the conditions, and the exceptions |
-| `12-locked-items.md` | Four tables: each locked entry with what it measures (the row's title and the entry's label or scope, in the register's words), its value (a data workload's value with its store kind, for example `(storeKind: relational)` on DAT-01), its status, its owner (as the register prints it, or the row's owner when the entry has none), and where it lands in the SDD; the calculations, each `CALC-NN` of `04-calculations.md` with what it measures and its value (TBD when open), which §18 cites; the target-shape decisions (hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option once one is set); and the landing table, each SDD place with the rows that land there, from the engine's landing map |
+| `11-gate.md` | The gate result, the checklist, the sign-offs, the conditions, and the exceptions; with the label `Light - unsigned`, also the line `**Authorized for a light SDD only (Light - unsigned):** Yes` |
+| `12-locked-items.md` | Four tables: each locked entry with what it measures (the row's title and the entry's label or scope, in the register's words), its value (a data workload's value with its store kind, for example `(storeKind: relational)` on DAT-01), its status, its owner (as the register prints it, or the row's owner when the entry has none), and where it lands in the SDD; the calculations, each `CALC-NN` of `04-calculations.md` with what it measures and its value (TBD when open), which §18 cites; the target-shape decisions (hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option once one is set); and the landing table, each SDD place with the rows that land there, from the engine's landing map. With the label `Light - unsigned` it ends with a note and the table **What G3 still needs** (the engine's G3 problems) |
 
 The chunk templates (`chunks/*.md`, `TEMPLATE-COMBINED.md`) place a pair of markers wherever a fragment goes. The name in the marker is the fragment's file name:
 

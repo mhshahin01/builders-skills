@@ -43,12 +43,14 @@ pre-brd-unifier [chunks|combined] [light]
 | -------- | ------ |
 | `chunks` | CHUNKS mode: `./pre-brd-[project-slug]/` with `00-pre-brd-master.md` as the index plus `NN-*.md` per framework. |
 | `combined` | COMBINED mode: one `./PRE-BRD-[ProjectName]-v1.1.md` with a table of contents. |
-| `light` | A light run: fewer frameworks and research agents, and no Excel export (`SKILL.md` § Light run). It combines with `chunks` or `combined` in any order; "light run" and "light-work" count too. |
+| `light` | A light run: fewer frameworks and research agents, no Excel export, and questions it answers itself (`SKILL.md` § Light run). It combines with `chunks` or `combined` in any order; "light run" and "light-work" count too. |
 | (empty) | Interactive prompt for the output format; chunks is the default. |
 
 Excel is not a mode. Say "export to Excel" after approving the Markdown to run the on-demand export in `xlsx-export.md`.
 
 A request can also set an answer policy (for example "answer policy: accept the recommended option"); what it may answer is in `SKILL.md` § Answer policy.
+
+A light run fills frameworks 01, 02, 06, 07, 09, 10, 11, 12, 14, and 22 (plus 03 and 21 for a phase-based request), with research agents for 06, 07, 09, 10, and 11 only; the investor and reviewer passes still run. It does not ask the intake questions, and it answers the output-mode, intent, and lens questions itself: from a fact in the sources first, then an answer you gave earlier, then the recommended option or default. Clarification markers are answered the same way. A fact only you or a provider can give (a business figure, a legal basis, a brand color, a missing intake fact) is never invented: it stays a marker, and the final inventory lists it under "Facts only you can give". Each self-answer is recorded as `Light run: <source|earlier answer|recommended option> (<date>)`. The step 7 stop, and your decision on a Conditional or No-Go verdict, stay as in a full run. A later full run on a pre-BRD a light run built (its chunk 24 Assumptions Log has rows whose basis is a `Light run:` label) fills what light skipped, keeps light's answers, and lists them once for your review; each listed row is marked `listed in full run <date>`, so a later full run does not list it again. A pre-BRD built light before those rows existed has none, and full runs treat it as before.
 
 Invocation prefix depends on the agent: `/pre-brd-unifier chunks` in Claude Code, `$pre-brd-unifier chunks` in Codex, `/skill:pre-brd-unifier chunks` in Kimi Code. Or describe the task in plain words ("validate this idea with a pre-BRD") and the agent picks the skill from its description.
 

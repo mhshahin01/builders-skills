@@ -27,6 +27,7 @@ This file is the reference for the log: its structure and its rules. The log the
 | An open item of chunk 18 is accepted, adjusted, or rejected with `No change: <evidence>`; a `Decided - pending application` item is applied | Clarification register, one entry per item |
 | An open question (15 § 18.4), a flag, or a question the run asked outside chunk 18 (the Project Type, the Roadmap grouping, a one-time offer the user declines) is answered | Clarification register, one entry per decision |
 | An answer policy or another standing instruction answers for the first time | Delegation history |
+| A light run answers a question for the first time (SKILL.md § Light run); the first full run after a light build restores the full rules | Delegation history, one `Light run (<date>)` entry; the full run adds its `Full rules restored: <date>, LLD v<X.X>` line to it. Only this entry marks an LLD for the restore: an LLD with `light` on its Generation line but no `Light run` entry (a light build made before the entry existed) is not restored, and full runs treat it as before |
 | The user gives a design instruction with no question behind it | Delegation history, Direct design instructions |
 | A decided change from the tracker is applied (`Decided change <KEY>/CHG-NNN`, or the tracker's doc worker in `solo` run mode: SKILL.md step 9) | Delegation history, Direct design instructions, with the CHG ID as its Source and the CHG decider quote as the decision |
 
@@ -76,7 +77,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 [One line of state, e.g. "Confirmed as shown on [date]; one override, listed below." Each approval, and each later run that changes a row, adds its own dated Outcome line, newest last.]
 
-**Outcome, [YYYY-MM-DD]:** [Approve all | Changed one by one | Replaced all | Reserved dependency confirmed]. [Who answered: the user, or `Policy: <policy> (set by <name>, <date>)`.]
+**Outcome, [YYYY-MM-DD]:** [Approve all | Changed one by one | Replaced all | Reserved dependency confirmed]. [Who answered: the user, or `Policy: <policy> (set by <name>, <date>)`, or in a light run `Light run: recommended option (<date>)`.]
 
 | Layer | Offered (recommended first) | Chosen | Source | Rule home |
 |-------|-----------------------------|--------|--------|-----------|
@@ -96,7 +97,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 - **Layer:** [The §6.3 Runtime Stack layer, or the §6.5.1 concern.]
 - **SDD value:** [The value SDD §6 states, linked to its row, with the SDD version read. For a `Project rule` row, also the rule and its file.]
 - **New value:** [The approved value, with its version.]
-- **Decider:** [The user, or `Policy: <policy> (set by <name>, <date>)`.]
+- **Decider:** [The user, or `Policy: <policy> (set by <name>, <date>)`. A light run never decides an override (SKILL.md § Light run).]
 - **Date:** [YYYY-MM-DD]
 - **Reason:** [Why the approved value differs. The reason lives here only.]
 - **Chunks affected:** [Each chunk and section that states the new value, as links.]
@@ -111,7 +112,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 ### OI-NN - [short title]
 
 - **Question:** [What was asked, in one or two sentences.]
-- **Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option (by its letter in the item) or the user's own answer, and who decided (the user, or a delegation recorded below; an answer policy is written `Policy: <policy> (set by <name>, <date>)`). The reason, unless a chunk line already carries it. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ...").]
+- **Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option (by its letter in the item) or the user's own answer, and who decided (the user, or a delegation recorded below; an answer policy is written `Policy: <policy> (set by <name>, <date>)`, and a light run's answer `Light run: <source|earlier answer|recommended option> (<date>)`). The reason, unless a chunk line already carries it. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ...").]
 - **Open remainder:** [None, or after a partial answer the exact question still open, with its named owner and location; never in the chunks. For a question decided in stages, what is still open after the newest record.]
 - **Rule home:** [[Section name]](./NN-name.md#anchor-of-the-settled-design)
 
@@ -123,6 +124,11 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 - **Set by:** [Name, YYYY-MM-DD, in the request or in a run brief.]
 - **Covers:** [The prompts and items it may answer, and what it leaves to the user.]
+
+### [In a light run: "Light run (YYYY-MM-DD)"]
+
+- **Covers:** [What the light run answered for the user (SKILL.md § Light run, Questions answer themselves) and what it left to the user (What stays with the user).]
+- **Full rules restored:** [`<date>, LLD v<X.X>`, written by the first full run after the light build (SKILL.md § Light run, A later full run); absent until then. A full run restores the full rules only when this entry exists and has no such line.]
 
 ### Direct design instructions
 

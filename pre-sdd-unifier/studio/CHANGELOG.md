@@ -27,6 +27,15 @@
 - Focus ring on panels: `[role=tabpanel]:focus-visible` and `[tabindex="0"]:focus-visible` join the `--focus` ring rule, so the stage 2 register panel shows the same 3px ring as every other control.
 - Removed with the v2.2 controls: `.mini-actions` from the button group rule, the `.text-button` rules and their token `--fg-text-button` (126 tokens now).
 
+### Light run: Light - unsigned (2026-12-18)
+
+- A light run (`run.light` true, not quick) whose G0 and G1 are met, whose G2 reads `shortlist`, and whose G3 is neither `Blocked` nor approved now reads the gate label `Light - unsigned`, and `gateStatus` adds `lightAuthorized: true`: the Pre-SDD may feed a light SDD only. `authorized` keeps its meaning (a real G3 approval). A person's signature still gives `G3 Approved` in a light run.
+- With that label only: the gate fragment adds `**Authorized for a light SDD only (Light - unsigned):** Yes`; the locked-items fragment ends with the table **What G3 still needs** (the engine's G3 problems); the blueprint reads `project_status` `Light - unsigned`, `approval_status` and `gate_status` `light_unsigned`, and `governance.authorized_for_light_sdd: true`; the preview gate line and `manifest.json` carry `authorized_for_light_sdd`; the Studio's gate panel and the `validate` compute line name it.
+- Blueprint schema: the values `Light - unsigned` and `light_unsigned` and the optional `governance.authorized_for_light_sdd` (boolean) are added; nothing is removed or made required, so the schema version stays 2.0.0.
+- A run without `light`, and a light run below G2 or signed by a person, give the same output as before: every existing test passes unchanged, and a comparison of the old and new engine on 72 full-run states (compute, gate, blueprint, fragments, preview files, save wrapper) is byte-identical. The engine version stays 3.0.0, since `catalogue.test.mjs` pins it and this section is still in progress.
+- Facts only a person gives may stay open in a light run (owner decision, 2026-12-18): HDR-02 or HDR-04 still `Open`, the `DT-01-STOP` that rests on HDR-02 alone, and an `Open` entry without an owner name or a due date do not hold G0 or G1. Nothing is invented: each is listed in the gate result's `lightFacts`, in the table **Facts only you can give** of `11-gate.md` and `12-locked-items.md`, and in `validate` `NOTE` lines. The first G3 problem says facts are still open, so G3 never reads approved while one is open. The finding stays in the validation fragment and `validation.blockers`; the blueprint's `export_status` reads `provisional` for it. Without `light`, the same states read exactly as before (`Draft`, `G0`, `G1`): 64 more old-against-new comparisons with these facts open are byte-identical.
+- New tests: `tests/light.test.mjs` (19).
+
 ### Versions and formats
 
 - Engine and Studio 3.0.0, skill 1.0.0: `ENGINE_VERSION` and `SKILL_VERSION` in `src/engine.js`, stamped into the blueprint's `sources.engine` and `sources.skill`.

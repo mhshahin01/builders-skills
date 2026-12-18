@@ -372,7 +372,8 @@ function stateLines(state, now, label = 'state') {
   else lines.push(`PASS ${label} schema: matches schema/project-state.schema.json`);
   try {
     const gate = E.compute(result.state, { now }).gate;
-    lines.push(`PASS ${label} compute: gate ${gate.label}, ${gate.authorized ? 'authorized' : 'not authorized'} to start the SDD`);
+    lines.push(`PASS ${label} compute: gate ${gate.label}, ${gate.authorized ? 'authorized' : 'not authorized'} to start the SDD${gate.lightAuthorized === true ? '; Light - unsigned: it may feed a light SDD only' : ''}`);
+    if (gate.lightAuthorized === true && Array.isArray(gate.lightFacts)) lines.push(...gate.lightFacts.map((fact) => `NOTE ${label} light: a fact only a person gives is open: ${fact}`));
   } catch (error) {
     lines.push(`FAIL ${label} compute: ${error.message}`);
   }

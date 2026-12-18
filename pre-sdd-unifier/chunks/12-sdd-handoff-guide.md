@@ -22,15 +22,17 @@ AUDIENCE: sdd-unifier (the Software Architect). It reads this chunk first, then 
 |------|-------|
 | Pre-SDD | [Project Name], version [X.X] ([master link](./[slug]-pre-sdd-master.md)) |
 | Source BRDs | [KEY] v[X.X] ([status]) [one per BRD, as chunk 00 lists them] |
-| Gate | [the engine's gate label only: Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions] |
+| Gate | [the engine's gate label only: Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions / Light - unsigned (light run only)] |
 | G3 status | [Not signed / Blocked / Review / Approved / Approved with conditions] |
 | Authorized to start the SDD | [Yes / No] |
+| Authorized for a light SDD only | [Yes; only when the Gate reads Light - unsigned: omit the row otherwise] |
 | Signers | [Role: name, decision, YYYY-MM-DD, one per applicable role; a stand-in marked as one; or "Not signed"] |
 | Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.0.0] |
 
 **How the SDD reads this gate:**
 
 - **G3 Approved or Approved with conditions** (authorized `Yes`, and the master's gate line does not read `Review`): load this Pre-SDD and lock every item in § 12.2.
+- **Gate `Light - unsigned`** (a light run only; G3 still `Not signed` or `Review`): a light SDD may load this Pre-SDD and lock every item in § 12.2 as it stands, and says in its own handoff that the Pre-SDD is unsigned. A full SDD treats it as not signed, as the next point says. Before a full SDD may use it, a person gives what G3 still needs (the list at the end of § 12.2).
 - **Any other G3 status** (`Not signed`, `Blocked`, or `Review`): the Pre-SDD is not signed. Do not load it. Stop, and raise a handoff request to the E2E Architect (`pre-sdd-unifier`) on `unifier-status.md` that lists what G3 still needs (chunk 11 § 11.1).
 - A content change after G3 sends G3 back to `Review` until every applicable role signs again; until then the SDD treats the new version as not signed: a new SDD waits, and an SDD that loaded an earlier signed version keeps that version locked.
 

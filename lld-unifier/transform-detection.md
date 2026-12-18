@@ -1,6 +1,6 @@
 # Direction Detection: From-Code / From-SDD / Hybrid / Partial
 
-The skill always asks for the direction at the start of any invocation. This file gives the prompt rules and the resolution logic.
+The skill always asks for the direction at the start of any invocation. A light run answers it itself, with the suggested default below (SKILL.md § Light run). This file gives the prompt rules and the resolution logic.
 
 ---
 
@@ -34,7 +34,7 @@ After confirming output mode (chunks / combined), ask the direction question of 
 | **Greenfield** | If neither code path nor SDD path provided, default suggestion stays from-sdd. If only code path provided, the user is doing reverse-engineering of a greenfield-built service. Keep from-code default but flag in handoff: "Greenfield project type per the recorded Project Type, but code is being reverse-engineered. Confirm intent." |
 | **Brownfield** | If only an SDD is provided, surface a friction prompt: "Brownfield project type per the recorded Project Type: was the existing codebase intentionally excluded? Direction `from-sdd` will document the *target* design without reflecting the *current* code. Consider `hybrid` (provide both) or `from-code` (point at current code) for accurate documentation." Default suggestion becomes `hybrid` if both inputs available, else keep `from-sdd` and capture the friction in the handoff. |
 
-This override never silently picks the direction: it adjusts the suggested default and surfaces friction. The user still confirms. An answer policy may confirm the suggested default instead, but never at the Brownfield friction prompt (SKILL.md step 7a, Answer policy).
+This override never silently picks the direction: it adjusts the suggested default and surfaces friction. The user still confirms. An answer policy may confirm the suggested default instead, but never at the Brownfield friction prompt (SKILL.md step 7a, Answer policy). A light run takes the suggested default, at the Brownfield friction prompt too, and the handoff carries the friction (SKILL.md § Light run).
 
 ---
 

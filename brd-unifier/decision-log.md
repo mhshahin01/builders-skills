@@ -62,7 +62,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 **Options considered:** [Original OI ID when present, every original option and tradeoff. Preserve the full choices before replacing the applied OI with its stub.]
 
-**Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option or custom answer, who decided (the user, a delegation recorded below (an answer policy is written `Policy: <policy> (set by <name>, <date>)`), a stand-in written `Stand-in: <role> (<policy>, set by <name>, <date>)` (SKILL.md step 8), or the source that settled it: a new version of a source document, or a business review point), and the rationale. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ..."). Open remainder is stated here, never in the chunks.]
+**Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option or custom answer, who decided (the user, a delegation recorded below (an answer policy is written `Policy: <policy> (set by <name>, <date>)`), a stand-in written `Stand-in: <role> (<policy>, set by <name>, <date>)` (SKILL.md step 8), a light run written `Light run: <source|earlier answer|recommended option> (<date>)` (SKILL.md § Light run), or the source that settled it: a new version of a source document, or a business review point), and the rationale. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ..."). Open remainder is stated here, never in the chunks.]
 
 **Rule home:** [[Section name]](./NN-chunk.md#anchor-of-the-settled-rule)
 
@@ -72,7 +72,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ### [Marker subject, e.g. "UC-04 retry window"]
 
-**Resolution ([YYYY-MM-DD]):** [What was applied and who settled it: the user, a delegation recorded below, a stand-in written `Stand-in: <role> (<policy>, set by <name>, <date>)` (SKILL.md step 8), a new version of a source document (`[source] v[X.X]`), or business review [point ID].]
+**Resolution ([YYYY-MM-DD]):** [What was applied and who settled it: the user, a delegation recorded below, a stand-in written `Stand-in: <role> (<policy>, set by <name>, <date>)` (SKILL.md step 8), a light run written `Light run: <source|earlier answer|recommended option> (<date>)` (SKILL.md § Light run), a new version of a source document (`[source] v[X.X]`), or business review [point ID].]
 
 **Rule home:** [[Section name]](./NN-chunk.md#anchor)
 
@@ -88,7 +88,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ## Walkthrough and delegation history
 
-[How the clarifications were walked through: one-at-a-time questions, batches, and every delegation the user gave (which items were delegated to the recommended option, on what date). An answer policy is one delegation, recorded once: its words, who set it, the date, and the stand-ins and stops it names (SKILL.md step 8). Progress notes live here, never in the chunks.]
+[How the clarifications were walked through: one-at-a-time questions, batches, and every delegation the user gave (which items were delegated to the recommended option, on what date). An answer policy is one delegation, recorded once: its words, who set it, the date, and the stand-ins and stops it names (SKILL.md step 8). A light run is recorded the same way, once: the request that asked for it, the date, and what it passed (SKILL.md § Light run). Progress notes live here, never in the chunks.]
 
 ### Action entries
 

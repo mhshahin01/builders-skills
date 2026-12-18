@@ -4,7 +4,7 @@ The generation option controls **how much is written before the user looks at it
 
 | Option | What happens | When |
 |---|---|---|
-| `parts` (**default**) | The SDD is written in three parts. The skill stops after parts 1 and 2 and waits for the user's go-ahead (an answer policy that names part checkpoints passes the stop: § The checkpoint). | CHUNKS mode, generate, transform, or derive-from-BRD |
+| `parts` (with checkpoints, **default**) | The SDD is written in three parts. The skill stops after parts 1 and 2 and waits for the user's go-ahead (an answer policy that names part checkpoints passes the stop: § The checkpoint; a light run passes it too). | CHUNKS mode, generate, transform, or derive-from-BRD |
 | `whole` | Chunks 00-18 are written in one go, as one run (the acceptance loop still runs at the end); chunk 19 follows in the same run only if the e2e gate opens. | When the user asks for it; always in COMBINED mode; always for pure conversions (merge, re-chunk) and targeted updates |
 
 **How it is chosen**
@@ -86,7 +86,7 @@ Show a short part summary:
 - **What to review now**, from the table above, in two or three lines.
 - The next step: "Say 'continue' for part N, or tell me what to change first."
 
-Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 8, Answer policy): it passes this stop, and the next part starts after the summary, in the same turn.
+Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 8, Answer policy): it passes this stop, and the next part starts after the summary, in the same turn. A light run passes it the same way (SKILL.md § Light run).
 
 When the user gives corrections, apply them to the existing chunks first. Then rerun the exit checklist of that part and update the summary. Move on only after that, and only if they asked to. Record each decision that settles an open question in `decision-log.md`. The chunks carry only the resulting design.
 
@@ -100,7 +100,7 @@ Part 3 does not end with a checkpoint. After chunks 14-17 and the back-fill, run
 
 - the independent reviewer pass (SKILL.md step 7, chunk 18);
 - the open items acceptance loop (step 8);
-- the e2e gate check (step 8b: chunk 19 is written only if E1-E4 are met, otherwise it stays `Locked` and the handoff lists what is open);
+- the e2e gate check (step 8b: chunk 19 is written only if E1-E4 are met, otherwise it stays `Locked` and the handoff lists what is open; a light run writes it without the check, marked `Light run - e2e gate not checked`: SKILL.md § Light run);
 - the final `[project-slug]-sdd-master.md` and chunk 00;
 - the full handoff (step 9).
 
@@ -200,7 +200,7 @@ Parts mode keeps its state in `[project-slug]-sdd-master.md`, so any later sessi
 **Deck brief (chunk 20):** Locked - not written
 ```
 
-- A first build given `light` writes `**Generation:** parts, light` (SKILL.md § Light run).
+- A first build given `light` writes `**Generation:** parts, light`, or `**Generation:** whole, light` in `whole` (SKILL.md § Light run).
 - Write the **Source** line in part 1: the path of every source file, or "conversation" when there is none. The source files are every source BRD's master or combined file, the loaded Pre-SDD's master or combined file (SKILL.md step 2a), and the eco-system file when one was imported (SKILL.md step 3c item 8). A new session reads the source from there. If it cannot be found, ask the user for it before writing anything.
 - Status is `Pending`, `In progress ([last step done])`, or `Complete`. Parts 2 and 3 have several steps, so record each one as it finishes. Part 2: `13x written`, `10 written`, `12 written`, `11 written`, `7.3 filled` (derive-from-BRD), `reconciled`. Part 3: `14-17 written`, `18 written`, `acceptance loop done`, `19 written` or `19 Locked (gate shut)`. Part 3 becomes `Complete` when the gate check has run: chunk 19 is then either written or `Locked`. A later request refreshes it through SKILL.md step 8b.
 - In the master's chunk tables, a chunk that is not written yet is plain text followed by `Pending (part N)`. It becomes a link when it is written.
@@ -220,7 +220,7 @@ When the skill is invoked on a folder whose `[project-slug]-sdd-master.md` shows
 1. Say what was found: "Part 1 is complete (2026-09-27). Part 2 is next."
 2. Act on what the user asked:
    - The request says to go on ("continue", "next part", "part 2"): start that part.
-   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 8, Answer policy).
+   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 8, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, continues without asking: SKILL.md § Light run).
    - The request is something else (a change to a written chunk, a question): do that, then name the part that is still waiting. Do not start it.
 3. When a part starts, follow "What every part does" from step 1: read the source (from the **Source** line), `decision-log.md`, and every written chunk first.
 4. A part that is `In progress` continues after its last recorded step. A finished step is never redone. In part 3: if chunk 18 exists, the independent reviewer does not run again. Open items still `Open` go through the acceptance loop.

@@ -10,7 +10,7 @@
 **Lineage:** [Document Lineage](#document-lineage) (source BRDs, source Pre-SDD, and child LLDs)
 **Reconciled:** [Date, checker, request and checked content revision/hash (hash scope and method: SKILL.md step 8b, E4) or explicit final-edit-then-check order]
 **Review passes:** [N of 3 for the current request, N of 2 in a light run (baseline + N-1 application), or 0; only the baseline review and each scoped application pass increment it, a re-dispatch never does (SKILL.md step 7, Review limit)]
-**E2E gate (§24):** [Locked | Open - Up to date | Stale] - [Locked or Stale: each unmet condition E1-E4 with a short reason, if any; nothing follows Open - Up to date, whose evidence is the Reconciled line, the E3 marker inventory, and the E2E basis line]
+**E2E gate (§24):** [Locked | Open - Up to date | Stale | Light run - e2e gate not checked (a light run only: SKILL.md § Light run)] - [Locked or Stale: each unmet condition E1-E4 with a short reason, if any; nothing follows Open - Up to date, whose evidence is the Reconciled line, the E3 marker inventory, and the E2E basis line]
 **E2E basis:** [chunk 19 version; the Reconciled entry it was written or last verified against; the source revisions/hashes or "direct disk comparison" and date; the faithfulness check: its date and its mismatches by label; None until chunk 19 is written; behind a shut gate, the version and the entry it was written against, marked not verified]
 
 ### E3 marker inventory
@@ -41,7 +41,7 @@
 
 ### Source Pre-SDD
 
-<!-- Rules: brd-to-sdd.md § Source Pre-SDD. One row: the G3-signed Pre-SDD this SDD loaded (SKILL.md step 2a), key PSDD; every Pre-SDD ID this SDD cites is PSDD/<ID> with a link. Version and Gate: the version loaded and the gate its master's Gate line showed then (G3 Approved or G3 Approved with conditions). Link: the Pre-SDD master (chunked) or combined file, relative to this file. With none, one row whose Pre-SDD cell reads "None - <reason>" and the other cells "-": not derived from a BRD; declined, with the decision-log.md link; or not yet run, with the open request (HR-NNN). Checked on every run (SKILL.md step 1): a newer signed Pre-SDD version gets one offer. -->
+<!-- Rules: brd-to-sdd.md § Source Pre-SDD. One row: the G3-signed Pre-SDD this SDD loaded (SKILL.md step 2a), key PSDD; every Pre-SDD ID this SDD cites is PSDD/<ID> with a link. Version and Gate: the version loaded and the gate its master's Gate line showed then (G3 Approved or G3 Approved with conditions; in a light run, also Light - unsigned: SKILL.md § Light run). Link: the Pre-SDD master (chunked) or combined file, relative to this file. With none, one row whose Pre-SDD cell reads "None - <reason>" and the other cells "-": not derived from a BRD; declined, with the decision-log.md link; or not yet run, with the open request (HR-NNN). Checked on every run (SKILL.md step 1): a newer signed Pre-SDD version gets one offer. -->
 
 | Key | Pre-SDD | Version | Gate | Link |
 |-----|---------|---------|------|------|
@@ -2119,7 +2119,7 @@ Write a closed Status as the literal legend value on its own line. Put the Resol
 
 <!-- E1-E4 and the semantic E3 inventory in the cover govern this section. No unresolved claim-dependent value is bypassed by moving its marker. Named external black boxes with API IDs may keep provider placeholders. When already current, verify sources/gate and keep the section/version rather than rewrite it. -->
 
-<!-- GATED: append this section only when E1-E4 are met: no open/deferred OI or divergence, no unresolved value required by an E2E claim (follow references regardless of location; use the cover E3 inventory), and final relevant sources reconciled with ordered/current-revision evidence. Preserve the named-black-box external placeholder exception. While shut, omit the heading and all drafts; Stale changes only the cover gate line. -->
+<!-- GATED: append this section only when E1-E4 are met: no open/deferred OI or divergence, no unresolved value required by an E2E claim (follow references regardless of location; use the cover E3 inventory), and final relevant sources reconciled with ordered/current-revision evidence. Preserve the named-black-box external placeholder exception. While shut, omit the heading and all drafts; Stale changes only the cover gate line. A light run appends it without the gate and puts `> **Status:** Light run - e2e gate not checked (SKILL.md § Light run).` directly under the heading; a full run checks the gate again and removes that line once the cover gate line reads Open - Up to date (SKILL.md § Light run). -->
 
 > **What this section is.** The bird's-eye, implementation-facing map of the entire platform: the service landscape, the system context, the layered architecture, the full producer → topic → consumer fan-out, the synchronous edges, and the key sagas. A new engineer (or AI implementer) reads this section to understand how the system fits together, following its references into §14/§17/§16/§15 for the normative contracts. One fact, one home: content owned by §14 (mechanism, registry, guarantees, doctrines) is referenced here, never restated, and the system context and layered views are §8.2 and §8.3, which §24.2 and §24.3 cite, drawing only what they add.
 

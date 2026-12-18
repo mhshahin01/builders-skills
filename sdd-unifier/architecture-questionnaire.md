@@ -31,7 +31,7 @@ It runs once per SDD. On a resume it never reruns; a change later is a decision 
    > - **Accept all** - skip the questionnaire and use the table as shown.
    > - **Walk through the questions** - answer each one, with options and a recommendation.
 
-   Mark **Accept all (Recommended)** when the drivers are clear and agree with each other. Mark **Walk through (Recommended)** when a driver is missing (no source BRD gives it: step 1). Mark **Walk through (Recommended)** also when two drivers point different ways (for example, an MVP scope with high-availability NFRs). Name the conflict in the option's description. An assumed Q2 counts as missing only when the next team count up (one team to two or three, two or three to four or more) would change the Q4 recommendation. Under an answer policy, the policy answers this question and the walked ones, a driver (Q1-Q3) only as step 2 records it (SKILL.md step 8, Answer policy, rule 3).
+   Mark **Accept all (Recommended)** when the drivers are clear and agree with each other. Mark **Walk through (Recommended)** when a driver is missing (no source BRD gives it: step 1). Mark **Walk through (Recommended)** also when two drivers point different ways (for example, an MVP scope with high-availability NFRs). Name the conflict in the option's description. An assumed Q2 counts as missing only when the next team count up (one team to two or three, two or three to four or more) would change the Q4 recommendation. Under an answer policy, the policy answers this question and the walked ones, a driver (Q1-Q3) only as step 2 records it (SKILL.md step 8, Answer policy, rule 3). A light run answers them the same way, with no walkthrough, and records its decider (SKILL.md § Light run).
 4. **Walkthrough:** ask Q1-Q4 in one AskUserQuestion call and Q5-Q8 in a second (up to 4 per call). Each question lists the recommended option FIRST, labelled "(Recommended)", with a one-line reason citing the BRD evidence. Then it lists 2-3 alternatives with one-line tradeoffs. Re-derive the recommendations for Q5-Q8 from the answers to Q1-Q4 before asking them.
 5. **Record the outcome** (below), then run the ecosystem selection (step 3c) with the stack proposal adapted to the chosen style.
 
@@ -110,7 +110,7 @@ When SKILL.md step 2a loaded a G3-signed Pre-SDD, its chunk 12 lock list arrives
 - **`decision-log.md` § Architecture questionnaire record** carries the process:
   - accept-all or walked through;
   - the date;
-  - who answered (the user, or an answer policy as `Policy: <policy> (set by <name>, <date>)`: SKILL.md step 8, Answer policy);
+  - who answered (the user, or an answer policy as `Policy: <policy> (set by <name>, <date>)`: SKILL.md step 8, Answer policy; or a light run as `Light run: <source|earlier answer|recommended option> (<date>)`: SKILL.md § Light run);
   - one row per question (options offered, recommended, chosen, evidence, rule home).
 
   An "Accept all" with every answer recommended still gets the full record (the Outcome line and one row per question), because the style is a structural decision.

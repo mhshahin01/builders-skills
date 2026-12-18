@@ -25,6 +25,8 @@ Both paths collect the same input: the same rows, in the same stages and order, 
 
 **Never all at once.** Neither path shows the 70 items empty and together: a person sees one stage, and in stages 2 and 4 one group, at a time.
 
+**A light run** keeps the stages and their order, but passes the group confirms and the G1 and G2 review stops, answers the questions itself, and does not wait at the G3 sign-off stop (SKILL.md § Light run).
+
 ---
 
 ## The web path
@@ -113,6 +115,8 @@ G1 needs an owner name and a due date on every `Open` entry. Both come from a pe
 - **An unknown** (`add-unknown`) carries its owner and due date from the start. No op changes it later, so collect them first (`register-and-entries.md` § Unknowns).
 
 The owner code (`B`, `E`, `D`, `Sec`, `Ops`, `Fin`, `Legal`) comes from the catalogue; it says which role answers, and helps the person name who.
+
+**In a light run** (SKILL.md § Light run) the skill does not stop to ask for them: owner names and due dates are facts only a person gives, so they stay empty and the handoff lists them under **Facts only you can give**. In a light run a missing owner name or due date does not hold G1: the engine lists the entry under **Facts only you can give** (`gates-and-signoff.md` § Light - unsigned). A full run needs them again.
 
 ---
 

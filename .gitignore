@@ -21,3 +21,6 @@ _fixtures/runs-wip/
 
 # Local design and plan records from the superpowers workflow (not published)
 docs/superpowers/
+
+# Company role files, kept local (not published)
+hivantic-org-unifier/

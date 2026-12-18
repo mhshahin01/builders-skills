@@ -1,0 +1,445 @@
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+from proposal_template import parse_template
+from validate_proposal import Report, check_sources, validate
+
+
+class InitProposalTest(unittest.TestCase):
+    def setUp(self):
+        sandbox = tempfile.TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        self.base = Path(sandbox.name).resolve()
+        self.source = self.base / "tender.pdf"
+        self.source.write_bytes(b"governing tender")
+        self.root = self.base / "proposal"
+
+    def run_init(self, *extra):
+        cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "init_proposal.py"), str(self.root),
+               "--project", "Data Operations", "--client", "Authority", "--source", str(self.source), *extra]
+        return subprocess.run(cmd, capture_output=True, encoding="utf-8")
+
+    def manifest(self):
+        return json.loads((self.root / "internal" / "manifest.json").read_text(encoding="utf-8"))
+
+    def test_init_both_createsPendingChunksPerAudience(self):
+        result = self.run_init("--type", "both")
+        self.assertEqual(0, result.returncode, result.stderr)
+        manifest = self.manifest()
+        self.assertEqual("data-operations", manifest["slug"])
+        self.assertEqual("0.6", manifest["skill_version"])
+        self.assertEqual(20, len(manifest["technical"]))
+        self.assertEqual(["1", "2", "19", "20", "21"], [e["section"] for e in manifest["financial"]])
+        self.assertNotIn("19", [e["section"] for e in manifest["technical"]])
+        for audience in ("technical", "financial"):
+            self.assertTrue((self.root / audience / "attachments").is_dir())
+            for entry in manifest[audience]:
+                self.assertEqual("Pending", entry["status"])
+                self.assertTrue((self.root / entry["file"]).is_file(), entry["file"])
+                text = (self.root / entry["file"]).read_text(encoding="utf-8")
+                self.assertTrue(text.startswith("# "), entry["file"])
+                self.assertNotIn("Edit the template, not this file.", text)
+
+    def test_init_source_recordsRelativePathAndHash(self):
+        addendum = self.base / "ملحق 1.pdf"
+        addendum.write_bytes(b"addendum")
+        result = self.run_init("--type", "technical", "--source", str(addendum))
+        self.assertEqual(0, result.returncode, result.stderr)
+        source, second = self.manifest()["sources"]
+        self.assertEqual("../tender.pdf", source["path"])
+        self.assertEqual(hashlib.sha256(b"governing tender").hexdigest(), source["sha256"])
+        register = (self.root / "internal" / "source-register.md").read_text(encoding="utf-8")
+        records = (SCRIPTS.parent / "references" / "records.md").read_text(encoding="utf-8")
+        self.assertIn(next(line for line in records.splitlines() if line.startswith("| Source ID |")), register)
+        self.assertIn("| SRC-001 | ../tender.pdf | " + "Pending | " * 6 + source["sha256"] + " |", register)
+        self.assertIn("| SRC-002 | ../ملحق 1.pdf | " + "Pending | " * 6 + second["sha256"] + " |", register)
+
+    def test_init_existingRegister_preservesReviewAndWritesNothingElse(self):
+        register = self.root / "internal" / "source-register.md"
+        register.parent.mkdir(parents=True)
+        register.write_text("Review in progress", encoding="utf-8")
+        result = self.run_init("--type", "technical")
+        self.assertEqual(2, result.returncode)
+        self.assertIn("internal/source-register.md", result.stderr)
+        self.assertEqual("Review in progress", register.read_text(encoding="utf-8"))
+        self.assertFalse((self.root / "technical").exists())
+        self.assertFalse((register.parent / "manifest.json").exists())
+
+    def test_checkSources_register_reportsPendingAndStaleEntries(self):
+        self.run_init("--type", "technical")
+        manifest = self.manifest()
+        register = self.root / "internal" / "source-register.md"
+        pending = register.read_text(encoding="utf-8")
+        reviewed = pending.replace("Pending | " * 6, "Buyer | Rev 1 | English | Governing | Read pp. 1-3 | Scope | ")
+        digest = manifest["sources"][0]["sha256"]
+        for text, issue in (
+            (pending, "Pending fields"),
+            (reviewed.replace("| Buyer |", "| |"), "blank or Pending fields"),
+            (reviewed.replace("Buyer | ", ""), "needs nine columns"),
+            (reviewed.replace("SRC-001", "SRC-002"), "Missing source ID SRC-001"),
+            (reviewed + reviewed.splitlines()[-1].replace("SRC-001", "SRC-002") + "\n", "missing from manifest"),
+            (reviewed + reviewed.splitlines()[-1] + "\n", "Duplicate source ID SRC-001"),
+            (reviewed.replace(digest, "0" * 64), "SHA-256 differs"),
+            (reviewed.replace("../tender.pdf", "../wrong.pdf"), "path differs"),
+            (reviewed.replace("../tender.pdf", ".././tender.pdf"), None),
+            (reviewed.replace("../tender.pdf", self.source.as_posix()), None),
+            (reviewed, None),
+        ):
+            for release in (False, True):
+                with self.subTest(issue=issue, release=release):
+                    register.write_text(text, encoding="utf-8")
+                    report = Report(release)
+                    check_sources(self.root, manifest, report)
+                    check = report.checks[-1]
+                    self.assertEqual("Source register reconciliation", check["check"])
+                    self.assertEqual(("Failed" if release else "Partial") if issue else "Passed", check["result"])
+                    if issue:
+                        self.assertIn(issue, str(check["evidence"]))
+
+    def test_checkSources_archiveMembersAndManualLegacyLabels_preservesNotation(self):
+        archive = self.base / "attachments.zip"
+        archive.write_bytes(b"archive")
+        self.run_init("--type", "technical", "--source", str(archive))
+        manifest = self.manifest()
+        register = self.root / "internal" / "source-register.md"
+        reviewed = register.read_text(encoding="utf-8").replace(
+            "Pending | " * 6, "Buyer | Rev 1 | English | Governing | Read p. 1 | Scope | ")
+        for path, legacy, failed in (("../attachments.zip!folder/spec.pdf", False, False),
+                                     ("../wrong.zip!folder/spec.pdf", False, True),
+                                     ("Original tender archive", True, False)):
+            with self.subTest(path=path):
+                register.write_text(reviewed.replace("../attachments.zip", path), encoding="utf-8")
+                report = Report(True)
+                check_sources(self.root, {**manifest, "source_register_required": not legacy}, report)
+                self.assertEqual(failed, report.failed, report.checks)
+
+    def test_checkSources_deletedRegister_blocksReleaseForNewProjectsOnly(self):
+        self.run_init("--type", "technical")
+        manifest = self.manifest()
+        (self.root / "internal" / "source-register.md").unlink()
+        for release in (False, True):
+            report = Report(release)
+            check_sources(self.root, manifest, report)
+            self.assertEqual("Failed" if release else "Partial", report.checks[-1]["result"])
+            self.assertIn("Missing internal/source-register.md", report.checks[-1]["evidence"])
+        manifest.pop("source_register_required")
+        report = Report(True)
+        check_sources(self.root, manifest, report)
+        self.assertFalse(report.failed, report.checks)
+
+    def test_init_freshFolder_passesDraftValidation(self):
+        for kind in ("technical", "financial", "both"):
+            with self.subTest(kind=kind):
+                self.root = self.base / f"proposal-{kind}"
+                self.assertEqual(0, self.run_init("--type", kind).returncode)
+                report = Report(False)
+                validate(self.root, self.manifest(), report)
+                self.assertFalse(report.failed, report.checks)
+
+    def test_init_fromSowBrdFolder_registersEachChunkAndPassesDraftValidation(self):
+        brd = self.base / "brd"
+        (brd / ".drafts").mkdir(parents=True)
+        (brd / "01-executive-summary.md").write_text("# 01 Summary\n", encoding="utf-8")
+        (brd / "00-cover.md").write_text("# 00 Cover\n", encoding="utf-8")
+        (brd / ".drafts" / "old.md").write_text("old", encoding="utf-8")
+        cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "init_proposal.py"), str(self.root), "--type", "technical",
+               "--project", "Service Desk Agent", "--client", "Design partner", "--input", "from-sow", "--source", str(brd)]
+        result = subprocess.run(cmd, capture_output=True, encoding="utf-8")
+        self.assertEqual(0, result.returncode, result.stderr)
+        manifest = self.manifest()
+        self.assertEqual("from-sow", manifest["input"])
+        self.assertEqual(["../brd/00-cover.md", "../brd/01-executive-summary.md"], [s["path"] for s in manifest["sources"]])
+        self.assertEqual(["SRC-001", "SRC-002"], [s["id"] for s in manifest["sources"]])
+        master = (self.root / "service-desk-agent-proposal-master.md").read_text(encoding="utf-8")
+        self.assertIn("| Input | from-sow |", master)
+        self.assertIn("| SoW or BRD reference | - |", master)
+        self.assertIn("Confirm the submission language with the bid owner.", (self.root / "README.md").read_text(encoding="utf-8"))
+        report = Report(False)
+        validate(self.root, manifest, report)
+        self.assertFalse(report.failed, report.checks)
+
+    def test_init_defaultInputAndBadInput_fromRfpOrFailure(self):
+        self.assertEqual(0, self.run_init("--type", "technical").returncode)
+        manifest = self.manifest()
+        self.assertEqual("from-rfp", manifest["input"])
+        self.assertIn("| Tender reference | - |", (self.root / "data-operations-proposal-master.md").read_text(encoding="utf-8"))
+        manifest["input"] = "from-brief"
+        report = Report(False)
+        validate(self.root, manifest, report)
+        self.assertTrue(report.failed)
+        self.assertIn("input must be from-rfp or from-sow", str(report.checks))
+        (self.base / "empty").mkdir()
+        self.root = self.base / "other"
+        result = self.run_init("--type", "technical", "--source", str(self.base / "empty"))
+        self.assertEqual(2, result.returncode)
+        self.assertIn("Source folder is empty", result.stderr)
+
+    def test_init_requestedAudiences_linkOnlyTheirSectionsInOrder(self):
+        for kind in ("technical", "financial", "both"):
+            with self.subTest(kind=kind):
+                self.root = self.base / kind
+                result = self.run_init("--type", kind, "--slug", "my-bid", "--tender-ref", "RFP | 12")
+                self.assertEqual(0, result.returncode, result.stderr)
+                manifest = self.manifest()
+                self.assertIs(manifest["proposal_master_required"], True)
+                master = self.root / "my-bid-proposal-master.md"
+                self.assertIn(f"[proposal master]({master.name})", (self.root / "README.md").read_text(encoding="utf-8"))
+                text = master.read_text(encoding="utf-8")
+                expected = [e["file"] for a in ("technical", "financial") for e in manifest[a]]
+                self.assertEqual(expected, re.findall(r"\]\(([^()]+/chunks/[^()]+\.md)\)", text))
+                self.assertIn("](internal/manifest.json)", text)
+                self.assertIn("](internal/source-register.md)", text)
+                self.assertIn("](open-items.md)", text)
+                self.assertIn("| Clarification ID | Clarification category |", (self.root / "open-items.md").read_text(encoding="utf-8"))
+                self.assertIn("RFP &#124; 12", text)
+                self.assertNotIn("brd-handoff.md", text)
+                self.assertIn("```mermaid", text)
+                self.assertIn("## Review progress", text)
+                report = Report(False)
+                validate(self.root, manifest, report)
+                coverage = next(c for c in report.checks if c["check"] == "Proposal master coverage")
+                self.assertEqual("Passed", coverage["result"], coverage)
+
+    def test_init_noSources_linksOnlyExistingRecordsAndRequestedHandoff(self):
+        result = self.run_script("init_proposal.py", "--project", "My Project", "--client", "Buyer",
+                                 "--type", "both", "--brd-handoff", "--mode", "combined")
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = (self.root / "my-project-proposal-master.md").read_text(encoding="utf-8")
+        self.assertIn("](internal/brd-handoff.md)", text)
+        self.assertNotIn("source-register.md", text)
+        for link in re.findall(r"\]\(([^()]+)\)", text):
+            self.assertTrue((self.root / link).is_file(), link)
+
+    def test_init_existingMasterOrPointer_preservesFileBeforeWritingAnything(self):
+        for name in ("README.md", "data-operations-proposal-master.md"):
+            with self.subTest(name=name):
+                self.root = self.base / name.split(".")[0]
+                self.root.mkdir()
+                path = self.root / name
+                path.write_text("Existing review", encoding="utf-8")
+                result = self.run_init("--type", "both")
+                self.assertEqual(2, result.returncode)
+                self.assertIn(name, result.stderr)
+                self.assertEqual([path], list(self.root.iterdir()))
+                self.assertEqual("Existing review", path.read_text(encoding="utf-8"))
+
+    def test_init_existingManifest_refusesToOverwrite(self):
+        self.run_init("--type", "technical")
+        chunk = self.root / "technical" / "chunks" / "03-executive-summary.md"
+        chunk.write_text("# 3. Executive Summary\n\nDraft work.\n", encoding="utf-8")
+        result = self.run_init("--type", "technical")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("Refusing to overwrite", result.stderr)
+        self.assertEqual("# 3. Executive Summary\n\nDraft work.\n", chunk.read_text(encoding="utf-8"))
+
+    def test_init_brdHandoff_copiesBlankInternalFileOnly(self):
+        self.run_init("--type", "technical", "--brd-handoff")
+        self.assertTrue(self.manifest()["brd_handoff"])
+        self.assertTrue((self.root / "internal" / "brd-handoff.md").is_file())
+        self.assertFalse(any("brd-handoff" in e["file"] for e in self.manifest()["technical"]))
+
+    def test_init_dryRun_writesNothing(self):
+        result = self.run_init("--type", "financial", "--dry-run")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("financial", json.loads(result.stdout)["proposal_type"])
+        self.assertFalse(self.root.exists())
+
+    def test_init_invalidSlugOrMissingSource_fails(self):
+        self.assertNotEqual(0, self.run_init("--type", "technical", "--slug", "bad slug").returncode)
+        self.source.unlink()
+        result = self.run_init("--type", "technical")
+        self.assertIn("Source not found", result.stderr)
+        self.assertFalse(self.root.exists())
+
+    def run_script(self, name, *args):
+        cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / name), str(self.root), *args]
+        return subprocess.run(cmd, capture_output=True, encoding="utf-8")
+
+    def chunk(self, audience, prefix):
+        return next((self.root / audience / "chunks").glob(prefix + "-*.md"))
+
+    def entry(self, manifest, audience, section):
+        return next(e for e in manifest[audience] if e["section"] == section)
+
+    def test_init_arabicName_preservesUnicodeSlug(self):
+        result = self.run_init("--type", "technical", "--project", "خدمات الأعمال", "--language", "Arabic")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("خدمات-الاعمال", self.manifest()["slug"])
+
+    def test_init_arabicProjectWithRedirectedOutput_printsUtf8(self):
+        project = "خدمات الأعمال"
+        cmd = [sys.executable, "-B", str(SCRIPTS / "init_proposal.py"), str(self.root), "--type", "both",
+               "--project", project, "--client", "Authority"]
+        for options in (["--dry-run"], []):
+            result = subprocess.run(cmd + options, capture_output=True, encoding="utf-8",
+                                    env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+            self.assertEqual(0, result.returncode, result.stderr)
+            if options:
+                self.assertEqual(project, json.loads(result.stdout)["project"])
+                self.assertFalse(self.root.exists())
+            else:
+                self.assertIn(f"{self.manifest()['slug']}-proposal-master.md", result.stdout)
+
+    def test_init_technical_prefillsPricingNotApplicable(self):
+        self.run_init("--type", "technical")
+        text = self.chunk("technical", "20").read_text(encoding="utf-8")
+        self.assertIn("## 20.7 ", text)
+        self.assertIn("Not applicable: this technical volume excludes priced schedules.", text)
+        self.assertIn("<!--", text)
+
+    def test_markNotApplicable_wholeSection_setsStatusAndPassesValidation(self):
+        self.run_init("--type", "technical")
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "8",
+                                 "--reason", "The tender has no reporting or AI scope")
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = self.chunk("technical", "08").read_text(encoding="utf-8")
+        self.assertNotIn("<!--", text)
+        self.assertEqual(4, text.count("Not applicable: The tender has no reporting or AI scope."))
+        manifest = self.manifest()
+        self.assertEqual("Not applicable", self.entry(manifest, "technical", "8")["status"])
+        report = Report(False)
+        validate(self.root, manifest, report)
+        checks = {c["check"]: c["result"] for c in report.checks}
+        self.assertEqual("Passed", checks["Included chunk headings, content and applicability"], report.checks)
+        self.assertEqual("Passed", checks["Proposal master coverage"], report.checks)
+
+    def test_markNotApplicable_sharedSection_updatesOnlyMatchingRowAndTimestamp(self):
+        self.run_init("--type", "both")
+        master = self.root / "data-operations-proposal-master.md"
+        manifest = self.manifest()
+        text = master.read_text(encoding="utf-8").replace(manifest["updated_utc"], "2000-01-01T00:00:00Z")
+        row = next(line for line in text.splitlines() if "technical/chunks/21-" in line)
+        custom = row.replace("Same as section", "Buyer declaration")
+        text = text.replace(row, custom) + "\nBuyer instructions retained.\n"
+        master.write_bytes(text.replace("\n", "\r\n").encode("utf-8-sig"))
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "21",
+                                 "--reason", "No separate declarations")
+        self.assertEqual(0, result.returncode, result.stderr)
+        expected = text.replace(custom, custom.replace("Pending", "Not applicable"))
+        expected = expected.replace("2000-01-01T00:00:00Z", self.manifest()["updated_utc"])
+        self.assertEqual(expected.replace("\n", "\r\n").encode("utf-8-sig"), master.read_bytes())
+
+    def test_markNotApplicable_customMaster_leavesHumanTextUntouched(self):
+        self.run_init("--type", "technical")
+        master = self.root / "data-operations-proposal-master.md"
+        custom = "# Buyer-specific navigation\n\n" + next(
+            line for line in master.read_text(encoding="utf-8").splitlines() if "technical/chunks/08-" in line)
+        master.write_text(custom, encoding="utf-8")
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "8",
+                                 "--reason", "No reporting scope")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual(custom, master.read_text(encoding="utf-8"))
+
+    def test_markNotApplicable_subsection_keepsOtherPromptsAndStatus(self):
+        self.run_init("--type", "technical")
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "8.2",
+                                 "--target", "8.4", "--reason", "No AI scope.")
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = self.chunk("technical", "08").read_text(encoding="utf-8")
+        self.assertEqual(2, text.count("Not applicable: No AI scope."))
+        self.assertIn("<!-- Identify the user", text)
+        self.assertEqual("Pending", self.entry(self.manifest(), "technical", "8")["status"])
+
+    def test_markNotApplicable_draftedContent_refusesAndKeepsFile(self):
+        self.run_init("--type", "technical")
+        path = self.chunk("technical", "08")
+        drafted = path.read_text(encoding="utf-8").replace("## 8.2 AI Models, Language Coverage and Evaluation",
+                                                           "## 8.2 AI Models, Language Coverage and Evaluation\n\nArabic model.")
+        path.write_text(drafted, encoding="utf-8")
+        for target in ("8.2", "8"):
+            with self.subTest(target=target):
+                result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", target,
+                                         "--reason", "No AI scope")
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("Drafted content", result.stderr)
+                self.assertEqual(drafted, path.read_text(encoding="utf-8"))
+
+    def test_markNotApplicable_invalidReasonOrSection_fails(self):
+        self.run_init("--type", "technical")
+        for args in (("--target", "8", "--reason", "TBD"), ("--target", "19", "--reason", "Priced elsewhere"),
+                     ("--target", "8.9", "--reason", "No scope"), ("--target", "8.1", "--target", "9.1", "--reason", "x"),
+                     ("--target", "4.2", "--reason", "No stated problem"), ("--target", "4", "--reason", "Not needed"),
+                     ("--target", "3.1", "--reason", "Covered elsewhere"), ("--target", "5.2", "--reason", "In contract"),
+                     ("--target", "14", "--reason", "No support requested"), ("--target", "16.2", "--reason", "None")):
+            with self.subTest(args=args):
+                self.assertEqual(2, self.run_script("mark_not_applicable.py", "--audience", "technical", *args).returncode)
+
+    def test_mergePreview_skipsPendingAndBlocksRelease(self):
+        self.run_init("--type", "technical", "--slug", "ops")
+        path = self.chunk("technical", "03")
+        manifest = self.manifest()
+        section = next(s for s in parse_template() if s.number == "3")
+        body = ["# " + section.heading]
+        for sub in section.subsections:
+            body += ["## " + sub.heading, f"Response for {sub.number}. See [design](06-proposed-solution-and-technical-architecture.md)."]
+        path.write_text("\n\n".join(body) + "\n", encoding="utf-8")
+        self.entry(manifest, "technical", "3")["status"] = "Draft"
+        (self.root / "internal" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        result = self.run_script("merge_proposal.py", "--audience", "technical")
+        self.assertEqual(2, result.returncode)
+        self.assertTrue(result.stderr.startswith("merge_proposal.py: error:"), result.stderr)
+        self.assertNotIn("usage:", result.stderr)
+        result = self.run_script("merge_proposal.py", "--audience", "technical", "--preview")
+        self.assertEqual(0, result.returncode, result.stderr)
+        preview = self.root / "TECHNICAL-ops-v0.1-PREVIEW.md"
+        text = preview.read_text(encoding="utf-8")
+        self.assertIn("Not for submission. Pending sections: 1, 2, 4,", text)
+        self.assertIn("## 3. Executive Summary", text)
+        self.assertNotIn("proposal-master.md", text)
+        self.assertNotIn("Proposal master index", text)
+        self.assertNotIn("## 1. ", text)
+        self.assertIn("[design] (pending)", text)
+        self.assertNotEqual(0, self.run_script("merge_proposal.py", "--audience", "technical", "--preview",
+                                               "--submission").returncode)
+        report = Report(True)
+        validate(self.root, manifest, report)
+        outputs = next(c for c in report.checks if c["check"] == "Current merged and submission drafts")
+        self.assertEqual("Failed", outputs["result"])
+        self.assertIn("Remove the internal preview", str(outputs["evidence"]))
+
+
+    def test_template_subsectionWithSeveralTables_keepsAllLabelsAndRows(self):
+        subs = {sub.number: sub for section in parse_template() for sub in section.subsections}
+        self.assertEqual("In Scope and Out of Scope", subs["5.2"].title)
+        self.assertEqual("Qualifications", subs["16.3"].title)
+        for label in ("**In scope**", "**Out of scope**", "| Area |", "| Excluded item |"):
+            self.assertIn(label, subs["5.2"].table)
+        for row in ("L1", "L2", "L3", "Operations", "Preventive", "Corrective", "Enhancements", "Warranty"):
+            self.assertIn(f"| {row}", subs["14.1"].table)
+        for row in ("Requirements", "Design", "Environments and access", "Development and integration", "System testing",
+                    "User acceptance testing", "Release and cutover", "Training and handover", "Support and warranty"):
+            self.assertIn(f"| {row} |", subs["10.4"].table)
+
+    def test_template_measuresTargetsAndChecks_haveOneHome(self):
+        subs = {sub.number: sub for section in parse_template() for sub in section.subsections}
+        def columns(number):
+            return [c.strip() for c in subs[number].table.split("\n")[0].strip("|").split("|")]
+        self.assertEqual(["Objective ID and objective", "Problems addressed", "Baseline", "Target",
+                          "Measure, method and source", "Frequency", "Owner"], columns("4.3"))
+        self.assertFalse(subs["13.5"].table)
+        self.assertEqual(["Deliverable ID and output", "Requirement", "Quantity and timing", "Owner",
+                          "Acceptance check", "Approver"], columns("5.3"))
+        self.assertEqual(["Requirement", "Target and conditions", "Design response", "Acceptance check"], columns("6.6"))
+        self.assertEqual(["Acceptance check", "Requirement and deliverable", "Verification", "Pass condition",
+                          "Owner", "Record"], columns("13.2"))
+
+    def test_markNotApplicable_untouchedSupportDetail_keepsSupportBoundary(self):
+        self.run_init("--type", "technical")
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "14.2",
+                                 "--target", "14.3", "--reason", "Support is out of scope in 14.1")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("| L3 support |", self.chunk("technical", "14").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

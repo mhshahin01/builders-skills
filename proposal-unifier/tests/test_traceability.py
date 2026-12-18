@@ -396,3 +396,35 @@ class TraceabilityTest(unittest.TestCase):
         self.register.write_text(text, encoding="utf-8")
         check = next(c for c in self.requirements() if c["check"] == "Rows for manual comparison")
         self.assertIn("18.1 row 1", str(check["evidence"]))
+
+    def test_framing_problemEvidence_acceptsClientDocumentLocator(self):
+        original = self.texts["technical", "4"]
+        for value, valid in (("Service report, p. 4", True), ("Terms of reference §2.1", True),
+                             ("تقرير الخدمة، ص ٤", True), ("Service report", False)):
+            with self.subTest(value=value):
+                self.texts["technical", "4"] = original.replace("SRC-001 p. 4", value)
+                self.framing(valid)
+
+    def test_crossCheck_clientDocumentTitleInMatrix_matchesRegisteredClause(self):
+        self.home("technical:18.1")
+        self.texts["technical", "18"] = (
+            "## 18.1 Compliance\n| Clause and source | Response | Status | Section | Evidence |\n|---|---|---|---|---|\n"
+            f"| Terms of reference, Clause 1 | {RESPONSE} | Comply | 6.6 | Time report |\n")
+        checks = {c["check"]: c for c in self.requirements()}
+        self.assertEqual("Passed", checks["Requirement coverage"]["result"])
+        self.assertEqual(1, checks["Clause and acceptance cross-check"]["evidence"]["matched_rows"])
+        self.texts["technical", "18"] = self.texts["technical", "18"].replace("Clause 1", "Clause 7")
+        self.requirements(False)
+
+    def test_coverage_noRegisterRows_reportsNotRun(self):
+        for content in (None, "| Requirement ID | Original ID and source locator |\n| --- | --- |\n"):
+            with self.subTest(content=content):
+                if content is None:
+                    self.register.unlink()
+                else:
+                    self.register.write_text(content, encoding="utf-8")
+                report = Report(False)
+                check_requirements(self.root, self.manifest, self.texts, set(), report)
+                coverage = next(c for c in report.checks if c["check"] == "Requirement coverage")
+                self.assertEqual("Not run", coverage["result"])
+                self.assertIn("No requirement register rows", coverage["evidence"])

@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clarifications import FILE as REGISTER, MARKER_RE, PRICE_RE, empty, internal_register_ids, register_rows
 from merge_proposal import output_path, render
 from proposal_template import FENCE_RE
+from traceability import REQ_RE, SRC_RE
+from validate_proposal import MARKER_RE as DRAFT_RE
 
 DEFAULT_TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "deck-template" / "proposal-deck-template.pptx"
 STARTERS = Path(__file__).resolve().parents[1] / "assets" / "proposal-template-chunks"
@@ -174,7 +176,10 @@ def outline(root: Path, audience: str, template: Path = None) -> Path:
             points = summary(part["lines"]) if text and not re.match(r"Not applicable:", text) else []
             if points:
                 content[key] = (part["title"], points)
-        state = ("Check: section " + ", ".join(undecided) + " needs a decision" if undecided and content
+        marked = [k for k in keys if k in parts and DRAFT_RE.search("\n".join(parts[k]["lines"]))]
+        reasons = ([f"section {', '.join(undecided)} needs a decision"] if undecided else []) + \
+                  ([f"unresolved marker in {', '.join(marked)}"] if marked else [])
+        state = ("Check: " + "; ".join(reasons) if reasons and content
                  else "Ready" if content else "Skip: no drafted content in these sections")
         slot = "Map to the sample" if sample else str(PATTERNS[pattern])
         head.append(f"| {number} | {name} | {pattern} | {slot} | {', '.join(keys)} | {state} |")
@@ -278,8 +283,11 @@ def check(root: Path, deck: Path, audience: str, forbid=()) -> list:
             findings.append(f"{where}: template guidance note left. Replace it with the speaker notes.")
         if PRIVATE_RE.search(text):
             findings.append(f"{where}: names an internal file. Remove it.")
-        if audience == "technical" and PRICE_RE.search(text):
-            findings.append(f"{where}: amount with a currency ({PRICE_RE.search(text)[0].strip()}). Keep prices in the financial deck.")
+        if audience == "technical":
+            for amount in PRICE_RE.finditer(text):
+                findings.append(f"{where}: amount with a currency ({amount[0].strip()}). Keep prices in the financial deck.")
+        for ref in sorted(set(SRC_RE.findall(text)) | set(REQ_RE.findall(text))):
+            findings.append(f"{where}: internal ID {ref}. Cite the client's document title, clause or page instead.")
         for qid in {q.upper().replace("\u2010", "-").replace("\u2011", "-") for q in QID_RE.findall(text)}:
             if qid in internal or qid not in sent:
                 findings.append(f"{where}: {qid} was never sent to the client. Remove the ID.")

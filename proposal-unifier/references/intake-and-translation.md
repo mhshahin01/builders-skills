@@ -58,4 +58,4 @@ Keep it plain: no proposal content, no bidder claims, no prices from samples.
 
 ## 6. Hand-off to proposal work
 
-Register every translation and original in the source register with its SHA-256, language, authority status (original prevails unless the tender states otherwise), and limitations. Proposal chunks cite `SRC-NNN` plus page. When a value drives scope, price, or compliance and was read from a translation, verify it against the original before marking the requirement supported.
+Register every translation and original in the source register with its SHA-256, language, authority status (original prevails unless the tender states otherwise), and limitations. Proposal chunks cite the original document's title plus page; the source register maps it to its `SRC-NNN`. When a value drives scope, price, or compliance and was read from a translation, verify it against the original before marking the requirement supported.

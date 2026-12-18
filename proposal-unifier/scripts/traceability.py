@@ -22,6 +22,9 @@ HOME_RE = re.compile(r"(technical|financial):(\d+\.\d+|\d+[A-Z]|EV-\d{3,})(?:#([
 NA_RE = re.compile(r"^(?:not applicable|n/?a|لا ينطبق|غير منطبق)(?:\b|$)", re.I)
 REASON_RE = re.compile(r"^(?:not applicable|لا ينطبق|غير منطبق)\s*[:：]\s*(.+)", re.I)
 OUTSIDE_RE = re.compile(r"^(?:outside proposed scope|خارج (?:ال)?نطاق(?: المقترح)?)\s*[:：]\s*(.+)", re.I)
+LOCATOR_RE = re.compile(
+    r"(?:\b(?:pp?\.|pages?|clause|section|chapter|annex|appendix|schedule|table|article|item|paragraph|para\.)|§|"
+    r"(?<!\w)(?:ص(?:فحة)?\.?|(?:ال)?(?:بند|مادة|فصل|ملحق|قسم|جدول)))\s*\d", re.I)
 ASSUMPTION_RE = re.compile(r"\b(?:assum(?:ption|ed)|infer(?:ence|red)|hypothesis|(?:ال)?(?:افتراض|استنتاج|فرضية))\b", re.I)
 SOLUTION_RE = re.compile(
     r"^(?:(?:(?:we|the bidder) (?:will|shall) |to )?(?:implement|deploy|build|develop|provide|deliver|introduce|"
@@ -169,6 +172,10 @@ def substantive(text):
             and not COMPLIANCE_ONLY_RE.fullmatch(value.rstrip(".!،")) and len(WORD_RE.findall(value)) >= 3)
 
 
+def cites_source(value):
+    return bool(SRC_RE.search(value) or LOCATOR_RE.search(value))
+
+
 def delivery_ids(locations):
     def defined(target, pattern):
         return {ref for unit in units(locations.get(("technical", target), ""))
@@ -204,8 +211,8 @@ def problem_links(value, errors):
         if len(WORD_RE.findall(row["impact"])) < 3:
             errors.append(f"{pid}: describe the business impact")
         evidence = row["evidence"]
-        if not (SRC_RE.search(evidence) or Q_RE.search(evidence) or ASSUMPTION_RE.search(normalize(evidence))):
-            errors.append(f"{pid}: cite a registered source or question, or label an assumption or inference")
+        if not (cites_source(evidence) or Q_RE.search(evidence) or ASSUMPTION_RE.search(normalize(evidence))):
+            errors.append(f"{pid}: cite the client's document and its clause or page, or a question, or label an assumption or inference")
         links[pid] = set(OBJ_RE.findall(row["objective"]))
         if not links[pid] and not reasoned(OUTSIDE_RE, row["objective"]):
             errors.append(f"{pid}: link an OBJ-NNN objective from 4.3 or write 'Outside proposed scope: <reason>'")
@@ -350,7 +357,8 @@ def direct_response(text, target, req, original, locations, audience):
         for row in rows:
             if len(row) <= response:
                 continue
-            if req not in REQ_RE.findall(row[0]) and (not original or normalize(original) != normalize(row[0])):
+            if (req not in REQ_RE.findall(row[0]) and (not original or normalize(original) != normalize(row[0]))
+                    and not same_clause(original, row[0], header[0])):
                 continue
             if NA_RE.match(row[response]):
                 continue
@@ -438,17 +446,30 @@ def numeric_text(value):
 PAGE_RE = re.compile(r"(?:\bP(?:AGE)?\.?|ص(?:فحة)?\.?)\s*(\d+)")
 
 
+CLAUSE_WORD = r"(?:CLAUSE|SECTION|§|(?:ال)?بند|(?:ال)?مادة)"
+
+
 def clause_key(label, header=""):
     text = numeric_text(label).upper()
     heading = numeric_text(header).upper()
     refs = SRC_RE.findall(text) or SRC_RE.findall(heading)
-    if len(refs) != 1:
+    if len(refs) > 1:
         return None
-    page = PAGE_RE.search(text) or (PAGE_RE.search(heading) if refs[0] in heading else None)
+    ref = refs[0] if refs else None
+    page = PAGE_RE.search(text) or (PAGE_RE.search(heading) if ref is None or ref in heading else None)
     clause = PAGE_RE.sub("", SRC_RE.sub("", text)).strip(" \t,،:;*")
-    match = re.fullmatch(r"(?:(?:CLAUSE|SECTION|§|(?:ال)?بند|(?:ال)?مادة)\s*)?(\d+(?:\.\d+)*)", clause)
+    if ref:
+        match = re.fullmatch(rf"(?:{CLAUSE_WORD}\s*)?(\d+(?:\.\d+)*)", clause)
+    else:
+        match = re.fullmatch(rf"(?:[^\d]*?[\s,،:;(])?{CLAUSE_WORD}\s*(\d+(?:\.\d+)*)\)?", clause)
     if match:
-        return refs[0], page[1] if page else "", match[1]
+        return ref, page[1] if page else "", match[1]
+
+
+def same_clause(original, label, header=""):
+    registered, cited = clause_key(original or ""), clause_key(label, header)
+    return bool(registered and cited and registered[0] and registered[2] == cited[2]
+                and cited[0] in (None, registered[0]) and (not registered[1] or not cited[1] or registered[1] == cited[1]))
 
 
 MEASURE_RE = re.compile(
@@ -498,7 +519,7 @@ def check_response_tables(locations, records, report):
     by_clause, by_test, ambiguous = {}, {}, set()
     for req, cells in records.items():
         key = clause_key(cells[1])
-        if key:
+        if key and key[0]:
             by_clause.setdefault(key, set()).add(req)
         else:
             locator = PAGE_RE.sub("", numeric_text(cells[1]).upper())
@@ -524,7 +545,10 @@ def check_response_tables(locations, records, report):
                 tests = set(AT_RE.findall(" ".join(row)))
                 key = clause_key(row[0], header[0]) if section == "18.1" else None
                 refs = ids or (by_clause.get(key, set()) if key else set())
-                if key and not refs:
+                if key and not key[0] and not refs:
+                    refs = set().union(*(by_clause[k] for k in by_clause
+                                          if k[2] == key[2] and (not key[1] or not k[1] or k[1] == key[1])))
+                elif key and not refs:
                     candidates = [k for k in by_clause if k[0] == key[0] and k[2] == key[2] and not (key[1] and k[1])]
                     if candidates:
                         refs = set().union(*(by_clause[k] for k in candidates))
@@ -626,7 +650,10 @@ def check_requirements(root, manifest, texts, attachments, report):
             required &= name == "requirement-register.md" and not optional
             validate_links(req, cells, required, known, related, pending, errors, deferred)
     check_response_tables(locations, records, report)
-    report.result("Requirement coverage", errors, requirements=len(seen), deferred=len(deferred))
+    if seen or errors:
+        report.result("Requirement coverage", errors, requirements=len(seen), deferred=len(deferred))
+    else:
+        report.add("Requirement coverage", "Not run", "No requirement register rows. Record them in internal/requirement-register.md.")
     missing = [a for a in ("technical", "financial") if manifest.get(a) and a not in covered]
     if missing or deferred:
         report.incomplete("Unfinished requirement mapping", {"unmapped_audiences": missing, "pending": sorted(deferred)[:100]})

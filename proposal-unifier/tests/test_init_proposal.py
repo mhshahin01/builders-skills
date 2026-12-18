@@ -441,5 +441,53 @@ class InitProposalTest(unittest.TestCase):
         self.assertIn("| L3 support |", self.chunk("technical", "14").read_text(encoding="utf-8"))
 
 
+    def test_init_fromSowWithoutSource_failsWithClearMessage(self):
+        result = self.run_script("init_proposal.py", "--type", "technical", "--input", "from-sow",
+                                 "--project", "Service Desk", "--client", "Client")
+        self.assertEqual(2, result.returncode)
+        self.assertIn("from-sow needs at least one --source", result.stderr)
+        self.assertFalse(self.root.exists())
+
+    def test_init_writesEmptyRegistersFromRecords_andKeepsExistingOnes(self):
+        log = self.root / "internal" / "decision-log.md"
+        log.parent.mkdir(parents=True)
+        log.write_text("Decision in progress", encoding="utf-8")
+        result = self.run_init("--type", "technical")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("Decision in progress", log.read_text(encoding="utf-8"))
+        records = (SCRIPTS.parent / "references" / "records.md").read_text(encoding="utf-8")
+        for name, title, first in (("requirement-register.md", "Requirement register", "| Requirement ID |"),
+                                   ("open-items.md", "Internal open items", "| Item ID |")):
+            text = (self.root / "internal" / name).read_text(encoding="utf-8")
+            header = next(line for line in records.splitlines() if line.startswith(first))
+            self.assertTrue(text.startswith(f"# {title}\n\n{header}\n"), text)
+            self.assertIn("| --- |", text)
+        report = Report(False)
+        validate(self.root, self.manifest(), report)
+        self.assertFalse(report.failed, report.checks)
+        log.unlink()
+        self.root = self.base / "second"
+        self.assertEqual(0, self.run_init("--type", "technical").returncode)
+        self.assertIn("| Question ID | Original question |", (self.root / "internal" / "decision-log.md").read_text(encoding="utf-8"))
+
+    def test_markNotApplicable_technicalSection20_keepsPricingLine(self):
+        self.run_init("--type", "technical")
+        result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "20",
+                                 "--reason", "No appendices are requested")
+        self.assertEqual(0, result.returncode, result.stderr)
+        text = self.chunk("technical", "20").read_text(encoding="utf-8")
+        section = next(s for s in parse_template() if s.number == "20")
+        self.assertEqual(len(section.subsections) - 1, text.count("Not applicable: No appendices are requested."))
+        self.assertRegex(text, r"## 20\.7 [^\n]+\n\nNot applicable: this technical volume excludes priced schedules\.\n")
+
+    def test_markNotApplicable_deferredReason_refusedWithMarkerAdvice(self):
+        self.run_init("--type", "technical")
+        for reason in ("Pending the support decision", "Covered in 6.2 once drafted", "See Q-003"):
+            with self.subTest(reason=reason):
+                result = self.run_script("mark_not_applicable.py", "--audience", "technical", "--target", "8.2",
+                                         "--reason", reason)
+                self.assertEqual(2, result.returncode)
+                self.assertIn("NEEDS CLARIFICATION", result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

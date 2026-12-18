@@ -194,6 +194,24 @@ class DeckTest(unittest.TestCase):
         findings = check(self.root, moved, "technical")
         self.assertEqual([f"slide {len(PATTERNS)}: placeholder [Client] left from the template."], findings)
 
+    def test_outline_citedSectionWithMarker_marksSlideCheck(self):
+        chunk = self.root / "technical" / "chunks" / "05-scope-of-work-and-deliverables.md"
+        text = chunk.read_text(encoding="utf-8")
+        start, end = text.index("## 5.2"), text.index("## 5.3")
+        chunk.write_text(text[:start] + "## 5.2 In Scope and Out of Scope\n\nThe service desk portal is in scope. "
+                         "[NEEDS CLARIFICATION Q-002: Which sites are in scope?]\n\n" + text[end:],
+                         encoding="utf-8")
+        merge(self.root, self.manifest(), "technical")
+        text = outline(self.root, "technical").read_text(encoding="utf-8")
+        self.assertIn("| 5 | Scope | two-columns | 7 | 5.2 | Check: unresolved marker in 5.2 |", text)
+
+    def test_check_eachAmountAndInternalIds_reportedSeparately(self):
+        deck = self.write_deck("Fee SAR 1,000 per month and USD 5k setup under SRC-002 for REQ-004 and REQ-P-004-001")
+        findings = "\n".join(check(self.root, deck, "technical"))
+        for expected in ("(SAR 1,000)", "(USD 5k)", "internal ID SRC-002", "internal ID REQ-004", "internal ID REQ-P-004-001"):
+            self.assertIn(expected, findings)
+        self.assertIn("internal ID SRC-002", "\n".join(check(self.root, deck, "financial")))
+
     def test_cli_checkExitCodes(self):
         deck = self.write_deck("Staff answer requests the same day")
         cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "deck.py"), "check", str(self.root), str(deck), "--audience", "technical"]

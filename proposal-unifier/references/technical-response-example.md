@@ -11,12 +11,12 @@ Applicants must be able to view the current status and history of their own serv
 
 Before proposing anything, the proposal states the problem the clause exists to solve, without naming a portal or any technology.
 
-> Applicants cannot see where their service requests stand once submitted. They phone or visit the service centre to ask, and case officers interrupt casework to answer. The tender's background section (SRC-001, p. 3) reports that status enquiries are the largest category of inbound calls. *Verified fact.* The root cause is that status changes are recorded only inside the case management system and are not shared with applicants; long waiting times are a symptom. *Inferred from SRC-001 §2 and the buyer's published clarification answer 4.* If nothing changes, call volumes grow with demand and case officers keep losing time to enquiries. The tender gives no call-volume baseline, so the proposal records a clarification (Q-007) instead of estimating one.
+> Applicants cannot see where their service requests stand once submitted. They phone or visit the service centre to ask, and case officers interrupt casework to answer. The tender's background section (p. 3) reports that status enquiries are the largest category of inbound calls. *Verified fact.* The root cause is that status changes are recorded only inside the case management system and are not shared with applicants; long waiting times are a symptom. *Inferred from tender §2 and the buyer's published clarification answer 4.* If nothing changes, call volumes grow with demand and case officers keep losing time to enquiries. The tender gives no call-volume baseline, so the proposal records a clarification (Q-007) instead of estimating one.
 
 | Problem ID | Problem / Pain Point | Affected Stakeholders | Business Impact | Evidence / Source | Related Objective |
 | --- | --- | --- | --- | --- | --- |
-| PRB-001 | Applicants cannot see the current status or history of their own requests | Applicants; case officers who answer status calls | Avoidable calls and visits, officer time lost to enquiries, lower applicant satisfaction | SRC-001 p. 3 (fact); call volume unknown, `[NEEDS CLARIFICATION Q-007: How many status enquiries did the service centre log in each of the last 12 months?](../../open-items.md)` | OBJ-001 |
-| PRB-002 | Paper status letters are posted only at final decision | Applicants awaiting decisions | Postage cost and late awareness of missing documents | SRC-001 p. 4 (fact) | Outside proposed scope: letters remain a client process |
+| PRB-001 | Applicants cannot see the current status or history of their own requests | Applicants; case officers who answer status calls | Avoidable calls and visits, officer time lost to enquiries, lower applicant satisfaction | Tender p. 3 (fact); call volume unknown, `[NEEDS CLARIFICATION Q-007: How many status enquiries did the service centre log in each of the last 12 months?](../../open-items.md)` | OBJ-001 |
+| PRB-002 | Paper status letters are posted only at final decision | Applicants awaiting decisions | Postage cost and late awareness of missing documents | Tender p. 4 (fact) | Outside proposed scope: letters remain a client process |
 
 ## Objective and business outcome (§§4.3 and 13.5)
 
@@ -44,7 +44,7 @@ The integration lead will verify that the case system exposes ownership, status 
 
 ## Acceptance plan
 
-For REQ-001, clause 4.2, the portal team supplies DEL-001, the request tracking feature. The service owner reviews AT-001 through AT-004 against the source records before accepting the feature.
+For clause 4.2, the portal team supplies DEL-001, the request tracking feature. The service owner reviews AT-001 through AT-004 against the source records before accepting the feature.
 
 | Obligation | Proposed check and pass condition | Evidence to produce during delivery |
 |---|---|---|

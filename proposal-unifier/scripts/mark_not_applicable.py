@@ -10,8 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from merge_proposal import chunk_path
 from proposal_master import update_master_status
 from proposal_template import COMMENT_RE, FENCE_RE, parse_template
-from validate_proposal import MARKER_RE, REQUIRED_TECHNICAL
+from validate_proposal import MARKER_RE, NA_DEFERRED_RE, REQUIRED_TECHNICAL
 
+TECHNICAL_PRICING_REASON = "this technical volume excludes priced schedules."
+FIXED_REASONS = {("technical", "20.7"): TECHNICAL_PRICING_REASON}
 HEADING_RE = re.compile(r"^(#{1,6}) (.+?)\s*#*\s*$")
 NA_LINE_RE = re.compile(r"^Not applicable:\s*\S.*$")
 
@@ -20,6 +22,9 @@ def clean_reason(reason: str) -> str:
     reason = (reason or "").strip()
     if not re.search(r"\w", reason) or "\n" in reason or MARKER_RE.search(reason) or "<!--" in reason:
         raise ValueError("Give one plain-line reason without draft markers.")
+    if NA_DEFERRED_RE.search(reason):
+        raise ValueError("Give a settled reason. While the answer is pending, keep the subsection and add a "
+                         "[NEEDS CLARIFICATION Q-NNN: question] marker instead.")
     return reason if reason[-1] in ".!?" else reason + "."
 
 
@@ -42,8 +47,9 @@ def is_untouched(body_lines, template_table):
     return not remaining or (len(remaining) == 1 and NA_LINE_RE.match(remaining[0].strip()))
 
 
-def mark(text: str, section, targets, reason: str, whole: bool) -> str:
+def mark(text: str, section, targets, reason: str, whole: bool, fixed=None) -> str:
     reason = clean_reason(reason)
+    fixed = {key: clean_reason(value) for key, value in (fixed or {}).items()}
     lines = text.split("\n")
     positions = heading_positions(lines)
     subs = {s.number: s for s in section.subsections}
@@ -68,7 +74,7 @@ def mark(text: str, section, targets, reason: str, whole: bool) -> str:
         raise ValueError(f"Drafted content found in {sorted(drafted)}. Clear it by hand before marking Not applicable.")
     for key in sorted(targets, key=lambda k: spans[k][0], reverse=True):
         start, end = spans[key]
-        lines[start + 1:end] = ["", f"Not applicable: {reason}", ""]
+        lines[start + 1:end] = ["", f"Not applicable: {fixed.get(key, reason)}", ""]
     result = "\n".join(lines)
     if whole:
         if COMMENT_RE.sub("", result).count("<!--"):
@@ -103,7 +109,8 @@ def main() -> int:
             required = ", ".join(sorted(set(targets) & set(REQUIRED_TECHNICAL), key=lambda n: [int(x) for x in n.split(".")]))
             raise ValueError(f"{required} must be answered in every technical proposal. Mark other subsections one by one.")
         path = chunk_path(root, args.audience, entry)
-        path.write_text(mark(path.read_text(encoding="utf-8-sig"), sections[base], targets, args.reason, whole),
+        fixed = {key: value for (audience, key), value in FIXED_REASONS.items() if audience == args.audience}
+        path.write_text(mark(path.read_text(encoding="utf-8-sig"), sections[base], targets, args.reason, whole, fixed),
                         encoding="utf-8", newline="\n")
         if whole:
             previous_status = entry.get("status")

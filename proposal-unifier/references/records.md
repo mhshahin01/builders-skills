@@ -142,7 +142,7 @@ Use `SRC-NNN` in project runs. Record each working source and its original; a tr
 
 Use stable `REQ-NNN` IDs in the first column of a pipe table. Preserve product, original clause ID and source location. Long annex rows use `REQ-P-004-001` style IDs in `internal/product-requirements.md` with the same first five columns. Keep exact quantities, units and timing. In column 3 list every item the clause names, separated by commas, so each can be checked against the response. Record scope commitments and any commercial effects without exposing private costing.
 
-For reliable comparison, use the same source and clause in column 2 and the first cell of 18.1, such as `SRC-001 p.1 Clause 3`. A shared source and page can also appear in the matrix header. Check that any acceptance ID in the response belongs to that requirement in column 6. Keep client numbering intact.
+For reliable comparison, write the source ID, page and clause in column 2, such as `SRC-001 p.1 Clause 3`, and the client's document title with the same page and clause in the first cell of 18.1, such as `Terms of reference p.1 Clause 3`. A shared page can also appear in the matrix header. Check that any acceptance ID in the response belongs to that requirement in column 6. Keep client numbering intact.
 
 The validator compares single percentages and durations in milliseconds, seconds, minutes or hours in the response (18.1), pass condition (13.2) and target (4.3, or 13.5 in older drafts) when it can link the row to the obligation. For a 15-minute maximum, 900 seconds meets the limit and 45 minutes fails. Review the exact wording, triggers, approvals for tighter commitments and compound targets separately. A clause omitted from both the matrix and register requires a source review.
 
@@ -163,11 +163,11 @@ In column 11 name the person or role on the bid team who owns the answer. In col
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | REQ-001 | SRC-001 clause 4.2 | Show a saved status change within five minutes | Mandatory | technical:6.6, technical:13.2 | DEL-001 AT-004 | Included | Timed comparison at acceptance | None | PRB-001 OBJ-001 | Solution architect | Acceptance, AT-004 |
 
-Use precise response locations in published section 18, not a reference to the same matrix row. Internal requirement IDs need not appear in client prose. Record any unrequested audience's impact in the commercial effect column. Pending homes are reported separately. For older registers, translate narrative links or general section references into verified locations on a working copy. Never infer coverage from a matching ID. A cover page or letter alone cannot answer a delivery obligation. Record the exact governing clause or source locator in column 2. For each mandatory row include the original registered SRC ID together with the clause, page, row or form locator. In column 8 use registered evidence IDs from the same audience. Qualify them as `technical:EV-001` or `financial:EV-002` where the requirement spans both. Each response needs substantive content, with at least three words beyond IDs. If 18.1 is itself the only response location, match the REQ or the register’s exact clause label in its first column. Give a direct answer or cite a live destination in the fourth column. Check the actual retained answer even when the address resolves.
+Use precise response locations in published section 18, not a reference to the same matrix row. Record any unrequested audience's impact in the commercial effect column. Pending homes are reported separately. For older registers, translate narrative links or general section references into verified locations on a working copy. Never infer coverage from a matching ID. A cover page or letter alone cannot answer a delivery obligation. Record the exact governing clause or source locator in column 2. For each mandatory row include the original registered SRC ID together with the clause, page, row or form locator. In column 8 use registered evidence IDs from the same audience. Qualify them as `technical:EV-001` or `financial:EV-002` where the requirement spans both. Each response needs substantive content, with at least three words beyond IDs. If 18.1 is itself the only response location, give the register’s page and clause in its first column. Give a direct answer or cite a live destination in the fourth column. Check the actual retained answer even when the address resolves.
 
 ## Business problems and objectives
 
-Problems and objectives are client-facing and live in the proposal, not in a separate register. The 4.2 table is authoritative for `PRB-NNN` problems and the 4.3 table for `OBJ-NNN` objectives. Keep one row per problem. Record each problem's evidence as an `SRC` locator, a stated assumption or a `Q-NNN` clarification during drafting. Before release cite the verified answer or explicitly label the assumption or inference. An unresolved question alone cannot establish a fact.
+Problems and objectives are client-facing and live in the proposal, not in a separate register. The 4.2 table is authoritative for `PRB-NNN` problems and the 4.3 table for `OBJ-NNN` objectives. Keep one row per problem. Record each problem's evidence as the client's document and its clause or page, a stated assumption or a `Q-NNN` clarification during drafting. Before release cite the verified answer or explicitly label the assumption or inference. An unresolved question alone cannot establish a fact.
 
 | Link | Where it is recorded |
 | --- | --- |
@@ -262,7 +262,10 @@ Use `Q-NNN` for internal decisions and evidence questions and `CF-NNN` for consi
 
 ## Decision log
 
-For each decision, record the question ID, original question, options, selected answer in concrete terms, decision source/person, UTC timestamp, rationale if given, affected requirements/chunks, superseded decision if any, application status, and verification result.
+Record each decision in one row. State the selected answer in concrete terms and the rationale if given.
+
+| Question ID | Original question | Options | Selected answer | Decision source or person | Decided at UTC | Rationale | Affected requirements and chunks | Supersedes | Application status | Verification result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Do not replace the user's answer with a broader interpretation. If the user accepts a qualification for submission, record bidder approval separately from any later client acceptance.
 
@@ -275,6 +278,6 @@ Use `CHK-NNN`. A check result is `Passed`, `Failed`, `Partial`, or `Not run`. Re
 
 ## Identifier maintenance
 
-Use stable IDs across all parts and revisions, including `PRB-NNN` and `OBJ-NNN`. Append new IDs; never renumber existing requirements or reuse deleted IDs. Record `Superseded by` or `Removed by decision` with a reference. A changed clause retains its source lineage.
+Use stable IDs across all parts and revisions, including `PRB-NNN` and `OBJ-NNN`. Keep `SRC-NNN` and `REQ-NNN` in the registers: client text cites the client's own document title with its clause or page, such as `Terms of reference, section 3.2, p. 12`. The validator flags `SRC` and `REQ` IDs in included chunks, and `deck.py check` flags them in decks. Append new IDs; never renumber existing requirements or reuse deleted IDs. Record `Superseded by` or `Removed by decision` with a reference. A changed clause retains its source lineage.
 
 Use UTF-8 Markdown, pipe tables, relative links, and UTC for record timestamps. The project's required service timezone remains its source-defined value; UTC recordkeeping does not change a client's working calendar.

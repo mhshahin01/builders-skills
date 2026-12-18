@@ -23,7 +23,7 @@ PROBLEM = (
     "| Problem ID | Problem / Pain Point | Affected Stakeholders | Business Impact | Evidence / Source | Related Objective |\n"
     "| --- | --- | --- | --- | --- | --- |\n"
     "| PRB-001 | Applicants cannot see the status of their own requests | Applicants and contact centre agents "
-    "| Repeat calls and longer waiting times | 2025 service report, SRC-001 | OBJ-001 |\n"
+    "| Repeat calls and longer waiting times | 2025 service report, p. 3 | OBJ-001 |\n"
 )
 OBJECTIVES = (
     "| Objective ID and objective | Problems addressed | Baseline | Target | Measure and source | Owner |\n"
@@ -356,8 +356,8 @@ class ProposalTest(unittest.TestCase):
             "Label": ("4", row, "| PRB-001 | Poor visibility |"),
             "OneWordImpact": ("4", "| Repeat calls and longer waiting times |", "| Slow |"),
             "NoId": ("4", "| PRB-001 |", "| P1 |"),
-            "UnknownObjective": ("4", "SRC-001 | OBJ-001 |", "SRC-001 | OBJ-009 |"),
-            "NoObjective": ("4", "SRC-001 | OBJ-001 |", "SRC-001 | Faster service |"),
+            "UnknownObjective": ("4", "p. 3 | OBJ-001 |", "p. 3 | OBJ-009 |"),
+            "NoObjective": ("4", "p. 3 | OBJ-001 |", "p. 3 | Faster service |"),
             "NotInSolution": ("6", "Request tracking addresses PRB-001 and OBJ-001.", "Request tracking for applicants."),
             "SalesPitch": ("3", SPECIAL["3.1"], "Our experienced team offers a digital platform with a full suite of services."),
             "SummaryNotApplicable": ("3", SPECIAL["3.1"], "Not applicable: covered in section 4."),
@@ -370,7 +370,7 @@ class ProposalTest(unittest.TestCase):
         self.check()
 
     def test_validate_problemOutsideScope_needsNoSolutionTrace(self):
-        self.change("4", "SRC-001 | OBJ-001 |", "SRC-001 | Outside proposed scope: staffing is a client decision |")
+        self.change("4", "p. 3 | OBJ-001 |", "p. 3 | Outside proposed scope: staffing is a client decision |")
         self.change("6", "Request tracking addresses PRB-001 and OBJ-001.", "Request tracking for applicants.")
         self.change("4", OBJECTIVES, "Not applicable: no client objective falls within this bid.")
         self.change("13", SPECIAL["13.5"], "Not applicable: the client owns post-launch reporting.")
@@ -510,7 +510,7 @@ class ProposalTest(unittest.TestCase):
         self.check("Business outcome verification", "Failed")
 
     def test_release_unresolvedQuestionAlone_requiresCitedAnswerOrAssumption(self):
-        self.change("4", "2025 service report, SRC-001", "Q-001")
+        self.change("4", "2025 service report, p. 3", "Q-001")
         (self.internal / "open-items.md").write_text("| Q-001 | Evidence needed | Open |\n", encoding="utf-8")
         self.check("Problem evidence awaiting confirmation", "Failed")
         self.change("4", "Q-001", "Assumption pending Q-001")
@@ -1332,3 +1332,72 @@ class ProposalTest(unittest.TestCase):
         self.obligation("Status view and loyalty points", tail="", home="technical:6.6, financial:19.3")
         self.check("Requirement items for manual review", "Not run")
         self.check("Requirement owners for manual review", "Not run")
+
+    def test_release_internalSourceOrRequirementIdInClientText_partialInDraftAndBlocksRelease(self):
+        name = "Internal source and requirement IDs in client text"
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        self.check()
+        for ref in ("SRC-001", "REQ-001"):
+            with self.subTest(ref=ref):
+                new = f"Request tracking addresses PRB-001 and OBJ-001 under {ref}."
+                self.change("6", old, new)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.assertIn(ref, str(self.clarification_check(name, release=True)["evidence"]))
+                self.change("6", new, old)
+        self.assertIsNone(self.clarification_check(name, release=True))
+
+    def test_validate_questionWithClientLocator_countsAsCitedEvidence(self):
+        self.change("4", "2025 service report, p. 3", "Service report p. 3, volumes in Q-001")
+        (self.internal / "open-items.md").write_text("| Q-001 | Evidence needed | Open |\n", encoding="utf-8")
+        self.assertIsNone(self.clarification_check("Problem evidence awaiting confirmation"))
+
+    def test_validate_internalQuestionIdWithoutBuyerRegister_isReported(self):
+        name = "Internal question IDs in client text"
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        self.change("6", old, old + " Locations follow Q-004.")
+        self.assertFalse((self.root / "open-items.md").exists())
+        self.assertIsNone(self.clarification_check(name))
+        (self.internal / "open-items.md").write_text(
+            "# Internal open items\n\n| Item ID | Type |\n| --- | --- |\n| Q-004 | Decision |\n", encoding="utf-8")
+        self.check(name, "Partial", release=False)
+        self.check(name, "Failed")
+
+    def test_validate_notApplicableWithDeferredReason_rejected(self):
+        name = "Included chunk headings, content and applicability"
+        for reason in ("pending the support decision", "covered by the personas in 6.2 once drafted",
+                       "to be confirmed by the client", "see Q-003"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, "Failed", release=False)
+                self.assertIn("NEEDS CLARIFICATION", str(self.clarification_check(name)["evidence"]))
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+        self.change("8", "Response for 8.2.", "Not applicable: the tender has no AI scope.")
+        self.check(name)
+
+    def test_validate_draftMessages_nameWhatIsMissing(self):
+        (self.internal / "requirement-register.md").unlink()
+        self.check("Requirement coverage", "Not run", release=False)
+        coverage = self.clarification_check("Requirement coverage")
+        self.assertIn("No requirement register rows", coverage["evidence"])
+        next(e for e in self.manifest["technical"] if e["section"] == "13")["status"] = "Pending"
+        outcome = self.clarification_check("Business outcome verification")
+        self.assertEqual("Partial", outcome["result"])
+        self.assertIn("section 13", outcome["evidence"])
+        self.assertNotIn("section 4", outcome["evidence"])
+
+    def test_repeatedContent_sharedFigureInFourSubsections_listedForReview(self):
+        from editorial import repeated_content
+        texts = {
+            "3.2": "Hypercare lasts 8 weeks after launch and availability is 99.5%.",
+            "5.1": "An 8-week hypercare period follows go-live with 99.5 percent availability.",
+            "10.8": "The team fixes defects during the 8 weeks of hypercare, 99.5% of the time.",
+            "12.1": "The support lead stays for 8 weeks.",
+            "18.1": "Hypercare: 8 weeks at 99.5%.",
+            "4.1": "Revision 5.3 of 2026-12-08 applies, see PRB-008.",
+        }
+        found = repeated_content({("technical", k): v for k, v in texts.items()})
+        self.assertEqual(1, len(found), found)
+        self.assertIn('technical 3.2, 5.1, 10.8, 12.1: the figure "8 weeks" appears in 4 subsections', found[0])
+        del texts["12.1"]
+        self.assertEqual([], repeated_content({("technical", k): v for k, v in texts.items()}))

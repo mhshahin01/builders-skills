@@ -1,6 +1,6 @@
 # Statement of work and BRD input (`from-sow`)
 
-Use `from-sow` when there is no tender package and the client or a product owner supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
+Use `from-sow` when there is no tender package and the client, or the bidder's product owner for its own product, supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
 
 ## Set up
 
@@ -55,7 +55,15 @@ Split compound clauses into checkable obligations as for a tender. Keep the orig
 
 ## Questions
 
-Send questions about the SoW or BRD to its client owner through `open-items.md` and the buyer copy. Record the channel in Sent, for example `Round 1, 2026-12-18, email to the product owner`. An answer in numbered meeting minutes is a valid answer source. When the bidder wrote the BRD for its own product, questions to its own product owner stay in `internal/open-items.md`.
+Route each question by who can answer it.
+
+| Who answers | Register | Example |
+| --- | --- | --- |
+| Client owner of the SoW or BRD: the buyer, or the client's own product owner | Root `open-items.md`, sent through the buyer copy | What monthly application volume should the 4.3 baseline use? |
+| Bid owner: the person who runs this bid for the bidder | `internal/open-items.md`, then the decision log | Whether to offer the BRD's later-phase items as options in 5.2 |
+| Bidder's product owner, when the bidder wrote the BRD for its own product | `internal/open-items.md` | Does the current product release already provide the BRD 08 integration? |
+
+Record the channel in Sent, for example `Round 1, 2026-12-18, email to the client's product owner`. An answer in numbered meeting minutes is a valid answer source.
 
 ## BRD handoff
 

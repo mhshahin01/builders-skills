@@ -79,7 +79,7 @@ Client publication
 
 ### 4.2 Problem Statement and Business Impact
 
-<!-- State each material problem or unmet opportunity independently of the solution. Identify affected people, current limitations and consequences of inaction. Separate symptoms from supported causes. Quantify operational, customer, financial or risk impact only where supported. For each row cite a verified source and locator, or label an assumption or inference while a clarification is open. Retain the buyer’s terms and time frame. Use one PRB-NNN per row. Link to 4.3 or write “Outside proposed scope: <reason>”. -->
+<!-- State each material problem or unmet opportunity independently of the solution. Identify affected people, current limitations and consequences of inaction. Separate symptoms from supported causes. Quantify operational, customer, financial or risk impact only where supported. For each row cite the client's document and its clause or page, or label an assumption or inference while a clarification is open. Retain the buyer’s terms and time frame. Use one PRB-NNN per row. Link to 4.3 or write “Outside proposed scope: <reason>”. -->
 
 | Problem ID | Problem / Pain Point | Affected Stakeholders | Business Impact | Evidence / Source | Related Objective |
 | --- | --- | --- | --- | --- | --- |

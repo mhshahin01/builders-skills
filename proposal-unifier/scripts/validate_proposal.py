@@ -27,7 +27,7 @@ from merge_proposal import HANDOFF_RE, chunk_path, output_path, render
 from traceability import (
     PRB_RE, OBJ_RE, SRC_RE, DEL_RE, AT_RE, retained_locations, delivery_ids,
     check_problem_framing, check_requirements, problem_rows, objective_links, tables_in, split_row,
-    units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize,
+    units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize, cites_source, REQ_RE as REQ_ID_RE,
 )
 
 VERSION = "0.6"
@@ -35,6 +35,7 @@ COMPATIBLE_VERSIONS = ("0.5", "0.6")
 AUDIENCES = ("technical", "financial")
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION\b|\b(?:TBD|TBC|TODO)\b|<reason>|\[insert\b", re.I)
 NA_RE = re.compile(r"Not applicable:\s*([^\n]+)")
+NA_DEFERRED_RE = re.compile(r"\b(?:pending|once drafted|TBD|to be (?:confirmed|determined|agreed))\b|\b(?:Q|CF)[-\u2010\u2011]\d{3,}\b", re.I)
 STATUSES = {"Pending", "Draft", "Reviewed", "Needs decision", "Not applicable"}
 FINANCIAL_SECTIONS = {"1", "2", "19", "20", "21"}
 SECTION_ID_RE = re.compile(r"^(\d{1,2})([A-Z]?)$")
@@ -196,7 +197,7 @@ def bodies(text):
 
 def reasoned_na(value):
     m = NA_RE.fullmatch(value.strip())
-    return bool(m and re.search(r"\w", m[1]) and not MARKER_RE.search(value))
+    return bool(m and re.search(r"\w", m[1]) and not MARKER_RE.search(value) and not NA_DEFERRED_RE.search(m[1]))
 
 
 def unfilled(value):
@@ -249,7 +250,10 @@ def check_chunks(root, manifest, sections, report):
                 value = blocks.get(sub.number, "")
                 must_skip = e["status"] == "Not applicable" or (audience == "technical" and sub.number == "20.7")
                 if must_skip or value.lower().startswith("not applicable"):
-                    if not reasoned_na(value):
+                    if NA_DEFERRED_RE.search(value):
+                        errors.append(f"{file} {sub.number}: Not applicable needs a settled reason. While the answer is pending, "
+                                      "draft the subsection with a [NEEDS CLARIFICATION Q-NNN: question] marker instead.")
+                    elif not reasoned_na(value):
                         errors.append(f"{file} {sub.number}: expected one reasoned Not applicable line")
                 elif unfilled(value) or sub.comment in value:
                     errors.append(f"{file} {sub.number}: empty body, blank table or retained prompt")
@@ -457,8 +461,10 @@ def check_outcomes(manifest, texts, report):
     if not entries(manifest, "technical"):
         return
     locations, pending = retained_locations(manifest, texts)
-    if ("technical", "4") in pending or ("technical", "13") in pending:
-        report.incomplete("Business outcome verification", "Waiting for objectives and the measurement plan.")
+    waiting = [label for section, label in (("4", "section 4 (objectives in 4.3)"), ("13", "section 13 (measurement plan in 13.5)"))
+               if ("technical", section) in pending]
+    if waiting:
+        report.incomplete("Business outcome verification", f"Waiting for {' and '.join(waiting)}.")
         return
     source = locations.get(("technical", "4.3"), "")
     expected = set(objective_links(source, []))
@@ -683,6 +689,23 @@ def check_attachments(root, manifest, report):
     return available
 
 
+def check_client_ids(root, manifest, texts, report):
+    found = []
+    for audience in AUDIENCES:
+        for entry in entries(manifest, audience):
+            path = chunk_path(root, audience, entry)
+            key = audience, entry["section"]
+            if not entry["include"] or (key not in texts and not path.is_file()):
+                continue
+            text = strip_comments(MARKER_LINK_RE.sub("", texts[key] if key in texts else read(path)))
+            ids = sorted(set(SRC_RE.findall(text)) | set(REQ_ID_RE.findall(text)))
+            if ids:
+                found.append(f"{entry['file']}: {', '.join(ids)}. Cite the client's own document title, clause or page "
+                             "and keep the ID in the registers.")
+    if found:
+        report.incomplete("Internal source and requirement IDs in client text", found)
+
+
 def check_ids(root, manifest, texts, attachments, labels, report, buyer_ids=None, asked=None):
     buyer_ids, asked = buyer_ids or {}, asked or {}
     internal = root / "internal"
@@ -705,7 +728,7 @@ def check_ids(root, manifest, texts, attachments, labels, report, buyer_ids=None
     report.result("Clarification IDs resolve", sorted(used - registered), registered=len(registered), used=len(used))
     internal_only = registered - set(asked)
     leaked = sorted({i for text in client for i in qids(MARKER_LINK_RE.sub("", text))} & internal_only)
-    if leaked and (root / CLARIFICATIONS).is_file():
+    if leaked and ((root / CLARIFICATIONS).is_file() or defined_ids(internal / "open-items.md", QID_RE)):
         report.incomplete("Internal question IDs in client text", [f"{i}: the buyer never received this question. Remove the ID; cite the tender or addendum instead, or ask the buyer under this ID." for i in leaked])
     if manifest.get("technical"):
         locations, _ = retained_locations(manifest, texts)
@@ -714,7 +737,7 @@ def check_ids(root, manifest, texts, attachments, labels, report, buyer_ids=None
         for row in rows:
             evidence = row["evidence"]
             questions = sorted(qids(evidence))
-            if (questions and not SRC_RE.search(evidence)
+            if (questions and not cites_source(QID_RE.sub("", evidence))
                     and not all(buyer_ids.get(q) == "Applied" for q in questions)
                     and not ASSUMPTION_RE.search(normalize(evidence))):
                 unresolved.append(f"{row['id']}: a clarification alone does not establish a fact. Cite the answer or label the assumption.")
@@ -848,6 +871,7 @@ def validate(root, manifest, report):
     attachments = check_attachments(root, manifest, report)
     buyer_ids, asked = check_clarifications(root, manifest, sections, report)
     check_ids(root, manifest, texts, attachments, labels, report, buyer_ids, asked)
+    check_client_ids(root, manifest, texts, report)
     check_sources(root, manifest, report)
     check_price_separation(root, manifest, {**texts, **labels}, report)
     files = [p for p in (root / "internal").glob("*.md") if p.is_file()]

@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -9,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from mark_not_applicable import mark
+from mark_not_applicable import TECHNICAL_PRICING_REASON, mark
 from merge_proposal import output_path
 from proposal_master import SECTIONS, master_name, project_pointer, render_master
 from proposal_template import TEMPLATE_PATH, parse_template, render_chunk, slugify
@@ -17,9 +18,21 @@ from proposal_template import TEMPLATE_PATH, parse_template, render_chunk, slugi
 VERSION = "0.6"
 AUDIENCE_KEYS = ("technical", "financial")
 INPUTS = ("from-rfp", "from-sow")
-TECHNICAL_PRICING_REASON = "this technical volume excludes priced schedules."
 HANDOFF_TEMPLATE = TEMPLATE_PATH.parent / "internal" / "brd-handoff.md"
 CLARIFICATIONS_TEMPLATE = TEMPLATE_PATH.parent / "open-items.md"
+RECORDS = Path(__file__).resolve().parents[1] / "references" / "records.md"
+REGISTERS = (("requirement-register.md", "Requirement register", "Requirement register"),
+             ("open-items.md", "Open items", "Internal open items"),
+             ("decision-log.md", "Decision log", "Decision log"))
+
+
+def record_table(heading: str) -> str:
+    text = RECORDS.read_text(encoding="utf-8")
+    parts = re.split(rf"^## {re.escape(heading)}[ \t]*$", text, flags=re.M)
+    table = re.search(r"^\|.*\|\n\|(?: --- \|)+$", parts[1].split("\n## ")[0], re.M) if len(parts) > 1 else None
+    if not table:
+        raise ValueError(f"No table under '## {heading}' in {RECORDS}")
+    return table[0]
 
 
 def audiences_for(kind):
@@ -77,6 +90,8 @@ def plan(root: Path, args) -> dict:
         manifest["source_register_required"] = True
     if not project or not manifest["client"]:
         raise ValueError("Project and client must not be empty.")
+    if args.input == "from-sow" and not manifest["sources"]:
+        raise ValueError("--input from-sow needs at least one --source: the statement of work, the BRD file or the BRD folder.")
     for audience in audiences_for(args.type):
         rows = [s for s in sections if int(s.number) in SECTIONS[audience]]
         manifest[audience] = [
@@ -102,10 +117,16 @@ def create(root: Path, manifest: dict) -> list:
     existing = [t for t in targets if t.exists()]
     if existing:
         raise ValueError("Refusing to overwrite existing files: " + ", ".join(p.relative_to(root).as_posix() for p in existing))
+    registers = [(root / "internal" / name, f"# {title}\n\n{record_table(heading)}\n")
+                 for name, heading, title in REGISTERS if not (root / "internal" / name).exists()]
     sections = parse_template()
     index = render_master(sections, manifest)
     by_number = {s.number: s for s in sections}
     (root / "internal").mkdir(parents=True, exist_ok=True)
+    for path, text in registers:
+        with path.open("x", encoding="utf-8", newline="\n") as stream:
+            stream.write(text)
+        targets.append(path)
     if manifest["sources"]:
         with register.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(

@@ -7,6 +7,12 @@ from traceability import DEL_RE, HOME_RE, normalize, requirement_rows, retained_
 PHRASE_WORDS = 10
 FACT_WORDS = 4
 FACT_PLACES = 3
+FIGURE_PLACES = 4
+FIGURE_RE = re.compile(
+    r"(?<![\w.,/-])(\d+(?:[.,]\d+)?)\s?-?\s?(%|٪|per ?cent\b|(?:business |working |calendar )?(?:day|week|month|year|hour|minute|second)s?\b"
+    r"|ms\b|[kmgt]b\b|يوم|ايام|اسبوع|اسابيع|شهر|اشهر|سنة|سنوات|ساعة|ساعات|دقيقة|دقائق)(?!\w)|(?<![\w/])(24/7)(?![\w/])")
+UNIT_KEYS = {"٪": "%", "percent": "%", "per cent": "%", "ايام": "يوم", "اسابيع": "اسبوع", "اشهر": "شهر",
+             "سنوات": "سنة", "ساعات": "ساعة", "دقائق": "دقيقة"}
 LIMIT = 60
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION[^\]]*\]", re.I)
 REFERENCE_RE = re.compile(r"\b[A-Z]{1,5}-\d+\b|\b\d{1,2}\.\d{1,2}\b")
@@ -98,9 +104,33 @@ def in_order(places):
     return sorted(places, key=lambda p: tuple(int(n) if n.isdigit() else 0 for n in re.split(r"\D+", p)))
 
 
+def figure_key(match):
+    if match[3]:
+        return match[3]
+    unit = UNIT_KEYS.get(match[2], match[2])
+    if re.fullmatch(r"(?:\w+ )?(?:day|week|month|year|hour|minute|second)s", unit):
+        unit = unit[:-1]
+    return f"{match[1].replace(',', '.')}{unit}" if unit == "%" else f"{match[1].replace(',', '.')} {unit}"
+
+
+def repeated_figures(locations, audience):
+    where, shown = {}, {}
+    for (owner, target), value in locations.items():
+        if owner != audience or target.split(".")[0] == "18":
+            continue
+        text = re.sub(r"\d", lambda m: str(int(m[0])), normalize(MARKER_RE.sub(" ", value)))
+        for match in FIGURE_RE.finditer(text):
+            shown.setdefault(figure_key(match), match[0])
+            where.setdefault(figure_key(match), set()).add(target)
+    return [f"{audience} {', '.join(in_order(places))}: the figure \"{shown[key]}\" appears in {len(places)} subsections. "
+            "State it in its home and refer to that home elsewhere."
+            for key, places in where.items() if len(places) >= FIGURE_PLACES]
+
+
 def repeated_content(locations):
     found, seen = [], set()
     for audience in ("technical", "financial"):
+        found += repeated_figures(locations, audience)
         lines = [(target, tokens(unit)) for (owner, target), value in locations.items()
                  if owner == audience and target.split(".")[0] != "18" for unit in units(value)]
         for size, places_needed in ((PHRASE_WORDS, 2), (FACT_WORDS, FACT_PLACES)):

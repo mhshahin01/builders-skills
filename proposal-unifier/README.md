@@ -62,7 +62,7 @@ Every proposal uses the same 21 sections, one chunk file each, in this order; a 
 
 ## Companion templates
 
-For external authors, look for `proposal-templates-v0.6/` at the root of the proposal preparation workspace, or in the distributed `proposals/v0.6/` folder under Downloads. The v0.3, v0.4 and v0.5 packs are kept for proposals started on those versions. Check the package README and version. The skill can run independently of these files.
+For external authors, look for `proposal-templates-v0.6/` at the root of the proposal preparation workspace, or in the distributed `unifier-guide/proposal/v0.6/` folder under Downloads. Earlier packs (v0.2 to v0.5) are kept in the `archive-ignore/` folder beside it, for proposals started on those versions. Check the package README and version. The skill can run independently of these files.
 
 - The Word and PowerPoint templates come in more than one branded design with the same content, one folder per design under `templates/`. Ask the bid owner which one to use. Client presentation decks follow [presentation decks](references/decks.md) instead.
 - Use a copy of `Technical-Proposal-v0.5.docx` or `Financial-Proposal-v0.5.docx` for the matching audience when no prescribed form supersedes it. The full `Proposal-Template-v0.5.docx` is a reference for both audiences. The Word and PowerPoint files in the pack's `examples/` folder show a fictional worked example.

@@ -22,7 +22,7 @@ MAINTENANCE: When adding or removing chunks (especially 13x service chunks), upd
 
 ## Generation Progress
 
-<!-- parts: keep this table and update it at the end of every part (see parts-mode.md § The progress record). whole: set **Generation:** to whole and leave out the Part table; the Intent, Source, Reconciled, Review passes, E2E gate, E2E basis, and Deck brief lines and the E3 marker inventory stay. -->
+<!-- parts: keep this table and update it at the end of every part (see parts-mode.md § The progress record). whole: set **Generation:** to whole and leave out the Part table; a light first build adds light (parts, light or whole, light: SKILL.md § Light run); the Intent, Source, Reconciled, Review passes, E2E gate, E2E basis, and Deck brief lines and the E3 marker inventory stay. -->
 
 **Generation:** parts
 **Intent:** [generate | transform | derive-from-BRD]
@@ -36,7 +36,7 @@ MAINTENANCE: When adding or removing chunks (especially 13x service chunks), upd
 
 **Reconciled:** [Date, checker, request and checked content revision/hash (hash scope and method: SKILL.md step 8b, E4) or explicit final-edit-then-check order]
 **Review passes:** [N of 3 for the current request, N of 2 in a light run (baseline + N-1 application), or 0; only the baseline review and each scoped application pass increment it, a re-dispatch never does (SKILL.md step 7, Review limit)]
-**E2E gate (chunk 19):** [Locked | Open - Up to date | Stale] - [Locked or Stale: each unmet condition E1-E4 with a short reason, if any; nothing follows Open - Up to date, whose evidence is the Reconciled line, the E3 marker inventory, and the E2E basis line]
+**E2E gate (chunk 19):** [Locked | Open - Up to date | Stale | Light run - e2e gate not checked (a light run only: SKILL.md § Light run)] - [Locked or Stale: each unmet condition E1-E4 with a short reason, if any; nothing follows Open - Up to date, whose evidence is the Reconciled line, the E3 marker inventory, and the E2E basis line]
 **E2E basis:** [chunk 19 version; the Reconciled entry it was written or last verified against; the source revisions/hashes or "direct disk comparison" and date; the faithfulness check: its date and its mismatches by label; None until chunk 19 is written; behind a shut gate, the version and the entry it was written against, marked not verified]
 **Deck brief (chunk 20):** [Locked | Up to date | Provisional (OI-NN) | Stale] - [Locked or Stale: a short reason (not written, each unmet condition of the e2e gate, or the change that made it stale); nothing follows Up to date or Provisional (OI-NN)]
 <!-- Deck brief: the state of 20-for-ppt.md (SKILL.md step 8c; deck-brief-rules.md § States). A script reads the state as the text before the first " - "; it is the same state as the status line of chunk 20, written in the same run. Locked means the file does not exist: write "Locked - not written" until it does. The line is outside the E3 body and the E4 hash, and a merge does not copy it into the cover. -->
@@ -193,7 +193,7 @@ Each `13x` service chunk contains these sub-sections in order:
 |---------|-------|
 | 23. Open Items & Clarifications | [18-open-items-and-clarifications.md](./18-open-items-and-clarifications.md) |
 
-> Generated *after* the main SDD body by a cleared-context reviewer. Captures architecture-level gaps, missing scenarios, ADR ambiguities, and cross-chunk contract mismatches. Every item carries a **Recommended Answer** with the **Why** behind it (evidence + tradeoff), ready to apply; the skill walks the user through each item for acceptance (an answer policy the user set for the run accepts the recommendations it may), then reflects accepted answers into the body and logs them in the Resolution Log.
+> Generated *after* the main SDD body by a cleared-context reviewer. Captures architecture-level gaps, missing scenarios, ADR ambiguities, and cross-chunk contract mismatches. Every item carries a **Recommended Answer** with the **Why** behind it (evidence + tradeoff), ready to apply; the skill walks the user through each item for acceptance (an answer policy the user set for the run accepts the recommendations it may; a light run answers them itself: SKILL.md § Light run), then reflects accepted answers into the body and logs them in the Resolution Log.
 
 ## End-to-End View (gated)
 
@@ -201,7 +201,7 @@ Each `13x` service chunk contains these sub-sections in order:
 |---------|-------|
 | 24. End-to-End System Design (services · topics · producers · consumers) | 19-e2e-system-design.md - [Locked until chunk 18 is cleared] |
 
-> Chunk 19 is written last only when E1-E4 are met: no open/deferred OI or divergence; no unresolved value required by an E2E claim after following source references, regardless of marker location; final relevant sources reconciled with ordered evidence. Use the E3 inventory above and the external black-box exception. It consolidates chunks 02-13x, citing context/layers and adding fan-out/saga views. Link it once written; keep an already-current body after verifying its sources/gate.
+> Chunk 19 is written last only when E1-E4 are met: no open/deferred OI or divergence; no unresolved value required by an E2E claim after following source references, regardless of marker location; final relevant sources reconciled with ordered evidence. Use the E3 inventory above and the external black-box exception. It consolidates chunks 02-13x, citing context/layers and adding fan-out/saga views. Link it once written; keep an already-current body after verifying its sources/gate. A light run writes it without the gate check, marked `Light run - e2e gate not checked` (SKILL.md § Light run).
 
 ## Architecture Deck Brief (gated, on request)
 

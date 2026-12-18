@@ -9,7 +9,7 @@ This README is for a maintainer of the skill: how it is built, where its version
 ## What
 
 - **The method.** The Pre-SDD Architecture Standard (`reference/Pre-SDD_Architecture_Standard_v1.md`) is the full Pre-SDD, and the Quick Discovery Guide (`reference/Pre-SDD_Quick_Discovery_Guide.md`) is the first discovery conversation. The skill turns the Standard's 70 checklist items, plus header and migration overlay rows, into a register where every value has a status, a source, and, once confirmed, a named person.
-- **The run.** Four stages (discovery, register, assess, confirm and decide) and the gates G0 to G3. G3 approval means the SDD may start. Quick mode stops after discovery and claims no gate. The arguments are `[quick|full] [web|prompt] [chunks|combined] [light]`, default `full` (SKILL.md § Argument parsing); `light` trims the review passes, the diagrams, and the options, never the engine run, the register, the gate, or the handoff guide (SKILL.md § Light run).
+- **The run.** Four stages (discovery, register, assess, confirm and decide) and the gates G0 to G3. G3 approval means the SDD may start. Quick mode stops after discovery and claims no gate. The arguments are `[quick|full] [web|prompt] [chunks|combined] [light]`, default `full` (SKILL.md § Argument parsing); `light` trims the review passes, the diagrams, and the options, never the engine run, the register, the gate, or the handoff guide; it also answers its own questions (source, earlier answer, then the recommended option), passes the review stops, leaves facts only a person gives `Open`, and ends with the gate `Light - unsigned` (a light SDD only) until a person signs G3 (SKILL.md § Light run; `gates-and-signoff.md` § Light - unsigned).
 - **The input.** By web (the offline Studio page) or by prompt (chat), chosen per run. Both feed the same project state.
 - **One calculator.** `studio/src/engine.js` holds every formula, rule, check, gate, derivation, and writer. The Studio bundles it; the skill runs it under Node.js through `studio/cli.mjs`. No number in a chunk is worked out by hand.
 - **The output.** Chunked Markdown in `./pre-sdd-[slug]/`, with the master index and `decision-log.md` (or one combined file in the project root, with no master; the folder then keeps only `studio/` and `decision-log.md`): chunks 00 to 13 in full mode and fewer in quick mode (the chunk map is `chunking.md`). Chunk 12 is the handoff guide that `sdd-unifier` reads and that locks the settled items (`PSDD/<ID>` citations). Once G3 is signed, SKILL.md step 14 raises the handoff request to the Software Architect on the status board (`unifier-status.md`); the contract is `handoff-guide.md`.
@@ -155,7 +155,7 @@ node --test "<skill>/studio/tests/*.test.mjs"
 - **Quote the glob.** A bare directory argument fails on Node.js 24.14.0.
 - **Python.** The schema and validator tests run Python through `tests/pyschema.mjs`: `py -3 -I` on Windows, `python3 -I` elsewhere, with the `jsonschema` package. When Python is not found, those checks skip with a message saying so.
 - **Every test passes `now`** as a UTC ISO string. Test names follow `methodName_scenario_expectedResult`.
-- On 2026-10-28 the suite ran 475 tests, all passing, on Node.js 24.22.1. The skill's documents say "tested with Node.js 24.14.0".
+- On 2026-10-28 the suite ran 475 tests, all passing, on Node.js 24.22.1. On 2026-12-18, with the light-run tests, it ran 494 tests, all passing, on Node.js 24.22.1. The skill's documents say "tested with Node.js 24.14.0".
 - The suite has no browser test. The page was checked by hand on 2026-10-27 in headless Chrome with a scratch profile (13 checks, all passing, from the embedded load to the save, `validate --pick`, `unwrap`, and `diff`), recorded in `tests/MANUAL-CHECK.md`. Firefox and Edge are left to the owner.
 
 | Test file | Covers |
@@ -178,6 +178,7 @@ node --test "<skill>/studio/tests/*.test.mjs"
 | `validation.test.mjs` | `validateState`, the rules, `ruleIds_neverEqualItemIds` |
 | `options.test.mjs` | `computeOptions`: the hard-constraint filter, TCO, the weighted score |
 | `gate.test.mjs` | `gateStatus`: G0 to G3, sign-offs, conditions, exceptions |
+| `light.test.mjs` | The light run: `Light - unsigned`, `lightAuthorized`, `lightFacts` (person-only facts left open in G0 and G1), the blueprint, fragments, preview, and `validate` lines it gives, a person's signature still giving `G3 Approved`, and `set-run` `light: false` restoring the full output |
 | `blueprint.test.mjs` | `handoffBlueprint`, `readSave`, `previewFiles`, the writers, the blueprint schema and validator |
 | `fragments.test.mjs` | `fragments`: names, row headings, escaping, `TBD` |
 | `cli.test.mjs` | Every CLI command, `pickSavedState`, the schema checker, the engine loading inside a project that declares `"type": "module"` |

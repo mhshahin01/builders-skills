@@ -44,7 +44,7 @@ Paths in this file are relative to the skill folder.
 The skill is invoked with up to three optional arguments, in any order: `brd-unifier [chunks|combined] [parts|whole] [light]`. Match each argument by its value:
 
 - `chunks` / `combined` set the **output mode**.
-- `parts` / `whole` set the **generation option**.
+- `parts` (with checkpoints) / `whole` set the **generation option**.
 - `light` asks for a **light run**.
 
 Any of them can be left out.
@@ -74,13 +74,13 @@ Interpretation rules:
 
 If the user has already implied a mode in their request ("give me the full doc in one file" → `combined`; "split it into chunks" → `chunks`), do NOT ask: proceed with the implied mode and confirm in one short line in the handoff summary.
 
-Under an answer policy (step 8, Answer policy), do not ask either: the policy takes the default, `chunks`, and the handoff confirms it in one short line.
+Under an answer policy (step 8, Answer policy), do not ask either: the policy takes the default, `chunks`, and the handoff confirms it in one short line. A light run does the same (§ Light run).
 
 ### Generation option: `parts` (default) or `whole`
 
 | Argument received | Meaning | Action |
 |---|---|---|
-| `parts`, or nothing | Write the BRD in three parts and stop for the user's review after each | **Default in CHUNKS mode.** Part 1 = chunks 00-05, part 2 = `06*` and 07, part 3 = 08-14. See `parts-mode.md`. |
+| `parts` (with checkpoints), or nothing | Write the BRD in three parts and stop for the user's review after each | **Default in CHUNKS mode.** Part 1 = chunks 00-05, part 2 = `06*` and 07, part 3 = 08-14. See `parts-mode.md`. |
 | `whole` | Write chunks 00-14 in one run | Use when asked for, always in COMBINED mode, and always for pure conversions (merge, re-chunk) and targeted updates. |
 
 - Never ask which one. In CHUNKS mode, with nothing said, use `parts` and say so in one line before starting: "Generation: parts (default). Say 'whole' to get everything in one go."
@@ -90,13 +90,60 @@ Under an answer policy (step 8, Answer policy), do not ask either: the policy ta
 
 ### Light run: `light`
 
-`light` asks for a light run. Words count as the argument: "light run", "light-work". Without it, the run is full. It works with every mode and generation option, and it skips only these:
+`light` asks for a light run. Words count as the argument: "light run", "light-work". Without it, the run is full and nothing in this section applies, except the part headed "A later full run on a light-built BRD", and only on a BRD a light run built. It works with every mode and generation option. It keeps every rule of a full run except the ones in this section.
 
-- **Chunk 17.** It is not written or refreshed. A request for it in a light run gets one line, chunk 17 is skipped in a light run, instead of the gate check. A request made while a light build is unfinished (between its parts) belongs to that light run. A request after the build is a new request and follows step 8c as usual. Its state still follows `delivery-chunks.md` § The delivery gate, Re-lock (a status mark is not a write). Its Downstream outputs row in chunk 14 says it also waits for a run that is not light. The gate rules for chunks 15 and 16 do not change.
+**What it skips**
+
+- **Chunk 17.** It is not written or refreshed. A request for it in a light run gets one line, chunk 17 is skipped in a light run, instead of the gate check. A request made while a light build is unfinished (between its parts) belongs to that light run. A request after the build is a new request and follows step 8c as usual. Its state still follows `delivery-chunks.md` § The delivery gate, Re-lock (a status mark is not a write). Its Downstream outputs row in chunk 14 says it also waits for a run that is not light. Chunks 15 and 16 follow the light gate (To-do and delivery gate, below).
 - **Consistency reruns.** The consistency check (to-do step 2) runs its first full run, then only the reruns that gate condition G2 needs (`delivery-chunks.md` § The delivery gate and § Step 2).
 - **Miro.** No Miro board, even on request. Say in one line that it is skipped in a light run.
+- **The grill-me session (to-do step 3).** Its status reads `Skipped (light run)`.
+- **Figma mockups (to-do step 4).** The run builds one offline HTML prototype instead, and nobody approves it in the run (To-do and delivery gate, below).
+- **Use-case diagrams and flowcharts (to-do step 5).** Its status reads `Skipped (light run)`. No use-case diagram or flowchart is drawn. A request for them in a light run gets one line: step 5 is skipped in a light run, and a run without `light` draws them.
 
-The reviewer pass (step 7) and the plain-language pass (step 6b) still run. The reviewer's brief says these skips are intentional, not coverage gaps (step 7). In `parts`, write `light` on the Generation line of `[project-slug]-brd-master.md` (`**Generation:** parts, light`). This keeps the later parts of the same build light. A request after the build is light only when it says so.
+**No stops.** A light run passes every review stop of this skill. It runs straight through the part checkpoints of `parts`, as if the user said "continue" at each one. It answers yes to the resume question that repeats one (step 1, `parts-mode.md` § Resuming). The parts still exist: the master records each one. Intake (step 3) is not a review stop. A blocking intake fact that no source and no earlier answer gives is still asked, as in a full run.
+
+**Questions answer themselves.** A light run is a built-in answer policy, "accept the recommended option", that also names the part checkpoints and the resume question. It answers each question in this order:
+
+1. a fact in the sources or the project files (principle 16);
+2. an answer the user already gave: `decision-log.md`, the registers, an earlier run;
+3. the question's recommended option or stated default.
+
+This covers the mode prompt (`chunks`), the proposed Phase, Priority, and Complexity values, the clarification markers, the open items of the acceptance loop (step 8), and the to-do rows. Rules 1-6 of the answer policy (step 8, Answer policy) bind it, with one widening of rules 1 and 2: an answer that a source fact or an earlier user answer gives is taken even when it is not the recommended option. It is evidence, not the agent's preference. The decider label of Record every self-answer (below) replaces the one of rule 5. Wherever this skill or its reference files say "under an answer policy", or name an answer policy that names part checkpoints, a light run counts as one. It names no stand-ins. When the user also sets an answer policy for the run, an item that policy's wording leaves to the user stays `Open` (rule 4).
+
+**Clarification markers.** A light run sorts each inline `[NEEDS CLARIFICATION: ...]` marker where a full run would ask the user about it: the Phase, Priority, and Complexity proposals and the rubric recheck at the part 1 and part 2 checkpoints (in `whole`, at the same points of the run), and every other marker in part 3 (or in `whole`), after the review (step 7) and before the acceptance loop (step 8).
+
+- A marker that a source fact or an earlier answer settles: apply that answer.
+- A `proposed` marker: take its proposal. For Complexity, the value the rubric recheck gives (§ Use-case attributes) is the recommended option.
+- A marker that asks for a business choice and holds no proposal: raise it as an `OI-NN` with the full schema of chunk 13 (its Where adds `(raised from an inline marker, light run)`), so the acceptance loop takes its Recommended Answer.
+- A marker that asks for a person-only fact: it stays (below).
+
+A marker the run settles is removed and recorded in `decision-log.md` § Marker register, as for any settled marker.
+
+**Person-only facts stay open.** A fact only a person or a provider can give is never invented: a business figure, a volume, a contract term, a provider limit, a legal basis, a brand or key color, an intake fact. Rule 3 of the answer policy decides what counts as one: a target the business sets, proposed with its Why, is a choice, not such a fact. It stays a `[NEEDS CLARIFICATION: ...]` marker, or an `Open` item with its `TD-NN` row. The handoff lists every one under "Facts only you can give" (step 9). The brand or key color is not asked (principle 16).
+
+**Record every self-answer.** Each answer is recorded where this skill records that decision in a full run (step 8, item 3; `decision-log.md`). Its decider is written `Light run: <source|earlier answer|recommended option> (<date>)`. The light run itself is recorded once, as a delegation, in `decision-log.md` § Walkthrough and delegation history. The handoff lists each answer taken from a recommended option that adds behaviour no source states (step 9).
+
+**To-do and delivery gate.** Chunk 14 is written as in a full run, with these changes (`delivery-chunks.md` § Light run):
+
+- Step 1 is answered in the order above. Step 2 keeps its G2 runs.
+- Step 3 reads `Skipped (light run)`.
+- Step 4 builds one self-contained offline HTML prototype in place of the Figma mockups: `prototype/[project-slug]-prototype.html` in the BRD folder `./brd-[project-slug]/`. It covers the screens the use cases need. It follows `ui-ux-global-constitution.md`, or the brand or key color, when the project has one; otherwise it uses neutral tokens, and the missing brand or key color is a person-only fact. Its status reads `Built (light run), not approved`. There is no approval and no play-through stop.
+- Step 5 reads `Skipped (light run)`.
+- The delivery gate is G1 and G2 only. G1 holds when the only open items left are person-only facts. They stay as markers in the body, the content of 15 and 16 that depends on them is labelled `Provisional (TD-NN)`, and the handoff lists them. G3, G4, and G5 read `Skipped (light run)`.
+- Once G1 and G2 hold, the same run writes chunks 15 and 16 after the to-do (step 8c). Chunk 16 takes its cases from the use-case flows in `06*`, because a light run draws no flowcharts. Chunk 17 stays skipped.
+
+**A later full run on a light-built BRD.** A BRD is light-built when the master's Generation line holds `light`. In COMBINED mode, which has no master, it is light-built when `14-todo.md` holds a `(light run)` status. The first request without `light` that writes or updates `14-todo.md` while it still holds a `(light run)` status restores the full rules (`delivery-chunks.md` § Light run, A later full run):
+
+- steps 3, 4, and 5 reopen `Not started` (steps 4 and 5 read `Pending gate` while G1-G3 do not hold, as in a full run);
+- the delivery gate goes back to G1-G5;
+- chunks 15 and 16 that the light run wrote are marked `Stale`.
+
+Every answer the light run took stays. That request's handoff lists them once, for the user's review.
+
+The light run covers this BRD only. A hop of the documents chain runs light only when its own request says so (principle 17).
+
+The reviewer pass (step 7) and the plain-language pass (step 6b) still run. The reviewer's brief says these skips are intentional, not coverage gaps (step 7). Write `light` on the Generation line of `[project-slug]-brd-master.md`, in either generation option (`**Generation:** parts, light`, `**Generation:** whole, light`). This keeps the later parts of the same build light, and it marks the BRD as light-built. A request after the build is light only when it says so.
 
 ### Use-case attributes: Phase, Priority, Complexity
 
@@ -135,7 +182,7 @@ Every use case carries three attributes. Every use case of every phase is writte
 1. **Templates are authoritative.** `TEMPLATE-COMBINED.md` and the files under `chunks/` define the section order, naming, and structure. Section headings are never silently renamed.
 2. **Business language only: the BRD states the WHAT.** No technology names, protocols, frameworks, or implementation terminology anywhere in the body. NFRs are business expectations ("highly available", "handles seasonal peaks") with business measures. Integrations name the business partner and purpose ("Integration with Payment Gateway"), not the mechanism. The technical targets are settled by `pre-sdd-unifier`, and the HOW (tech stack, architecture) is owned by `sdd-unifier`. The constitution-grade Specs section is owned by `lld-unifier`. Technical mandates found in source material are parked **verbatim** in Appendix § Technical Inputs for the SDD so nothing is lost.
 3. **User-journey first.** Requirements are expressed as per-persona use cases (UC-NN) with detailed numbered steps, alternate and exception flows, not abstract feature statements. Every persona gets a journey narrative, a use-case chunk, and a column in the Users & Use Cases Matrix. Every use case carries a Phase, a Priority, and a Complexity (§ Use-case attributes).
-4. **Markdown only.** No `.docx`, `.pdf`, `.html` unless the user explicitly asks in a follow-up.
+4. **Markdown only.** No `.docx`, `.pdf`, `.html` unless the user explicitly asks in a follow-up. The one exception is the offline HTML prototype of a light run (§ Light run).
 5. **Mode is explicit.** Either it comes from the argument or from the interactive prompt. Never guess silently.
 6. **Chunks are semantic, not size-based.** Never split by line count. Split where the reader naturally changes gear.
 7. **Diagrams are inline Mermaid by default.** Any time the template asks for a diagram, author it as an inline Mermaid block with a 1-2 sentence prose summary. Miro boards are produced only when the user explicitly asks. See `mermaid-diagrams.md`.
@@ -144,9 +191,9 @@ Every use case carries three attributes. Every use case of every phase is writte
 10. **Generate or transform: detect, don't ask twice.** See `transform-detection.md`.
 11. **One fact, one home (no duplication).** The BRD is the single home for business facts: UC-NN blocks, the Users & Use Cases Matrix, personas, business NFRs, business integrations. Downstream documents (SDD, LLD) reference them by ID and link. So IDs and names must stay stable across revisions. Renaming a UC or persona breaks the chain; add a mapping note in the Changes Log if unavoidable. Within the BRD, no content is restated across chunks: cross-reference with a link. Restated content is a review defect (OI Type: Duplication).
 12. **Decision history lives in the register, not in the body.** Content chunks state the settled rule in plain present tense ("The credential is revealed once, at generation"), never the decision narrative ("The user selected option A on...", "Q-10 remains partial", "three questions remain"). The decision story (the clarification Q&A, which option was chosen, who decided, when, what was delegated, what was superseded, walkthrough progress, per-decision impact assessments, part-handoff instructions, settled markers, business review records) goes into `decision-log.md`, the companion register in `./brd-[project-slug]/`. Its structure is in the `decision-log.md` reference in this skill folder. Compact traceability references to stable IDs (Q-NN, UC-NN, OI-NN, TD-NN, NFR-NN, or any other ID the BRD defines) inside rule text and table cells are allowed. Storytelling is not.
-13. **Delivery chunks are derived, evidence-gated, and locked behind the to-do.** Every generation ends with `14-todo.md`, the product-manager checklist (`delivery-chunks.md`); in `parts` generation that is the end of part 3. **Chunks 15, 16, and 17 cannot be generated or refreshed until chunk 14 is cleared:** all five to-do steps `Complete` with evidence and every item `Resolved`. `Deferred` does not count, and there is no override. The order stays 14 -> 15 -> 16 -> 17. Delivery chunks cite the body (00-13) by ID and link and never add a requirement, decision, acceptance criterion, or resolution. A gap found while deriving them becomes a to-do item, not invented content, and shuts the gate again. Generating a checklist is never evidence that a decision or review happened: no step is `Complete` without recorded evidence. Use-case diagrams (chunk 05) and use-case flowcharts (chunks `06*`) are drawn only at to-do step 5, after steps 1-3 are complete, in parallel with the step 4 mockups.
+13. **Delivery chunks are derived, evidence-gated, and locked behind the to-do.** Every generation ends with `14-todo.md`, the product-manager checklist (`delivery-chunks.md`); in `parts` generation that is the end of part 3. **Chunks 15, 16, and 17 cannot be generated or refreshed until chunk 14 is cleared:** all five to-do steps `Complete` with evidence and every item `Resolved`. `Deferred` does not count, and there is no override. The order stays 14 -> 15 -> 16 -> 17. Delivery chunks cite the body (00-13) by ID and link and never add a requirement, decision, acceptance criterion, or resolution. A gap found while deriving them becomes a to-do item, not invented content, and shuts the gate again. Generating a checklist is never evidence that a decision or review happened: no step is `Complete` without recorded evidence. Use-case diagrams (chunk 05) and use-case flowcharts (chunks `06*`) are drawn only at to-do step 5, after steps 1-3 are complete, in parallel with the step 4 mockups. A light run skips steps 3 and 5 and reads a smaller gate, G1 and G2 (§ Light run).
 14. **Plain language: simple, clear, precise, easy to understand.** An easy BRD is essential, and simplicity is essential. Short sentences, common words, active voice, one idea per sentence, one term for one thing, the exact number or name instead of a vague word. No complex words where a simple one fits. Simple never means vague or incomplete: every number, rule, exception, and limit stays. This applies to every chunk (00-17), table cell, diagram label, test case, slide, and voiceover. Readability covers the whole reading experience. Requirement text never uses process vocabulary (delegation, walkthrough, checkpoint) and reads smoothly for someone who never saw the decision process. Rules, word list, and the mandatory plain-language pass: `writing-style.md`.
-15. **Parts by default, with a real stop.** In CHUNKS mode the BRD is written in three parts (00-05, then `06*` and 07, then 08-14). After parts 1 and 2 the skill shows a short summary and says what to review. It then **stops until the user says to continue** (an answer policy passes this stop only when it names part checkpoints: step 8, Answer policy). Scope, personas, and the use-case list are agreed before the use cases are detailed. `whole` writes everything in one run. Rules: `parts-mode.md`.
+15. **Parts by default, with a real stop.** In CHUNKS mode the BRD is written in three parts (00-05, then `06*` and 07, then 08-14). After parts 1 and 2 the skill shows a short summary and says what to review. It then **stops until the user says to continue** (an answer policy passes this stop only when it names part checkpoints: step 8, Answer policy). A light run passes it too (§ Light run). Scope, personas, and the use-case list are agreed before the use cases are detailed. `whole` writes everything in one run. Rules: `parts-mode.md`.
 16. **Project files rule the generation when they exist.** Before any generation, transform, refresh, or delivery chunk, look in the project root (the folder that holds the BRD folder or file, normally the working directory) for `AGENTS.md` (or `AGENT.md`) and `ui-ux-global-constitution.md`. Both are optional; never ask for one the project does not have. When present, they govern the whole BRD (chunks 00-17): `AGENTS.md` gives the project's directions and how its features link together. Use it to connect related use cases, journeys, and integrations and to follow its conventions. The constitution is the UI/UX standard for chunk 11, the step 4 mockups, and the look of chunk 17 (its color and typography tokens, named, never copied as raw hex). Every citation of the constitution, in chunk 11, the step 4 mockups, and chunk 17, names its sections and never their numbers. Without a constitution, chunk 11 uses the brand or key color the user confirms, and the responsive behaviour the source states or the user confirms, and cites no constitution. Without a constitution, the color is asked once, in the first batch of the step 8 acceptance loop. A color the run brief gives counts as a source color, and under an answer policy the color is not asked. The color is never an invented value. Until the answer comes, chunk 11 holds a clarification marker. Business language (principle 2) still applies: technical content from either file goes to Appendix § Technical Inputs, never into the body. If either file conflicts with the source material or another chunk, do not pick one: raise an `OI-NN`. Say in the handoff which of the two files were found and used. The user's global defaults (instructions for every project, kept outside the project folder) are not project files, and nothing in them is a project fact. Use one only where the source and the project files say nothing, and only as a proposal that names it: `[NEEDS CLARIFICATION: proposed (from the user's global defaults, not a project source): ...; confirm or replace]`.
 17. **The documents chain runs in both directions.** A change that adds, changes or removes a use case, a business rule, a persona, an integration or a screen goes down the chain in the same request: to pre-sdd-unifier when the project has a Pre-SDD, otherwise to sdd-unifier ("BRD <KEY> has a new version", or `Decided change <KEY>/CHG-NNN[ (DU-NNN)]: <summary>` with the same IDs and Link when the change came from a CHG: step 10). The change then reaches sdd-unifier (through pre-sdd-unifier when the Pre-SDD hop is there), which hands on to lld-unifier for each child LLD it reaches, then to impl-unifier (`sync`, and `plan` for new scope) when an implementation tracker exists. The tracker reports the doc versions its baseline now holds. A design decision taken downstream that changes a business rule, a use case's behaviour or another BRD-owned fact reaches the BRD bottom-up through this skill. When the change came from a business review hand-off, the request to the next hop (pre-sdd-unifier when the project has a Pre-SDD, otherwise sdd-unifier) names the review's tracker, so the business review steps run in that update. The handoff names each hop with the version it produced, why a document needed no change, or the user's "later" (named as pending). The Pre-SDD records the new BRD version through its own update. That update sends its G3 back to review. So the handoff names it pending until every applicable G3 role signs again. Before it asks about a change that reached this BRD from below, the skill reads the records that may already decide it: the tracker's CHG row (in its `tracking/changes.md`) with its decider quote, and `decision-log.md`. A decided CHG is not asked again unless a record disagrees with it (step 10). A change that reached this BRD from below goes no further down. The Pre-SDD, the SDD and the LLDs that already hold it only record the new BRD version and are not re-derived. An answer policy set for a BRD run answers only this BRD's questions; each hop keeps its skill's own stops and asks, unless the policy names that document.
 
@@ -161,7 +208,7 @@ Per the Argument parsing section above, including `light` when the request gives
 **Resume check.** If the target folder already holds a `[project-slug]-brd-master.md` whose Generation Progress shows a part that is `Pending` or `In progress`, this is a resume. A folder from an earlier version of this skill may hold the index as plain `brd-master.md`: treat it the same, rename it to `[project-slug]-brd-master.md`, and repoint the `MASTER:` footers and links (not a content change). Do not start over. Say which part is next, then act on what the user asked (`parts-mode.md` § Resuming):
 
 - Start that part only when the request says to go on ("continue", "next part", "part 3").
-- If the request is empty, ask "Continue with part N?" and wait.
+- If the request is empty, ask "Continue with part N?" and wait. An unfinished light build, its Generation line reading `parts, light` with a part pending, does not ask: it continues (§ Light run).
 - If the request is something else, do that and name the part that is still waiting.
 
 ### 2. Resolve intent: generate vs transform
@@ -193,7 +240,7 @@ Enumerate which sections (combined) or chunks (chunked) will exist (including on
 
 All diagrams (persona journey summaries, summarized workflows, context sketches) are authored as **inline Mermaid** blocks, each followed by a 1-2 sentence prose **Summary** so the content reads without a renderer. Keep BRD diagrams business-language only: swimlanes and steps named after personas and business actions, never components or protocols. Validate each Mermaid block parses; on failure fall back to a text description + a clarification flag.
 
-**Gated diagrams:** the **use-case diagrams** in chunk 05 and the per-use-case **flowcharts** in chunks `06*` are NOT part of first generation. They are added at step 5 of the product-manager checklist (`14-todo.md`), only after steps 1-3 are confirmed complete (see step 8b); they run in parallel with the step 4 mockups. The Summarized Workflow and every other diagram are generated as usual.
+**Gated diagrams:** the **use-case diagrams** in chunk 05 and the per-use-case **flowcharts** in chunks `06*` are NOT part of first generation. They are added at step 5 of the product-manager checklist (`14-todo.md`), only after steps 1-3 are confirmed complete (see step 8b); they run in parallel with the step 4 mockups. The Summarized Workflow and every other diagram are generated as usual. A light run does not draw the gated diagrams (§ Light run).
 
 **Miro only on explicit request, and never in a light run (§ Light run):** if the user asks for a board, create/reuse `BRD - [Project Name] - Diagrams` via the Miro MCP and append `> Miro: <url>` links below the corresponding Mermaid blocks. The inline Mermaid stays authoritative. See `mermaid-diagrams.md`.
 
@@ -207,7 +254,7 @@ All diagrams (persona journey summaries, summarized workflows, context sketches)
 | 2 | Every `06*` chunk, then the matrix (step 6a); back-fill of 00-05 | Plain-language pass, exit checklist, part summary, **stop and wait** |
 | 3 | Chunks 08-12; back-fill; plain-language pass and exit checklist; then steps 7, 8, and 8a (chunks 13 and 14) | Final `[project-slug]-brd-master.md` and chunk 00, full handoff (step 9) |
 
-Never start the next part in the same turn, and never without the user's go-ahead, unless the run's answer policy names part checkpoints (step 8, Answer policy). In `whole`, run steps 6 to 9 straight through, as one run.
+Never start the next part in the same turn, and never without the user's go-ahead, unless the run's answer policy names part checkpoints (step 8, Answer policy), or the run is light (§ Light run). In `whole`, run steps 6 to 9 straight through, as one run.
 
 **CHUNKS mode:**
 
@@ -288,7 +335,7 @@ After the body of the BRD is written but **before** presenting to the user (in `
 >
 > Fill the coverage record at the top of Reviewer Notes: one row per major risk area (scope, use-case exception coverage, matrix consistency, NFRs, integrations, security/privacy, data lifecycle), naming what you checked and the result, either the findings (count and OI IDs) or `No issue found`. An area with no issue is a valid result; never raise a weak finding to fill a row.
 >
-> [Light run only:] This is a light run: it skips chunk 17, Miro boards, and extra consistency reruns on purpose. They are not coverage gaps.
+> [Light run only:] This is a light run: it skips chunk 17, Miro boards, extra consistency reruns, the grill-me session, the Figma mockups (an HTML prototype replaces them), and the use-case diagrams and flowcharts on purpose. They are not coverage gaps.
 >
 > Cite the available source file/section for each standard. Disclose global defaults. Separate stated-requirement gaps from optional scope proposals. Whole-persona/UC answers include the journey, nine sections, summary and matrix effects; mark every unsettled behaviour for its owner. Optional scope stays in Reviewer Notes until adopted, not a blocking Open OI.
 >
@@ -327,6 +374,8 @@ The author presents the actual current question, options or default, and Why bef
 5. Each answer is recorded where this skill records that decision today (for an open item, item 3 above), with the decider written `Policy: <policy> (set by <name>, <date>)`. The policy itself is recorded once, as a delegation, in `decision-log.md` § Walkthrough and delegation history.
 6. It passes a stop for the user's review only when it names that stop. "Continue at part checkpoints" passes the part checkpoints of `parts-mode.md`, and the resume question that repeats one. A hop of the documents chain keeps its own skill's stops and asks (principle 17).
 
+**Light run.** A light run is a built-in answer policy (§ Light run). Rules 1-6 above bind it, with the widening, the answer order, and the decider label that § Light run states.
+
 **Stand-ins.** An answer policy can name stand-ins: agents that do a person's task in this skill.
 
 | Stand-in | Task in this skill |
@@ -347,17 +396,17 @@ Read `delivery-chunks.md` and `chunks/14-todo.md` first. Chunk 14 is the only de
 
 1. **Open items register.** Consolidate every unresolved question, assumption needing validation, and pending decision (`TD-NN`, each linked to its source chunk and identifier, stating the decision needed, sorted by priority). The register is the only table in `14-todo.md` keyed by TD IDs: no side table keyed by TD IDs is written anywhere in the file. A ledger of grill or acceptance-round answers keyed by TD rows is legitimate, and it lives in the grill session record (`decision-log.md` § Grill session record), never in `14-todo.md`.
 2. **Consistency check, next run** (Run 1 on a new checklist; otherwise next free number) (checks C1-C10; C9 runs only after to-do step 5). Record every finding as `CF-NN` with its disposition. Apply only confirmed corrections, raise business ambiguities as `OI-NN` + `TD-NN`, and recheck (scoped reruns, at most three runs per session: `delivery-chunks.md` § Step 2).
-3. **Steps 3-5.** The grill-me inputs and the ready-to-use handoff prompt (recommended, never claimed as executed); the Figma mockup coverage, review criteria and the ready-to-use mockup brief (which points the generating tool to the global UI/UX constitution); the step 5 tracking tables (`Pending gate`, or `Skipped` for planned skips).
-4. **Delivery gate block.** Fill conditions G1-G5 with `Met` / `Not met` and what is still open, state the gate (`Shut` on a normal first run), and name the next action. Set the three Downstream outputs rows to `Locked`. In CHUNKS mode, update `[project-slug]-brd-master.md` (chunk 14 linked, chunks 15-17 listed as `Locked`) and add chunk 14 to the Table of Contents in chunk 00. In COMBINED mode, the combined file's Table of Contents links it as `./brd-[project-slug]/14-todo.md`.
+3. **Steps 3-5.** The grill-me inputs and the ready-to-use handoff prompt (recommended, never claimed as executed); the Figma mockup coverage, review criteria and the ready-to-use mockup brief (which points the generating tool to the global UI/UX constitution); the step 5 tracking tables (`Pending gate`, or `Skipped` for planned skips). A light run writes steps 3-5 as § Light run says.
+4. **Delivery gate block.** Fill conditions G1-G5 with `Met` / `Not met` and what is still open, state the gate (`Shut` on a normal first run), and name the next action. A light run fills G1 and G2 and marks G3-G5 `Skipped (light run)` (§ Light run). Set the three Downstream outputs rows to `Locked`. In CHUNKS mode, update `[project-slug]-brd-master.md` (chunk 14 linked, chunks 15-17 listed as `Locked`) and add chunk 14 to the Table of Contents in chunk 00. In COMBINED mode, the combined file's Table of Contents links it as `./brd-[project-slug]/14-todo.md`.
 5. Run the plain-language pass (`writing-style.md`) on chunk 14, then the "Whenever chunk 14 is written or updated" block of `delivery-chunks.md` § Verification before presenting.
 
-**Do not write `15-implementation.md`, `16-uat-bat-test-cases.md`, or `17-for-ppt.md` here**, and do not write drafts, previews, or outlines of them. They belong to step 8c and are locked until chunk 14 is cleared.
+**Do not write `15-implementation.md`, `16-uat-bat-test-cases.md`, or `17-for-ppt.md` here**, and do not write drafts, previews, or outlines of them. They belong to step 8c and are locked until chunk 14 is cleared. A light run goes on to step 8c in the same run, once its gate holds (§ Light run).
 
 Skip step 8a only when the user explicitly asks for the BRD alone, and report the skip in the handoff.
 
 ### 8b. Gated diagram step (to-do step 5, on a later invocation)
 
-Triggered when the user asks to run step 5, add the use-case diagrams, or add the flowcharts.
+Triggered when the user asks to run step 5, add the use-case diagrams, or add the flowcharts. In a light run, such a request gets the one line of § Light run instead.
 
 1. If `14-todo.md` does not exist yet (part 3 of a `parts` generation is still pending, or the user skipped the to-do), the gate is shut: say that the to-do is written at the end of part 3 (or offer to write it now if it was skipped) and stop. Otherwise read `14-todo.md` and verify gate conditions G1-G3 **against the files** (`delivery-chunks.md` § The delivery gate): no `Open`, `Deferred`, or `Decided - pending application` item, no clarification marker left, a check run following the final relevant BRD change with ordered/current-revision evidence with every finding dispositioned, the grill-me session confirmed by the product manager, or by a Product Owner stand-in the run's answer policy names (step 8, Stand-ins). If anything is missing, list it and **stop**. That confirmation is valid evidence for step 3 only (record it with the date). No override. The mockups of step 4 are not a precondition.
 2. Add the use-case diagram(s) to chunk 05 and a flowchart to every qualifying use case in chunks `06*` (3 or more Main Flow steps and at least one decision point; linear or shorter use cases are skipped with a recorded reason). Notation: `mermaid-diagrams.md`. Rules: `delivery-chunks.md` § The gated diagram step.
@@ -367,6 +416,8 @@ Triggered when the user asks to run step 5, add the use-case diagrams, or add th
 ### 8c. Gated delivery chunks: `15-implementation.md` -> `16-uat-bat-test-cases.md` -> `17-for-ppt.md`
 
 **Guardrail. These three chunks cannot be generated or refreshed until chunk 14 is cleared: all five to-do steps `Complete` with evidence and every to-do item `Resolved`. `Deferred` does not count as closed. There is no override, even when the user asks for the chunks directly.**
+
+A light run reads its own gate, G1 and G2, and writes 15 and 16 in the same run once they hold (§ Light run). This is the light gate, not an override.
 
 Triggered when the user asks for the implementation plan, the test cases, the presentation or video brief, or a refresh of any of them; also checked whenever `14-todo.md` is written or updated. In a light run, a request for chunk 17 alone gets the one line of § Light run instead.
 
@@ -391,15 +442,20 @@ After the body, the Open Items chunk, the acceptance loop, and the to-do, surfac
 - Plain-language pass: confirm it ran on the body and on every delivery chunk written; name any chunk that still reads heavy and why (for example, verbatim source wording that had to stay).
 - Open Items summary: total, accepted & applied, adjusted, deferred, rejected (naming each item an answer policy rejected by taking a `No change: <evidence>` answer), decided and pending application, still open.
 - When an answer policy was set, the policy choices without a source: each Recommended Answer it took that adds behaviour no source states (step 8, Answer policy, item 3), by ID with the behaviour it adds, for the owner's review; `None` when it took none.
+- In a light run (§ Light run):
+  - **Facts only you can give:** every person-only fact still open, each with where it sits (the marker's chunk and section, or its `TD-NN` / `OI-NN`); `None` when there is none.
+  - The light run's choices without a source: each answer it took from a recommended option that adds behaviour no source states, by ID with the behaviour it adds and its `Light run: recommended option` decider; `None` when it took none.
+  - The prototype: its path, the `MK-NN` screens it covers, and the look it used (the constitution, the brand or key color, or neutral tokens). If it was not built, why (for example, G1 or G2 not met).
+- A request without `light` that restored the full rules on a light-built BRD (§ Light run): every answer the light run took, listed once, by ID with its `Light run: ...` decider, for the user's review.
 - Scope proposals: name each one recorded in Reviewer Notes, for the owner's choice.
 - Matrix status: personas × use cases covered, plus any footnoted conditional cells.
 - Documents chain (core principle 17): each downstream hop this change needs (pre-sdd-unifier, then sdd-unifier, then lld-unifier, then impl-unifier), run in the same request, with the version it produced; why no hop was needed; or the user's "later", named as pending.
 - Chain handoff check: UC IDs, NFR IDs, persona names, journey names, and integration partner names (the row names in chunk 08) are stable and internally consistent, so downstream `pre-sdd-unifier` and `sdd-unifier` can cite each one with a link to its source chunk. `INT-NN` IDs are owned by the SDD, not the BRD. No content restated across chunks.
 - To-do summary: the five steps with their status (none reported `Complete` without evidence); open `TD-NN` by priority; consistency findings by disposition, including the mechanical corrections that were applied; open items raised after the acceptance loop and not yet reviewed.
-- **Delivery gate: `Shut` or `Open`.** When shut, say plainly that `15-implementation.md`, `16-uat-bat-test-cases.md`, and `17-for-ppt.md` were not generated, list the conditions (G1-G5) that are not met with what is open behind each, and state that `Deferred` items count as open and that there is no override.
+- **Delivery gate: `Shut` or `Open`.** When shut, say plainly that `15-implementation.md`, `16-uat-bat-test-cases.md`, and `17-for-ppt.md` were not generated, list the conditions (G1-G5) that are not met with what is open behind each, and state that `Deferred` items count as open and that there is no override. In a light run the gate reads G1 and G2 (§ Light run): when it is open, name 15 and 16 as written in this run and 17 as skipped; when it is shut, name the unmet condition and what is open behind it.
 - **Next hop: Pre-SDD (E2E Architect).** Offer "Next hop: Pre-SDD (E2E Architect). Start now, or later?" and raise the handoff request on the board (or reuse its own pending one: § Status board) (Request "Hand-off: BRD <KEY> v<version> is ready" (<KEY> is the short capital key of this BRD, for example REFUNDS: the key the Pre-SDD or SDD already uses for it, else one proposed from the project slug, which the Pre-SDD confirms at intake), Link the absolute path of the BRD master (the combined file in COMBINED mode)). In solo mode, on "now", start `pre-sdd-unifier` when the runtime can. In team mode, raise the request and stop. On "later", set the request State to `Later`.
 - When 15-17 were written in this run: task count, waves, and dependency problems; test-case total with provisional scenarios and coverage gaps (including any task without a required case); slide count and video count (every storyboard verified at 30 seconds); any new `TD-NN` raised while writing them.
-- The recommended next action for the product manager: the first incomplete to-do step (normally: decide the P1 open items, then run `/grill-me` with the prepared prompt). State plainly that the use-case diagrams and flowcharts wait for to-do steps 1-3, and the mockups wait for the same steps; the two run in parallel.
+- The recommended next action for the product manager: the first incomplete to-do step (normally: decide the P1 open items, then run `/grill-me` with the prepared prompt). State plainly that the use-case diagrams and flowcharts wait for to-do steps 1-3, and the mockups wait for the same steps; the two run in parallel. In a light run, the next action is to give the facts only the user can give; a later run without `light` reopens steps 3-5 (§ Light run).
 - One-line offer: "Want me to switch to the other mode?" / "Want me to merge the chunks?" / "Want me to re-chunk this combined file?"
 
 ### 10. Cross-mode conversion (on explicit request)
@@ -498,7 +554,7 @@ Run mode: solo
 - `mermaid-syntax.md`: the Mermaid syntax cheatsheet for the five dialects; a shared file (line 1 names its copies). Its unquoted examples never override `mermaid-diagrams.md` § Label and syntax safety.
 - `use-case-quality.md`: what makes a substantive use case vs a thin one, the flowchart quality bar, and the matrix consistency rules.
 - `writing-style.md`: the plain-language style for everything the skill writes: the rules, the word list, before/after examples, and the mandatory plain-language pass. Read before writing any chunk.
-- `delivery-chunks.md`: the rulebook for chunks 14-17: the delivery gate (G1-G5) that locks 15-17, the to-do steps and their evidence rule, the consistency check, task derivation, dependency ordering, and the two task milestones (`Ready for test`, `Accepted`), the UAT/BAT format, per-case readiness, and coverage rules, the presentation and video rules, the gated diagram step, refresh and re-lock rules, special cases (COMBINED mode, legacy BRDs), and the verification list. Read at steps 8a, 8b, and 8c, and on any refresh.
+- `delivery-chunks.md`: the rulebook for chunks 14-17: the delivery gate (G1-G5) that locks 15-17, the to-do steps and their evidence rule, the consistency check, task derivation, dependency ordering, and the two task milestones (`Ready for test`, `Accepted`), the UAT/BAT format, per-case readiness, and coverage rules, the presentation and video rules, the gated diagram step, refresh and re-lock rules, special cases (COMBINED mode, legacy BRDs), the light run's to-do, gate, and prototype, and the verification list. Read at steps 8a, 8b, and 8c, and on any refresh.
 - `chunks/14-todo.md`, `chunks/15-implementation.md`, `chunks/16-uat-bat-test-cases.md`, `chunks/17-for-ppt.md`: the delivery chunk skeletons (used in both modes).
 
 ---
@@ -521,22 +577,22 @@ Run mode: solo
 
 ## Things this skill never does
 
-- Never emits `.docx`, `.pdf`, `.xlsx`, or any non-Markdown output unless the user explicitly asks.
+- Never emits `.docx`, `.pdf`, `.xlsx`, or any non-Markdown output unless the user explicitly asks. The offline HTML prototype of a light run is the one exception (§ Light run).
 - Never puts technical stack, technical terminology, protocols, or implementation detail in the BRD body. Source-stated technical mandates go verbatim into Appendix § Technical Inputs for the SDD; everything else technical is left to `sdd-unifier`. The Specs section (Mission, Tech Stack, Roadmap, Project Type) is owned by `lld-unifier`, not this skill.
 - Never creates a Miro board unless the user explicitly asks. Inline Mermaid is the authoritative diagram medium; Miro links are additive. BRD Mermaid diagrams stay business-language (personas and actions, never components or protocols).
 - Never invents NFR measures, counts, or business targets to fill a table. Missing measure → `[NEEDS CLARIFICATION: ...]`. A target an accepted Recommended Answer sets (the user's decision or an answer policy's, step 8) is decided, not invented.
 - Never writes a matrix cell that contradicts a use case's actor fields: the UC is the source of truth; fix it first.
-- Never applies an Open Item to the body without the user's explicit acceptance in the review loop, or the acceptance of an answer policy the user set for the run (step 8, Answer policy).
+- Never applies an Open Item to the body without the user's explicit acceptance in the review loop, or the acceptance of an answer policy the user set for the run (step 8, Answer policy), or of a light run the user asked for (§ Light run).
 - Never produces a "here's a summary, let me know if you want the full version" preview. Generate the actual deliverable.
 - Never silently drops template sections. Empty sections keep their heading and write `Not applicable for this release.` (with a clarification flag if surprising). Exception: the `# Implementation Plan` and `# UAT/BAT Test Cases` sections of a combined BRD are left out entirely (no heading, no stub) while the delivery gate is shut.
 - Never modifies the embedded templates (`TEMPLATE-COMBINED.md` or `chunks/*.md`) during a generation run: they are read-only references.
-- Never starts the next part in `parts` without the user's go-ahead (or an answer policy that names part checkpoints), never skips a part or changes their order, and never rewrites a completed part on a resume (only the back-fill touches it).
+- Never starts the next part in `parts` without the user's go-ahead (or an answer policy that names part checkpoints, or a light run), never skips a part or changes their order, and never rewrites a completed part on a resume (only the back-fill touches it).
 - Never writes a complex word, a long sentence, or a vague phrase where a simple, precise one fits (`writing-style.md`), and never drops a number, rule, or exception to make the text simpler.
 - Never marks a to-do step `Complete` without recorded evidence, and never treats having generated a checklist, plan, test suite, or brief as evidence that a decision or review happened. Never claims the grill-me session, a mockup review or a prototype play-through took place unless the user confirms it, or a stand-in the run's answer policy names records it under its own label (step 8, Stand-ins).
 - Never sets the cover Status to `Approved`, or fills Reviewed/Approved By in the Changes Log, unless the user names the approver, or the run's answer policy names an Approver stand-in and its sign-off conditions hold (step 8, Stand-ins).
 - Never draws use-case diagrams (chunk 05) or use-case flowcharts (chunks `06*`) before to-do steps 1-3 are confirmed complete, and never puts those diagrams in `14-todo.md`: the to-do tracks them, chunks 05 and `06*` hold them.
-- Never generates or refreshes `15-implementation.md`, `16-uat-bat-test-cases.md`, or `17-for-ppt.md`, not even as a draft, preview, or outline, in a file or in the chat, while any to-do step is not `Complete` with evidence or any item is not `Resolved`. `Deferred` counts as open. There is no override: when asked anyway, list what is still open instead.
-- Never opens the delivery gate on status words alone: conditions G1-G5 are verified against the files, and the product manager's confirmation, or a named stand-in's (step 8, Stand-ins), covers to-do steps 3 and 4 only.
+- Never generates or refreshes `15-implementation.md`, `16-uat-bat-test-cases.md`, or `17-for-ppt.md`, not even as a draft, preview, or outline, in a file or in the chat, while any to-do step is not `Complete` with evidence or any item is not `Resolved`. `Deferred` counts as open. There is no override: when asked anyway, list what is still open instead. A light run reads its own gate for 15 and 16 (§ Light run) and never writes 17.
+- Never opens the delivery gate on status words alone: conditions G1-G5 (G1 and G2 in a light run) are verified against the files, and the product manager's confirmation, or a named stand-in's (step 8, Stand-ins), covers to-do steps 3 and 4 only.
 - Never invents requirements, decisions, acceptance criteria, expected test results, dependencies, or flow behaviour in a delivery chunk or a diagram. Gaps become to-do items, the affected content is labelled `Provisional (TD-NN)`, and the next chunk waits.
 - Never presents a circular dependency, a missing prerequisite, or a blocked task as part of a valid implementation sequence.
 - Never marks a task `Ready for test` without the delivery team's confirmation, keeps it there after a refresh changes its Expected deliverables, or marks it `Accepted` (complete) before every one of its required cases passes. Never makes a test case wait for the rest of its section or for a whole wave: each case runs once the tasks and prerequisites in its `Needs` cell are ready.

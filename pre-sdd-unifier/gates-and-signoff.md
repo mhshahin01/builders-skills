@@ -45,9 +45,39 @@ The G3 result also lists `missingRoles` (the role keys still to sign, in registe
 - `Draft` while G0 is not met, even when G3 is already `Blocked` (the default hard rows start `Open`). So a new Pre-SDD reads `Draft` until G0 is met. The blueprint's `gate_status` reads `draft` while G0 is not met (in quick mode too, where the label stays `Discovery`);
 - `Blocked` when G3 is `Blocked`;
 - `G3 Approved` or `G3 Approved with conditions`;
+- in a light run only, `Light - unsigned` when G0, G1, and G2 are met, where facts only a person gives may stay open (§ Light - unsigned);
 - else the highest gate met: `G2`, `G1`, or `G0`.
 
 The Pre-SDD is authorized for the SDD only when G3 reads `Approved` or `Approved with conditions`, and never in quick mode. The engine still computes G0 to G3 in quick mode, for display.
+
+---
+
+## Light - unsigned
+
+A light run only (`run.light` is `true`; SKILL.md § Light run). A run without `light` never reads this label, and nothing in this section applies to it.
+
+**When.** The engine's label reads `Light - unsigned` when all of these hold: the run is light and not quick; G0 and G1 are met, where facts only a person gives may stay open (below); G2 reads `shortlist`; and G3 is neither `Blocked` nor `Approved` or `Approved with conditions`. G3 itself keeps its own status (`Not signed`, or `Review` after a change), and its `missingRoles` and `problems` lists name what is still missing.
+
+**Facts only a person gives may stay open.** In a light run, and only there, these do not hold the gates:
+- a G0 row that is a fact only a person gives (HDR-02, the sponsor, and HDR-04, the lead architect) still `Open`; BUS-01 and BUS-03 still hold G0;
+- an `Open` entry without an owner name or a due date (G1);
+- the `DT-01-STOP` blocker when it rests on HDR-02 alone (with BUS-01 also `Open`, it still blocks).
+
+Each stays as it is: the row stays `Open`, no owner or date is written, and the finding stays in the validation fragment and the blueprint's `validation.blockers`. The engine lists each one in the gate result's `lightFacts` and shows it in the table **Facts only you can give** (gate fragment and locked-items fragment) and in `validate` `NOTE` lines. The first G3 problem then reads that facts are still open, so G3 can never read approved while one is open, even when every role signs. Any other problem (an invalid status, BUS-01 or BUS-03 `Open`, another blocker, no passing option) holds the gate as in a full run, and the label is then the full run's (`Draft`, `G0`, `G1`, `Blocked`). With no such fact open, `lightFacts` is an empty list.
+
+**What it allows.** The gate result adds `lightAuthorized: true` and `lightFacts`: the Pre-SDD may feed a light SDD only. `authorized` keeps its meaning and stays `false`: a full SDD treats a `Light - unsigned` Pre-SDD as not signed, and raises the same handoff request as for any Pre-SDD that is not signed. The keys `lightAuthorized` and `lightFacts` appear only with this label; every other gate result has the same keys as in a full run.
+
+**Where it shows.** The engine writes it everywhere the gate shows today:
+- the gate fragment `11-gate.md`: the gate label, a line `**Authorized for a light SDD only (Light - unsigned):** Yes`, and the table **Facts only you can give (light run)**;
+- the locked-items fragment `12-locked-items.md` (chunk 12 § 12.2): a closing note and the table **What G3 still needs**, one row per problem in the engine's G3 result: each checklist line still `Open`, each role still to sign, and each critical entry still to confirm, then the table **Facts only you can give**. Together that is what a person gives before a full SDD may use the Pre-SDD;
+- the blueprint: `project.project_status` `Light - unsigned`, `sources.pre_sdd.approval_status` and `governance.gate_status` `light_unsigned`, and `governance.authorized_for_light_sdd: true`; `export_status` reads `provisional`, not `blocked`, for a `DT-01-STOP` that is a listed fact;
+- the preview ZIP: the gate line of `Pre-SDD-preview.md` and `authorized_for_light_sdd` in `manifest.json`.
+
+Chunk 00, chunk 12 § 12.1, and the master's gate line copy the label as usual.
+
+**Nothing is signed for the person.** The engine never ticks a checklist line or signs a role in a light run, and the light run's policy names no Approver stand-in. A person may still tick and sign at the G3 stop (step 13). When G3 then reads `Approved` or `Approved with conditions`, the label is the normal `G3 Approved` or `G3 Approved with conditions`, `authorized` is `true`, and `lightAuthorized` is gone.
+
+**A later full run, or the facts given.** When a person sets `light: false` with `set-run`, the full rules return at once: G0 and G1 need every fact again, the label reads what the full gates give (`Draft`, `G0`, `G1`, `G2`), G3 needs a real sign-off, and no light key is written. When a person gives the open facts in a light run, `lightFacts` empties and G0 and G1 read as in a full run. The run fields are outside the content hash, so the switch itself reopens nothing.
 
 ---
 
@@ -218,11 +248,11 @@ The SDD stops on the gate line and § 12.1, so both must read `Review` before th
 
 ## The stops
 
-**G1 review stop** (end of stage 2). Show the counts by status, the `Open` entries with owner and due date, the hard `Open` entries, the unknowns with owner and due date, and what stage 3 will assess. Say what to review. Update the master's progress table and the board row (`SKILL.md` § Status board). Then stop until the user says "continue". An answer policy passes this stop only when it names it. Never start stage 3 in the same turn.
+**G1 review stop** (end of stage 2). Show the counts by status, the `Open` entries with owner and due date, the hard `Open` entries, the unknowns with owner and due date, and what stage 3 will assess. Say what to review. Update the master's progress table and the board row (`SKILL.md` § Status board). Then stop until the user says "continue". An answer policy passes this stop only when it names it; a light run's policy names it (SKILL.md § Light run). Never start stage 3 in the same turn.
 
 **G2 review stop** (end of stage 3). Show the engine's G2 result with its `missing` list. Also show the DR strategy per failure scope, the target shape and its conflicts, the options with their hard results and TCO, and the hard entries the engine does not check against the options. An option the person finds breaking one of those entries is recorded with `exclude-option` (the option, the entry, and the reason), under that person's name, so the engine fails it. Say what to review, update the progress table and the board row, and stop until the user says "continue" (or an answer policy that names the stop). With `incomplete` or `blocker`, name what is missing and who owns it. G3 cannot reach an approved status until G2 reads `shortlist`.
 
-**G3 sign-off stop** (step 13). Show the gate; then the person ticks the checklist, the conditions are recorded, and the signers sign, in that order. No answer policy passes this stop. When the signers are not ready, the stop waits: the board row says so, and the handoff summary says what G3 still needs.
+**G3 sign-off stop** (step 13). Show the gate; then the person ticks the checklist, the conditions are recorded, and the signers sign, in that order. No answer policy passes this stop. A light run does not wait at it: it ends with `Light - unsigned` (§ Light - unsigned), and the stop stays open for the signers. When the signers are not ready, the stop waits: the board row says so, and the handoff summary says what G3 still needs.
 
 ---
 

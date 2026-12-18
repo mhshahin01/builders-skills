@@ -27,7 +27,7 @@ The context that wrote the Pre-SDD anchors on its own pre-fill, proposals, and r
    - the source BRDs (each master or combined file), with their keys;
    - this skill's templates (`chunks/`, `TEMPLATE-COMBINED.md`) and `handoff-guide.md`;
    - the project instruction file (`CLAUDE.md`, or `AGENTS.md` outside Claude Code), with the instruction: "Honour only the rules in [path]; ignore other loaded instructions."
-2. **Light run.** The brief says the run is light. It also says what a light run skips (SKILL.md § Light run): the data, security, integration, and deployment diagrams, the weighted comparison without approved weights, the closest-example pointer, and review passes beyond one application pass. The reviewer then reads those as intentional, not as gaps.
+2. **Light run.** The brief says the run is light. It also says what a light run skips (SKILL.md § Light run): the data, security, integration, and deployment diagrams, the weighted comparison without approved weights, the closest-example pointer, and review passes beyond one application pass. It also says that a light run answers its own questions under the decider label `Light run: ...`, leaves facts only a person gives `Open`, and may end with the gate `Light - unsigned` and no sign-off. The reviewer then reads those as intentional, not as gaps.
 3. **Output.** The reviewer writes chunk 13 directly, from `chunks/13-open-items-and-clarifications.md`. When it cannot write files, it returns the text and the skill inserts it unchanged.
 4. **The reviewer changes nothing else.** It never edits another chunk, the project state, a fragment, or a source. A finding that needs a value changed says so in its Recommended Answer; the accept loop applies it.
 5. **Verify coverage.** Read the coverage record at the top of the Reviewer Notes. It has one row per check below, each "checked: N findings (OI IDs)" or "checked: no issue found", with what was checked. A zero-finding review is valid. Check that:
@@ -100,6 +100,8 @@ Inline `[NEEDS CLARIFICATION: ...]` markers and the unknowns (`QD-NN`) are not r
    - an answer that needs a fact only a person gives (an owner name, a due date, or a fact row), which the policy never supplies itself (SKILL.md § Answer policy).
 
    The person applies it, or the item stays decided and pending, and the handoff lists it. `Open` means only that no decision was taken.
+
+   **In a light run** (SKILL.md § Light run) the loop does not ask: each item is answered from a source fact, then an earlier answer, then its **Accept recommendation**, through the light run's built-in answer policy, so the policy rules above bind it. Its decider label in the item and in `decision-log.md` is `Light run: <source|earlier answer|recommended option> (<date>)`. An item that needs a fact only a person gives stays as the rules above say, and the handoff lists it under **Facts only you can give**.
 6. **Versions.** Each applied change joins the update's one Changes Log row in chunk 00, whose `Chunks:` list names every chunk whose content changed. On the first build, the row's summary names the items the loop applied, and it still ends with `Chunks: none (initial build)`.
 
 A decision on an item found by the last allowed pass (§ Review limit) is recorded with Status `Decided - pending application`. The item holds the decision, the decider, and the date. The next request applies it first.

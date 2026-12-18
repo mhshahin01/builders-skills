@@ -23,9 +23,11 @@ PART OF: Pre-SDD - [Project Name]
 | G2 Assess | [shortlist / blocker / incomplete] | [What is missing] |
 | G3 Approve | [Not signed / Blocked / Review / Approved / Approved with conditions] | [Problems] |
 
-**Gate label:** [Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions]
+**Gate label:** [Draft / G0 / G1 / G2 / Blocked / G3 Approved / G3 Approved with conditions / Light - unsigned (light run only)]
 
 **Authorized to start the SDD:** [Yes / No]
+
+**Authorized for a light SDD only (Light - unsigned):** Yes <!-- Only when the gate label reads Light - unsigned (a light run); otherwise the fragment has no such line. -->
 
 **G3 checklist**
 

@@ -29,9 +29,10 @@ The content chunks (00-17) hold only the settled design in plain present tense; 
   - a direct design instruction;
   - a decided change from the implementation tracker (a CHG row);
   - a business review point;
-  - the record of an answer policy that answered a question.
+  - the record of an answer policy that answered a question;
+  - the record of a light run that answered a question (SKILL.md § Light run).
 
-  An "Accept all proposed" ecosystem answer with no other decision does not create it, unless an answer policy gave it: the policy's own record does (SKILL.md step 8, Answer policy). Do not write an empty register.
+  An "Accept all proposed" ecosystem answer with no other decision does not create it, unless an answer policy or a light run gave it: the policy's or the light run's own record does (SKILL.md step 8, Answer policy, and § Light run). Do not write an empty register.
 - Linked from `[project-slug]-sdd-master.md` once it exists.
 - **A declined one-time offer is recorded and not offered again.** The one-time offers of this skill are the architecture deck brief, the §6 upgrade, chunk 05a, the Tables Design format, the Pre-SDD for an SDD built before the Pre-SDD check, and a newer Pre-SDD version (one offer per version). See SKILL.md step 10. A Pre-SDD decline is also written in § Pre-SDD record. When the user declines one, the Clarification register gets one entry: the offer, `Declined`, who answered, and the date. It carries no `Rule home:`, because it settles no design point. Before it makes an offer, the skill reads the register. It does not repeat an offer the register shows declined. A later request that asks for the thing itself (for example the deck brief) is taken as asked, and its record says it supersedes the decline.
 - Never merged into the combined or merged SDD. It is decision history, not design text.
@@ -68,7 +69,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ## Architecture questionnaire record
 
-**Outcome, [YYYY-MM-DD]:** [Accept all | Walked through]. [Who answered: the user, or `Policy: <policy> (set by <name>, <date>)`.] Style: [modular monolith | hybrid | microservices]; [followed the recommendation | chose otherwise]. [With a loaded Pre-SDD: `Pre-SDD: PSDD v[X.X]`.]
+**Outcome, [YYYY-MM-DD]:** [Accept all | Walked through]. [Who answered: the user, `Policy: <policy> (set by <name>, <date>)`, or `Light run: <source|earlier answer|recommended option> (<date>)`.] Style: [modular monolith | hybrid | microservices]; [followed the recommendation | chose otherwise]. [With a loaded Pre-SDD: `Pre-SDD: PSDD v[X.X]`.]
 
 | Question | Offered (recommended first) | Chosen | Evidence | Rule home |
 |----------|-----------------------------|--------|----------|-----------|
@@ -78,7 +79,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ## Ecosystem selection record
 
-**Outcome, [YYYY-MM-DD]:** [Accept all proposed | Answered one by one | Imported from [file] ([version], [date])]. [Who answered: the user, or `Policy: <policy> (set by <name>, <date>)`; when the deciders differ by part, each with what it answered, for example `the user (path), Policy: <policy> (set by <name>, <date>) (12 rows), the user (1 row)`.]
+**Outcome, [YYYY-MM-DD]:** [Accept all proposed | Answered one by one | Imported from [file] ([version], [date])]. [Who answered: the user, `Policy: <policy> (set by <name>, <date>)`, or `Light run: <source|earlier answer|recommended option> (<date>)`; when the deciders differ by part, each with what it answered, for example `the user (path), Policy: <policy> (set by <name>, <date>) (12 rows), the user (1 row)`.]
 
 | Layer | Offered (recommended first) | Chosen | Source | Rule home |
 |-------|-----------------------------|--------|--------|-----------|
@@ -92,7 +93,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 [One entry per Pre-SDD event, newest last (SKILL.md step 2a and step 10): a version loaded, an offer made, an offer declined, a request raised to the E2E Architect, an answer from it. The Source Pre-SDD row of chunk 00 carries the current state; this section keeps how it got there.]
 
-**[Loaded | Offered | Declined | Requested | Answered], [YYYY-MM-DD]:** [For a load: `PSDD v[X.X]`, the gate its master showed (`G3 Approved` or `G3 Approved with conditions`), the signers, and what the load changed (the locked items applied by SDD place, the conditions turned into §4 risks, the open items raised to the E2E Architect by OI ID); for a new version, the version it replaces. For an offer: the version offered and why (an SDD built before the Pre-SDD check, or a newer version). For a decline: who answered and the date; the offer is not repeated (§ Companion file rules). For a request: its HR-NNN, its kind (create, sign, or a disagreement with a locked item), and the blockers or the open item it names. For an answer: its HR-NNN, the open items it names, and the E2E Architect's decision (a new version, recorded as Loaded; or the item kept, with the reason).]
+**[Loaded | Offered | Declined | Requested | Answered], [YYYY-MM-DD]:** [For a load: `PSDD v[X.X]`, the gate its master showed (`G3 Approved` or `G3 Approved with conditions`; in a light run, also `Light - unsigned`: SKILL.md § Light run), the signers, and what the load changed (the locked items applied by SDD place, the conditions turned into §4 risks, the open items raised to the E2E Architect by OI ID); for a new version, the version it replaces. For an offer: the version offered and why (an SDD built before the Pre-SDD check, or a newer version). For a decline: who answered and the date; the offer is not repeated (§ Companion file rules). For a request: its HR-NNN, its kind (create, sign, or a disagreement with a locked item), and the blockers or the open item it names. For an answer: its HR-NNN, the open items it names, and the E2E Architect's decision (a new version, recorded as Loaded; or the item kept, with the reason).]
 
 **Rule home:** [[00 § Document Lineage](./00-cover-and-changelog.md#document-lineage), for a load; none for an offer, a decline, a request, or an answer]
 
@@ -104,7 +105,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 **Question:** [What was asked, in one or two sentences.]
 
-**Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option or custom answer, and who decided (the user, a delegation recorded below, or the source that settled it: a BRD version such as `LOYALTY v1.2`, or a business review point; an answer policy is written `Policy: <policy> (set by <name>, <date>)`). The rationale, unless an ADR carries it. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ...").]
+**Decision record, [YYYY-MM-DD]:** [What was decided: the chosen option or custom answer, and who decided (the user, a delegation recorded below, or the source that settled it: a BRD version such as `LOYALTY v1.2`, or a business review point; an answer policy is written `Policy: <policy> (set by <name>, <date>)`, and a light run `Light run: <source|earlier answer|recommended option> (<date>)`). The rationale, unless an ADR carries it. A question decided in stages gets one record per stage, dated, newest last; a record that replaces an earlier one says so ("This supersedes ...").]
 
 **Open remainder:** [None, or after a partial answer the exact question still open, with its named owner and location; never in the chunks. For a question decided in stages, what is still open after the newest record.]
 
@@ -116,7 +117,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ### [Subject, e.g. "wallet-core retry policy for payment callbacks"]
 
-**Resolution ([YYYY-MM-DD]):** [What was applied and who settled it: the user, a delegation recorded below, `[KEY] v[X.X]`, or business review [point ID]; an answer policy is written `Policy: <policy> (set by <name>, <date>)`.]
+**Resolution ([YYYY-MM-DD]):** [What was applied and who settled it: the user, a delegation recorded below, `[KEY] v[X.X]`, or business review [point ID]; an answer policy is written `Policy: <policy> (set by <name>, <date>)`, and a light run `Light run: <source|earlier answer|recommended option> (<date>)`.]
 
 **Open remainder:** [None, or after a partial answer the exact question the narrowed marker still asks, with its named owner and location.]
 
@@ -134,7 +135,7 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 
 ## Walkthrough and delegation history
 
-[How the decisions were walked through: one-at-a-time questions, batches, and every delegation the user gave ("apply all recommended answers for the low-priority items", on what date). An answer policy set for a run is one of these delegations: recorded once, as `Policy: <policy> (set by <name>, <date>)`, with the stops and the Approver stand-in it names (SKILL.md step 8, Answer policy). Progress notes live here, never in the chunks.]
+[How the decisions were walked through: one-at-a-time questions, batches, and every delegation the user gave ("apply all recommended answers for the low-priority items", on what date). An answer policy set for a run is one of these delegations: recorded once, as `Policy: <policy> (set by <name>, <date>)`, with the stops and the Approver stand-in it names (SKILL.md step 8, Answer policy). A light run is recorded the same way, once, as `Light run (<date>)`. The first full run after it that writes content lists the light self-answers for review and then adds `Full rules restored: <date>, SDD v<X.X>` to that entry (SKILL.md § Light run, A later full run). Only such an entry, a Source Pre-SDD Gate `Light - unsigned`, or a `Light run - e2e gate not checked` mark makes a full run restore the full rules: an SDD with `light` on its Generation line and none of them is treated as before. Progress notes live here, never in the chunks.]
 
 ### Action entries
 

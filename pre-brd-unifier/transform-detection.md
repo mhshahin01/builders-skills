@@ -18,4 +18,4 @@ For a light run, `SKILL.md` § Light run says which frameworks a transform fills
 ## Detection rules
 - A file/path or pasted document present → lean TRANSFORM.
 - Only an idea or a few sentences of intent → GENERATE.
-- Ambiguous → ask one question: "Generate a fresh pre-BRD from the idea, or transform an existing document you'll provide?" An answer policy can answer it (`SKILL.md` § Answer policy).
+- Ambiguous → ask one question: "Generate a fresh pre-BRD from the idea, or transform an existing document you'll provide?" An answer policy can answer it (`SKILL.md` § Answer policy). A light run answers it itself, with GENERATE as the default (`SKILL.md` § Light run).

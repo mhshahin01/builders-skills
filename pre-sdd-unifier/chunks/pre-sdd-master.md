@@ -26,7 +26,7 @@ MAINTENANCE: Written at setup (SKILL.md step 5), right after `cli.mjs new`, with
 
 **Generation:** [full | quick][, light]
 **Source BRDs:** [KEY] v[X.X] ([status]) [one per BRD]
-**Gate:** [Draft | G0 | G1 | G2 | Blocked | G3 Approved | G3 Approved with conditions | Discovery] - G3: [Not signed | Blocked | Review | Approved | Approved with conditions] - SDD authorized: [Yes | No]
+**Gate:** [Draft | G0 | G1 | G2 | Blocked | G3 Approved | G3 Approved with conditions | Discovery | Light - unsigned] - G3: [Not signed | Blocked | Review | Approved | Approved with conditions] - SDD authorized: [Yes | No][ - Light SDD only: Yes, only with the label Light - unsigned]
 **Next:** stage [N], group [GROUP] - [waiting for: the user's answers | "continue" at the G1 review stop | "continue" at the G2 review stop | the signers at the G3 stop | nothing: handed off]
 
 <!-- One row per stage. Status: Pending, In progress, Waiting (at a review or sign-off stop), or Done. Group: the group in hand or next, in the stage 2 order HDR, BUS, SEC, DAT, INT, CAP, REL, OPS, ECO (OVL in stage 3 while the overlay applies). Gate: the engine's result for the stage's gate. Write-up: which chunks were written, at which version. Review: the review stop's state, and in stage 4 the review passes (N of 3; N of 2 in a light run) and the open items still Open. Handoff: the handoff request and its state. A quick Pre-SDD fills only the stage 1 row (its gate reads Discovery, and its Handoff cell gives the board row Done v1.0, with no request to the Software Architect); the other rows read "Not in quick mode". -->

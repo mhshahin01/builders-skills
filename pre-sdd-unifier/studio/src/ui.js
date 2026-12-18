@@ -525,7 +525,7 @@ function gateHtml() {
   const conditions = table('Conditions', ['ID', 'Condition', 'Owner', 'Due'], project.gate.conditions.filter(Boolean).map((c) => [td(`<span class="mono">${h(c.id)}</span>`), tdText(c.text), tdText(c.owner || 'not named'), tdText(c.due || 'not set')]), 'No condition is recorded.');
   const exceptions = table('Exceptions', ['ID', 'Entry', 'Reason', 'Granted by', 'Expires', 'Review'], project.gate.exceptions.filter(Boolean).map((x) => [td(`<span class="mono">${h(x.id)}</span>`), tdText(x.entry), tdText(x.reason), tdText(x.granted_by), tdText(x.expires), tdText(x.review)]), 'No exception is recorded.');
   const g3Note = '<p class="warn-message" role="note">G3 is signed in chat, after the write-up and the review. The Studio shows the sign-off register read-only: nobody signs here, and the checklist is ticked at the G3 stop.</p>';
-  const head = `<p class="small-note">${esc(`Gate label: ${g.label}. Authorized to start the SDD: ${g.authorized ? 'yes' : 'no'}.`)}</p>`;
+  const head = `<p class="small-note">${esc(`Gate label: ${g.label}. Authorized to start the SDD: ${g.authorized ? 'yes' : 'no'}.${g.lightAuthorized === true ? ` Authorized for a light SDD only (Light - unsigned): yes. Facts only you can give: ${Array.isArray(g.lightFacts) ? g.lightFacts.length : 0}.` : ''}`)}</p>`;
   return section('s4Gate', 'GATES', 'Gates and sign-off', 'G1 and G2 are review stops; G3 is the sign-off stop.', `${head}${gates}${g3Note}${register}${lines}${conditions}${exceptions}`, `<span class="chip">${h(g.label)}</span>`);
 }
 

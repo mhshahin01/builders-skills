@@ -42,7 +42,7 @@ An SDD has one or more parent BRDs and zero or more child LLDs, and, when derive
 | PSDD | Refunds Portal | 1.0 | G3 Approved | [refunds-portal-pre-sdd-master.md](../pre-sdd-refunds-portal/refunds-portal-pre-sdd-master.md) |
 
 1. **One row.** An SDD builds on at most one Pre-SDD: the one whose chunk 00 Source BRDs names the same BRDs as this SDD's (SKILL.md step 2a). Its key is always `PSDD`, and every citation of it is `PSDD/<ID>` with a link (§ Pre-SDD inputs (locked)).
-2. **Version and Gate.** The Pre-SDD version this SDD loaded, and the gate its master's **Gate:** line showed then: `G3 Approved` or `G3 Approved with conditions`. Only a signed Pre-SDD is registered as loaded.
+2. **Version and Gate.** The Pre-SDD version this SDD loaded, and the gate its master's **Gate:** line showed then: `G3 Approved` or `G3 Approved with conditions`. Only a signed Pre-SDD is registered as loaded. A light run also registers a Pre-SDD whose gate reads `Light - unsigned`, with that gate (SKILL.md § Light run). A full run treats that row as SKILL.md § Light run, A later full run, says: a targeted update or a documents-chain hop goes ahead, with the unsigned Pre-SDD as one open §4 risk until G3 is signed, and only a full rebuild or a new derivation of the SDD and the SDD sign-off wait for the Pre-SDD's G3 sign-off.
 3. **Link.** The Pre-SDD's master (chunked) or its combined file; every `PSDD/<ID>` link starts from the same location. A combined Pre-SDD's file name carries its version, so a new version repoints the Link and every link into that file.
 4. **None.** With no loaded Pre-SDD, the one row reads `None - <reason>` in its Pre-SDD cell and `-` in the others. The Pre-SDD cell reads one of these:
    - `None - not derived from a BRD` (TRANSFORM, which does not run step 2a, or an SDD generated without a BRD before every new SDD needed one: SKILL.md step 2).
@@ -180,7 +180,7 @@ Each BRD (`brd-unifier` output) is **business-language only**: it states the WHA
 
 ## Pre-SDD inputs (locked)
 
-A loaded, G3-signed Pre-SDD (SKILL.md step 2a) settles the numbers and the shape this SDD builds on. The SDD reads its chunk 12, the handoff guide, for the content, and the master's gate line and chunk 11 for the gate. Chunk 12 § 12.2 lists each locked item with what it measures, its value, its status, its owner, and the SDD places it lands in. It then lists the calculations §18 cites, the target-shape decisions, and the landing table. Each locked item is applied in its place as cited evidence or a constraint, `PSDD/<ID>` with a link, and is never recomputed, restated beyond the cited value, or edited (SKILL.md principle 20). The lock is on numbers and shape, never on the SDD's own questions.
+A loaded, G3-signed Pre-SDD (SKILL.md step 2a) settles the numbers and the shape this SDD builds on. In a light run, a loaded `Light - unsigned` Pre-SDD is applied the same way (SKILL.md § Light run). The SDD reads its chunk 12, the handoff guide, for the content, and the master's gate line and chunk 11 for the gate. Chunk 12 § 12.2 lists each locked item with what it measures, its value, its status, its owner, and the SDD places it lands in. It then lists the calculations §18 cites, the target-shape decisions, and the landing table. Each locked item is applied in its place as cited evidence or a constraint, `PSDD/<ID>` with a link, and is never recomputed, restated beyond the cited value, or edited (SKILL.md principle 20). The lock is on numbers and shape, never on the SDD's own questions.
 
 | SDD place | How the SDD applies it |
 |---|---|

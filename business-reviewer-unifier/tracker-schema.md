@@ -30,6 +30,7 @@ Principal Architect (PA), Document Consistency (DC)[, add-ons]
 **Panel findings:** [review-panel-findings.md](review-panel-findings.md)
 **Panel notes:** <a reviewer whose re-dispatch still returned nothing: the persona, the areas it named clean, and the evidence; omit the line when there is none>
 **Answer policy:** <the policy as the user stated it, who set it and the date, and the stand-ins it names; this line is the policy's only home (SKILL.md § Answer policy, rule 7); omit the line when there is none>
+**Light run:** <the date of each light run on this tracker, separated by `; ` (SKILL.md § Light run). After the first summary of a later full run lists the light decisions, that run appends `; listed <date>` (SKILL.md § Light run, item 8): a full run lists only the light decisions taken after the last `listed` mark, and none when the line ends with one. Example: `2026-12-01; listed 2026-12-05; 2026-12-10`. Omit the line when no run on this tracker was light>
 **Paused:** <the point the walkthrough stopped at because the answer policy cannot decide it (SKILL.md § Answer policy, rule 4), the rule or policy wording that kept the policy from deciding it, and the date; remove the line when the walkthrough resumes; omit it when the walkthrough is not paused>
 
 | ID | Reviewer | Concern (short) | Target doc(s) | Status | Decision |
@@ -64,7 +65,8 @@ Principal Architect (PA), Document Consistency (DC)[, add-ons]
 - **Target doc(s)**: doc ids + sections, comma-separated; update if apply
   or a verify fix reveals more affected docs than the reviewer cited.
 - **Status**: exactly one of the six values. Decided means the user, or
-  the answer policy (SKILL.md § Answer policy), chose but edits are not yet
+  the answer policy (SKILL.md § Answer policy), or a light run (SKILL.md
+  § Light run), chose but edits are not yet
   made; Applied means every affected doc the review may edit reflects it,
   and the rest is named in a hand-off (`apply-and-verify.md`, Apply rule 6).
 - **Decision**: filled at decision time; states what was ACTUALLY decided
@@ -73,6 +75,9 @@ Principal Architect (PA), Document Consistency (DC)[, add-ons]
   changes requested. For Rejected/Deferred, one-line reason. A decision
   the answer policy took ends with its decider label, for example
   `Option B: <edits made>. Decided by Policy: <policy> (set by <name>, <date>).`
+  A decision a light run took ends with its own label, for example
+  `Option B: <edits made>. Decided by Light run: recommended option (<date>).`
+  (SKILL.md § Light run, item 6).
 
 ## Footer rules
 
@@ -84,7 +89,8 @@ Principal Architect (PA), Document Consistency (DC)[, add-ons]
   pre-BRD, which has no version, gets the list of its chunks the session
   changed.
 - **Verification pass** is appended by the `verify` phase only. A fix the
-  answer policy chose ends with the decider label, as in the Decision cell.
+  answer policy chose ends with the decider label, as in the Decision cell;
+  so does a fix a light run chose.
 - **Hand-offs** is written at the close, one row per request in chain order
   (`apply-and-verify.md` § Hand-off). A row reads `To run` until the user
   says it ran or the owner's own record shows it; then `Done`. Owners never

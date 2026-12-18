@@ -158,7 +158,7 @@ A third, separate choice: **how much is written before the user looks at it**.
 
 | Option | Behaviour | Applies to |
 |---|---|---|
-| `parts` (default) | Three parts: chunks 00-05, then `06*` and 07, then 08-14. The skill stops after parts 1 and 2 and waits for the user's go-ahead. | CHUNKS mode |
+| `parts` (with checkpoints, default) | Three parts: chunks 00-05, then `06*` and 07, then 08-14. The skill stops after parts 1 and 2 and waits for the user's go-ahead. A light run passes these stops (SKILL.md § Light run). | CHUNKS mode |
 | `whole` | Chunks 00-14 in one run | CHUNKS mode on request; **always** COMBINED mode; always merge, re-chunk, and targeted updates |
 
 A combined BRD is a single file, so it is always written whole. Rules, checklists, and resuming: `parts-mode.md`.

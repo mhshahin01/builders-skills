@@ -89,4 +89,5 @@ tracker's Panel notes line; never invent findings to fill the gap.
    `review-panel-findings.md`. The offer is not a question with a
    recommended option, so an answer policy never takes it up (SKILL.md
    § Answer policy, rule 1): under a policy, the walkthrough starts after
-   this report.
+   this report. A light run makes no offer and starts it the same way
+   (SKILL.md § Light run).

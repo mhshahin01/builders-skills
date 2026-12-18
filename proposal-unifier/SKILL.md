@@ -16,7 +16,7 @@ Prepare a defensible offer in the requested language. Show first that the bidder
 - For `combined`, merge only the requested audience's proposal chapters and schedules. Even with `brd-handoff`, keep the handoff in its own internal file. Omit its text, links and contents entries from every combined draft and submission.
 - For an existing merge, reformat, resumption or targeted change, read the master, applicable sources, manifest and decisions first. Reuse current work and stable IDs. Restrict changes to the request and its dependencies.
 - For a client-formatted draft or required response order, use a separate submission mapping. Preserve the working chapters. Markdown is the default. Record any required Word, PDF, Excel, portal, language or signature work still outstanding.
-- For a Word starter or shareable author guide, use the [v0.5 companion package](README.md#companion-templates) when available; v0.6 uses the same template. Work on a copy. The buyer's own forms take precedence.
+- For a Word starter or shareable author guide, use the [v0.6 companion package](README.md#companion-templates) when available; its Word files keep their v0.5 names. Work on a copy. The buyer's own forms take precedence.
 - `deck` adds a client presentation built from the combined proposal, in a sample design supplied for the bid or else the anonymized default template. See [presentation decks](references/decks.md).
 - `brd-handoff`, a request for BRD input or a confirmed need for a BRD adds one optional internal file. Skip it when the source is already a BRD. A standalone handoff from an existing bid does not regenerate or reprice that bid. An unconfirmed possibility of a future BRD does not activate the option.
 

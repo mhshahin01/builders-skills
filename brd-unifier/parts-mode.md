@@ -147,7 +147,7 @@ When the skill is invoked on a folder whose `[project-slug]-brd-master.md` shows
 1. Say what was found: "Part 1 is complete (2026-09-17). Part 2 is next."
 2. Act on what the user asked:
    - The request says to go on ("continue", "next part", "part 2"): start that part.
-   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait. An answer policy that names part checkpoints answers yes. So does an unfinished light build, its Generation line reading `parts, light` with a part pending (SKILL.md § Light run).
+   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait. An answer policy that names part checkpoints answers yes. So does an unfinished light build, its Generation line reading `parts, light` with a part pending and the light run's delegation entry in its decision log (SKILL.md § Light run).
    - The request is something else (a change to a written chunk, a question): do that, then name the part that is still waiting. Do not start it.
 3. When a part starts, follow "What every part does" from step 1: read the source (from the **Source** line) and every written chunk first.
 4. A part that is `In progress` continues after its last recorded step; a finished step is never redone. In part 3: if chunk 13 exists, the independent reviewer does not run again. Open items still `Open` go through the acceptance loop, then chunk 14 is written.

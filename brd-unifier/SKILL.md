@@ -95,7 +95,7 @@ Under an answer policy (step 8, Answer policy), do not ask either: the policy ta
 **What it skips**
 
 - **Chunk 17.** It is not written or refreshed. A request for it in a light run gets one line, chunk 17 is skipped in a light run, instead of the gate check. A request made while a light build is unfinished (between its parts) belongs to that light run. A request after the build is a new request and follows step 8c as usual. Its state still follows `delivery-chunks.md` § The delivery gate, Re-lock (a status mark is not a write). Its Downstream outputs row in chunk 14 says it also waits for a run that is not light. Chunks 15 and 16 follow the light gate (To-do and delivery gate, below).
-- **Consistency reruns.** The consistency check (to-do step 2) runs its first full run, then only the reruns that gate condition G2 needs (`delivery-chunks.md` § The delivery gate and § Step 2).
+- **Consistency reruns.** The consistency check (to-do step 2) runs its first full run, then only the reruns that gate condition G2 needs: one scoped rerun after each batch of applied corrections, within the three runs of a request. The third run's corrections are applied in the same run, and one last check covers only the lines they changed (`delivery-chunks.md` § Light run, The to-do in a light run).
 - **Miro.** No Miro board, even on request. Say in one line that it is skipped in a light run.
 - **The grill-me session (to-do step 3).** Its status reads `Skipped (light run)`.
 - **Figma mockups (to-do step 4).** The run builds one offline HTML prototype instead, and nobody approves it in the run (To-do and delivery gate, below).
@@ -118,17 +118,17 @@ This covers the mode prompt (`chunks`), the proposed Phase, Priority, and Comple
 - A marker that asks for a business choice and holds no proposal: raise it as an `OI-NN` with the full schema of chunk 13 (its Where adds `(raised from an inline marker, light run)`), so the acceptance loop takes its Recommended Answer.
 - A marker that asks for a person-only fact: it stays (below).
 
-A marker the run settles is removed and recorded in `decision-log.md` § Marker register, as for any settled marker.
+A marker that an accepted answer adds later in the run (after the sort) is sorted the same way at once. A marker the run settles is removed and recorded in `decision-log.md` § Marker register, as for any settled marker.
 
 **Person-only facts stay open.** A fact only a person or a provider can give is never invented: a business figure, a volume, a contract term, a provider limit, a legal basis, a brand or key color, an intake fact. Rule 3 of the answer policy decides what counts as one: a target the business sets, proposed with its Why, is a choice, not such a fact. It stays a `[NEEDS CLARIFICATION: ...]` marker, or an `Open` item with its `TD-NN` row. The handoff lists every one under "Facts only you can give" (step 9). The brand or key color is not asked (principle 16).
 
-**Record every self-answer.** Each answer is recorded where this skill records that decision in a full run (step 8, item 3; `decision-log.md`). Its decider is written `Light run: <source|earlier answer|recommended option> (<date>)`. The light run itself is recorded once, as a delegation, in `decision-log.md` § Walkthrough and delegation history. The handoff lists each answer taken from a recommended option that adds behaviour no source states (step 9).
+**Record every self-answer.** Each answer is recorded where this skill records that decision in a full run (step 8, item 3; `decision-log.md`). Its decider is written `Light run: <source|earlier answer|recommended option> (<date>)`. The light run itself is recorded once, as a delegation, in `decision-log.md` § Walkthrough and delegation history, the first time it answers a question. The handoff lists each answer taken from a recommended option that adds behaviour no source states (step 9).
 
 **To-do and delivery gate.** Chunk 14 is written as in a full run, with these changes (`delivery-chunks.md` § Light run):
 
 - Step 1 is answered in the order above. Step 2 keeps its G2 runs.
 - Step 3 reads `Skipped (light run)`.
-- Step 4 builds one self-contained offline HTML prototype in place of the Figma mockups: `prototype/[project-slug]-prototype.html` in the BRD folder `./brd-[project-slug]/`. It covers the screens the use cases need. It follows `ui-ux-global-constitution.md`, or the brand or key color, when the project has one; otherwise it uses neutral tokens, and the missing brand or key color is a person-only fact. Its status reads `Built (light run), not approved`. There is no approval and no play-through stop.
+- Step 4 builds one self-contained offline HTML prototype in place of the Figma mockups: `prototype/[project-slug]-prototype.html` in the BRD folder `./brd-[project-slug]/`. It covers the screens the use cases need. It follows `ui-ux-global-constitution.md`, or the brand or key color, when the project has one; otherwise it uses neutral tokens, and the missing brand or key color is a person-only fact. Its status reads `Built (light run), not approved`, or `Pending gate` while G1 and G2 do not hold. There is no approval and no play-through stop.
 - Step 5 reads `Skipped (light run)`.
 - The delivery gate is G1 and G2 only. G1 holds when the only open items left are person-only facts. They stay as markers in the body, the content of 15 and 16 that depends on them is labelled `Provisional (TD-NN)`, and the handoff lists them. G3, G4, and G5 read `Skipped (light run)`.
 - Once G1 and G2 hold, the same run writes chunks 15 and 16 after the to-do (step 8c). Chunk 16 takes its cases from the use-case flows in `06*`, because a light run draws no flowcharts. Chunk 17 stays skipped.
@@ -143,7 +143,7 @@ Every answer the light run took stays. That request's handoff lists them once, f
 
 The light run covers this BRD only. A hop of the documents chain runs light only when its own request says so (principle 17).
 
-The reviewer pass (step 7) and the plain-language pass (step 6b) still run. The reviewer's brief says these skips are intentional, not coverage gaps (step 7). Write `light` on the Generation line of `[project-slug]-brd-master.md`, in either generation option (`**Generation:** parts, light`, `**Generation:** whole, light`). This keeps the later parts of the same build light, and it marks the BRD as light-built. A request after the build is light only when it says so.
+The reviewer pass (step 7) and the plain-language pass (step 6b) still run. The reviewer's brief says these skips are intentional, not coverage gaps (step 7). Write `light` on the Generation line of `[project-slug]-brd-master.md`, in either generation option (`**Generation:** parts, light`, `**Generation:** whole, light`). This keeps the later parts of the same build light, and it marks the BRD as light-built. A build whose Generation line holds `light` but whose decision log has no the light run's delegation entry was started before this section existed: a resume keeps its light cuts, and it asks and stops as before. A request after the build is light only when it says so.
 
 ### Use-case attributes: Phase, Priority, Complexity
 
@@ -208,7 +208,7 @@ Per the Argument parsing section above, including `light` when the request gives
 **Resume check.** If the target folder already holds a `[project-slug]-brd-master.md` whose Generation Progress shows a part that is `Pending` or `In progress`, this is a resume. A folder from an earlier version of this skill may hold the index as plain `brd-master.md`: treat it the same, rename it to `[project-slug]-brd-master.md`, and repoint the `MASTER:` footers and links (not a content change). Do not start over. Say which part is next, then act on what the user asked (`parts-mode.md` § Resuming):
 
 - Start that part only when the request says to go on ("continue", "next part", "part 3").
-- If the request is empty, ask "Continue with part N?" and wait. An unfinished light build, its Generation line reading `parts, light` with a part pending, does not ask: it continues (§ Light run).
+- If the request is empty, ask "Continue with part N?" and wait. An unfinished light build, its Generation line reading `parts, light` with a part pending and the light run's delegation entry in its decision log, does not ask: it continues (§ Light run).
 - If the request is something else, do that and name the part that is still waiting.
 
 ### 2. Resolve intent: generate vs transform

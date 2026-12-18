@@ -79,7 +79,7 @@ Show a short part summary:
 - **What to review now**, from the table above, in two or three lines.
 - The next step: "Say 'continue' for part N, or tell me what to change first."
 
-Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 7a, Answer policy). It passes this stop. Under that policy, the next part starts after the summary, in the same turn. An unfinished light build, its Generation line reading `parts, light` with a part pending, passes the stop the same way (SKILL.md § Light run).
+Then **stop and wait**. Do not start the next part in the same turn. Do not start it on silence, on a thank-you, or on a question about something else. Start it only when the user says so ("continue", "next part", "part 2", "go on"), or gives corrections and then asks to continue. The one exception is an answer policy that names part checkpoints (SKILL.md step 7a, Answer policy). It passes this stop. Under that policy, the next part starts after the summary, in the same turn. An unfinished light build, its Generation line reading `parts, light` with a part pending and a `Light run` entry in its decision log, passes the stop the same way (SKILL.md § Light run).
 
 When the user gives corrections: apply them to the existing chunks first, rerun the exit checklist of that part, update the summary, and only then move on if they asked to. Record each decision that settles a question in `decision-log.md` (the Clarification register for an answered question, Delegation history › Direct design instructions for an instruction with no question behind it: `decision-log.md` § Canonical structure). The chunks carry only the resulting design.
 
@@ -184,7 +184,7 @@ When the skill is invoked on a folder whose `[project-slug]-lld-master.md` shows
 1. Say what was found: "Part 1 is complete (2026-10-27). Part 2 is next."
 2. Act on what the user asked:
    - The request says to go on ("continue", "next part", "part 2"): start that part.
-   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, answers it too: SKILL.md § Light run).
+   - The request is empty (the skill was only invoked): ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: SKILL.md step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending and a `Light run` entry in its decision log, answers it too: SKILL.md § Light run).
    - The request is something else (a change to a written chunk, a question): do that, then name the part that is still waiting. Do not start it.
 3. Do not ask the direction or run the intake, the stack approval, or the use-case trace inputs again: the master, 00, and `decision-log.md` hold their answers (SKILL.md principle 17). The direction was asked when the build started.
 4. When a part starts, follow "What every part does" from step 1: read the sources (from the **Source** line), `decision-log.md`, and every written chunk first.

@@ -98,7 +98,7 @@ If the user has already implied a mode ("give me the full LLD as one file" → `
 
 ### Light run (`light`)
 
-Without `light`, the run is a full run and nothing in this section applies, except the part headed "A later full run on a light-built LLD", and only on an LLD a light run built. A light run changes only this:
+Without `light`, the run is a full run and nothing in this section applies, except the part headed "A later full run on a light-built LLD", only on an LLD a light run built, and the bullet on a light-built SDD, which step 3b repeats. A light run changes only this:
 
 - **Operations and performance detail.** The implementation detail beyond the SDD is written as `> TODO: light-work run - detail before release`, indexed in chunk 15 (`confidence-rules.md` § Index-of-flags requirement). This applies to these sub-sections (the same sub-sections in combined mode):
   - `10-operations.md` § 13.6 Dashboards and § 13.8 Runbook Procedures;
@@ -109,7 +109,7 @@ Without `light`, the run is a full run and nothing in this section applies, exce
 - **Reviews.** Both review passes stay (step 7): the full or delta review, and the application check. The reviewer brief says the light-work flags are intentional, not coverage gaps.
 - **Handoff.** The flag count (step 8) gives the light-work flags apart from the other `> TODO:` flags.
 - **No chunk 19.** The implementation deck brief is not written or refreshed. A request for it gets one line: the deck brief is skipped in a light run. A request made while a light build is unfinished (between its parts) belongs to that light run. A request after the build is a new request and follows step 7c. Its state still follows step 7c item 5 (a `Stale` mark is a status mark, not a write).
-- **Parts.** The three parts still exist, and the master records them. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`; a light first build in `whole` writes `whole, light`), and a resume reads it there. A COMBINED-mode LLD has no master: its light build is read from the `Light run` entry of the decision log's Delegation history (below).
+- **Parts.** The three parts still exist, and the master records them. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`; a light first build in `whole` writes `whole, light`), and a resume reads it there. A build whose Generation line holds `light` but whose decision log has no a `Light run` entry was started before this section existed: a resume keeps its light cuts, and it asks and stops as before. A COMBINED-mode LLD has no master: its light build is read from the `Light run` entry of the decision log's Delegation history (below).
 - **No stops.** A light run passes every stop of its own: the part checkpoints after parts 1 and 2 (the part summary is still shown, and the next part starts in the same turn, as if the user said continue), and the "Continue with part N?" question of a resume (`parts-mode.md` § The checkpoint, § Resuming).
 - **Questions answer themselves.** Each question the run would ask takes, in this order: (a) a fact in the sources or the project files; (b) an answer already given (a record, principle 17: the decision log, the SDD and its decision log, an earlier run); (c) the question's recommended option or stated default. This covers:
   - the output-format prompt: `chunks` (an existing LLD keeps its own mode, as always);
@@ -195,7 +195,7 @@ Per the Argument parsing section above. Default is CHUNKS, in `parts`.
 **Resume check.** If the target folder already holds a `[project-slug]-lld-master.md` whose Generation Progress shows a part that is `Pending` or `In progress`, this is a resume of a `parts` build. Do not start over, and do not rerun the direction question, the intake, or the stack approval. Say which part is next, then act on what the user asked (`parts-mode.md` § Resuming):
 
 - Start that part only when the request says to go on ("continue", "next part", "part 3").
-- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, answers it too: § Light run).
+- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 7a, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending and a `Light run` entry in its decision log, answers it too: § Light run).
 - If the request is something else, do that and name the part that is still waiting.
 
 A master with no Generation Progress section, or one that reads `whole` or shows all three parts `Complete`, is a finished LLD: no resume.

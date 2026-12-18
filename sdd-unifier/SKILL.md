@@ -168,7 +168,7 @@ A Pre-SDD with any other unsigned gate, or none, stops a light run as step 2a it
 - **Cuts end.** The full review cap applies, and Miro and chunk 20 are available on request, as written.
 - The **Generation:** line keeps `light` as the record of the build.
 
-The reviewer brief says the run is light (step 7, How to run it): what a light run skips is intentional, not a coverage gap. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`, or `whole, light`), and a resume reads it there.
+The reviewer brief says the run is light (step 7, How to run it): what a light run skips is intentional, not a coverage gap. In `parts`, `light` given for a first build holds for all three parts. The master's **Generation:** line records it (`parts, light`, or `whole, light`), and a resume reads it there. A build whose Generation line holds `light` but whose decision log has no a `Light run (<date>)` entry was started before this section existed: a resume keeps its light cuts, and it asks and stops as before.
 
 ---
 
@@ -211,7 +211,7 @@ Per the Argument parsing section above. Default is CHUNKS, in `parts`.
 **Resume check.** If the target folder already holds an `[project-slug]-sdd-master.md` whose Generation Progress shows a part that is `Pending` or `In progress`, this is a resume. Do not start over, and do not rerun intake or the ecosystem selection. Say which part is next, then act on what the user asked (`parts-mode.md` § Resuming):
 
 - Start that part only when the request says to go on ("continue", "next part", "part 3").
-- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 8, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending, continues without asking: § Light run).
+- If the request is empty, ask "Continue with part N?" and wait (an answer policy that names part checkpoints answers it: step 8, Answer policy; an unfinished light build, its Generation line reading `parts, light` with a part pending and a `Light run (<date>)` entry in its decision log, continues without asking: § Light run).
 - If the request is something else, do that and name the part that is still waiting.
 
 On any run on an existing SDD (resume, targeted update, e2e refresh, or a request for the deck brief), also check the Child LLDs table in chunk 00 § Document Lineage (`brd-to-sdd.md` § Source BRDs and lineage). Check links, scope services, and each row's SDD version. A row whose SDD version is older than this SDD's version gets " (out of date: SDD is now v[X.X]; refresh through lld-unifier)" appended to that cell, replacing an earlier such note. When the run bumps the version, repeat the version part of this check after the bump, before the handoff. The bump can leave a row out of date. For an existing chunk 20, the check also compares these rows with the ones its Next steps slide lists (step 8c item 5).

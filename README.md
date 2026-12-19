@@ -7,7 +7,7 @@ Seven skills that take a product from a raw idea to built, audited code. Five au
 - [The chain at a glance](#the-chain-at-a-glance)
 - [Shared conventions](#shared-conventions)
 - [How the skills link together](#how-the-skills-link-together)
-- [1. pre-BRD](#1-pre-brd-pre-brd-unifier) · [2. BRD](#2-brd-brd-unifier) · [3. Pre-SDD](#3-pre-sdd-pre-sdd-unifier) · [4. SDD](#4-sdd-sdd-unifier) · [5. LLD](#5-lld-lld-unifier) · [6. Business reviewer](#6-business-reviewer-business-reviewer-unifier) · [7. Implementation tracker](#7-implementation-tracker-impl-unifier)
+- [1. pre-BRD](#1-pre-brd-pre-brd-unifier) · [2. BRD](#2-brd-brd-unifier) · [3. Pre-SDD](#3-pre-sdd-pre-sdd-unifier) · [4. SDD](#4-sdd-sdd-unifier) · [5. Business reviewer](#5-business-reviewer-business-reviewer-unifier) · [6. LLD](#6-lld-lld-unifier) · [7. Implementation tracker](#7-implementation-tracker-impl-unifier)
 - [Companion skills: tutorialize-unifier](#companion-skill-tutorialize-unifier) · [proposal-unifier](#companion-skill-proposal-unifier)
 - [Installation and usage](#installation-and-usage)
 - [Suggested workflow](#suggested-workflow) · [Known gaps](#known-gaps)
@@ -24,13 +24,13 @@ flowchart LR
     brd -->|"brd folder"| psdd["3. pre-sdd-unifier<br/>Which numbers and shape?"]
     psdd -->|"G3 signed, handoff guide"| sdd["4. sdd-unifier<br/>HOW, system-wide"]
     sdd -.->|"open item on a locked item"| psdd
-    sdd -->|"sdd folder"| lld["5. lld-unifier<br/>HOW, per service"]
+    sdd -->|"sdd folder"| lld["6. lld-unifier<br/>HOW, per service"]
     lld -.->|"own Child LLDs row"| sdd
     lld ==>|"04-implementation, 17-specs.md"| trk["7. impl-unifier<br/>Does the code match the docs?"]
     trk ==>|"gated tasks"| build(["The build"])
     build -.->|"commits, drift, bugs"| trk
     trk -.->|"doc updates (DU queue)"| lld
-    rev["6. business-reviewer-unifier (optional)<br/>review panel, after the SDD"] -.-> pre
+    rev["5. business-reviewer-unifier (optional)<br/>review panel, before the LLD"] -.-> pre
     rev -.-> brd
     rev -.-> psdd
     rev -.-> sdd
@@ -46,8 +46,8 @@ flowchart LR
 | 2. Requirements | `brd-unifier` | Product Management & Business Development | Product manager | What are we building, and why? | A pre-BRD, SoW, brief, product spec, RFP scope, old BRD, or notes | `./brd-[slug]/`: master and chunks 00-14; 15-17 once unlocked | After parts 1 and 2; on every open item; at the delivery gate (G1-G5) |
 | 3. Pre-solution design | `pre-sdd-unifier` | Software Development & Delivery | E2E Architect | Which numbers and shape must the design meet? | One or more finished BRDs of one system, and optionally a Studio v2.2 project file or ZIP to import | `./pre-sdd-[slug]/`: master, chunks 00-13 with 03a-03h (06 only for a brownfield or mixed change, 08 only with the migration overlay), `decision-log.md`, and `studio/` (project state, Studio page, blueprint, fragments, diagrams); a `quick` run writes 00, 01, 02, 03a-03h, and 10 | The input path (web or prompt) and the output mode; each register group, with one confirm per group; the G1 and G2 review stops; on every open item; at the G3 sign-off, where only people sign, per role |
 | 4. Solution design | `sdd-unifier` | Software Development & Delivery | Software Architect | How does the whole system work? | One or more finished BRDs with their G3-signed Pre-SDD, or an SDD to reshape | `./sdd-[slug]/`: master, chunks 00-18 (with 05a, infrastructure and network), one `13x` chunk per service or module; 19 once unlocked; 20 (deck brief) on request once the e2e gate reads `Open - Up to date` | Before any chunk, until a G3-signed Pre-SDD of its BRDs exists; project type, architecture, and ecosystem choices; after parts 1 and 2; on every open item; at the e2e gate (E1-E4) |
-| 5. Detailed design | `lld-unifier` | Software Development & Delivery | Tech Lead | How is each service built? | An SDD, a codebase, or both | `./lld-[slug]/`: master, chunks 00-18 with 03a (14 only with a UI), one `04-implementation/<service>.md` per service; 19 (deck brief) on request once 18 is cleared | The direction question (from-sdd, from-code, hybrid), always asked; the stack approval; after parts 1 and 2 of a first build; on an existing LLD, one refresh offer for SDD and BRD changes (none when the refresh is a documents-chain hop) |
-| 6. Review (optional, after the SDD) | `business-reviewer-unifier` | CoE (Center of Excellence) | Business owner | Does the document chain hold up? | The documents to challenge | `review-comments-tracker.md` and `review-panel-findings.md` in the project root, plus the decided changes in the reviewed documents | On every review point, one at a time |
+| 5. Review (optional) | `business-reviewer-unifier` | CoE (Center of Excellence) | Business owner | Does the document chain hold up? | The documents to challenge | `review-comments-tracker.md` and `review-panel-findings.md` in the project root, plus the decided changes in the reviewed documents | On every review point, one at a time |
+| 6. Detailed design | `lld-unifier` | Software Development & Delivery | Tech Lead | How is each service built? | An SDD, a codebase, or both | `./lld-[slug]/`: master, chunks 00-18 with 03a (14 only with a UI), one `04-implementation/<service>.md` per service; 19 (deck brief) on request once 18 is cleared | The direction question (from-sdd, from-code, hybrid), always asked; the stack approval; after parts 1 and 2 of a first build; on an existing LLD, one refresh offer for SDD and BRD changes (none when the refresh is a documents-chain hop) |
 | 7. Implementation | `impl-unifier` | Software Development & Delivery | Developer / software engineer | Does the code match the documents, task by task? | An approved LLD with its SDD and BRDs, and the code repository | `./tracking/` in the code repo: config and baseline, task index, plans, task and slice cards, gaps, ownership, lessons, changes, journal, pre-flight and audit reports | Before writing a plan and before each wave; on a dependency override (only your own words count) or a double-build clash; on a contract or direction change; before moving the doc baseline (not when a documents-chain hop moved it); before a push, unless you set delivery to `auto` |
 | Companion | `tutorialize-unifier` | Software Development & Delivery | Mentor / assistant | How do I answer this scenario, or explain this concept? | An interview scenario or a technical concept, in plain words | An answer in chat, 1 to 3 interactive diagrams, a decision log, and a Markdown export with one HTML file per diagram | Only when the prompt is truly ambiguous; otherwise it states its assumptions in the answer |
 
@@ -600,7 +600,34 @@ flowchart LR
 
 ---
 
-## 5. LLD (`lld-unifier`)
+## 5. Business reviewer (`business-reviewer-unifier`)
+
+**Optional, after the SDD.** Worth running when the product is complex, sensitive, or high-stakes (for example money, personal data, health, or regulated work): the panel goes deeper than each skill's own review and makes the product stronger. Its place is after the SDD and before the LLD: the whole panel, architect included, then has the BRD, Pre-SDD, and SDD to challenge, and its fixes stay in documents before the LLD and the code build on them. It can still run at any point. Simple or medium, non-sensitive products can skip it. No other skill waits on it, and its board row stays `Not started`.
+
+**Purpose:** a multi-angle adversarial review panel over business and design documents (pure-business docs, domain identification, service boundaries, project preparation, a pre-BRD when there is one, BRDs, a Pre-SDD when there is one, SDDs), driven to resolution. It is the cross-document panel; it is separate from the single reviewer pass built into each authoring skill.
+
+**Usage:** `business-reviewer-unifier [panel|walkthrough|apply|verify] [light]` (`light`: the five default personas, no add-on offer, and each review point takes its recommended option without asking, except facts only you can give). With no phase argument, the phase is detected from the tracker; a new review flows from `panel` into `walkthrough`. An explicit `panel` stops after the findings.
+
+| Phase | What happens |
+| ----- | ------------ |
+| `panel` | Dispatches the reviewer personas and builds `review-comments-tracker.md` in the project root, with `review-panel-findings.md` (every raw finding, with its Why and Direction) next to it. |
+| `walkthrough` | Resumes point-by-point resolution with you; each decided point is applied at once. |
+| `apply` | Applies decided points not yet applied (for example when you decided several first) across the whole document chain. |
+| `verify` | Cleared-context consistency re-review. It fixes confirmed remnants and asks you when one has two or more possible fixes, then writes the close and the hand-offs to the owning skills. |
+
+**Panel:** Business Owner, Domain SME, Product Manager, Principal Architect, and Document Consistency. The SME's domain is the customer's business, confirmed before dispatch. Security, Finance/Legal, and UX join only on request. A pre-BRD is in scope only when one exists, and so is a Pre-SDD, which is reviewed but never edited; LLD version records are lineage context, not review targets. Before the walkthrough, you may ask a reviewer for more once; new findings join both files. The raw findings file is fixed once the walkthrough starts.
+
+**What to expect:** you point it at the documents and decide each point; it applies only decided changes. It keeps each document's template structure. Each point that changes a BRD or SDD gets one record in that document's `decision-log.md` Business review register, with a `Rule home:` link to the section that now states the rule; other documents note a supersession on both sides, and a pre-BRD's story stays in the tracker. A change needing a new structure is recorded for the skill owner. It never edits an LLD or a Pre-SDD (a decision that targets either goes to its hand-off), owner-managed open items or lineage rows, BRD step 5 diagrams, or gated content. It marks existing gated outputs `Stale` and repoints links after file renames.
+
+A changed BRD or SDD gets one minor version bump and one Changes Log row for the review session; that row's Reviewed and Approved By cells stay empty until the owner approves, and an `Approved` BRD or SDD goes back to `In Review`. A changed business document gets its own version bumped and a changelog entry in its header. In a pre-BRD it changes Answer cells and recomputes affected formulas; it adds no version or changelog, and the close notes that the unchanged investor verdict predates the edits. At the hand-off, `sdd-unifier` reruns the §7.3 and contract-registry checks, checks lineage and the e2e gate, and runs a delta review of the chunks the review changed; you decide any new open items it raises.
+
+**Done when:** no points remain `Pending`, accepted changes are applied, partial acceptance, rejection, and deferral are recorded, and the verification pass and hand-offs are in the tracker. The close reports statuses, structural decisions, the rejections an answer policy took, skill changes requested, touched files, versions, and hand-offs in chain order ([Lineage and change flow](#lineage-and-change-flow)).
+
+**Reference files:** `reviewer-personas.md`, `panel-orchestration.md`, `tracker-schema.md`, `walkthrough-protocol.md`, `apply-and-verify.md`. More detail: [`business-reviewer-unifier/README.md`](business-reviewer-unifier/README.md).
+
+---
+
+## 6. LLD (`lld-unifier`)
 
 **Purpose:** the Low-Level Design. It specifies services to an implementation-ready level that any AI agent or developer can build from.
 
@@ -680,33 +707,6 @@ flowchart LR
 **Reference files:** `chunking.md`, `modes.md`, `parts-mode.md`, `transform-detection.md`, `sdd-to-lld.md`, `code-extraction.md`, `hybrid-drift.md`, `pattern-rules.md`, `confidence-rules.md`, `lld-quality.md`, `mermaid-diagrams.md`, `mermaid-syntax.md`, `agent-orchestration.md`, `decision-log.md`, `eco-system-template.md`, `deck-brief-rules.md`, `TEMPLATE-COMBINED.md`; the chunk templates in `chunks/`. `mermaid-syntax.md`, `eco-system-template.md`, and `deck-brief-rules.md` are shared copies ([Shared conventions](#shared-conventions)). More detail: [`lld-unifier/README.md`](lld-unifier/README.md).
 
 **Feeds into:** the implementation tracker (`impl-unifier`) and the build; the Tech Lead raises `Start or sync the implementation tracker for LLD <slug> vX.X` to the Developer (`impl-unifier`).
-
----
-
-## 6. Business reviewer (`business-reviewer-unifier`)
-
-**Optional, after the SDD.** Worth running when the product is complex, sensitive, or high-stakes (for example money, personal data, health, or regulated work): the panel goes deeper than each skill's own review and makes the product stronger. Its place is after the SDD and before the LLD: the whole panel, architect included, then has the BRD, Pre-SDD, and SDD to challenge, and its fixes stay in documents before the LLD and the code build on them. It can still run at any point. Simple or medium, non-sensitive products can skip it. No other skill waits on it, and its board row stays `Not started`.
-
-**Purpose:** a multi-angle adversarial review panel over business and design documents (pure-business docs, domain identification, service boundaries, project preparation, a pre-BRD when there is one, BRDs, a Pre-SDD when there is one, SDDs), driven to resolution. It is the cross-document panel; it is separate from the single reviewer pass built into each authoring skill.
-
-**Usage:** `business-reviewer-unifier [panel|walkthrough|apply|verify] [light]` (`light`: the five default personas, no add-on offer, and each review point takes its recommended option without asking, except facts only you can give). With no phase argument, the phase is detected from the tracker; a new review flows from `panel` into `walkthrough`. An explicit `panel` stops after the findings.
-
-| Phase | What happens |
-| ----- | ------------ |
-| `panel` | Dispatches the reviewer personas and builds `review-comments-tracker.md` in the project root, with `review-panel-findings.md` (every raw finding, with its Why and Direction) next to it. |
-| `walkthrough` | Resumes point-by-point resolution with you; each decided point is applied at once. |
-| `apply` | Applies decided points not yet applied (for example when you decided several first) across the whole document chain. |
-| `verify` | Cleared-context consistency re-review. It fixes confirmed remnants and asks you when one has two or more possible fixes, then writes the close and the hand-offs to the owning skills. |
-
-**Panel:** Business Owner, Domain SME, Product Manager, Principal Architect, and Document Consistency. The SME's domain is the customer's business, confirmed before dispatch. Security, Finance/Legal, and UX join only on request. A pre-BRD is in scope only when one exists, and so is a Pre-SDD, which is reviewed but never edited; LLD version records are lineage context, not review targets. Before the walkthrough, you may ask a reviewer for more once; new findings join both files. The raw findings file is fixed once the walkthrough starts.
-
-**What to expect:** you point it at the documents and decide each point; it applies only decided changes. It keeps each document's template structure. Each point that changes a BRD or SDD gets one record in that document's `decision-log.md` Business review register, with a `Rule home:` link to the section that now states the rule; other documents note a supersession on both sides, and a pre-BRD's story stays in the tracker. A change needing a new structure is recorded for the skill owner. It never edits an LLD or a Pre-SDD (a decision that targets either goes to its hand-off), owner-managed open items or lineage rows, BRD step 5 diagrams, or gated content. It marks existing gated outputs `Stale` and repoints links after file renames.
-
-A changed BRD or SDD gets one minor version bump and one Changes Log row for the review session; that row's Reviewed and Approved By cells stay empty until the owner approves, and an `Approved` BRD or SDD goes back to `In Review`. A changed business document gets its own version bumped and a changelog entry in its header. In a pre-BRD it changes Answer cells and recomputes affected formulas; it adds no version or changelog, and the close notes that the unchanged investor verdict predates the edits. At the hand-off, `sdd-unifier` reruns the §7.3 and contract-registry checks, checks lineage and the e2e gate, and runs a delta review of the chunks the review changed; you decide any new open items it raises.
-
-**Done when:** no points remain `Pending`, accepted changes are applied, partial acceptance, rejection, and deferral are recorded, and the verification pass and hand-offs are in the tracker. The close reports statuses, structural decisions, the rejections an answer policy took, skill changes requested, touched files, versions, and hand-offs in chain order ([Lineage and change flow](#lineage-and-change-flow)).
-
-**Reference files:** `reviewer-personas.md`, `panel-orchestration.md`, `tracker-schema.md`, `walkthrough-protocol.md`, `apply-and-verify.md`. More detail: [`business-reviewer-unifier/README.md`](business-reviewer-unifier/README.md).
 
 ---
 

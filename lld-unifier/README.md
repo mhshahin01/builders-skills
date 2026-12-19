@@ -1,6 +1,6 @@
 # LLD Unifier
 
-The detailed-design stage of the suite: authors, transforms, or unifies a Low-Level Design (LLD) for the services of an SDD (by default all of them, one `04-implementation/` file per service, or per module in a modular monolith) into the user's standard template (stage 5, Detailed design). It acts as the Tech Lead (Software Development & Delivery) in the unifier company. Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
+The detailed-design stage of the suite: authors, transforms, or unifies a Low-Level Design (LLD) for the services of an SDD (by default all of them, one `04-implementation/` file per service, or per module in a modular monolith) into the user's standard template (stage 6, Detailed design). It acts as the Tech Lead (Software Development & Delivery) in the unifier company. Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
 
 Chain position: SoW, BRD (`brd-unifier`), Pre-SDD (`pre-sdd-unifier`), SDD (`sdd-unifier`), LLD (this skill), implementation. A G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). This skill reads Pre-SDD values only through the SDD section that carries them, and never reads a `pre-sdd-*` folder (SKILL.md principle 19). The next hop is the Developer (`impl-unifier`).
 

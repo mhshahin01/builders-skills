@@ -8,7 +8,9 @@ description: >-
   points, apply review comments, or verify applied changes. Keeps a review-comments-tracker.md in
   the project root. Arguments: [panel|walkthrough|apply|verify] [light]; with no phase argument, the
   phase is detected from the tracker. This is the cross-document panel, not the single reviewer pass built into
-  brd-unifier, sdd-unifier, and pre-brd-unifier.
+  brd-unifier, sdd-unifier, and pre-brd-unifier. Optional in the unifier chain (usually after the SDD,
+  before the LLD): worth it for complex, sensitive, or high-stakes products; simple, medium, and
+  non-sensitive products can skip it.
 ---
 
 # Business Reviewer Unifier

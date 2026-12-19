@@ -9,7 +9,7 @@ Trigger: an idea/concept, a topic seed, or conversation context with no structur
 Trigger: the user provides an existing artifact to re-shape - notes, a concept brief, a Scope of Work, an existing BRD (the pre-BRD then comes after the BRD), or an older pre-BRD in a different layout.
 Procedure:
 1. Read the source fully before writing.
-2. Map content to the 22 frameworks. Preserve verbatim numbers, dates, named commitments.
+2. Map content to the 22 frameworks; from an existing BRD, per `pre-brd-and-brd-mapping.md` § BRD to pre-BRD. Preserve verbatim numbers, dates, named commitments.
 3. Run research only to fill frameworks the source leaves empty (hybrid is acceptable in a transform).
 4. Flag every unmapped requirement of the template with `[NEEDS CLARIFICATION: ...]`.
 

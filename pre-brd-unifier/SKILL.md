@@ -212,6 +212,7 @@ Run mode: solo
 
 - `modes.md` - chunks vs combined + conversion.
 - `transform-detection.md` - generate vs transform.
+- `pre-brd-and-brd-mapping.md` - the map between a BRD and the frameworks, in both directions; shared with `brd-unifier`. A pre-BRD built from a BRD uses § BRD to pre-BRD.
 - `frameworks.md` - fill contract, classification, formula catalog, Tier-5 propagation.
 - `research-orchestration.md` - multi-agent research playbook.
 - `xlsx-export.md` - payload schema and the on-demand export procedure.

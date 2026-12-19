@@ -1,6 +1,6 @@
 # Pre-BRD Unifier
 
-The discovery and validation layer of the Product Documentation Skill Suite: it answers "is this worth building?" before any requirements are written (stage 1, Discovery). It acts as the Business development (Product Management & Business Development) employee. The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). See the repo-root `README.md` for the full lifecycle.
+The discovery and validation layer of the Product Documentation Skill Suite: it answers "is this worth building?", usually before any requirements are written (stage 1, Discovery), and sometimes later, from an existing BRD. It acts as the Business development (Product Management & Business Development) employee. The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). See the repo-root `README.md` for the full lifecycle.
 
 ---
 
@@ -56,7 +56,7 @@ Invocation prefix depends on the agent: `/pre-brd-unifier chunks` in Claude Code
 
 ### The workflow
 
-1. **Resolve output mode and intent.** Chunks vs combined from the argument or prompt; generate vs transform per `transform-detection.md` (a source document means transform, an idea alone means generate).
+1. **Resolve output mode and intent.** Chunks vs combined from the argument or prompt; generate vs transform per `transform-detection.md` (a source document, an existing BRD included, means transform; an idea alone means generate). A BRD maps to the frameworks per `pre-brd-and-brd-mapping.md` § BRD to pre-BRD, the row-for-row reverse of the table the BRD skill uses.
 2. **Intake.** At most four questions, skipping anything already in context: product idea, target segment, geography and market footprint, currency and hard constraints.
 3. **Research fan-out.** Six parallel research subagents, one per chunk 06-11, each returning structured sourced data for its chunk only, per `research-orchestration.md`. Tiers 1, 3, and 4 are authored from intake; SWOT (12) and the Scoreboard (22) are derived in synthesis.
 4. **Fill the 22 frameworks.** Tier by tier from the research bundle, using `chunks/*.md` as authoritative skeletons. Answer cells only; guidance stays read-only; gaps are flagged with `[NEEDS CLARIFICATION: ...]`.
@@ -81,6 +81,7 @@ Invocation prefix depends on the agent: `/pre-brd-unifier chunks` in Claude Code
 | `SKILL.md` | The skill itself: arguments, the workflow steps (1 to 8), principles, light run, answer policy, the investor and reviewer passes, output conventions, and the Status board |
 | `modes.md` | Chunks vs combined output modes and cross-mode conversion |
 | `transform-detection.md` | Generate vs transform intent detection and transform procedure |
+| `pre-brd-and-brd-mapping.md` | The map between a BRD and the frameworks in both directions: one table per direction, with the same rows. Shared byte for byte with `brd-unifier` |
 | `frameworks.md` | Fill contract, framework classification, formula catalog, Tier-5 propagation |
 | `research-orchestration.md` | Multi-agent research playbook: six per-chunk agents, source rules, reconciliation |
 | `xlsx-export.md` | Payload schema and the on-demand Excel export procedure |

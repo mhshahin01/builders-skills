@@ -18,7 +18,7 @@ Is there a source document attached, pasted, or referenced by path?
          │   ├── Yes, both forms match target              → TRANSFORM (refresh / regenerate)
          │   └── Yes, but stale (template evolved)         → TRANSFORM (migrate to current template)
          ├── Source is a pre-BRD (pre-brd-unifier output: pre-brd-[slug]/ or PRE-BRD-*.md)?
-         │   → TRANSFORM (pre-BRD → BRD; see sow-transformation.md)
+         │   → TRANSFORM (pre-BRD → BRD; see pre-brd-and-brd-mapping.md)
          ├── Source is a SoW / Statement of Work / RFP scope?
          │   → TRANSFORM (SoW → BRD; see sow-transformation.md)
          ├── Source is a different BRD format (Word doc, old template, vendor format)?
@@ -52,7 +52,7 @@ Signs:
 - Or a combined file `PRE-BRD-*.md` with the same frameworks as sections, in tier order.
 - Discovery content rather than requirements: canvases, market sizing, PESTLE, SWOT, RICE, MoSCoW, an Executive Summary Scoreboard, and an Investor Assessment with a `Go`, `Conditional Go`, or `No-Go` verdict.
 
-Intent: TRANSFORM. Apply `sow-transformation.md` § pre-BRD (pre-brd-unifier output) to BRD. The pre-BRD answers "is this worth building?"; the BRD takes its idea, users, scope, and priorities and states the requirements.
+Intent: TRANSFORM. Apply `pre-brd-and-brd-mapping.md` § pre-BRD to BRD. The pre-BRD answers "is this worth building?"; the BRD takes its idea, users, scope, and priorities and states the requirements.
 
 ### SoW / Statement of Work
 

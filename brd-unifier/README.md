@@ -92,6 +92,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 | `parts-mode.md` | The three parts, the checkpoint stop, exit checklists, back-fill, progress record, resuming |
 | `transform-detection.md` | Rules for deciding generate vs transform |
 | `sow-transformation.md` | Mapping SoW or existing-BRD content into the template |
+| `pre-brd-and-brd-mapping.md` | Mapping a pre-BRD into the template (§ pre-BRD to BRD), beside the reverse table `pre-brd-unifier` uses, row for row. Shared byte for byte with `pre-brd-unifier` |
 | `mermaid-diagrams.md` | Inline Mermaid conventions for every diagram, plus the Miro-on-demand flow |
 | `mermaid-syntax.md` | Mermaid syntax cheatsheet for the five dialects; a shared file (line 1 names its copies) |
 | `traceability-map-template.md` | The layout, Conventions, and value format of every column of the project's `traceability-map.md`; a shared file (line 1 names its copies) |

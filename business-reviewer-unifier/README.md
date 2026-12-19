@@ -20,7 +20,7 @@ The default panel:
 
 Optional add-on personas (Security, Finance/Legal, UX) are available on request. Findings carry `<ROLE>-NN` IDs (BO-01, SME-03) and move through a fixed status vocabulary: Pending, Decided, Applied, Partially applied, Rejected, Deferred.
 
-It is stage 6 of the suite, and optional: the panel that challenges the documents the authoring stages write (pre-BRD, BRD, Pre-SDD, SDD). Its usual place is after the SDD and before the LLD, and it can run at any point. It is worth it for complex, sensitive, or high-stakes products; simple, medium, and non-sensitive products can skip it. It acts as the Business owner (Product Management & Business Development) in the unifier company.
+It is stage 6 of the suite, and optional: the panel that challenges the documents the authoring stages write (pre-BRD, BRD, Pre-SDD, SDD). Its usual place is after the SDD and before the LLD, and it can run at any point. It is worth it for complex, sensitive, or high-stakes products; simple, medium, and non-sensitive products can skip it. It acts as the Business owner (CoE (Center of Excellence)).
 
 This is the cross-document panel. It is separate from the single-agent reviewer pass built into each authoring skill, which reviews one document at generation time.
 

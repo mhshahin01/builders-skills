@@ -547,6 +547,28 @@ class ProposalTest(unittest.TestCase):
         validate(self.root, self.manifest, report)
         return {c["check"]: c for c in report.checks}.get(name)
 
+    def test_validate_bidTeamRowInBuyerRegister_reported(self):
+        self.change("16", "Response for 16.1.", "Assumption for Q-102: all data stays in the Kingdom.")
+        self.clarifications(
+            "Q-101 | Network & Connectivity | Should we offer a discount to beat competitors? | Ask the bid owner | Pending | - | 6.4 | - | Open",
+            "Q-102 | Security and Privacy | Should the bidder assume data is hosted in-country? | Cyber clause 11 | No reply by the deadline. Assumption in 16.1. | - | 9.4, 16.1 | Round 1, 2026-11-20, inquiry 4 | Closed without answer")
+        found = self.clarification_check("Internal questions in the buyer register")
+        self.assertEqual("Partial", found["result"])
+        self.assertIn("Q-101", str(found["evidence"]))
+        self.assertNotIn("Q-102", str(found["evidence"]))
+        self.assertEqual("Failed", self.clarification_check("Internal questions in the buyer register", release=True)["result"])
+
+    def test_validate_firstPersonQuestionInBuyerRegister_reported(self):
+        name = "Internal questions in the buyer register"
+        for question, flagged in (("Do we have a reference for this work?", True), ("Can we reuse the old design?", True),
+                                  ("We still need to ask the team about hosting.", True),
+                                  ("Should the bidder assume hosting in-country?", False),
+                                  ("Will the client provide test data?", False)):
+            with self.subTest(question=question):
+                self.clarifications(f"Q-101 | Network & Connectivity | {question} | Clause 4 | Pending | - | 6.4 | - | Open")
+                found = self.clarification_check(name)
+                self.assertEqual(flagged, found is not None and "Q-101" in str(found["evidence"]), found)
+
     def test_validate_buyerClarifications_validRows_pass(self):
         self.change("16", "Response for 16.1.", "Assumption for Q-102: all data stays in the Kingdom.")
         marker = "[NEEDS CLARIFICATION Q-104: Which sites?](../../open-items.md)"
@@ -645,7 +667,7 @@ class ProposalTest(unittest.TestCase):
                          {name: tuple(x.strip() for x in homes.split(",")) for name, homes in rows})
         from clarifications import STATUSES
         self.assertEqual(list(STATUSES), re.findall(r"^\| `([^`]+)` \|", section, re.M))
-        header = CLARIFICATIONS_TEMPLATE.read_text(encoding="utf-8").splitlines()[4]
+        header = next(line for line in CLARIFICATIONS_TEMPLATE.read_text(encoding="utf-8").splitlines() if line.startswith("| Clarification ID"))
         self.assertIn(header, section)
 
     def test_exportClarifications_writesBuyerColumnsForOpenRowsOnly(self):
@@ -1194,6 +1216,142 @@ class ProposalTest(unittest.TestCase):
                 self.assertEqual("Not run", result)
                 self.assertIn("17.2", evidence)
 
+    def test_validate_explicitAuthorNote_partialThenFailsRelease(self):
+        name = "Author notes in client text"
+        self.assertIsNone(self.clarification_check(name))
+        for note in ("Note to self: check the price with finance.", "Internal note: shorten this.",
+                     "Reminder: add the diagram.", "TODO add the hosting region.", "FIXME: wrong date."):
+            with self.subTest(note=note):
+                self.change("17", "Response for 17.2.", note)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.assertIn("17.2", str(self.clarification_check(name)["evidence"]))
+                self.assertNotIn("17.2", str(self.clarification_check("Author notes for manual review")["evidence"]))
+                self.change("17", note, "Response for 17.2.")
+        self.change("17", "Response for 17.2.", "The bid team should confirm the final wording.")
+        self.assertIsNone(self.clarification_check(name))
+        self.check("Author notes for manual review", "Not run")
+
+    def test_validate_mandatoryHomeNotApplicable_failsDraftAndRelease(self):
+        name = "Responses to mandatory requirements"
+        self.check(name)
+        for section, old in (("18", "Response for 18.1."), ("6", "Response for 6.1.")):
+            with self.subTest(section=section):
+                self.change(section, old, "Not applicable: the tender asks for no matrix.")
+                self.check(name, "Failed", release=False)
+                self.check(name, "Failed")
+                evidence = str(self.clarification_check(name)["evidence"])
+                self.assertIn(f"{section}.1 is marked Not applicable, but internal/requirement-register.md holds 1 mandatory "
+                              "requirement(s) (REQ-001).", evidence)
+                self.change(section, "Not applicable: the tender asks for no matrix.", old)
+        self.obligation("Response time", kind="Optional")
+        self.change("18", "Response for 18.1.", "Not applicable: the tender asks for no matrix.")
+        self.assertIsNone(self.clarification_check(name))
+
+    def test_validate_notApplicableWithLaterDraftReason_rejected(self):
+        name = "Included chunk headings, content and applicability"
+        for reason in ("covered in the full proposal", "the full proposal answers this", "added in the next draft",
+                       "a later draft covers it", "we will add it", "details will follow", "to follow"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, "Failed", release=False)
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+
+    def test_validate_internalRecordNamesAsWords_partialThenFailsRelease(self):
+        name = "Internal record names and IDs in client text"
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        for ref in ("the decision log", "our review checklist", "the evidence register", "the requirements register"):
+            with self.subTest(ref=ref):
+                new = f"{old} See {ref}."
+                self.change("6", old, new)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.change("6", new, old)
+
+    def test_conflictingDurations_daysAgainstWeeks_comparedInDays(self):
+        from editorial import conflicting_durations
+        texts = {("technical", "3.2"): "The pilot runs for 12 weeks.", ("technical", "11.1"): "The pilot runs for 90 days."}
+        self.assertEqual(1, len(conflicting_durations(texts)))
+        self.assertIn("pilot: 12 weeks in 3.2; 90 days in 11.1.", conflicting_durations(texts)[0])
+        texts[("technical", "11.1")] = "The pilot runs for 84 days."
+        self.assertEqual([], conflicting_durations(texts))
+        texts[("technical", "11.1")] = "The pilot runs for 3 months."
+        self.assertEqual([], conflicting_durations(texts))
+        texts[("technical", "11.1")] = "The pilot runs for 4 months."
+        self.assertEqual(1, len(conflicting_durations(texts)))
+
+    def test_cli_missingFolderOrDashedPath_argparseErrorExits2(self):
+        import os
+        import subprocess
+        missing = self.root / "bid \u2013 draft"
+        env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "PYTHONIOENCODING")}
+        env["PYTHONIOENCODING"] = "cp1252"
+        script = Path(__file__).resolve().parents[1] / "scripts" / "validate_proposal.py"
+        result = subprocess.run([sys.executable, "-B", str(script), str(missing)], capture_output=True, env=env)
+        self.assertEqual(2, result.returncode)
+        stderr = result.stderr.decode("utf-8")
+        self.assertIn("usage: validate_proposal.py", stderr)
+        self.assertIn(f"validate_proposal.py: error: Proposal folder not found: {missing}.", stderr)
+        self.assertNotIn("Traceback", stderr)
+
+    def test_validate_noteToAuthor_listedForReview(self):
+        name = "Author notes for manual review"
+        for note in ("Note to author: confirm this with the bid owner before sending.", "Notes for the bid team: check the dates.",
+                     "Editor's note: shorten."):
+            with self.subTest(note=note):
+                self.change("17", "Response for 17.2.", note)
+                result, evidence = self.listed(name)
+                self.assertEqual("Not run", result)
+                self.assertIn("17.2", evidence)
+                self.change("17", note, "Response for 17.2.")
+        self.change("17", "Response for 17.2.", "Agents add internal notes to each ticket and send a note to the client.")
+        self.assertEqual("Passed", self.listed(name)[0])
+
+    def test_validate_reminderOrInternalNote_listedAsAuthorNote(self):
+        name = "Author notes for manual review"
+        for note in ("Check with the pricing team before sending.", "Please confirm with the bid owner before release."):
+            with self.subTest(note=note):
+                self.change("17", "Response for 17.2.", note)
+                result, evidence = self.listed(name)
+                self.assertEqual("Not run", result)
+                self.assertIn("17.2", evidence)
+                self.change("17", note, "Response for 17.2.")
+        self.change("17", "Response for 17.2.", "The team sends a reminder to approvers and keeps internal notes on each ticket.")
+        self.assertEqual("Passed", self.listed(name)[0])
+
+    def test_validate_openAnswerInClientText_listedForReview(self):
+        name = "Open answers for manual review"
+        self.assertEqual("Passed", self.listed(name)[0])
+        for note in ("The go-live date is pending the client's reply.", "Hosting stays open until the buyer confirms the region.",
+                     "The number of sites is to be confirmed."):
+            with self.subTest(note=note):
+                self.change("10", "Response for 10.2.", note)
+                result, evidence = self.listed(name)
+                self.assertEqual("Not run", result)
+                self.assertIn("10.2", evidence)
+                self.change("10", note, "Response for 10.2.")
+        self.change("10", "Response for 10.2.", "Each deliverable waits for the client's written approval before the next phase.")
+        self.assertEqual("Passed", self.listed(name)[0])
+
+    def test_validate_internalRecordWordsAndLowercaseIds_reported(self):
+        from validate_proposal import internal_records
+        self.assertEqual(["source register", "d-004", "Chk-012"],
+                         internal_records("Traced in the source register, see d-004 and [Chk-012]."))
+        self.assertEqual(["BRD handoff"], internal_records("Listed in the BRD handoff."))
+        self.assertEqual([], internal_records("The D-Day plan, a 3D-001 model, the risk register and the Submission Evidence Register."))
+        self.assertEqual(["decision log", "review checklist"], internal_records("Kept in the decision log and the review checklist."))
+
+    def test_validate_decisionLogWithOtherColumns_listedForReview(self):
+        name = "Internal record columns for manual review"
+        self.assertEqual("Passed", self.listed(name)[0])
+        (self.internal / "decision-log.md").write_text(
+            "# Decision log\n\n| Decision | Question | Selected answer | Status |\n| --- | --- | --- | --- |\n| D-001 | Hosting? | Cloud | Applied |\n",
+            encoding="utf-8")
+        result, evidence = self.listed(name)
+        self.assertEqual("Not run", result)
+        self.assertIn("internal/decision-log.md: no column question id", evidence)
+        self.assertIn("decided at utc", evidence)
+
     def test_validate_ordinaryClientWording_isNotListedAsAuthorNote(self):
         self.change("17", "Response for 17.2.", (
             "The service owner should confirm each restored file. Data sources are refreshed daily. "
@@ -1375,6 +1533,154 @@ class ProposalTest(unittest.TestCase):
         self.change("8", "Response for 8.2.", "Not applicable: the tender has no AI scope.")
         self.check(name)
 
+    def test_validate_notApplicableWithOtherDeferrals_rejected(self):
+        name = "Included chunk headings, content and applicability"
+        for reason in ("will be confirmed with the client", "N/A", "to follow", "the client will decide later",
+                       "not yet decided", "TBC", "سيتم التأكيد مع العميل"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, "Failed", release=False)
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+        for reason in ("hosting will be provided by the client, so no sizing is offered",
+                       "the portal is not yet built, so there is no data to migrate"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, release=False)
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+
+    def test_validate_placeholderInClientText_partialThenFailsRelease(self):
+        name = "Placeholders in client text"
+        for value in ("Hosting region: [TBD].", "Contact: <client name>.", "Go-live in XX weeks.", "Signed by [Name].",
+                      "Prepared for {{client}}."):
+            with self.subTest(value=value):
+                self.change("16", "Response for 16.1.", value)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.assertIn("16.1", str(self.clarification_check(name)["evidence"]))
+                self.change("16", value, "Response for 16.1.")
+        self.assertIsNone(self.clarification_check(name))
+
+    def test_validate_ordinaryBracketsAndTags_areNotPlaceholders(self):
+        file = self.paths["technical", "6"].name
+        value = (f"See [the design]({file}#66-nonfunctional-requirements), [ref][1] and line<br>two. "
+                 "- [x] done. Article XX of the law. Code `[TBD]` and <https://example.org>.\n\n"
+                 "```mermaid\nflowchart TD\n  A[Intake] --> B[Review]\n```\n\n[1]: https://example.org")
+        self.change("16", "Response for 16.1.", value)
+        self.assertIsNone(self.clarification_check("Placeholders in client text"))
+        self.change("16", value, "Response for 16.1. [NEEDS CLARIFICATION Q-101: Which [named] sites?]")
+        self.assertIsNone(self.clarification_check("Placeholders in client text"))
+
+    def test_validate_lowercaseAndSpacedInternalIds_reported(self):
+        name = "Internal source and requirement IDs in client text"
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        for ref in ("src-001", "SRC 001", "req-001"):
+            with self.subTest(ref=ref):
+                new = f"{old} See {ref}."
+                self.change("6", old, new)
+                self.check(name, "Partial", release=False)
+                self.assertIn(ref, str(self.clarification_check(name)["evidence"]))
+                self.change("6", new, old)
+        new = f"{old} The tender's REQ 001 and its prerequisite source list apply."
+        self.change("6", old, new)
+        self.assertIsNone(self.clarification_check(name))
+
+    def test_validate_emDashEntities_fail(self):
+        for entity in ("&mdash;", "&#8212;", "&#x2014;"):
+            with self.subTest(entity=entity):
+                self.change("16", "Response for 16.1.", f"Scope {entity} fixed.")
+                self.check("No em dash", "Failed", release=False)
+                self.change("16", f"Scope {entity} fixed.", "Response for 16.1.")
+
+    def test_validate_amountInWords_warnsInTechnicalText(self):
+        self.change("17", "Response for 17.3.", "The previous contract was worth five hundred thousand riyals.")
+        self.check("Technical price warnings", "Partial", release=False)
+        self.change("17", "five hundred thousand riyals", "one hundred users in ten days")
+        self.check("Technical price warnings", release=False)
+
+    def test_validate_buyerQuestionsKeptInsideWithoutRegister_reported(self):
+        (self.internal / "open-items.md").write_text(
+            "# Internal open items\n\n| Item ID | Type | Source | Question | Options | Recommendation | Owner | Status | Ref |\n"
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
+            "| Q-003 | Clarification | 4.2 | Which baselines exist? | - | Ask | Client operations manager | Open | - |\n"
+            "| Q-004 | Decision | 5.2 | Offer options? | - | Yes | Bid owner | Open | - |\n"
+            "| Q-005 | Clarification | 5.5 | Volumes? | - | Ask | Buyer | Resolved | D-1 |\n", encoding="utf-8")
+        self.assertFalse((self.root / "open-items.md").exists())
+        result = self.clarification_check()
+        self.assertEqual("Partial", result["result"])
+        self.assertIn("Q-003", str(result["evidence"]))
+        self.assertNotIn("Q-004", str(result["evidence"]))
+        self.assertNotIn("Q-005", str(result["evidence"]))
+        self.check("Buyer clarifications", "Failed")
+        self.clarifications()
+        self.assertEqual("Passed", self.clarification_check()["result"])
+
+    def test_validate_notApplicableUntilOrConditional_rejected(self):
+        name = "Included chunk headings, content and applicability"
+        for reason in ("until the client confirms its stakeholders", "once the client confirms the sites",
+                       "depends on the final scope", "the client will provide the data later in the project",
+                       "details to follow from the client", "subject to the client's approval", "حتى يؤكد العميل"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, "Failed", release=False)
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+        for reason in ("the client keeps its own help desk until 2030", "training is delivered after award under a separate contract",
+                       "the system is replaced in a later phase that this tender excludes"):
+            with self.subTest(reason=reason):
+                self.change("8", "Response for 8.2.", f"Not applicable: {reason}.")
+                self.check(name, release=False)
+                self.change("8", f"Not applicable: {reason}.", "Response for 8.2.")
+
+    def test_validate_internalRecordNamesAndIds_partialThenFailsRelease(self):
+        name = "Internal record names and IDs in client text"
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        self.assertIsNone(self.clarification_check(name, release=True))
+        for ref in ("internal/decision-log.md", "decision D-003", "check CHK-004", "the manifest.json order",
+                    "the source-register entry", "`internal/open-items.md`"):
+            with self.subTest(ref=ref):
+                new = f"{old} See {ref}."
+                self.change("6", old, new)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.change("6", new, old)
+        new = (f"{old} The risk register is reviewed on D-Day by model D-10 owners, "
+               "per AT-001 and DEL-001, with internal/external teams. The Submission Evidence Register lists the forms.")
+        self.change("6", old, new)
+        self.assertIsNone(self.clarification_check(name, release=True))
+
+    def test_validate_loremIpsum_isPlaceholder(self):
+        self.change("16", "Response for 16.1.", "Lorem ipsum dolor sit amet.")
+        self.check("Placeholders in client text", "Partial", release=False)
+        self.assertIn("Lorem ipsum", str(self.clarification_check("Placeholders in client text")["evidence"]))
+
+    def test_validate_buyerQuestionInInternalRegister_reportedWithBuyerRegister(self):
+        self.clarifications()
+        header = ("# Internal open items\n\n| Item ID | Type | Source | Specific question or finding | Options "
+                  "| Recommendation and reason | Owner | Status | Ref |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n")
+        (self.internal / "open-items.md").write_text(header +
+            "| Q-102 | Decision | 5.5 | What monthly ticket volume does the client expect? | - | Ask the client | Bid owner | Open | - |\n"
+            "| Q-103 | Decision | 5.5 | What hosting does the client use today? | - | Size from the BRD | Bid owner | Open | - |\n"
+            "| Q-104 | Decision | 14.1 | Does the bidder offer a warranty? | - | Decide internally | Management | Open | - |\n"
+            "| Q-105 | Decision | 2.1 | What is the client's legal name? | - | Keep generic | Business development | Open | - |\n"
+            "| Q-106 | Decision | 5.5 | Will the client host the data? | - | Ask the client | Bid owner | Resolved | D-001 |\n",
+            encoding="utf-8")
+        kept = self.clarification_check("Buyer questions in the internal register")
+        self.assertEqual("Partial", kept["result"])
+        self.assertEqual(1, len(kept["evidence"]), kept)
+        self.assertIn("Q-102", kept["evidence"][0])
+        self.assertIn("Move the row to open-items.md", kept["evidence"][0])
+        self.check("Buyer questions in the internal register", "Failed")
+        listed = self.clarification_check("Internal questions addressed to the buyer for manual review")
+        self.assertEqual("Not run", listed["result"])
+        self.assertEqual(["Q-103: What hosting does the client use today?"], listed["evidence"]["questions"])
+
+    def test_exportClarifications_roundBelowOne_refused(self):
+        from export_clarifications import export
+        self.clarifications("Q-101 | Scope & Requirements | Which sites? | Clause 2 | Pending | - | 5.2 | - | Open")
+        for number in (0, -1):
+            with self.assertRaisesRegex(ValueError, "1 or more"):
+                export(self.root, number, "Clarification requests")
+        self.assertEqual([], list(self.root.glob("open-items-round-*")))
+
     def test_validate_draftMessages_nameWhatIsMissing(self):
         (self.internal / "requirement-register.md").unlink()
         self.check("Requirement coverage", "Not run", release=False)
@@ -1385,6 +1691,43 @@ class ProposalTest(unittest.TestCase):
         self.assertEqual("Partial", outcome["result"])
         self.assertIn("section 13", outcome["evidence"])
         self.assertNotIn("section 4", outcome["evidence"])
+
+    def test_conflictingDurations_sameAnchorDifferentLength_listedForReview(self):
+        from editorial import conflicting_durations
+        texts = {
+            ("technical", "3.2"): "We run a 12-week pilot for two services.",
+            ("technical", "11.1"): "The pilot runs from T0 to T0 + 14 weeks on the client's calendar.",
+            ("technical", "10.8"): "Hypercare lasts four weeks. Go-live is at T0 + 10 weeks.",
+            ("technical", "14.1"): "| Service | Duration |\n| --- | --- |\n| Hypercare | 1 month |",
+            ("technical", "11.3"): "| Milestone | Timing |\n| --- | --- |\n| M2 Go-live | T0 + 11 weeks |",
+            ("technical", "18.1"): "A 20-week pilot.",
+            ("financial", "19.2"): "The 12-month warranty is included.",
+            ("technical", "14.3"): "Warranty: 12 months from acceptance. Defects are fixed within 10 working days.",
+        }
+        found = conflicting_durations(texts)
+        self.assertEqual(2, len(found), found)
+        self.assertIn("pilot: 12 weeks in 3.2; 14 weeks in 11.1.", found[0])
+        self.assertIn("go-live: T0 + 10 weeks in 10.8; T0 + 11 weeks in 11.3.", found[1])
+        self.assertNotIn("18.1", " ".join(found))
+
+    def test_conflictingDurations_unrelatedOrSameSubsection_notListed(self):
+        from editorial import conflicting_durations
+        texts = {
+            ("technical", "3.2"): "Phase 1 takes 6 weeks. Support answers within 5 days of go-live.",
+            ("technical", "10.2"): "Phase 1 (six weeks) builds the service. Phase 2 lasts 8 weeks.",
+            ("technical", "10.8"): "The contract is signed. Reports arrive 4 weeks after the first go-live.",
+            ("technical", "12.1"): "Each pilot review needs 2 weeks of preparation.",
+            ("technical", "14.3"): "A 36-month contract. The contract term is three years in another wording.",
+        }
+        self.assertEqual([], conflicting_durations(texts))
+        texts[("technical", "11.1")] = "Phase 2 runs for 10 weeks."
+        self.assertEqual(["phase 2: 8 weeks in 10.2; 10 weeks in 11.1. State one value in its home subsection and refer to it elsewhere."],
+                         conflicting_durations(texts))
+
+    def test_validate_conflictingDurations_manualListNeverFails(self):
+        self.change("3", "Response for 3.2.", "We run a 12-week pilot.")
+        self.change("11", "Response for 11.4.", "The pilot lasts 16 weeks.")
+        self.check("Conflicting durations for manual review", "Not run")
 
     def test_repeatedContent_sharedFigureInFourSubsections_listedForReview(self):
         from editorial import repeated_content
@@ -1401,3 +1744,83 @@ class ProposalTest(unittest.TestCase):
         self.assertIn('technical 3.2, 5.1, 10.8, 12.1: the figure "8 weeks" appears in 4 subsections', found[0])
         del texts["12.1"]
         self.assertEqual([], repeated_content({("technical", k): v for k, v in texts.items()}))
+
+    def test_merge_linkedClarificationMarker_keepsMarkerTextWithoutLink(self):
+        self.change("16", "Response for 16.1.", "Assumption for Q-102: all data stays in the Kingdom.")
+        marker = "[NEEDS CLARIFICATION Q-104: Which sites?]"
+        self.change("5", "| Web channel only |", f"| Sites named by the client, {marker}(../../open-items.md) |")
+        self.change("6", "Response for 6.1.", f"Volumes are open. {marker}(<../../open-items.md#q-104>)")
+        self.clarifications(
+            "Q-102 | Security and Privacy | Is data hosted in-country? | Cyber clause 11 | No reply by the deadline. Assumption in 16.1. | - | 9.4, 16.1 | Round 1, 2026-11-20, inquiry 4 | Closed without answer",
+            "Q-104 | Scope & Requirements | Which sites? | Clause 3.2 | Pending | - | 5.2, 6.1 | Round 1, 2026-11-20, inquiry 4 | Sent")
+        text = merge(self.root, self.manifest, "technical").read_text(encoding="utf-8")
+        self.assertIn(f"| Sites named by the client, {marker} |", text)
+        self.assertIn(f"Volumes are open. {marker}\n", text)
+        self.assertNotIn("open-items.md", text)
+        self.assertEqual("Passed", self.clarification_check("Current merged and submission drafts")["result"])
+
+    def test_merge_otherLinkOutsideRetainedChunks_failsNamingTheLinkText(self):
+        self.change("6", "Response for 6.1.", "See [the hosting note](../../notes/hosting.md).")
+        with self.assertRaisesRegex(ValueError, r"Link \[the hosting note\] in 06-.*must target a retained chunk.*notes/hosting\.md"):
+            merge(self.root, self.manifest, "technical")
+        self.change("6", "See [the hosting note](../../notes/hosting.md).",
+                    "[NEEDS CLARIFICATION Q-104: Which sites?](../../notes/hosting.md)")
+        with self.assertRaisesRegex(ValueError, r"Link \[NEEDS CLARIFICATION Q-104: Which sites\?\] in 06-"):
+            merge(self.root, self.manifest, "technical")
+
+    def test_validate_linkedMarkersRepeatingQuestion_notListedAsRepeatedContent(self):
+        name = "Repeated content for manual review"
+        marker = "[NEEDS CLARIFICATION Q-104: Which services, and how many, should be onboarded in phase 1?](../../open-items.md)"
+        self.change("5", "| Web channel only |", f"| Services named by the client, {marker} |")
+        self.change("5", "Response for 5.5.", f"Onboarding covers the named services. {marker}")
+        self.clarifications("Q-104 | Scope & Requirements | Which services, and how many, should be onboarded in phase 1? | "
+                            "Clause 3.2 | Pending | - | 5.2, 5.5 | - | Open")
+        self.assertEqual("Passed", self.listed(name)[0])
+
+    def test_validate_internalQuestionNamingClient_listedOrBlockedLikeTheBuyerWord(self):
+        self.manifest["client"] = "Design partner (to be named)"
+        self.clarifications()
+        header = ("# Internal open items\n\n| Item ID | Type | Source | Specific question or finding | Options "
+                  "| Recommendation and reason | Owner | Status | Ref |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n")
+        (self.internal / "open-items.md").write_text(header +
+            "| Q-102 | Decision | 5.5 | How many support engineers does the Design partner employ today? | - | Size from the BRD | Bid owner | Open | - |\n"
+            "| Q-103 | Decision | 5.5 | Which tools are in the Design partner's current stack? | - | Ask the Design partner | Bid owner | Open | - |\n"
+            "| Q-104 | Decision | 5.5 | Which hours apply? | - | Decide internally | Design partner | Open | - |\n"
+            "| Q-105 | Decision | 2.1 | Which design partner logo is used on the cover? | - | Keep generic | Bid owner | Open | - |\n",
+            encoding="utf-8")
+        kept = self.clarification_check("Buyer questions in the internal register")
+        self.assertEqual(["Q-103", "Q-104"], sorted(e.split(":")[0] for e in kept["evidence"]))
+        listed = self.clarification_check("Internal questions addressed to the buyer for manual review")
+        self.assertEqual(["Q-102: How many support engineers does the Design partner employ today?"],
+                         listed["evidence"]["questions"])
+
+    def test_validate_releaseDateOwnerNote_listedAsAuthorNote(self):
+        name = "Author notes for manual review"
+        for note in ("Submission date: to be set by the bid owner at release.", "The date is set by the bid owner.",
+                     "Signed at release."):
+            with self.subTest(note=note):
+                self.change("1", "Response for 1.1.", note)
+                result, evidence = self.listed(name)
+                self.assertEqual("Not run", result)
+                self.assertIn("1.1", evidence)
+                self.change("1", note, "Response for 1.1.")
+        self.change("1", "Response for 1.1.", "The release plan sets each date. Testing is set before go-live.")
+        self.assertEqual("Passed", self.listed(name)[0])
+
+    def test_validate_enDashInternalIds_reportedLikeHyphens(self):
+        old = "Request tracking addresses PRB-001 and OBJ-001."
+        (self.internal / "open-items.md").write_text(
+            "# Internal open items\n\n| Item ID | Type |\n| --- | --- |\n| Q-004 | Decision |\n", encoding="utf-8")
+        for ref, name in (("SRC\u2013001", "Internal source and requirement IDs in client text"),
+                          ("req\u2013001", "Internal source and requirement IDs in client text"),
+                          ("D\u2013003", "Internal record names and IDs in client text"),
+                          ("CHK\u2013004", "Internal record names and IDs in client text"),
+                          ("Q\u2013004", "Internal question IDs in client text")):
+            with self.subTest(ref=ref):
+                new = f"{old} See {ref}."
+                self.change("6", old, new)
+                self.check(name, "Partial", release=False)
+                self.check(name, "Failed")
+                self.change("6", new, old)
+        self.change("6", old, f"{old} Pages 10\u201312 cover the D\u2013Day plan.")
+        self.assertIsNone(self.clarification_check("Internal record names and IDs in client text"))

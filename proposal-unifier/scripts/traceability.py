@@ -23,7 +23,7 @@ NA_RE = re.compile(r"^(?:not applicable|n/?a|لا ينطبق|غير منطبق)(
 REASON_RE = re.compile(r"^(?:not applicable|لا ينطبق|غير منطبق)\s*[:：]\s*(.+)", re.I)
 OUTSIDE_RE = re.compile(r"^(?:outside proposed scope|خارج (?:ال)?نطاق(?: المقترح)?)\s*[:：]\s*(.+)", re.I)
 LOCATOR_RE = re.compile(
-    r"(?:\b(?:pp?\.|pages?|clause|section|chapter|annex|appendix|schedule|table|article|item|paragraph|para\.)|§|"
+    r"(?:\b(?:pp?\.|pages?|clause|sections?|chunks?|chapter|annex|appendix|schedule|table|article|item|paragraph|para\.)|§|"
     r"(?<!\w)(?:ص(?:فحة)?\.?|(?:ال)?(?:بند|مادة|فصل|ملحق|قسم|جدول)))\s*\d", re.I)
 ASSUMPTION_RE = re.compile(r"\b(?:assum(?:ption|ed)|infer(?:ence|red)|hypothesis|(?:ال)?(?:افتراض|استنتاج|فرضية))\b", re.I)
 SOLUTION_RE = re.compile(

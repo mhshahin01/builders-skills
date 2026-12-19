@@ -1,15 +1,19 @@
+import argparse
 import html
 import re
+import sys
+from pathlib import Path
 from urllib.parse import quote, unquote
 
 
 SECTIONS = {"technical": set(range(1, 19)) | {20, 21}, "financial": {1, 2, 19, 20, 21}}
 SECTION_HEADER = "| Order | Section file | Submission heading | Status | Include in merge | Exclusion reason |"
+STATUSES = ("Pending", "Draft", "Reviewed", "Needs decision", "Not applicable")
 
 
 def cell(value):
     text = html.escape(" ".join(str(value).split()))
-    return text.replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;").replace("\u2014", "&#8212;")
+    return text.replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;").replace("\u2014", "-")
 
 
 def master_name(manifest):
@@ -33,25 +37,43 @@ def section_rows(lines):
                 yield index, target, cells
 
 
-def update_master_status(root, manifest, entry, previous_status):
+def inclusion(entry):
+    if entry.get("include", True) is not False:
+        return "Yes", "-"
+    return "No", cell(entry.get("exclusion_reason") or "") or "-"
+
+
+def update_master_status(root, manifest, entry, previous_status=None):
     if not manifest.get("proposal_master_required") or not re.fullmatch(r"[\w-]+", manifest.get("slug", "")):
-        return
+        return False
     master = root / master_name(manifest)
     if not master.is_file() or master.is_symlink() or master.stat().st_nlink != 1:
-        return
+        return False
     text = master.read_bytes().decode("utf-8")
     lines = text.splitlines(keepends=True)
     matches = [(i, cells) for i, target, cells in section_rows(lines) if target == entry["file"].replace("\\", "/")]
     if len(matches) != 1 or not text.lstrip("\ufeff").startswith("# Proposal master index | "):
-        return
+        return False
     index, cells = matches[0]
-    if not previous_status or cells[4].strip() != previous_status:
-        return
-    cells[4] = cells[4].replace(previous_status, entry["status"])
+    current = cells[4].strip()
+    changed = False
+    if current != entry["status"] and current in ((previous_status,) if previous_status else STATUSES):
+        cells[4] = cells[4].replace(current, entry["status"])
+        changed = True
+    include, reason = inclusion(entry)
+    for position, value in ((5, include), (6, reason)):
+        if cells[position].strip() != value:
+            cells[position] = f" {value} "
+            changed = True
+    if not changed:
+        return False
     lines[index] = "|".join(cells)
-    updated = re.sub(r"(?m)^\| Updated \(UTC\) \| \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ \|(?=\r?$)",
-                     f"| Updated (UTC) | {manifest['updated_utc']} |", "".join(lines), count=1)
+    updated = "".join(lines)
+    if manifest.get("updated_utc"):
+        updated = re.sub(r"(?m)^\| Updated \(UTC\) \| \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ \|(?=\r?$)",
+                         f"| Updated (UTC) | {manifest['updated_utc']} |", updated, count=1)
     master.write_bytes(updated.encode("utf-8"))
+    return True
 
 
 def project_pointer(manifest):
@@ -196,8 +218,9 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
             for entry in manifest[audience]:
                 num = entry["section"]
                 label = f"{num}. {title_by_number[num]}"
+                include, reason = inclusion(entry)
                 lines.append(f"| {entry['order']} | [{label}]({quote(entry['file'])}) | Same as section | "
-                             f"{entry['status']} | Yes | - |")
+                             f"{entry['status']} | {include} | {reason} |")
         handoff = "internal/brd-handoff.md" if manifest["brd_handoff"] else None
     lines += [""] + reading_order(technical, financial)
     lines += [""] + connections(technical, financial)
@@ -218,3 +241,47 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
                   "Give the BRD author the scope, sources, tests and open decisions. "
                   "Keep it unpriced and separate from every combined proposal and client submission."]
     return "\n".join(lines) + "\n"
+
+
+def sync(root: Path) -> list:
+    from merge_proposal import read_manifest
+    path = root / "internal" / "manifest.json"
+    if not path.is_file():
+        raise ValueError(f"Missing {path}. Create the proposal with init_proposal.py first.")
+    manifest = read_manifest(path)
+    if not manifest.get("proposal_master_required"):
+        raise ValueError("The manifest has no standard proposal master. Update a custom index by hand.")
+    if not (root / master_name(manifest)).is_file():
+        raise ValueError(f"Missing {master_name(manifest)}. Restore it from a copy of the proposal folder, then run sync again.")
+    return [f"{entry['file']}: {entry['status']}, Include in merge {inclusion(entry)[0]}" for audience in ("technical", "financial")
+            for entry in manifest.get(audience) or [] if update_master_status(root, manifest, entry)]
+
+
+def console():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            if stream.isatty():
+                stream.reconfigure(errors="replace")
+            else:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+
+
+def main() -> int:
+    console()
+    parser = argparse.ArgumentParser(description="Bring the section status, Include in merge and Exclusion reason columns of the standard proposal master in line with the manifest.")
+    parser.add_argument("command", choices=["sync"])
+    parser.add_argument("proposal_dir")
+    args = parser.parse_args()
+    try:
+        changed = sync(Path(args.proposal_dir).resolve())
+    except (ValueError, OSError) as error:
+        print(f"proposal_master.py: error: {error}", file=sys.stderr)
+        return 2
+    for line in changed:
+        print(f"Updated {line}")
+    print(f"{len(changed)} master row(s) updated.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

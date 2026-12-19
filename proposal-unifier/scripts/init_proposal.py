@@ -3,7 +3,6 @@ import hashlib
 import json
 import os
 import re
-import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mark_not_applicable import TECHNICAL_PRICING_REASON, mark
 from merge_proposal import output_path
-from proposal_master import SECTIONS, master_name, project_pointer, render_master
-from proposal_template import TEMPLATE_PATH, parse_template, render_chunk, slugify
+from proposal_master import SECTIONS, console, master_name, project_pointer, render_master
+from proposal_template import TEMPLATE_PATH, asset_text, parse_template, render_chunk, slugify
 
 VERSION = "0.6"
 AUDIENCE_KEYS = ("technical", "financial")
@@ -23,15 +22,20 @@ CLARIFICATIONS_TEMPLATE = TEMPLATE_PATH.parent / "open-items.md"
 RECORDS = Path(__file__).resolve().parents[1] / "references" / "records.md"
 REGISTERS = (("requirement-register.md", "Requirement register", "Requirement register"),
              ("open-items.md", "Open items", "Internal open items"),
-             ("decision-log.md", "Decision log", "Decision log"))
+             ("decision-log.md", "Decision log", "Decision log"),
+             ("evidence-register.md", "Deliverables and evidence", "Evidence register"),
+             ("review-checklist.md", "Review checklist", "Review checklist"))
+
+INTRO = {"open-items.md": "Internal questions, decisions and findings for the bid team. Never sent to the buyer. "
+                          "Questions for the buyer go in ../open-items.md."}
 
 
 def record_table(heading: str) -> str:
-    text = RECORDS.read_text(encoding="utf-8")
+    text = asset_text(RECORDS)
     parts = re.split(rf"^## {re.escape(heading)}[ \t]*$", text, flags=re.M)
     table = re.search(r"^\|.*\|\n\|(?: --- \|)+$", parts[1].split("\n## ")[0], re.M) if len(parts) > 1 else None
     if not table:
-        raise ValueError(f"No table under '## {heading}' in {RECORDS}")
+        raise ValueError(f"No table under '## {heading}' in {RECORDS}. Restore references/records.md from the skill package.")
     return table[0]
 
 
@@ -45,11 +49,15 @@ def source_files(raw: str) -> list:
         files = sorted(p for p in path.rglob("*")
                        if p.is_file() and not any(part.startswith(".") for part in p.relative_to(path).parts))
         if not files:
-            raise ValueError(f"Source folder is empty: {raw}")
-        return files
-    if not path.is_file():
-        raise ValueError(f"Source not found: {raw}")
-    return [path]
+            raise ValueError(f"Source folder is empty: {raw}. Put the source files in it, or pass another --source.")
+    elif not path.is_file():
+        raise ValueError(f"Source not found: {raw}. Check the path, or pass another --source.")
+    else:
+        files = [path]
+    empty = [p.relative_to(path).as_posix() if path.is_dir() else raw for p in files if not p.stat().st_size]
+    if empty:
+        raise ValueError(f"Source file is empty: {', '.join(empty)}. Register only complete source files.")
+    return files
 
 
 def source_entry(root: Path, index: int, path: Path) -> dict:
@@ -89,7 +97,11 @@ def plan(root: Path, args) -> dict:
     if manifest["sources"]:
         manifest["source_register_required"] = True
     if not project or not manifest["client"]:
-        raise ValueError("Project and client must not be empty.")
+        raise ValueError("Project and client must not be empty. Pass --project and --client with the names to use.")
+    if not re.fullmatch(r"[\w-]+", manifest["slug"]):
+        source = f"--slug {args.slug!r}" if args.slug else f"The project name {project!r} gives the slug {manifest['slug']!r}, which"
+        raise ValueError(f"{source} must hold only letters, digits, underscores or hyphens. "
+                         + ("Choose another slug." if args.slug else "Pass --slug with such a value."))
     if args.input == "from-sow" and not manifest["sources"]:
         raise ValueError("--input from-sow needs at least one --source: the statement of work, the BRD file or the BRD folder.")
     for audience in audiences_for(args.type):
@@ -116,10 +128,13 @@ def create(root: Path, manifest: dict) -> list:
         targets.append(root / "internal" / "brd-handoff.md")
     existing = [t for t in targets if t.exists()]
     if existing:
-        raise ValueError("Refusing to overwrite existing files: " + ", ".join(p.relative_to(root).as_posix() for p in existing))
-    registers = [(root / "internal" / name, f"# {title}\n\n{record_table(heading)}\n")
+        raise ValueError("Refusing to overwrite existing files: " + ", ".join(p.relative_to(root).as_posix() for p in existing)
+                         + ". Pass an empty proposal folder, or move those files away first.")
+    registers = [(root / "internal" / name, "\n\n".join(filter(None, (f"# {title}", INTRO.get(name), record_table(heading)))) + "\n")
                  for name, heading, title in REGISTERS if not (root / "internal" / name).exists()]
     sections = parse_template()
+    handoff = asset_text(HANDOFF_TEMPLATE) if manifest["brd_handoff"] else ""
+    questions = asset_text(CLARIFICATIONS_TEMPLATE)
     index = render_master(sections, manifest)
     by_number = {s.number: s for s in sections}
     (root / "internal").mkdir(parents=True, exist_ok=True)
@@ -152,8 +167,8 @@ def create(root: Path, manifest: dict) -> list:
             with (root / entry["file"]).open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(text)
     if manifest["brd_handoff"]:
-        shutil.copyfile(HANDOFF_TEMPLATE, root / "internal" / "brd-handoff.md")
-    shutil.copyfile(CLARIFICATIONS_TEMPLATE, root / "open-items.md")
+        (root / "internal" / "brd-handoff.md").write_text(handoff, encoding="utf-8", newline="\n")
+    (root / "open-items.md").write_text(questions, encoding="utf-8", newline="\n")
     for path, text in ((master, index), (readme, project_pointer(manifest))):
         with path.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(text)
@@ -163,6 +178,7 @@ def create(root: Path, manifest: dict) -> list:
 
 
 def main() -> int:
+    console()
     parser = argparse.ArgumentParser(description="Create a proposal folder with a linked master, Pending chunks and internal/manifest.json.")
     parser.add_argument("proposal_dir", help="Usually <RFP>/proposal")
     parser.add_argument("--type", choices=["technical", "financial", "both"], required=True)
@@ -201,6 +217,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    if not sys.stdout.isatty():
-        sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())

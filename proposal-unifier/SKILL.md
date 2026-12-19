@@ -7,62 +7,124 @@ description: Prepare, draft, revise, validate and combine technical or financial
 
 Prepare a defensible offer in the requested language. Show first that the bidder understands the client's business problem, its impact and why change is justified, then what the bidder will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
 
+You act as the Presales (Sales-Presales).
+
+Each rule has one home. This file gives the workflow and links to the home of each detail. Read the linked reference before the step that needs it.
+
 ## Choose the work
 
 `proposal-unifier [from-rfp|from-sow] [chunks|combined] [parts|whole] [technical|financial|both] [brd-handoff] [deck]`
 
-- Default to `from-rfp chunks parts both`. `from-rfp` starts from a tender package. `from-sow` starts from a drafted requirements statement of work or a BRD, chunked or combined; follow [SoW and BRD input](references/sow-and-brd-input.md) for setup, authority, mapping and questions. Everything else is the same for both inputs. Keep the two audiences separate. In `parts` stop at the agreed checkpoints. In `whole` proceed across stages while leaving unresolved material decisions explicit.
-- For `technical`, keep unpriced quantities, periods, staffing and service targets. For `financial`, establish scope and quantity baselines without drafting a technical bid. Never require prices for a technical-only draft.
-- For `combined`, merge only the requested audience's proposal chapters and schedules. Even with `brd-handoff`, keep the handoff in its own internal file. Omit its text, links and contents entries from every combined draft and submission.
-- For an existing merge, reformat, resumption or targeted change, read the master, applicable sources, manifest and decisions first. Reuse current work and stable IDs. Restrict changes to the request and its dependencies.
-- For a client-formatted draft or required response order, use a separate submission mapping. Preserve the working chapters. Markdown is the default. Record any required Word, PDF, Excel, portal, language or signature work still outstanding.
-- For a Word starter or shareable author guide, use the [v0.6 companion package](README.md#companion-templates) when available; its Word files keep their v0.5 names. Work on a copy. The buyer's own forms take precedence.
-- `deck` adds a client presentation built from the combined proposal, in a sample design supplied for the bid or else the anonymized default template. See [presentation decks](references/decks.md).
-- `brd-handoff`, a request for BRD input or a confirmed need for a BRD adds one optional internal file. Skip it when the source is already a BRD. A standalone handoff from an existing bid does not regenerate or reprice that bid. An unconfirmed possibility of a future BRD does not activate the option.
+The default is `from-rfp chunks parts both`.
 
-## Establish the baseline
+| Option | Meaning | Home |
+| --- | --- | --- |
+| `from-rfp` | Start from a tender package. | [Intake](references/intake-and-translation.md) |
+| `from-sow` | Start from a drafted requirements statement of work or a BRD, chunked or combined. | [SoW and BRD input](references/sow-and-brd-input.md) |
+| `chunks`, `combined` | Work in section chunks. `combined` also merges each requested audience. | [Combination](references/chunking-and-parts.md#canonical-combination-and-mapped-submission) |
+| `parts`, `whole` | `parts` pauses at each checkpoint. `whole` runs on and keeps unresolved decisions explicit. | [Staged generation](references/chunking-and-parts.md#staged-generation) |
+| `technical`, `financial`, `both` | The audiences. Keep them separate. | [Audience mapping](references/chunking-and-parts.md#audience-mapping) |
+| `brd-handoff` | Adds one optional internal BRD input file. | [BRD handoff](references/chunking-and-parts.md#optional-brd-handoff) |
+| `deck` | Adds a client presentation built from the combined proposal. | [Presentation decks](references/decks.md) |
 
-1. Read applicable project instructions. Follow [intake and translation](references/intake-and-translation.md) for new tenders, and for a non-English statement of work or BRD. Check text layers, inspect scans, record clipping and unread sources. Use existing English versions and translate only non-English inputs to `<RFP>-EN/`. Write or refresh `<RFP>/business-overview.md`. Cite original pages and check material values against the governing source.
-2. Follow [source transformation](references/source-to-proposal.md) and [record schemas](references/records.md). Inventory amendments, official clarifications, product annexes, bidder evidence and commercial inputs. Preserve document authority, versions, hashes, original clauses, exact quantities, triggers and qualifications. Do not infer approval from a filename, a sample or a previous offer.
-3. Identify the engagement model and buyer's submission rules; with `from-sow`, ask the bid owner for them. Record mandatory forms, order, language, file constraints, eligibility gates and published scoring weights before drafting. Once the audience is known, create the folder and manifest with `python scripts/init_proposal.py <RFP>/proposal --type technical|financial|both --input from-rfp|from-sow --project "<name>" --client "<buyer>" --source <file or folder>` (repeat `--source` for each governing file; a folder such as BRD chunks registers each file; add `--brd-handoff` when requested). It refuses to overwrite existing work. Complete the six review fields for each source in the generated `internal/source-register.md`. Keep source IDs, paths and hashes consistent with the manifest. Start the section 18 map at intake. For each requirement record the audience, precise response home, owner, acceptance reference and proof due at bid time or delivery. Keep the [twelve register columns](references/records.md#requirement-register) in order. Match the verified file to its SHA-256 digest before relying on it.
-4. Ask only for unresolved decisions that affect scope, source authority, commitments, eligibility, price or submission. Ask the bid owner in small batches of up to three focused questions. Always ask when the tender does not settle the event that sets T0, a support position in 14.1 or a scope exclusion. Preserve the competing sources and the decision's precise scope. Continue independent work. Use linked `[NEEDS CLARIFICATION Q-NNN: question]` markers in drafts. Track questions for the buyer in `open-items.md` as set out in [buyer clarifications](references/records.md#buyer-clarifications). Silence and permission to continue confer no approval.
+Other requests:
 
-## Draft from the template
+- Existing work (a merge, reformat, resumption or targeted change): read the current files first and change only what the request touches. See [resume and update](references/chunking-and-parts.md#resume-and-update).
+- A client-formatted draft or a required response order: use a separate [submission mapping](references/chunking-and-parts.md#canonical-combination-and-mapped-submission).
+- A Word starter or a shareable author guide: use the [companion package](README.md#companion-templates) on a copy.
 
-The [full template](assets/proposal-template.md) defines **21 sections, 103 subsections and 27 editable tables**. Start with the [proposal master](assets/proposal-template-chunks/proposal-master.md) to navigate the [numbered chunks](assets/proposal-template-chunks/README.md) in the [staged workflow](references/chunking-and-parts.md). Leave the skill assets untouched during a bid.
+## Non-negotiables
 
-Setup creates a project `README.md` pointing to `<slug>-proposal-master.md`. Keep the master’s links, section status, decisions and next step in sync with `internal/manifest.json` at every checkpoint. Use only the manifest to merge sections. Exclude the master, README and BRD handoff from all client files.
+One line each. The link holds the full rule.
 
-- Keep canonical `# N. Title` and `## N.M Title` headings in order. Add deeper headings as needed. Put long schedules after their parent, for example `20A` through `20E`. Replace author comments. Fill or adapt applicable table rows, remove blank scaffolding and use the buyer's prescribed forms. For inapplicable items keep each working heading with `Not applicable: <reason>.` For untouched template parts, `python scripts/mark_not_applicable.py <RFP>/proposal --audience <a> --target <N or N.M> --reason "<tender-based reason>"` writes those lines. For a whole section it also updates the manifest and matching status in the standard master. Check custom indexes manually. It refuses drafted content. `init_proposal.py` already fills technical 20.7.
-- Use sections 1 through 18, 20 and 21 for technical drafts. Technical 20.7 contains only a reasoned non-applicability line. Use 1, 2, 19, 20 and 21 for financial drafts. Tailor shared content to its audience. Follow [financial rules](references/financial-proposal.md) for pricing, approvals, arithmetic, taxes, guarantees and reconciliation.
-- Build the technical narrative in this order: current state (4.1), problem statement and business impact (4.2), objectives and success measures (4.3), proposed solution (5, 6), measurable outcomes (4.3, 13). Follow [problem framing](references/source-to-proposal.md#frame-the-business-problem). Describe problems independently of the solution, separate symptoms from root causes and verified facts from assumptions or inferences, keep the client's terms and source references, and adapt to the engagement model. For an opportunity-driven tender describe the unmet need without inventing deficiencies. Never fabricate problems, causes, losses, baselines or benefits. Raise clarifications for missing evidence. 3.1 and 4.2 are never `Not applicable` in a technical draft. A heading, marketing language or a restated solution is not a problem statement.
-- Give each problem a `PRB-NNN` ID in 4.2 and link it to an `OBJ-NNN` objective in 4.3, or mark it `Outside proposed scope: <reason>`. Link back from 4.3. Give each in-scope PRB and OBJ pair together in a substantive capability row or paragraph, usually in 6.2. Use sections 5 to 15 for this link, excluding 13.2 and 13.5. Allow at least 10 words of executive prose in 3.1 and 60 words explaining the business problem in 4.2 outside the table. Use [English or Arabic table labels](references/records.md#business-problems-and-objectives). Mark unsupported causes as assumptions and clarify missing evidence.
-- Define each deliverable (DEL-NNN) in 5.3 and acceptance check (AT-NNN) in 13.2. Show the DEL and AT together in a 5.3 or 13.2 row or paragraph. Carry both IDs into register column 6 and the PRB and OBJ pair into column 10 for mandatory technical responses. Explain inapplicable links. In 4.3 give each OBJ its baseline, target, calculation, source, frequency and owner. Put review dates and decisions in 13.5. Keep technical checks, user acceptance, operational readiness and post-launch results distinct. A passing access test cannot demonstrate adoption.
-- State the [delivery boundaries](references/source-to-proposal.md#set-the-delivery-boundaries) in every technical draft. Put included and excluded items side by side in 5.2, duties per party in 10.4, the T0 definition in 11.1, a status for L1, L2, L3, operations, maintenance, enhancements and warranty in 14.1, and each dependency with how far it moves T0 or a milestone in 16.2, day for day unless stated otherwise. These five are never `Not applicable`, and the validator fails a drafted section that leaves one out. A cell that holds a registered clarification marker is pending in a draft and blocks release. State each exclusion once in 5.2 and keep qualifications in 16.3.
-- State each fact once, in its home section, and reference it elsewhere. Outcome measures belong in 4.3, pass conditions and records in 13.2, and live service levels in 14.3. Keep notes to the author in `internal/`.
-- In 4 and 5, connect current gaps and objectives to outcomes and authorized scope. Use 5.3 for the deliverable, owner, quantity, timing, acceptance check and approver together. Use 5.4 for review and correction. Set each due date earlier than its approval milestone in 11.3 by at least that review period. Reconcile 5.5 with the schedule, staffing and financial quantities.
-- In 6 and 7, show the solution for each major capability, material alternatives and tradeoffs, dependencies, sizing basis, interfaces and controls. Pair each measurable target with its source, conditions, verification method and proof in 13. Keep product and clause together. A compliance label or copied requirement alone is insufficient. See the [fictional worked example](references/technical-response-example.md).
-- Select reporting and BI independently from AI in 8. Address personnel security in 9.5, workforce obligations in 12 and forms in 20.6. Use 9.6 for privacy operations and disposal, 10.7 for work-order authorization and 10.8 for cutover, rollback, stabilization and service ownership where applicable.
-- Separate bid evidence from planned acceptance records. Use 18.1 for exact responses and locations, 18.2 for deviations and clarifications, 18.3 for actual attachments and 18.4 for the evaluator guide. Distinguish pass/fail gates from weighted criteria. Avoid self-scores or circular references. Write the executive summary last using substantiated, relevant differentiators.
-- Preserve the buyer's mandated stack and business calendar. Label proposed choices and explain their basis. Where no source sets a figure, such as an escalation time or a review period, write "proposed" next to it. Use precise prose without em dashes. Keep Arabic and English terms consistent. Use inline Mermaid with a short explanation when helpful. Use an online whiteboard only by explicit request.
+- No approval comes from drafting, merging, silence, continuation or a mechanical pass. See [readiness states](references/review-and-clarification.md#readiness-states).
+- No bid price in technical files or a technical deck. See [financial rules](references/financial-proposal.md).
+- Internal records (master, README, registers, decisions, previews, BRD handoff) stay out of client files. See [proposal master](references/records.md#proposal-master).
+- Never fabricate problems, causes, losses, baselines or benefits. See [problem framing](references/source-to-proposal.md#frame-the-business-problem).
+- 3.1 and 4.2 are never `Not applicable` in a technical draft. Minimum lengths and links are in [business problems and objectives](references/records.md#business-problems-and-objectives).
+- 6.1 and 18.1 are never `Not applicable` while the requirement register holds a mandatory requirement. See [requirement register](references/records.md#requirement-register).
+- The five delivery boundaries (5.2, 10.4, 11.1, 14.1, 16.2) are never `Not applicable`. See [delivery boundaries](references/source-to-proposal.md#set-the-delivery-boundaries).
+- A `Not applicable:` reason is settled, never deferred. See [audience mapping](references/chunking-and-parts.md#audience-mapping).
+- Write "proposed" next to every figure no source or decision sets. See [credible responses](references/source-to-proposal.md#turn-an-obligation-into-a-credible-response).
+- State each fact once, in its home section. See [template map](references/source-to-proposal.md#map-to-the-established-template).
+- No `SRC`, `REQ`, decision or check IDs, and no internal file names, in client text. See [identifier maintenance](references/records.md#identifier-maintenance).
+- No em dashes. See [writing rules](references/source-to-proposal.md#writing-rules).
 
-## Optional BRD handoff
+## Workflow
 
-Set `brd_handoff` in the manifest when requested. Complete a copy of [the BRD handoff](assets/internal/brd-handoff.md) at `<RFP>/proposal/internal/brd-handoff.md`. Populate it from the governing scope and applicable decisions. Replace placeholders with sourced business inputs or explicit unknowns with owners. Keep its section headings. Link it from the internal master and update it when the underlying scope changes. Reconcile selected REQ IDs, problem and objective pairs, evidence, acceptance and delivery authority against the current baseline as described in [records](references/records.md#brd-reconciliation).
+### 1. Prepare the sources
 
-Distinguish tender obligations, proposals, awarded scope and activated work orders. Carry the PRB problems with their personas, limitations, root causes, impact, evidence, consequences of inaction, related objectives, assumptions and questions. Preserve requirement IDs, personas, user-visible flows, exceptions, business rules, acceptance, service measures and unresolved questions. Park technical mandates in the BRD appendix input for the SDD. Omit pricing. Give the BRD author this file and its source references. Only the blank template belongs in the author pack as `templates/chunks/brd-handoff.md`. Keep all handoffs out of audience lists, submission mappings and bid attachments. Generating a BRD is separate work.
+Read applicable project instructions. For a new tender, or a non-English statement of work or BRD, follow [intake and translation](references/intake-and-translation.md). Then follow [source transformation](references/source-to-proposal.md) for the inventory, authority and atomic requirements.
 
-## Validate, combine and hand over
+### 2. Set up the proposal
 
-Work under `<RFP>/proposal/` outside the translation folder. Keep registers, review records and the manifest in `internal/`. Follow [records](references/records.md) for audience-specific locations, attachment tracking and submission mappings. For older projects consult [resume and upgrade guidance](references/chunking-and-parts.md) before changing files.
+Record the engagement model and the buyer's submission rules first, as in [plan evaluation](references/source-to-proposal.md#plan-evaluation-before-drafting). Once the audience is known, run:
 
-1. Run `python scripts/validate_proposal.py <RFP>/proposal` at every checkpoint and after each merge. Fix failures and review partial results. Call a requirement answered only when each item in its register column 3 appears in the response. Check every `Rows for manual comparison` and `for manual review` list against the sources. Then conduct the separate [content and readiness review](references/review-and-clarification.md). Maintain the master, manifest and decision log at each pause.
-2. For a canonical merge run `python scripts/merge_proposal.py <RFP>/proposal --audience technical|financial|both`, choosing one value. For a buyer-specific Markdown draft add `--submission` with the recorded mapping. At a `parts` checkpoint, `--preview` writes an internal `*-PREVIEW.md` of drafted sections only; never send it, and archive it outside the delivery folder before release. Check earlier baselines too. Recheck navigation, translated prose, omissions and cross-references. The scripts do not create official forms or Office files.
-3. Before a submission-ready claim run `python scripts/validate_proposal.py <RFP>/proposal --release`. Inspect the actual package for completeness, authorized claims, evidence, privacy, searchable text, RTL layout where applicable, diagrams and price separation. Report remaining work accurately. Compare the `release_inventory` in the results with the actual files and confirm that every retained response still answers its obligation. Reinspect replacements and revalidate after any change. A mechanical pass never confers approval.
-4. Deliver the actual files. Identify the current baseline, completed sections, outstanding decisions and proof, checks run, remaining packaging and next review. Report a requested handoff separately from the client files.
+```sh
+python scripts/init_proposal.py <RFP>/proposal --type technical|financial|both --input from-rfp|from-sow --project "<name>" --client "<buyer>" --source <file or folder> [--brd-handoff]
+```
 
-## Client deck
+Repeat `--source` for each governing file. What setup creates is in [init_proposal.py](references/scripts-and-checks.md#init_proposalpy). Then complete the [source register](references/records.md#source-register) and start the [requirement register](references/records.md#requirement-register) and the section 18 map.
 
-With `deck`, merge the audience first, then follow [presentation decks](references/decks.md): `python scripts/deck.py outline` plans the slides from the current merge, the deck is built on a copy of the sample or default template, and `python scripts/deck.py check` runs before the deck is shared. Keep prices out of a technical deck and add nothing the proposal does not say.
+### 3. Ask
 
-For commands and maintenance see the [skill README](README.md). For precedent only, consult [patterns](references/common-patterns.md) and the [study source map](references/source-map.md). Prior studies of [managed services](references/studies/managed-services.md), [data and AI](references/studies/data-and-ai.md), [prescribed submission order](references/studies/digital-platform.md) and [call-offs](references/studies/call-offs.md) never establish current commitments.
+Ask the bid owner only what the sources do not settle, following the [clarification loop](references/review-and-clarification.md#clarification-loop). Always ask when the tender does not settle T0, a 14.1 support position or a scope exclusion. Continue independent work. Track buyer questions in `open-items.md` as set out in [buyer clarifications](references/records.md#buyer-clarifications), and internal ones in [internal open items](references/records.md#open-items).
+
+### 4. Draft
+
+The [full template](assets/proposal-template.md) defines **21 sections, 103 subsections and 27 editable tables**. Start with the [proposal master](assets/proposal-template-chunks/proposal-master.md) to navigate the [numbered chunks](assets/proposal-template-chunks/README.md). Leave the skill assets untouched during a bid.
+
+Before drafting, read these homes:
+
+- Structure, headings, extensions and `Not applicable`: [chunking and parts](references/chunking-and-parts.md).
+- Problem first, then solution: [frame the business problem](references/source-to-proposal.md#frame-the-business-problem) and [business problems and objectives](references/records.md#business-problems-and-objectives).
+- Section homes, responses, boundaries and writing rules: [source to proposal](references/source-to-proposal.md), with the [fictional worked example](references/technical-response-example.md).
+- Register columns, DEL and AT pairs and IDs: [records](references/records.md).
+- Pricing, approvals, arithmetic, taxes and guarantees: [financial rules](references/financial-proposal.md).
+
+For untouched template parts that do not apply, run:
+
+```sh
+python scripts/mark_not_applicable.py <RFP>/proposal --audience <a> --target <N or N.M> --reason "<tender-based reason>"
+```
+
+Keep the master and manifest in step at every checkpoint, as set out in [proposal master](references/records.md#proposal-master).
+
+### 5. Validate at each checkpoint
+
+```sh
+python scripts/validate_proposal.py <RFP>/proposal
+```
+
+Run it at every checkpoint and after each merge. Follow the [review sequence](references/review-and-clarification.md#review-sequence): fix failures, review partial results and work every list for manual review. The checks are listed in [validate_proposal.py](references/scripts-and-checks.md#validate_proposalpy).
+
+### 6. Merge
+
+```sh
+python scripts/merge_proposal.py <RFP>/proposal --audience technical|financial|both [--submission | --preview]
+```
+
+Follow [canonical combination and mapped submission](references/chunking-and-parts.md#canonical-combination-and-mapped-submission). Never send a preview. Script behavior is in [merge_proposal.py](references/scripts-and-checks.md#merge_proposalpy).
+
+### 7. Release review
+
+Before a submission-ready claim, run:
+
+```sh
+python scripts/validate_proposal.py <RFP>/proposal --release
+```
+
+Then inspect the actual package as set out in the [review sequence](references/review-and-clarification.md#review-sequence) and the [readiness states](references/review-and-clarification.md#readiness-states).
+
+### 8. Hand over
+
+Deliver the actual files. Identify the current baseline, completed sections, outstanding decisions and proof, checks run, remaining packaging and next review. Report a requested handoff separately from the client files.
+
+## Optional outputs
+
+- **BRD handoff.** With `brd-handoff`, complete `<RFP>/proposal/internal/brd-handoff.md` from the [blank handoff](assets/internal/brd-handoff.md), as set out in [optional BRD handoff](references/chunking-and-parts.md#optional-brd-handoff) and [BRD reconciliation](references/manifest.md#brd-reconciliation).
+- **Client deck.** With `deck`, merge the audience first, then follow [presentation decks](references/decks.md): `deck.py outline`, then `deck.py build` or a PowerPoint tool, then `deck.py check` before the deck is shared.
+
+## More
+
+For people, commands and maintenance see the [skill README](README.md). For precedent only, consult [patterns](references/common-patterns.md) and the [study source map](references/source-map.md). Prior studies of [managed services](references/studies/managed-services.md), [data and AI](references/studies/data-and-ai.md), [prescribed submission order](references/studies/digital-platform.md) and [call-offs](references/studies/call-offs.md) never establish current commitments.

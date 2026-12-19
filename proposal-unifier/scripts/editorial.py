@@ -15,6 +15,7 @@ UNIT_KEYS = {"٪": "%", "percent": "%", "per cent": "%", "ايام": "يوم", "
              "سنوات": "سنة", "ساعات": "ساعة", "دقائق": "دقيقة"}
 LIMIT = 60
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION[^\]]*\]", re.I)
+LINKED_MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION(?:[^\[\]]|\[[^\[\]]*\])*\](?:\([^)\s]*\))?", re.I)
 REFERENCE_RE = re.compile(r"\b[A-Z]{1,5}-\d+\b|\b\d{1,2}\.\d{1,2}\b")
 AUTHOR_RE = re.compile(
     r"\bsources? (?:do|does|did) not\b|\bno source (?:covers|states|gives|settles|names)\b"
@@ -24,7 +25,16 @@ AUTHOR_RE = re.compile(
     r"|\b(?:bid|proposal|drafting) (?:team|author|owner|manager|writer)s? (?:should|must|needs? to|will need to)\b"
     r"|\b(?:this|the) (?:section|subsection|chapter|paragraph) (?:should|must|needs? to)\b"
     r"|\b(?:drafting|author|authoring|reviewer) (?:note|guidance|judgment|instruction)s?\b"
+    r"|\bnotes? (?:to|for) (?:the )?(?:author|writer|editor|reviewer|drafter|self|(?:bid|proposal) (?:team|owner|manager))s?\b"
+    r"|\b(?:editor|writer)'?s? notes?\b|\breminder\s*:|\b(?:internal|private) (?:note|comment|reminder)s?\s*:|\bnote to self\b"
+    r"|\bto be set\b|\b(?:set )?by the bid owner\b|\bat release\b"
+    r"|\b(?:todo|fixme)\b|\b(?:confirm|check|verify|agree) (?:this |it )?with (?:the )?(?:bid|proposal|sales|pricing) (?:owner|team|manager|lead)\b|ملاحظة (?:للكاتب|للمولف|للمحرر|داخلية|لفريق (?:العرض|العطاء))"
     r"|(?:لم|لا) (?:تحدد|تذكر|توضح|تبين) (?:ال)?(?:مصادر|مصدر)|فريق (?:العرض|العطاء) (?:ان|يجب)", re.I)
+NOTE_PREFIX_RE = re.compile(r"\bnote to self\b|\b(?:internal|private) (?:note|comment)s?\s*:|(?<![\w-])reminder\s*:|\b(?:todo|fixme)\b", re.I)
+OPEN_ANSWER_RE = re.compile(
+    r"\b(?:pending|awaiting|subject to|until|once|after|when|before)\s+(?:the\s+)?(?:client|buyer|customer|authority|employer)(?:'s)?\s+"
+    r"(?:reply|replies|answer|answers|response|responds|confirmation|confirms|clarification|clarifies|decision|decides|input|feedback)\b"
+    r"|\b(?:to be|not yet) (?:confirmed|agreed|decided|clarified|determined)\b|(?<!\[)\btb[cd]\b(?!\])", re.I)
 PREREQUISITE_RE = re.compile(r"prerequisite|critical dependenc|depends on|needed first|متطلبات? (?:ال)?مسبق|المتطلبات المسبقة|اعتمادي")
 STAGE_RE = re.compile(r"\b(?:m|d|t|del|at|phase|stage|milestone|release)[- ]?\d+\w?\b|(?:المرحلة|المعلم) \S+", re.I)
 SPLIT_RE = re.compile(r"\s*[,;،؛]\s*(?:and\s+|then\s+)?|\s+(?:and|then)\s+|\s+ثم\s+|<br\s*/?>", re.I)
@@ -45,6 +55,23 @@ TIMING_RE = re.compile(r"timing|\bdue\b|\bdate\b|التوقيت|الموعد|ا�
 OFFSET_RE = re.compile(r"t0\s*(?:\+|plus)\s*(\d+)\s*(day|week|month|يوم|ايام|اسبوع|اسابيع|شهر|اشهر)")
 UNIT_DAYS = {"day": 1, "يوم": 1, "ايام": 1, "week": 7, "اسبوع": 7, "اسابيع": 7, "month": 30, "شهر": 30, "اشهر": 30}
 DEL_RANGE_RE = re.compile(r"DEL-(\d+)\s*(?:to|through|-|الى)\s*DEL-(\d+)", re.I)
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                "eleven": 11, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20, "twenty-four": 24, "thirty": 30,
+                "thirty-six": 36}
+AMOUNT = r"(\d+|" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r")"
+SPAN = AMOUNT + r"[\s-]*((?:working |business |calendar )?(?:day|week|month)s?)\b"
+ANCHOR = (r"(pilot|contract|hypercare|warranty|stabili[sz]ation|mobili[sz]ation|go[- ]live"
+          r"|phase \d+[a-z]?\b|t0 \+ \d+ (?:day|week|month)s?)")
+LINK = r"(?:\s+(?:period|phase|term|window|duration|stage))?(?:\s+(?:of|lasting|lasts|runs|run|will run|is|for|covering|takes|spans))*"
+DURATION_RES = (
+    ("lead", re.compile(r"(?<!\+ )(?<![+\w-])" + SPAN + r"\s+(?:of\s+)?" + ANCHOR)),
+    ("for", re.compile(ANCHOR + LINK + r"\s*(?:\(|:|,)?\s*(?:about |around |up to |approximately )?" + SPAN)),
+    ("for", re.compile(ANCHOR + r"(?:\s+\w+){0,3}?\s+(?:from\s+)?t0\s*(?:to|until|through|-)\s*t0\s*\+\s*" + SPAN)),
+    ("at", re.compile(r"(go[- ]live)(?:\s+\w+){0,2}?\s*(?:at|by|on|is|:|,)?\s*t0\s*\+\s*" + SPAN)),
+)
+SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(])")
+DURATION_HEAD_RE = re.compile(r"duration|length|period|المدة")
+WORKING_DAYS = 7 / 5
 
 
 def words(value):
@@ -62,13 +89,34 @@ def manual(report, name, found):
         report.add(name, "Passed", {"count": 0})
 
 
-def author_notes(locations):
+def note_text(unit):
+    match = NOTE_PREFIX_RE.search(unit)
+    if not match:
+        return unit[:200]
+    start = max(unit.rfind(". ", 0, match.start()), unit.rfind("\n", 0, match.start()))
+    start = 0 if start < 0 else start + 1
+    end = min([i for i in (unit.find(". ", match.end()), unit.find("\n", match.end())) if i >= 0] or [len(unit)])
+    return unit[start:end + 1].strip().rstrip(".")[:200]
+
+
+def author_notes(locations, explicit=False):
     found = []
     for (audience, target), value in locations.items():
-        for unit in units(value):
-            text = MARKER_RE.sub("", unit)
-            if AUTHOR_RE.search(normalize(text)):
-                found.append(f"{audience} {target}: {text[:200]}")
+        for unit in units(without_markers(value)):
+            prefixed = bool(NOTE_PREFIX_RE.search(normalize(unit)))
+            if explicit and prefixed:
+                found.append(f"{audience} {target}: {note_text(unit)}")
+            elif not explicit and not prefixed and AUTHOR_RE.search(normalize(unit)):
+                found.append(f"{audience} {target}: {unit[:200]}")
+    return found
+
+
+def open_answers(locations):
+    found = []
+    for (audience, target), value in locations.items():
+        for unit in units(without_markers(value)):
+            if OPEN_ANSWER_RE.search(unit):
+                found.append(f"{audience} {target}: {unit[:200]}")
     return found
 
 
@@ -127,12 +175,16 @@ def repeated_figures(locations, audience):
             for key, places in where.items() if len(places) >= FIGURE_PLACES]
 
 
+def without_markers(value):
+    return MARKER_RE.sub(" ", LINKED_MARKER_RE.sub(" ", value))
+
+
 def repeated_content(locations):
     found, seen = [], set()
     for audience in ("technical", "financial"):
         found += repeated_figures(locations, audience)
         lines = [(target, tokens(unit)) for (owner, target), value in locations.items()
-                 if owner == audience and target.split(".")[0] != "18" for unit in units(value)]
+                 if owner == audience and target.split(".")[0] != "18" for unit in units(without_markers(value))]
         for size, places_needed in ((PHRASE_WORDS, 2), (FACT_WORDS, FACT_PLACES)):
             where = {}
             for target, text in lines:
@@ -203,6 +255,83 @@ def missing_owners(root):
     return found
 
 
+def span_days(amount, unit):
+    number = int(amount) if amount.isdigit() else NUMBER_WORDS[amount]
+    base = unit.split()[-1].rstrip("s")
+    return number * (WORKING_DAYS if base == "day" and re.match(r"working|business", unit) else UNIT_DAYS[base])
+
+
+def shown_span(amount, unit):
+    plural = amount not in ("1", "one") and not unit.endswith("s")
+    return f"{amount} {unit}{'s' if plural else ''}"
+
+
+def anchor_key(anchor):
+    anchor = re.sub(r"\s+", " ", anchor.replace("go live", "go-live"))
+    return re.sub(r"(stabili|mobili)s", r"\1z", anchor)
+
+
+def stated_durations(unit):
+    found = []
+    for kind, pattern in DURATION_RES:
+        for match in pattern.finditer(unit):
+            first, second, third = match.groups()
+            anchor, amount, span = (third, first, second) if kind == "lead" else (first, second, third)
+            if anchor.startswith("t0") or (kind != "at" and anchor_key(anchor) == "go-live"):
+                continue
+            if re.search(r"(?:within|after|before|every|per)\s*$", unit[:match.start()]) and kind == "lead":
+                continue
+            found.append(((anchor_key(anchor), "at" if kind == "at" else "for"), span_days(amount, span), shown_span(amount, span)))
+    return found
+
+
+def table_durations(value):
+    for header, rows in tables_in(value):
+        for index, label in enumerate(header):
+            kind = "for" if DURATION_HEAD_RE.search(label) else "at" if TIMING_RE.search(label) else None
+            if not index or not kind:
+                continue
+            for row in rows:
+                anchors = re.findall(ANCHOR, normalize(row[0])) if row else []
+                cell = normalize(row[index]) if index < len(row) else ""
+                spans = re.findall(r"t0\s*\+\s*" + SPAN if kind == "at" else r"^\s*(?:about |up to )?" + SPAN, cell)
+                if len(anchors) == 1 and len(spans) == 1 and (kind == "for" or anchor_key(anchors[0]) == "go-live"):
+                    amount, span = spans[0]
+                    yield (anchor_key(anchors[0]), kind), span_days(amount, span), shown_span(amount, span)
+
+
+def conflicting_durations(locations):
+    stated = {}
+    for (audience, target), value in locations.items():
+        if target.split(".")[0] == "18":
+            continue
+        place = target if audience == "technical" else f"{audience} {target}"
+        for unit in units(MARKER_RE.sub(" ", value)):
+            if unit.lstrip().startswith("|"):
+                continue
+            for sentence in SENTENCE_RE.split(unit):
+                for key, days, shown in stated_durations(normalize(sentence)):
+                    stated.setdefault(key, []).append((days, shown, place))
+        for key, days, shown in table_durations(value):
+            stated.setdefault(key, []).append((days, shown, place))
+    found = []
+    for (anchor, kind), values in stated.items():
+        groups = []
+        for days, shown, place in values:
+            rough = bool(re.search(r"(?:month|year|working day|business day)s?$", shown))
+            group = next((g for g in groups if g[0] == days or ((g[3] or rough) and abs(g[0] - days) <= 0.1 * max(g[0], days))), None)
+            if group is None:
+                groups.append([days, {shown}, {place}, rough])
+            else:
+                group[1].add(shown)
+                group[2].add(place)
+        if len(groups) > 1 and len(set().union(*(g[2] for g in groups))) > 1:
+            prefix = "T0 + " if kind == "at" else ""
+            parts = "; ".join(f"{' or '.join(prefix + v for v in sorted(g[1]))} in {', '.join(in_order(g[2]))}" for g in groups)
+            found.append(f"{anchor}: {parts}. State one value in its home subsection and refer to it elsewhere.")
+    return found
+
+
 def last_offset(value):
     offsets = [int(number) * UNIT_DAYS[unit] for number, unit in OFFSET_RE.findall(normalize(value))]
     return offsets[-1] if offsets else None
@@ -236,8 +365,13 @@ def check_editorial(root, manifest, texts, report):
     locations, pending = retained_locations(manifest, texts)
     manual(report, "Requirement items for manual review", missing_items(root, locations, pending))
     manual(report, "Requirement owners for manual review", missing_owners(root))
+    notes = author_notes(locations, True)
+    if notes:
+        report.incomplete("Author notes in client text", [f"{n}. Remove the note before the text reaches the client." for n in notes[:LIMIT]])
     manual(report, "Author notes for manual review", author_notes(locations))
+    manual(report, "Open answers for manual review", open_answers(locations))
     if manifest.get("technical"):
         manual(report, "Schedule prerequisites for manual review", missing_prerequisites(locations))
         manual(report, "Review time for manual review", missing_review_time(locations))
+    manual(report, "Conflicting durations for manual review", conflicting_durations(locations))
     manual(report, "Repeated content for manual review", repeated_content(locations))

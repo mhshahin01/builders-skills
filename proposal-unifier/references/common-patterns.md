@@ -2,7 +2,7 @@
 
 ## Applying the v0.5 template
 
-The [full template](../assets/proposal-template.md) defines 21 sections and 103 subsections. Start with the [proposal master](../assets/proposal-template-chunks/proposal-master.md) for the section map and review steps. The [numbered chunks](../assets/proposal-template-chunks/README.md) contain prompts and reusable tables. Preserve headings during canonical authoring. Map them to tender order, forms, language and permitted omissions in a separate submission draft. Follow [chunking and parts](chunking-and-parts.md) for staged generation and earlier project versions.
+Apply the [full template](../assets/proposal-template.md) as set out in [chunking and parts](chunking-and-parts.md).
 
 The sample comparisons informed the workflow. The examples are historical. Never transfer a claim, approval or commitment into a live bid without verifying its basis.
 

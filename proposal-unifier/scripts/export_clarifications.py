@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from proposal_master import console
 from clarifications import STATUSES, BUYER_HEADERS, BUYER_HEADERS_AR, CATEGORIES_AR, CATEGORY_KEYS, FILE, STATUS_KEYS, amount_rows, buyer_copies, buyer_errors, empty, id_errors, internal_register_ids, key, register_rows
 
 
@@ -13,8 +14,12 @@ def cell(value):
 
 
 def export(root: Path, round_no: int, title: str, headers=BUYER_HEADERS, arabic=False, amounts_checked=False) -> tuple:
+    if round_no < 1:
+        raise ValueError(f"--round must be 1 or more, not {round_no}. Number clarification rounds from 1.")
     if len(headers) != len(BUYER_HEADERS):
-        raise ValueError(f"Give {len(BUYER_HEADERS)} column headers.")
+        raise ValueError(f"Give {len(BUYER_HEADERS)} column headers in --headers, separated by |, not {len(headers)}.")
+    if not (root / FILE).is_file():
+        raise ValueError(f"Missing {FILE} in {root}. Pass the proposal folder that holds it, or create the proposal with init_proposal.py.")
     rows, errors = register_rows((root / FILE).read_text(encoding="utf-8-sig"))
     chosen = [r for r in rows if STATUS_KEYS.get(key(r[8])) == "Open"]
     errors += id_errors(rows, internal_register_ids(root / "internal" / "open-items.md"))
@@ -35,7 +40,7 @@ def export(root: Path, round_no: int, title: str, headers=BUYER_HEADERS, arabic=
     if errors:
         raise ValueError(" ".join(errors))
     if not chosen:
-        raise ValueError(f"No Open rows in {FILE}.")
+        raise ValueError(f"No Open rows in {FILE}, so nothing was written. Add each question for the buyer as an Open row first.")
     out = root / f"open-items-round-{round_no}-BUYER.md"
     lines = [f"# {title}", "", "| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
     for r in chosen:
@@ -47,6 +52,7 @@ def export(root: Path, round_no: int, title: str, headers=BUYER_HEADERS, arabic=
 
 
 def main() -> int:
+    console()
     parser = argparse.ArgumentParser(description="Write the Open buyer questions as a buyer copy without internal columns.")
     parser.add_argument("proposal_dir")
     parser.add_argument("--round", type=int, required=True, help="Clarification round number")

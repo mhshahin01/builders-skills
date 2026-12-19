@@ -405,6 +405,16 @@ class TraceabilityTest(unittest.TestCase):
                 self.texts["technical", "4"] = original.replace("SRC-001 p. 4", value)
                 self.framing(valid)
 
+    def test_framing_problemEvidence_acceptsBrdChunkOrSectionNumberButNotBareHeading(self):
+        original = self.texts["technical", "4"]
+        for value, valid in (("BRD section 01, Background and Context (fact)", True),
+                             ("BRD chunk 01, Background and Context (fact)", True), ("BRD chunks 01 and 04", True),
+                             ("SOW sections 3 and 4", True), ("BRD, Background and Context (fact)", False),
+                             ("BRD chunk, Background and Context", False)):
+            with self.subTest(value=value):
+                self.texts["technical", "4"] = original.replace("SRC-001 p. 4", value)
+                self.framing(valid)
+
     def test_crossCheck_clientDocumentTitleInMatrix_matchesRegisteredClause(self):
         self.home("technical:18.1")
         self.texts["technical", "18"] = (

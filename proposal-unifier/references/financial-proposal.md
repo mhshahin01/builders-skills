@@ -12,7 +12,7 @@ For a financial response, establish the following inputs before calculating.
 - Approved markup or margin, contingency, discounts, and allocation method.
 - Billing triggers, payment timing, validity, guarantees, and restrictions on qualifications.
 
-Ask for missing material values. Do not silently use a rate, percentage, salary, tax rule, or payment term from a sample. Mark pending inputs explicitly and retain draft status. Technical-only work can proceed with unpriced quantities and commercial dependencies recorded internally.
+Ask for missing material values. Do not silently use a rate, percentage, salary, tax rule, or payment term from a sample. Mark pending inputs explicitly and retain draft status.
 
 ## Map costs to the customer's buying units
 
@@ -53,6 +53,6 @@ Legal and tax wording in historical samples is not verified current advice. For 
 
 ## Output
 
-Use financial sections 1, 2, 19, 20 and 21. Include only the forms, declarations and evidence required for that audience. Use the buyer's pricing form unchanged when prescribed. Otherwise populate the tables at 19.3, 19.4 and 19.5 for item pricing, price and tax summary, and payment evidence. Reconcile each item against the unpriced scope in 5.5 or, for a financial-only run, the approved source baseline.
+Use the financial sections in the [audience mapping](chunking-and-parts.md#audience-mapping). Include only the forms, declarations and evidence required for that audience. Use the buyer's pricing form unchanged when prescribed. Otherwise populate the tables at 19.3, 19.4 and 19.5 for item pricing, price and tax summary, and payment evidence. Reconcile each item against the unpriced scope in 5.5 or, for a financial-only run, the approved source baseline.
 
-Keep priced schedules in 20.7 of the financial file. In technical working files retain only a reasoned non-applicability line under 20.7. Omit that heading from a technical submission where permitted. Check attachments and cross-references for accidental price disclosure. Keep internal calculations and the optional BRD handoff out of both submissions.
+Keep priced schedules in 20.7 of the financial file. The technical 20.7 follows the [audience mapping](chunking-and-parts.md#audience-mapping). Check attachments and cross-references for accidental price disclosure. Keep internal calculations and the optional BRD handoff out of both submissions.

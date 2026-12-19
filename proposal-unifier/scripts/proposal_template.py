@@ -43,8 +43,13 @@ class Section:
         return f"{int(self.number):02d}-{slugify(self.title)}.md"
 
 
+ALEF_RE = re.compile("[\u0622\u0623\u0625\u0671]")
+
+
 def slugify(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text).lower()
+    text = "".join(c if "\u0600" <= c <= "\u06ff" else unicodedata.normalize("NFKD", c)
+                   for c in unicodedata.normalize("NFC", text))
+    text = ALEF_RE.sub("\u0627", text).lower()
     text = re.sub(r"[^\w\s-]|_", "", text)
     return re.sub(r"[\s-]+", "-", text).strip("-")
 
@@ -75,8 +80,21 @@ def _scaffold_after(lines, index):
     return "\n".join(body).strip("\n")
 
 
+def asset_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise ValueError(f"Template not found: {path}. Restore it from the skill package.") from None
+    except UnicodeDecodeError as error:
+        raise ValueError(f"Template {path} is not UTF-8 text ({error.reason} at byte {error.start}). "
+                         "Restore it from the skill package.") from None
+    except OSError as error:
+        raise ValueError(f"Cannot read template {path}: {error.strerror or error}. "
+                         "Check that the file can be opened, or restore it from the skill package.") from None
+
+
 def parse_template(path: Path = TEMPLATE_PATH) -> list:
-    lines = path.read_text(encoding="utf-8").split("\n")
+    lines = asset_text(path).split("\n")
     sections = []
     for i, line in enumerate(lines):
         section_match = SECTION_RE.match(line)
@@ -86,12 +104,12 @@ def parse_template(path: Path = TEMPLATE_PATH) -> list:
         sub_match = SUBSECTION_RE.match(line)
         if sub_match:
             if not sections or not sub_match.group(1).startswith(sections[-1].number + "."):
-                raise ValueError(f"Subsection out of place in template: {line}")
+                raise ValueError(f"Subsection out of place in template {path.name}: {line}. Restore it from the skill package.")
             sections[-1].subsections.append(Subsection(
                 sub_match.group(1), sub_match.group(2).strip(), _comment_after(lines, i), _scaffold_after(lines, i)
             ))
     if not sections:
-        raise ValueError(f"No sections found in {path}")
+        raise ValueError(f"No sections found in {path}. Restore it from the skill package.")
     return sections
 
 

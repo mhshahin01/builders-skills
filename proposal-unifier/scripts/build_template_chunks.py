@@ -4,15 +4,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from proposal_master import console
 from proposal_template import CHUNKS_DIR, TEMPLATE_PATH, expected_chunk_files, parse_template
 
 
 def main() -> int:
+    console()
     parser = argparse.ArgumentParser(description="Build the template chunk files from assets/proposal-template.md.")
     parser.add_argument("--check", action="store_true", help="Report drift without writing files. Exit 1 on drift.")
     args = parser.parse_args()
 
-    expected = expected_chunk_files(parse_template(TEMPLATE_PATH))
+    try:
+        expected = expected_chunk_files(parse_template(TEMPLATE_PATH))
+    except ValueError as error:
+        print(f"build_template_chunks.py: error: {error}", file=sys.stderr)
+        return 2
     existing = {p.name for p in CHUNKS_DIR.glob("*.md")} if CHUNKS_DIR.exists() else set()
     drift = sorted(
         name for name, text in expected.items()

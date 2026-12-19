@@ -4,7 +4,7 @@ The records below support traceability and resuming work. They are internal auth
 
 ## Proposal master
 
-Open `README.md` at the project root. Setup links it to `<slug>-proposal-master.md`, a working copy tailored to the requested audiences. See the [template index](../assets/proposal-template-chunks/proposal-master.md) for the full section map. Update the working copy and manifest together at each review. Include neither file in the submission.
+Open `README.md` at the project root. Setup links it to `<slug>-proposal-master.md`, a working copy tailored to the requested audiences. See the [template index](../assets/proposal-template-chunks/proposal-master.md) for the full section map. Keep the master's links, section status, decisions and next step in sync with `internal/manifest.json` at every checkpoint, and maintain the decision log at each pause. Exclude the master, README and BRD handoff from all client files.
 
 Record project/client/tender identity, language, technical and financial baseline version, mode, generation option, overall status, source-baseline decisions, last update in UTC, and the next action.
 
@@ -20,107 +20,13 @@ Use a separate table for each requested audience. In the section file column, li
 
 Link the registers and all existing section files, including Pending starters. Use plain text for planned files until they exist. Link the optional BRD handoff only when requested. For every substantive baseline update, record what changed and which technical and financial sections need reconciliation. Do not fill an approver field without actual authorization evidence.
 
-## Manifest (`internal/manifest.json`)
-
-Create it with `scripts/init_proposal.py` (see the [skill README](../README.md#commands)) rather than by hand, then keep it in step with the master. Use project-relative paths from the proposal folder, UTF-8, a stable slug and a separate bid baseline. The skill version identifies the template and scripts, independent of the bid version.
-
-This example shows a complete financial-only plan at intake. Replace the illustrative file, digest and identity values with verified inputs. For technical runs create one entry per chapter 1 to 18, 20 and 21 from the [chunk index](../assets/proposal-template-chunks/README.md). For `both` maintain both lists.
-
-```json
-{
-  "skill_version": "0.6",
-  "project": "Service renewal",
-  "client": "Example authority",
-  "slug": "renewal",
-  "input": "from-rfp",
-  "tender_ref": "<reference>",
-  "baseline": "v0.1",
-  "language": "English",
-  "mode": "chunks",
-  "generation": "parts",
-  "proposal_type": "financial",
-  "proposal_master_required": true,
-  "brd_handoff": false,
-  "status": "Draft",
-  "updated_utc": "2026-12-14T12:00:00Z",
-  "technical": [],
-  "financial": [
-    {"order": 1, "section": "1", "file": "financial/chunks/01-cover-page-and-document-control.md", "status": "Pending", "include": true},
-    {"order": 2, "section": "2", "file": "financial/chunks/02-submission-letter-and-confidentiality.md", "status": "Pending", "include": true},
-    {"order": 3, "section": "19", "file": "financial/chunks/19-financial-proposal-and-commercial-terms.md", "status": "Pending", "include": true},
-    {"order": 4, "section": "20", "file": "financial/chunks/20-appendices-and-supporting-documents.md", "status": "Pending", "include": true},
-    {"order": 5, "section": "21", "file": "financial/chunks/21-declaration-and-proposal-acceptance.md", "status": "Pending", "include": true}
-  ],
-  "submission_order": {},
-  "source_register_required": true,
-  "sources": [{"id":"SRC-001","path":"../tender.pdf","sha256":"<SHA-256>"}],
-  "attachments": [],
-  "price_reviews": []
-}
-```
-
-- Setup sets `proposal_master_required` to `true` for new projects. The README must link the working master. The master must link the manifest, each included numbered section, the source register when required and the BRD handoff when requested. Missing links or a section status that conflicts with the manifest in the generated table are partial during drafting and block release. Older manifests without this flag retain their original checks.
-- `input` is `from-rfp` for a tender package or `from-sow` for a statement of work or BRD. A manifest without it counts as `from-rfp`. `tender_ref` holds the tender, SoW or BRD reference.
-- `proposal_type` is `technical`, `financial` or `both`. Keep unused lists empty. Include all planned canonical chapters in ascending order from the first checkpoint. Use unique string IDs and increasing integer order. A lettered extension such as `20A` immediately follows its parent or previous sibling.
-- Each file lives directly in its audience's `chunks/` directory. Use `Pending` for unwritten work, `Draft` for written work, `Needs decision` for unresolved commitments, `Reviewed` after actual review, and `Not applicable` for chapters with reasoned lines under every subsection. Reviewed is distinct from signed or approved.
-- Keep `include` true for planned deliverables. Excluding a file requires an `exclusion_reason` before release. An excluded or pending file cannot substantiate a submitted response. Prefer the mapping below for presentation changes.
-- Set `brd_handoff` true only for a requested or confirmed BRD input. Complete the [internal template](../assets/internal/brd-handoff.md) at `internal/brd-handoff.md`. Reference it only from the internal master. Keep its level-two headings in order. Remove author guidance and replace prompts with sourced facts, linked decisions or precise open questions. Register question and finding IDs in the internal records. Check each handoff box after verifying the corresponding statement.
-
-### BRD reconciliation
-
-Keep the handoff optional. Record the exact proposal baseline in the first section. For financial-only work, use the related technical proposal as the baseline for technical requirements, problems, objectives and tests. If the handoff covers only registered business obligations in the financial file, set an explicit `handoff_requirements` list. Keep amounts out and use only references supported by that baseline. By default include the technical obligations in the two requirement registers. For a narrower BRD set the optional manifest field `handoff_requirements` to a nonempty list such as `["REQ-001", "REQ-P-004-001"]`. Explain exclusions and list outstanding decisions with owners. Confirm the scope with the product owner before treating an item as authorized.
-
-- Keep the template headings in order. Use one row per PRB in the business problems table, with the original SRC references in the impact cell and the same OBJ links or outside-scope reason as 4.2. Carry these objectives into the business need.
-- In the scope table give each selected REQ and original SRC in column 1, the proposal location and applicable DEL and AT references in column 3, and the authorizing SRC, clause, date and limits in column 5. If approval is outstanding, write `Pending`. A bid, option or award alone cannot activate conditional work.
-- Map each included requirement to a journey, shared expectation, technical mandate or open decision. For journeys retain the Traceability and Acceptance row labels and carry the REQ, PRB, OBJ and AT references into those rows. For an explicit exclusion write `Excluded: <reason>` in scope and timing. Follow each selected obligation through its personas, recovery paths, rules, acceptance, evidence and dependencies. Cross-check the decision record and open questions. Remove priced content. Replace all prompts and mark each of the five checks [x] only after verification. The script checks references and formatting. A reviewer verifies that the authority really covers the stated work.
-
-### Tender-specific submission mapping
-
-Leave `submission_order` empty for a canonical merge. To prepare a separate submission draft, set the key for each requested audience. This example is the **value** of `submission_order` for the financial plan above.
-
-```json
-{
-  "financial": {
-    "title": "Service renewal | Financial offer",
-    "sections": [
-      {"section":"1","heading":"1. Offer identification"},
-      {"section":["2","21"],"heading":"2. Letter and declarations"},
-      {"section":"19","heading":"3. Price and terms"},
-      {"section":"20","heading":"4. Supporting schedules"}
-    ],
-    "headings": {"19.3":"3.3 Price schedule","21.1":"2.3 Authorized declaration"},
-    "omit": {"21.2":"The buyer requests the bidder declaration only."}
-  }
-}
-```
-
-Map each included section or lettered extension once, or key its omission by ID with the tender-based reason. A grouped heading retains the bodies of all listed chapters. Use `headings` for every subsection that needs a new number, title or translation. Entries not renamed keep their working headings. Use `omit` for permitted removals. To preserve a buyer-required technical 20.7 non-applicability line, provide an explicit `headings` entry for it. Otherwise the technical submission omits 20.7 automatically. Keep a response home for each obligation after omissions. Never use omissions to hide exceptions.
-
-Use inline Markdown links to retained chapters, headings or real audience attachments. Examples from a technical chunk include `[Design](06-proposed-solution-and-technical-architecture.md#66-nonfunctional-requirements)` and `[Certificate](../attachments/certificate.pdf)`. Use the actual anchor in the original chunk. The merger updates supported links and headings. Check free-text references, numbering, body language, contents and forms separately.
-
-### Attachment and warning records
-
-For each file due with the bid, record one entry in `attachments` with its audience, evidence ID, relative path and verification flag. Keep pending evidence visible with an empty path and `verified` false. Reference required proof in the corresponding requirement row. Future test reports belong with deliverable acceptance. Only mark a supplied file as verified after inspecting it against the stated claim.
-
-```json
-{"id":"EV-001","audience":"technical","file":"technical/attachments/certificate.pdf","verified":true,"sha256":"<SHA-256 of the reviewed file>"}
-```
-
-After inspecting the actual attachment, record its SHA-256 with `Get-FileHash -Algorithm SHA256 -LiteralPath <file>` or an equivalent digest tool. A replacement invalidates verification. Review it again before updating the hash. Register every linked attachment even if it has no separate evidence requirement. Keep internal links, previews, handoffs and unverified files out of the buyer copy.
-
-When technical price warnings occur, remove bid prices. Keep prices out of project titles and submission heading overrides. If every warning in a technical chunk is confirmed permissible, for example a required past contract value, record the exact section, digest reported by the validator and documented reason in `price_reviews`. The digest changes when the chunk text changes. Never whitelist real bid prices.
-
-```json
-{"section":"17","sha256":"<reported chunk digest>","reason":"<reviewer, date and source permitting this historical amount>"}
-```
-
 ## Validation results (`internal/validation-results.json`)
 
-The validator records mode, timestamp, baseline, checks, evidence and limitations. Record findings in the review checklist. Draft checks can return `Partial` with exit 0 for explicitly pending scope or warnings. A failure returns nonzero. `--release` also fails unresolved warnings, pending or unreviewed included chunks, unresolved draft markers, unverified listed proof and incomplete required checks. An unrequested merge can remain `Not run`. A mapped release requires its current `*-SUBMISSION.md`. Combined mode also requires the canonical merge. Archive every root preview, including prior baselines. Only a successful release produces a populated `release_inventory`. Per audience it lists the current mapped file if requested, otherwise the current merge when available or the included chunks, plus verified attachments and SHA-256 hashes. Inspect any Office and PDF conversions and unlabelled amounts separately. No script can certify proposal quality, genuine credentials, signatures or client acceptance.
+The report, its modes, the release checks and `release_inventory` are described in [validate_proposal.py](scripts-and-checks.md#validate_proposalpy).
 
 ## Deck outline and deck
 
-`internal/<audience>-deck-outline.md` records the merged file and template hashes, one row per planned slide with its pattern, cited sections and status (`Ready`, `Check` or `Skip`), and the content found. It is internal. The deck `<AUDIENCE>-<slug>-v<X.Y>-DECK.pptx` is a companion client file, not part of the release inventory; `deck.py check` is its gate. See [presentation decks](decks.md).
+The internal outline and the companion deck file are described in [presentation decks](decks.md#steps).
 
 ## Proposal README (`README.md`)
 
@@ -131,16 +37,16 @@ Name the project and link the working master. Identify the drafting language, co
 | Source ID | File or archive member | Issuer/role | Stated version/date | Language | Authority status | Read status and locators | Use or exclusion reason | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-When you supply `--source`, setup writes `internal/source-register.md` and sets `source_register_required` to `true`. Complete the six `Pending` cells from the file and your review. Explain unknowns and exclusions. Keep the nine columns in order. Match each source ID, file path and SHA-256 to the manifest. Record each source once. Missing entries, extra entries, duplicate IDs, blank or pending fields and changed hashes block release. Earlier projects without the flag can still open without this file. Validation checks any register it finds.
+When you supply `--source`, setup writes `internal/source-register.md` and sets `source_register_required` to `true`. Complete the six `Pending` cells from the file and your review. Explain unknowns and exclusions. Keep the nine columns in order. Match each source ID, file path and SHA-256 to the manifest. Record each source once. Missing entries, extra entries, duplicate IDs, blank or pending fields and changed hashes block release. Earlier projects without the flag can still open without this file. Validation checks any register it finds. If you add the first source later, update the manifest, create the source register, set `source_register_required` to `true` and link the register in the working master.
 
-Use `SRC-NNN` in project runs. Record each working source and its original; a translation's authority status names the original it was made from. Copy the hashes into the manifest `sources` list so the validator can detect changed sources. Hashes are useful for duplicates and version checks; file timestamps alone do not determine the current business version. Record source conflicts rather than burying them in a general note.
+Use `SRC-NNN` in project runs. Record each working source and its original; a translation's authority status names the original it was made from. Copy the hashes into the manifest `sources` list so the validator can detect changed sources. Match the verified file to its SHA-256 digest before relying on it. Hashes are useful for duplicates and version checks; file timestamps alone do not determine the current business version. Record source conflicts rather than burying them in a general note.
 
 ## Requirement register
 
 | Requirement ID | Original ID and source locator | Exact obligation/value | Type and mandatory status | Primary response home | Deliverable/acceptance reference | Commercial effect | Coverage/evidence | Open item | Problem and objective IDs | Owner | Proof due |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Use stable `REQ-NNN` IDs in the first column of a pipe table. Preserve product, original clause ID and source location. Long annex rows use `REQ-P-004-001` style IDs in `internal/product-requirements.md` with the same first five columns. Keep exact quantities, units and timing. In column 3 list every item the clause names, separated by commas, so each can be checked against the response. Record scope commitments and any commercial effects without exposing private costing.
+Keep the twelve columns in order. Use stable `REQ-NNN` IDs in the first column of a pipe table. Preserve product, original clause ID and source location. Long annex rows use `REQ-P-004-001` style IDs in `internal/product-requirements.md` with the same first five columns. Keep exact quantities, units and timing. In column 3 list every item the clause names, separated by commas, so each can be checked against the response. Call a requirement answered only when each item in its column 3 appears in the response. Record scope commitments and any commercial effects without exposing private costing.
 
 For reliable comparison, write the source ID, page and clause in column 2, such as `SRC-001 p.1 Clause 3`, and the client's document title with the same page and clause in the first cell of 18.1, such as `Terms of reference p.1 Clause 3`. A shared page can also appear in the matrix header. Check that any acceptance ID in the response belongs to that requirement in column 6. Keep client numbering intact.
 
@@ -155,7 +61,7 @@ The validator compares single percentages and durations in milliseconds, seconds
 | `technical:12.2, technical:EV-001` | A substantive staffing response and the actual packaged certificate are both required. |
 | `technical:5.5, financial:19.3` | Reconcile unpriced quantities and the priced schedule in a two-audience run. |
 
-For mandatory technical responses in the main register, put the deliverable DEL-NNN and acceptance check AT-NNN in column 6. Define those aliases in 5.3 and 13.2 alongside any buyer IDs. Keep a single authoritative 5.3 row per deliverable. Show the DEL and AT pair together in a substantive row or paragraph in at least one of those locations. Put the linked PRB-NNN and OBJ-NNN in column 10. If a relationship genuinely does not apply, give a specific reason in that cell, for example `Not applicable: bidder registration is an administrative condition.` Financial-only and evidence-only rows do not require a manufactured business linkage. Include only relevant IDs. The compact product register can keep its first five columns.
+For mandatory technical responses in the main register, put the deliverable DEL-NNN and acceptance check AT-NNN in column 6. Define those aliases in 5.3 and 13.2 alongside any buyer IDs. Keep a single authoritative 5.3 row per deliverable. Show the DEL and AT pair together in a substantive row or paragraph in at least one of those locations. Put the linked PRB-NNN and OBJ-NNN in column 10. If a relationship genuinely does not apply, give a specific reason in that cell, for example `Not applicable: bidder registration is an administrative condition.` A row whose only problem is outside the proposed scope also needs a reason, for example `Not applicable: PRB-004 is outside the proposed scope beyond the handover.` Financial-only and evidence-only rows do not require a manufactured business linkage. Include only relevant IDs. The compact product register can keep its first five columns.
 
 In column 11 name the person or role on the bid team who owns the answer. In column 12 write `Bid` when the proof goes in with the proposal. Otherwise give the delivery milestone or check that produces it. Both columns stay internal. Older registers with ten columns still validate, and the missing cells are listed under `Requirement owners for manual review`.
 
@@ -180,6 +86,10 @@ Problems and objectives are client-facing and live in the proposal, not in a sep
 
 Open with the affected people and their business need before describing the bidder’s offer. Use at least 10 words in 3.1 and 60 words of explanatory prose in 4.2 in addition to the table. Each 4.2 row needs a stable ID, a problem statement of at least five words, affected people, impact of at least three words, evidence and an objective or an outside-scope reason. Each 4.3 row has seven complete fields including the reverse PRB links. Quote official program names exactly.
 
+Link each problem to at least one `OBJ-NNN` objective in 4.3, or write `Outside proposed scope: <reason>`. Link back from each objective to the same problems in 4.3. Write each in-scope PRB and OBJ pair together in a substantive solution paragraph or table row in 5 to 15, typically 6.2, excluding 13.2 and 13.5. A reference in an assumption, risk or company profile cannot establish solution coverage. An acceptance test or metric alone cannot stand in for a solution. Reference 4.2 elsewhere instead of repeating it.
+
+In 4.3 give the measurement method, eligible population, observation window, baseline or collection plan, target or approval process, frequency and owner. Use the seven-field 4.3 table for predictable validation and keep the frequency in its own column. Section 13.5 gives review dates and decisions. The validator still accepts an older draft, or a buyer form, that keeps the complete plan in 13.5 as a table or as prose with an explicit cadence such as monthly. Do not keep the plan in both places. Keep technical checks, user acceptance, operational readiness and post-launch results distinct. Measure adoption from completed eligible journeys. An access test establishes who can perform a task; a passing access test cannot demonstrate adoption. Check the result after any omission or regrouping. Reviewers verify root causes, quoted sources and proposed metrics.
+
 Arabic working tables can use these labels. Retain the stable Latin IDs and the canonical numbered working headings. Apply translated headings with the submission mapping. For an Arabic-only mapped draft, replace every retained English template heading. A language reviewer still checks the complete text.
 
 | Section | Column labels in order |
@@ -194,8 +104,6 @@ Arabic working tables can use these labels. Retain the stable Latin IDs and the 
 | 16.2 | الاعتمادية، المسؤول، مطلوب بحلول، يؤثر في T0 أو في معلم رئيسي، الأثر في المواعيد عند التأخر |
 
 The companion Word templates ending in `-AR` carry Arabic headings and table labels for every section.
-
-Write each in-scope PRB and OBJ pair together in a substantive solution paragraph or table row in 5 to 15, typically 6.2. A reference in an assumption, risk or company profile cannot establish solution coverage. Tests belong in 13.2 and outcome measures in 4.3. Use the seven-field 4.3 table for predictable validation and keep the frequency in its own column. Section 13.5 gives review dates and decisions. The validator still accepts an older draft, or a buyer form, that keeps the complete plan in 13.5 as a table or as prose with an explicit cadence such as monthly. Do not keep the plan in both places. Check the result after any omission or regrouping. Reviewers verify root causes, quoted sources and proposed metrics.
 
 ## Deliverables and evidence
 
@@ -214,9 +122,9 @@ Use `EV-NNN`. Distinguish `Not supplied`, `Supplied, not verified`, `Verified fo
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-012 | Network & Connectivity | Will the team have remote access for out-of-hours incidents? | Tender Data, place of execution: the Authority provides the workplace and system permissions. Remote access is not mentioned. | Pending | - | 9.2, 12.5, 14.4 | - | Open |
 
-- **Buyer columns.** The first four columns go to the buyer and never carry comments or the bid price. Write the description and details in the language the buyer accepts for questions, even when the draft is in another language; markers repeat the description. Ask about one subject per row; parts that one answer settles may share a row. Cite the buyer's own document and clause. Leave out internal IDs, such as `SRC-001`, `REQ-P-004-001` or another `Q-NNN`, and the bidder's reasoning. The validator flags these formats; write a tender's own ID in the same format with a space, such as `REQ 001`.
+- **Buyer columns.** The first four columns go to the buyer and never carry comments or the bid price. Write the description and details in the language the buyer accepts for questions, even when the draft is in another language; markers repeat the description. Ask about one subject per row; parts that one answer settles may share a row. Name the bidder or the client, never "we". Cite the buyer's own document and clause. Leave out internal IDs, such as `SRC-001`, `REQ-P-004-001` or another `Q-NNN`, and the bidder's reasoning. The validator flags these formats; write a tender's own ID in the same format with a space, such as `REQ 001`.
 - **Before asking.** Check the tender documents, the portal page and any addenda. Ask only what they do not answer. Fix your own copy problems, such as a clipped download, by downloading again before asking. Keep a question that waits for such a check in internal open items until the check fails.
-- **Affected sections.** List every subsection the answer changes, such as `5.2`, `20A` or `financial:19.4`, including financial ones when it can change quantities, price or terms. In a technical-only proposal, still list the financial subsections, such as `financial:19.4`; the validator accepts them, and the financial proposal owner applies the answer. Put at least one `[NEEDS CLARIFICATION Q-NNN: question]` marker where the text waits for the answer, and only in listed sections. Repeat the description as the question. Remove every marker before setting `Applied`, `Closed without answer` or `Superseded`.
+- **Affected sections.** List every subsection the answer changes, such as `5.2`, `20A` or `financial:19.4`, including financial ones when it can change quantities, price or terms. In a technical-only proposal, still list the financial subsections, such as `financial:19.4`; the validator accepts them, and the financial proposal owner applies the answer. Put at least one `[NEEDS CLARIFICATION Q-NNN: question]` marker where the text waits for the answer, and only in listed sections. Repeat the description as the question. A marker may link to `open-items.md`; the merge keeps the marker text and drops the link. Remove every marker before setting `Applied`, `Closed without answer` or `Superseded`.
 - **Sent.** Record the round, the date as YYYY-MM-DD and the buyer's reference, separated by commas, such as the portal inquiry number.
 - **Answer source.** Record the reply or addendum and its date. `None` or `N/A` is a valid answer when its source is recorded. Register it in the source register and cite it in 18.2 when it changes the offer.
 
@@ -253,12 +161,12 @@ Choose the category by what the question asks about, using the Covers column. A 
 
 ## Open items
 
-Title the internal file `# Internal open items`. It holds internal decisions, bidder tasks and consistency findings.
+`init_proposal.py` titles the internal file `# Internal open items` with the line "Internal questions, decisions and findings for the bid team. Never sent to the buyer." Keep that heading. It holds internal decisions, bidder tasks and consistency findings.
 
 | Item ID | Type | Source and affected section | Specific question or finding | Options and tradeoffs | Recommendation and reason | Owner | Status | Decision reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Use `Q-NNN` for internal decisions and evidence questions and `CF-NNN` for consistency findings. When a question must go to the buyer, move it to `open-items.md` under the same ID. Statuses: `Open`, `Deferred`, `Decided, pending application`, `Resolved`, or `Rejected with reason`. Deferred is still unresolved for any dependent commitment.
+Use `Q-NNN` for internal decisions and evidence questions and `CF-NNN` for consistency findings. When a question must go to the buyer, move it to `open-items.md` under the same ID. The validator reports open internal rows whose owner is the client or whose recommendation is to ask the client as `Buyer questions in the internal register`: Partial in a draft, Failed in a release. Statuses: `Open`, `Deferred`, `Decided, pending application`, `Resolved`, or `Rejected with reason`. Deferred is still unresolved for any dependent commitment.
 
 ## Decision log
 
@@ -278,6 +186,6 @@ Use `CHK-NNN`. A check result is `Passed`, `Failed`, `Partial`, or `Not run`. Re
 
 ## Identifier maintenance
 
-Use stable IDs across all parts and revisions, including `PRB-NNN` and `OBJ-NNN`. Keep `SRC-NNN` and `REQ-NNN` in the registers: client text cites the client's own document title with its clause or page, such as `Terms of reference, section 3.2, p. 12`. The validator flags `SRC` and `REQ` IDs in included chunks, and `deck.py check` flags them in decks. Append new IDs; never renumber existing requirements or reuse deleted IDs. Record `Superseded by` or `Removed by decision` with a reference. A changed clause retains its source lineage.
+Use stable IDs across all parts and revisions, including `PRB-NNN` and `OBJ-NNN`. Keep `SRC-NNN` and `REQ-NNN` in the registers: client text cites the client's own document title with its clause or page, such as `Terms of reference, section 3.2, p. 12`. The validator flags `SRC` and `REQ` IDs in included chunks, and `deck.py check` flags them in decks. Decision IDs such as `D-NNN`, check IDs `CHK-NNN` and internal file names such as `internal/decision-log.md` stay internal too, and both tools flag them; state the decision itself in client text. Decision and check IDs are matched in any case (`d-004`, `[Chk-012]`) and with any hyphen or an en dash, and the words "source register" and "BRD handoff" in client text count as internal file names. Append new IDs; never renumber existing requirements or reuse deleted IDs. Record `Superseded by` or `Removed by decision` with a reference. A changed clause retains its source lineage.
 
 Use UTF-8 Markdown, pipe tables, relative links, and UTC for record timestamps. The project's required service timezone remains its source-defined value; UTC recordkeeping does not change a client's working calendar.

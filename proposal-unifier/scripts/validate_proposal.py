@@ -9,10 +9,11 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from proposal_master import master_name, section_rows
+from proposal_master import console, inclusion, master_name, section_rows
 from proposal_template import (
     CHUNKS_DIR,
     TEMPLATE_PATH,
+    asset_text,
     expected_chunk_files,
     heading_anchor,
     headings,
@@ -23,11 +24,11 @@ from proposal_template import (
 from boundaries import REQUIRED_BOUNDARIES, check_delivery_boundaries
 from clarifications import CURRENCY, EXPORT_GLOB, FILE as CLARIFICATIONS, MARKER_LINK_RE, PRICE_RE, check_clarifications
 from editorial import check_editorial
-from merge_proposal import HANDOFF_RE, chunk_path, output_path, render
+from merge_proposal import HANDOFF_RE, chunk_path, output_path, read_manifest, render
 from traceability import (
     PRB_RE, OBJ_RE, SRC_RE, DEL_RE, AT_RE, retained_locations, delivery_ids,
     check_problem_framing, check_requirements, problem_rows, objective_links, tables_in, split_row,
-    units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize, cites_source, REQ_RE as REQ_ID_RE,
+    units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize, cites_source, REQ_RE as REQ_ID_RE, requirement_rows,
 )
 
 VERSION = "0.6"
@@ -35,20 +36,59 @@ COMPATIBLE_VERSIONS = ("0.5", "0.6")
 AUDIENCES = ("technical", "financial")
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION\b|\b(?:TBD|TBC|TODO)\b|<reason>|\[insert\b", re.I)
 NA_RE = re.compile(r"Not applicable:\s*([^\n]+)")
-NA_DEFERRED_RE = re.compile(r"\b(?:pending|once drafted|TBD|to be (?:confirmed|determined|agreed))\b|\b(?:Q|CF)[-\u2010\u2011]\d{3,}\b", re.I)
+NA_DEFERRED_RE = re.compile(
+    r"\b(?:pending|once drafted|TBD|TBC|TBA|unknown|not known|awaiting|subject to confirmation"
+    r"|not yet (?:known|confirmed|decided|agreed|defined|determined|clear)"
+    r"|(?:to|will) be (?:confirmed|determined|agreed|advised|decided|clarified|defined|specified|finali[sz]ed)"
+    r"|will (?:confirm|advise|decide)|not been (?:confirmed|decided|agreed|settled)"
+    r"|depend(?:s|ing|ent)? (?:on|upon)|(?:contingent|conditional) (?:on|upon)|to follow|will follow|in due course"
+    r"|full proposal|(?:next|later|final|future|coming) (?:draft|version|revision|issue)s?|will (?:be )?add(?:ed)?|covered (?:in|by) (?:the )?(?:full|main|final|complete) (?:proposal|response|submission|bid)"
+    r"|subject to (?:the )?(?:(?:client|buyer|customer|authority|owner)(?:'s)? )?(?:confirmation|approval|answer|decision|reply|response|agreement|clarification|review)"
+    r"|until\b(?!\s+(?:\d|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b))"
+    r"|(?:once|after|when|before) (?:the )?(?:client|buyer|customer|authority|bid owner|owner|we|they|it)\b[^.;]*?\b(?:confirms?|answers?|decides?|repl(?:y|ies)|responds?|provides?"
+    r"|shares?|suppl(?:y|ies)|clarif(?:y|ies)|approves?|agrees?|selects?|chooses?|names?|advises?|defines?|finali[sz]es?|settles?|signs?"
+    r"|has (?:confirmed|decided|answered|replied|approved|agreed|chosen|selected|named|supplied|provided))"
+    r"|once (?:known|confirmed|decided|agreed|available|approved|settled)"
+    r"|(?:confirm|decid|defin|agre|provid|suppl|suppli|shar|advis|settl|add|answer|clarifi|clarify|review|finali[sz]|determin|specifi|specify|select|chos|choos|nam)(?:e|ed|es|s|y)?"
+    r" later|(?:known|given|sent|done) later|(?:will|shall|to) (?:\w+ ){0,4}?later|at a later (?:date|time|point|stage)|in a later (?:round|answer|reply|response|revision|version))\b"
+    r"|\b(?:Q|CF)[-\u2010\u2011\u2013]\d{3,}\b|\blater[\s.!]*$|سيتم (?:ال)?(?:تأكيد|تحديد)|قيد (?:التحديد|الانتظار)|بانتظار|لاحقاً?[\s.!]*$"
+    r"|حتى (?:يؤكد|يحدد|يقرر|يرد|تأكيد|تحديد|موافقة)|بعد (?:تأكيد|رد|موافقة|قرار) |يعتمد على", re.I)
+STOCK_REASON_RE = re.compile(r"(?:n/?a|none|nil|not applicable|no|-+)", re.I)
 STATUSES = {"Pending", "Draft", "Reviewed", "Needs decision", "Not applicable"}
 FINANCIAL_SECTIONS = {"1", "2", "19", "20", "21"}
 SECTION_ID_RE = re.compile(r"^(\d{1,2})([A-Z]?)$")
 LINK_RE = re.compile(r"\]\((<[^>]+>|[^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INDEX_LINK_RE = re.compile(r"(?<![!\\])\[[^\]\n]+" + LINK_RE.pattern)
-QID_RE = re.compile(r"\b((?:Q|CF)[-\u2010\u2011]\d{3,})\b", re.I)
+QID_RE = re.compile(r"\b((?:Q|CF)[-\u2010\u2011\u2013]\d{3,})\b", re.I)
 
 
 def qids(text):
-    return {re.sub(r"[\u2010\u2011]", "-", i.upper()) for i in QID_RE.findall(text)}
+    return {re.sub(r"[\u2010\u2011\u2013]", "-", i.upper()) for i in QID_RE.findall(text)}
 REQ_RE = re.compile(r"\bREQ-[A-Z0-9]+(?:-[A-Z0-9]+)*\b")
+CLIENT_ID_RE = re.compile(
+    r"(?<![\w-])(?:REQ-[A-Z0-9]+(?:-[A-Z0-9]+)*|(?i:src)(?:[-\u2010\u2011\u2013]|[ \u00a0])\d{3,}"
+    r"|(?i:req)[-\u2010\u2011\u2013](?=[\w\u2010\u2011\u2013-]*\d)[A-Za-z0-9]+(?:[-\u2010\u2011\u2013][A-Za-z0-9]+)*)(?![\w-])")
 EM_DASH = "\u2014"
+EM_DASH_RE = re.compile(r"\u2014|&mdash;|&#0*8212;|&#x0*2014;", re.I)
+PLACEHOLDER_RE = re.compile(r"\[(?!NEEDS CLARIFICATION)(?:[^\W\d_][^\[\]\n]{0,59}|0+%?)\]|\{\{[^{}\n]{1,60}\}\}", re.I)
+ANGLE_RE = re.compile(r"<(?!/)([^\W\d_][^<>\n=\"']{0,59})>")
+FILLER_X_RE = re.compile(r"(?<![\w-])X{2,}(?![\w-])")
+LOREM_RE = re.compile(r"\blorem ipsum\b|\bdolor sit amet\b", re.I)
+INTERNAL_FILE_RE = re.compile(
+    r"(?<![\w-])(?:\.\./)*internal/(?!external\b)[\w./-]*(?<!\.)|[\w.-]*(?:open-items(?:-round-\d+-BUYER)?\.md"
+    r"|(?:decision-log|source-register|requirement-register|evidence-register|review-checklist|brd-handoff|deck-outline)(?:\.md)?"
+    r"|product-requirements\.md|manifest\.json|validation-results\.json|proposal-master\.md|-PREVIEW\b(?:\.md)?)"
+    r"|\bsource registers?\b|\bbrd hand-?off\b|\bdecision logs?\b|\breview checklists?\b|(?<!submission )\bevidence registers?\b"
+    r"|\brequirements? registers?\b", re.I)
+RECORD_ID_RE = re.compile(r"(?<![\w-])(?i:d|chk)[-\u2010\u2011\u2013]\d{3,}(?![\w-])")
+ROMAN_CONTEXT_RE = re.compile(r"\b(?:article|chapter|part|section|clause|annex|appendix|schedule|volume|book|title)\s*$", re.I)
+HTML_TAGS = {"a", "abbr", "b", "br", "code", "dd", "del", "details", "div", "dl", "dt", "em", "hr", "i", "img", "ins", "kbd",
+             "li", "mark", "ol", "p", "pre", "s", "small", "span", "strong", "sub", "summary", "sup", "table", "tbody", "td",
+             "th", "thead", "tr", "u", "ul"}
 REQUIRED_TECHNICAL = ("3.1", "4.2", *REQUIRED_BOUNDARIES)
+MANDATORY_HOMES = {"6.1": "Describe the proposed solution in 6.1", "18.1": "Map each one in the 18.1 compliance matrix"}
+MANDATORY_RE = re.compile(r"\bmandatory\b|إلزامي", re.I)
+NOT_MANDATORY_RE = re.compile(r"\b(?:non|not)[- ]?mandatory\b|\boptional\b|اختياري|غير إلزامي", re.I)
 MARKETING_RE = re.compile(
     r"\b(?:world[- ]class|cutting[- ]edge|best[- ]in[- ]class|state[- ]of[- ]the[- ]art|next[- ]generation|seamless(?:ly)?"
     r"|game[- ]chang\w*|revolutionary|synerg\w*|unparalleled|industry[- ]leading)\b", re.I)
@@ -135,7 +175,7 @@ def check_manifest(root, manifest, sections_by_num, report):
         errors.append(f"Manifest skill_version {version} is not supported by v{VERSION} (supported: {', '.join(COMPATIBLE_VERSIONS)}). Migrate a copy as described in "
                       "references/chunking-and-parts.md (Upgrade an existing proposal) before running current checks.")
     if "sources" not in manifest or not isinstance(manifest.get("submission_order", {}), dict):
-        errors.append("Supply sources and use an object for submission_order, as documented in records.md")
+        errors.append("Supply sources and use an object for submission_order, as documented in references/manifest.md")
     if errors:
         report.result("Manifest schema", errors)
         return
@@ -197,7 +237,30 @@ def bodies(text):
 
 def reasoned_na(value):
     m = NA_RE.fullmatch(value.strip())
-    return bool(m and re.search(r"\w", m[1]) and not MARKER_RE.search(value) and not NA_DEFERRED_RE.search(m[1]))
+    return bool(m and re.search(r"\w", m[1]) and not MARKER_RE.search(value) and not NA_DEFERRED_RE.search(m[1])
+                and not STOCK_REASON_RE.fullmatch(m[1].strip(" .")))
+
+
+def placeholders(text):
+    text = re.sub(r"`+[^`\n]*`+", " ", MARKER_LINK_RE.sub(" ", strip_comments(strip_fences(text))))
+    found = []
+    for m in PLACEHOLDER_RE.finditer(text):
+        before, after = text[max(0, m.start() - 1):m.start()], text[m.end():m.end() + 1]
+        if (after and after in "([:") or before in ("!", "\\", "]") or m[0].lower() == "[x]":
+            continue
+        found.append(m[0])
+    for m in ANGLE_RE.finditer(text):
+        inner = m[1].strip()
+        tag = re.match(r"[a-z][a-z0-9]*", inner)
+        if (text[max(0, m.start() - 2):m.start()] == "](" or re.search(r"[:@]", inner)
+                or (tag and tag[0] in HTML_TAGS and inner[tag.end():].strip() in ("", "/"))):
+            continue
+        found.append(m[0])
+    for m in FILLER_X_RE.finditer(text):
+        if not ROMAN_CONTEXT_RE.search(text[max(0, m.start() - 20):m.start()]):
+            found.append(m[0])
+    found += [m[0] for m in LOREM_RE.finditer(text)]
+    return found
 
 
 def unfilled(value):
@@ -263,6 +326,45 @@ def check_chunks(root, manifest, sections, report):
     if pending or unfinished:
         report.incomplete("Draft progress", {"pending": pending, "unfinished": unfinished})
     return texts
+
+
+def mandatory_requirements(root):
+    found = []
+    for name in ("requirement-register.md", "product-requirements.md"):
+        for req, cells in requirement_rows(root / "internal" / name):
+            if MANDATORY_RE.search(cells[3]) and not NOT_MANDATORY_RE.search(cells[3]):
+                found.append(req)
+    return list(dict.fromkeys(found))
+
+
+def unanswered_homes(root, manifest):
+    reqs = mandatory_requirements(root)
+    plan = {e["section"]: e for e in entries(manifest, "technical")}
+    if not reqs or not plan:
+        return reqs, []
+    found = []
+    for target in MANDATORY_HOMES:
+        entry = plan.get(target.split(".")[0])
+        if entry is None or not entry.get("include", True):
+            found.append((target, "is left out of the technical proposal"))
+            continue
+        path = chunk_path(root, "technical", entry)
+        body = bodies(read(path)).get(target, "") if path.is_file() else ""
+        if entry.get("status") == "Not applicable" or body.strip().lower().startswith("not applicable"):
+            found.append((target, "is marked Not applicable"))
+    return reqs, found
+
+
+def mandatory_note(target, state, reqs):
+    shown = ", ".join(reqs[:5]) + (", ..." if len(reqs) > 5 else "")
+    return (f"{target} {state}, but internal/requirement-register.md holds {len(reqs)} mandatory requirement(s) ({shown}). "
+            f"{MANDATORY_HOMES[target]} instead.")
+
+
+def check_mandatory_homes(root, manifest, report):
+    reqs, found = unanswered_homes(root, manifest)
+    if reqs and entries(manifest, "technical"):
+        report.result("Responses to mandatory requirements", [mandatory_note(t, s, reqs) for t, s in found], mandatory=len(reqs))
 
 
 def output_labels(manifest, report):
@@ -397,7 +499,15 @@ def check_proposal_master(root, manifest, report):
         if path == master:
             for _, target, cells in section_rows(visible.splitlines()):
                 if target in sections and cells[4].strip() != sections[target]["status"]:
-                    errors.append(f"{target}: master status {cells[4].strip()!r} differs from manifest {sections[target]['status']!r}")
+                    errors.append(f"{target}: master status {cells[4].strip()!r} differs from manifest {sections[target]['status']!r}. "
+                                  "Run proposal_master.py sync <proposal> to update the master.")
+                if target in sections:
+                    include, reason = inclusion(sections[target])
+                    if cells[5].strip() != include:
+                        errors.append(f"{target}: master Include in merge {cells[5].strip()!r} differs from manifest {include!r}. "
+                                      "Run proposal_master.py sync <proposal> to update the master.")
+                    elif include == "No" and cells[6].strip() in ("", "-") and reason != "-":
+                        errors.append(f"{target}: master gives no Exclusion reason. Run proposal_master.py sync <proposal> to copy it from the manifest.")
         if handoff in targets and handoff not in required:
             errors.append(f"{path.name}: unexpected link to {handoff}")
     if errors:
@@ -412,7 +522,7 @@ def check_links_and_text(root, md_files, report, master_files=()):
     anchor_cache = {}
     for path in md_files:
         text = read(path)
-        if EM_DASH in text:
+        if EM_DASH_RE.search(text):
             dashes.append(path.relative_to(root).as_posix())
         for match in LINK_RE.finditer(strip_fences(text)):
             dest, fragment = resolve_link(path, match.group(1))
@@ -622,7 +732,7 @@ def check_handoff(root, manifest, texts, report):
     if not manifest.get("brd_handoff"):
         return
     path = root / "internal" / "brd-handoff.md"
-    template = read(TEMPLATE_PATH.parent / "internal" / "brd-handoff.md")
+    template = asset_text(TEMPLATE_PATH.parent / "internal" / "brd-handoff.md").lstrip("\ufeff")
     if not path.is_file():
         report.incomplete("Internal BRD handoff", "Requested but not yet produced.")
         return
@@ -698,12 +808,68 @@ def check_client_ids(root, manifest, texts, report):
             if not entry["include"] or (key not in texts and not path.is_file()):
                 continue
             text = strip_comments(MARKER_LINK_RE.sub("", texts[key] if key in texts else read(path)))
-            ids = sorted(set(SRC_RE.findall(text)) | set(REQ_ID_RE.findall(text)))
+            ids = sorted(set(SRC_RE.findall(text)) | set(REQ_ID_RE.findall(text)) | set(CLIENT_ID_RE.findall(text)))
             if ids:
                 found.append(f"{entry['file']}: {', '.join(ids)}. Cite the client's own document title, clause or page "
                              "and keep the ID in the registers.")
     if found:
         report.incomplete("Internal source and requirement IDs in client text", found)
+
+
+def internal_records(text):
+    text = strip_comments(MARKER_LINK_RE.sub("", text))
+    return list(dict.fromkeys([m[0] for m in INTERNAL_FILE_RE.finditer(unquote(text))] + RECORD_ID_RE.findall(text)))
+
+
+def check_internal_records(root, manifest, texts, report):
+    found = []
+    for audience in AUDIENCES:
+        for entry in entries(manifest, audience):
+            path = chunk_path(root, audience, entry)
+            key = audience, entry["section"]
+            if not entry["include"] or (key not in texts and not path.is_file()):
+                continue
+            hits = internal_records(texts[key] if key in texts else read(path))
+            if hits:
+                found.append(f"{entry['file']}: {', '.join(hits)}. Keep internal file names and decision or check IDs "
+                             "in the internal records; state the decision itself in client text.")
+    if found:
+        report.incomplete("Internal record names and IDs in client text", found)
+
+
+def record_columns(root, report):
+    from init_proposal import REGISTERS, record_table
+    found = []
+    for name, heading, _ in REGISTERS:
+        path = root / "internal" / name
+        if name == "requirement-register.md" or not path.is_file():
+            continue
+        tables = tables_in(read(path))
+        if not tables:
+            continue
+        expected = [normalize(c) for c in split_row(record_table(heading).splitlines()[0])]
+        missing = [c for c in expected if c not in tables[0][0]]
+        if missing:
+            found.append(f"internal/{name}: no column {', '.join(missing)}. Use the columns in the skill's references/records.md, {heading}.")
+    if found:
+        report.add("Internal record columns for manual review", "Not run", {"count": len(found), "files": found})
+    else:
+        report.add("Internal record columns for manual review", "Passed", {"count": 0})
+
+
+def check_placeholders(manifest, texts, report):
+    found = []
+    for audience in AUDIENCES:
+        for entry in entries(manifest, audience):
+            text = texts.get((audience, entry["section"]))
+            if text is None:
+                continue
+            for where, value in bodies(text).items():
+                for token in dict.fromkeys(placeholders(value)):
+                    found.append(f"{entry['file']}{' ' + where if where else ''}: placeholder {token}. Replace it with the "
+                                 "approved value, or use a [NEEDS CLARIFICATION Q-NNN: question] marker while it is open.")
+    if found:
+        report.incomplete("Placeholders in client text", found)
 
 
 def check_ids(root, manifest, texts, attachments, labels, report, buyer_ids=None, asked=None):
@@ -860,6 +1026,7 @@ def validate(root, manifest, report):
     if report.failed:
         return
     texts = check_chunks(root, manifest, sections, report)
+    check_mandatory_homes(root, manifest, report)
     labels = output_labels(manifest, report)
     check_problem_framing(manifest, texts, report, MARKETING_RE)
     check_delivery_boundaries(manifest, texts, report)
@@ -872,6 +1039,9 @@ def validate(root, manifest, report):
     buyer_ids, asked = check_clarifications(root, manifest, sections, report)
     check_ids(root, manifest, texts, attachments, labels, report, buyer_ids, asked)
     check_client_ids(root, manifest, texts, report)
+    check_internal_records(root, manifest, texts, report)
+    record_columns(root, report)
+    check_placeholders(manifest, texts, report)
     check_sources(root, manifest, report)
     check_price_separation(root, manifest, {**texts, **labels}, report)
     files = [p for p in (root / "internal").glob("*.md") if p.is_file()]
@@ -900,6 +1070,7 @@ def validate(root, manifest, report):
 
 
 def main() -> int:
+    console()
     parser = argparse.ArgumentParser(description="Check draft mechanics or run stricter release checks.")
     parser.add_argument("proposal_dir")
     parser.add_argument("--out", help="JSON report path, default internal/validation-results.json")
@@ -907,16 +1078,15 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.proposal_dir).resolve()
     manifest_path = root / "internal" / "manifest.json"
+    if not root.is_dir():
+        parser.error(f"Proposal folder not found: {root}. Pass the folder that holds internal/manifest.json.")
     if not manifest_path.is_file():
-        print(f"Missing {manifest_path}. If using an older layout, migrate a copy per references/records.md.", file=sys.stderr)
-        return 2
+        parser.error(f"Missing {manifest_path}. Create the proposal with init_proposal.py, or, for an older layout, "
+                     "migrate a copy per references/manifest.md.")
     report = Report(args.release)
     manifest = {}
     try:
-        value = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
-        if not isinstance(value, dict):
-            raise ValueError("Expected a manifest object")
-        manifest = value
+        manifest = read_manifest(manifest_path)
         validate(root, manifest, report)
     except (ValueError, OSError, TypeError, KeyError, AttributeError) as exc:
         report.result("Input format and paths", [str(exc)])

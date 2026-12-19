@@ -4,7 +4,7 @@ from pathlib import Path
 
 from merge_proposal import chunk_path
 from proposal_template import strip_comments
-from traceability import normalize, split_row, tables_in
+from traceability import normalize, tables_in
 
 FILE = "open-items.md"
 EXPORT_GLOB = "open-items-round-*-BUYER.md"
@@ -54,7 +54,7 @@ SUBSECTION_RE = re.compile(r"(?<![\d.])(?:(technical|financial):)?(\d{1,2})\.(\d
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION:?\s*(Q-\d{3,}):?\s*((?:[^\[\]]|\[[^\[\]]*\])*)\]", re.I)
 MARKER_LINK_RE = re.compile(MARKER_RE.pattern + r"(?:\([^)\s]*\))?", re.I)
 REGISTER_LINK_RE = re.compile(r"\]\(<?[^)\s]*open-items(?!-round-\d+-BUYER)[^)\s]*\.md>?(?:#[^)\s]*)?\)", re.I)
-INTERNAL_ID_RE = re.compile(r"\b(?:(?:SRC|REQ|PRB|OBJ|DEL|AT|CF|EV|CHK|Q)[-\u2010\u2011]\d{3,}|REQ[-\u2010\u2011][A-Z]+[-\u2010\u2011]\d{3}[-\u2010\u2011]\d{3})\b|"
+INTERNAL_ID_RE = re.compile(r"\b(?:(?:SRC|REQ|PRB|OBJ|DEL|AT|CF|EV|CHK|Q)[-\u2010\u2011\u2013]\d{3,}|REQ[-\u2010\u2011\u2013][A-Z]+[-\u2010\u2011\u2013]\d{3}[-\u2010\u2011\u2013]\d{3})\b|"
                             r"open-items\.md|decision-log\.md|source-register\.md|internal/", re.I)
 PLACEHOLDER_RE = re.compile(
     r"^(?:|-+|tb[dca]|unknown|(?:pending|awaiting)(?: (?:the )?(?:buyer'?s? )?(?:reply|answer|response))?|"
@@ -65,8 +65,29 @@ CURRENCY = r"(?:SAR|SR|USD|EUR|riyals?|ريال(?:ات|اً?|ين|ان)?[\u064b-
 AMOUNT = r"(?:\d+(?:[,.،\u066b\u066c]\d+)*|\d{1,3}(?:\s\d{3})+)"
 GAP = r"[\s*|:：()\u200b-\u200f\u202a-\u202e\u2066-\u2069]*"
 SCALE = r"(?:\s?(?:k|mn?|bn|million|billion|thousand|مليون|مليار|ألف|آلاف))?"
-PRICE_RE = re.compile(rf"(?<!\w){CURRENCY}{GAP}{AMOUNT}{SCALE}(?!\w)|(?<!\w){AMOUNT}{SCALE}{GAP}{CURRENCY}(?!\w)", re.I)
+NUMBER_WORD = (r"(?:seventeen|thirteen|fourteen|eighteen|nineteen|fifteen|sixteen|seventy|eleven|twelve|twenty|thirty"
+               r"|forty|fifty|sixty|eighty|ninety|hundred|thousand|million|billion|three|seven|eight|zero|four|five|nine"
+               r"|one|two|six|ten)")
+WORD_AMOUNT = rf"{NUMBER_WORD}(?:(?:\s+and\s+|[\s-]+){NUMBER_WORD})*"
+WORD_CURRENCY = r"(?:[^\W\d_]+\s+)?(?:riyals?|dollars?|euros?|pounds?|dirhams?)"
+WORD_SCALE = r"(?=(?:\w+[\s-]+(?:and\s+)?)*?(?:hundred|thousand|million|billion)\b)"
+ARABIC_SCALE = r"(?:ألف|آلاف|ألفا|مليون|ملايين|مليار|مائة|مئة|مائتا|مائتي|مئتا|مئتي)"
+PRICE_RE = re.compile(rf"(?<!\w){CURRENCY}{GAP}{AMOUNT}{SCALE}(?!\w)|(?<!\w){AMOUNT}{SCALE}{GAP}{CURRENCY}(?!\w)"
+                      rf"|(?<!\w){WORD_AMOUNT}\s+{WORD_CURRENCY}(?!\w)|(?<!\w){WORD_SCALE}{WORD_AMOUNT}\s+(?:SAR|USD|EUR)(?!\w)"
+                      rf"|(?<!\w){ARABIC_SCALE}\s+(?:ريال|دولار|يورو)", re.I)
 DATE_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+BUYER_OWNER_RE = re.compile(r"\b(?:client|buyer|customer|purchaser|the authority)\b|العميل|المشتري|الجهة المستفيدة", re.I)
+INTERNAL_ASK_RE = re.compile(
+    r"\b(?:bid|proposal|sales|pricing|tender|delivery) (?:owner|team|manager|lead|director|committee)s?\b"
+    r"|\b(?:our|the bidder's) (?:margin|bid price|pricing strategy|discount|cost price)\b|\bcompetitors?\b"
+    r"|\b(?:decide|agree|confirm|check|settle) (?:this |it )?internally\b|\bnote to self\b"
+    r"|\b(?:do|did|can|could|should|shall|have|must|will|would|are) we\b|\bwe (?:still )?need to (?:ask|check|confirm|decide|find)\b|\bwe still need\b"
+    r"|(?:فريق|مدير|لجنة) (?:العرض|العطاء)|هامش الربح|المنافسين", re.I)
+SETTLED_RE = re.compile(r"^(?:resolved|rejected|decided|closed|applied|superseded)", re.I)
+BUYER_WORD = r"(?:client|buyer|customer|purchaser|authority)"
+ASK_BUYER_RE = re.compile(rf"\bask (?:the )?{BUYER_WORD}\b|(?:اسأل|سؤال) (?:العميل|المشتري|الجهة)", re.I)
+ADDRESSES_BUYER_RE = re.compile(rf"\b(?:does|do|did|will|would|can|could|is|are|has|have) (?:the )?{BUYER_WORD}\b(?!['\u2019]s)"
+                                rf"|\bthe {BUYER_WORD}'s (?:current|existing|expected|planned|preferred|own)\b|هل (?:لدى )?(?:العميل|المشتري)", re.I)
 
 
 def real_date(value):
@@ -98,7 +119,7 @@ def buyer_errors(cells):
     name = qid or "Row without ID"
     errors = []
     if key(category) not in CATEGORY_KEYS:
-        errors.append(f"{name}: category {category!r} is not one of: {'; '.join(CATEGORIES)}, or their Arabic names.")
+        errors.append(f"{name}: category {category!r} is not a register category. Use one of: {'; '.join(CATEGORIES)}, or their Arabic names.")
     if empty(description):
         errors.append(f"{name}: describe the question.")
     if empty(details):
@@ -123,7 +144,7 @@ def id_errors(rows, internal_ids):
         if not ID_RE.match(qid):
             errors.append(f"{qid or 'Row without ID'}: use the Q-NNN format.")
         elif qid in ids:
-            errors.append(f"{qid}: defined twice in {FILE}.")
+            errors.append(f"{qid}: defined twice in {FILE}. Give the second row a new Q ID, or delete it.")
         elif qid in internal_ids:
             errors.append(f"{qid}: also defined in internal/open-items.md. Keep each question in one file.")
         ids.add(qid)
@@ -145,11 +166,12 @@ def buyer_copies(root: Path):
         for header, rows in tables_in(path.read_text(encoding="utf-8-sig")):
             if len(header) != len(BUYER_HEADERS):
                 errors.append(f"{path.name}: a table has {len(header)} columns. A buyer copy holds only the "
-                              f"{len(BUYER_HEADERS)} buyer columns.")
+                              f"{len(BUYER_HEADERS)} buyer columns. Delete the copy and export again.")
                 continue
             for cells in rows:
                 if any(cells) and len(cells) != len(BUYER_HEADERS):
-                    errors.append(f"{path.name}: {cells[0] or 'row'} has {len(cells)} cells, expected {len(BUYER_HEADERS)}.")
+                    errors.append(f"{path.name}: {cells[0] or 'row'} has {len(cells)} cells, expected {len(BUYER_HEADERS)}. "
+                                  "Delete the copy and export again.")
                 elif any(cells):
                     found[path.name].append(cells)
     return found, errors
@@ -170,7 +192,8 @@ def register_rows(text):
             if not any(cells):
                 continue
             if len(cells) != len(COLUMNS):
-                errors.append(f"{cells[0] or 'Row'}: has {len(cells)} cells, expected {len(COLUMNS)}.")
+                errors.append(f"{cells[0] or 'Row'}: has {len(cells)} cells, expected {len(COLUMNS)}. "
+                              "Fill the missing cells, or write a | inside a cell as \\|.")
                 continue
             found.append(cells)
     parsed = {cells[0] for cells in found}
@@ -193,6 +216,55 @@ def internal_register_list(path: Path):
         if header and re.search(r"\bid\b|رقم|معرف", header[0], re.I):
             ids.extend(cells[0] for cells in rows if cells and ID_RE.match(cells[0]))
     return ids
+
+
+def column_of(header, pattern):
+    return next((i for i, h in enumerate(header) if re.search(pattern, h, re.I)), None)
+
+
+def client_patterns(manifest):
+    client = str(manifest.get("client") or "").strip()
+    names = [n for n in dict.fromkeys((client, re.sub(r"\s*\([^)]*\)", "", client).strip())) if len(n) > 3]
+    if not names:
+        return [], None, None
+    name = "(?:" + "|".join(re.escape(n) for n in names) + ")"
+    ask = re.compile(rf"\bask (?:the )?{name}(?!\w)", re.I)
+    addresses = re.compile(rf"\b(?:does|do|did|will|would|can|could|is|are|has|have) (?:the )?{name}(?!\w)(?!['\u2019]s)"
+                           rf"|(?<!\w){name}['\u2019]s (?:current|existing|expected|planned|preferred|own)\b", re.I)
+    return names, ask, addresses
+
+
+def buyer_rows_kept_inside(root: Path, manifest, moved=()):
+    path = root / "internal" / "open-items.md"
+    if not path.is_file():
+        return [], []
+    names, ask_client, addresses_client = client_patterns(manifest)
+    found, possible = [], []
+    for header, rows in tables_in(path.read_text(encoding="utf-8-sig")):
+        if not header or not re.search(r"\bid\b|رقم|معرف", header[0], re.I):
+            continue
+        owner, status = column_of(header, r"\bowner\b|المالك|المسؤول"), column_of(header, r"\bstatus\b|الحالة")
+        question, advice = column_of(header, r"\bquestion\b|السؤال"), column_of(header, r"\brecommendation\b|التوصية")
+        if owner is None:
+            continue
+        for cells in rows:
+            if not cells or not ID_RE.match(cells[0]) or owner >= len(cells) or cells[0] in moved:
+                continue
+            who = cells[owner]
+            if status is not None and status < len(cells) and SETTLED_RE.match(normalize(cells[status]).strip()):
+                continue
+            ask = advice is not None and advice < len(cells) and (
+                ASK_BUYER_RE.search(cells[advice]) or (ask_client and ask_client.search(cells[advice])))
+            if BUYER_OWNER_RE.search(who) or any(n.casefold() in who.casefold() for n in names) or ask:
+                reason = f"says {cells[advice]!r}" if ask else f"names {who!r} as owner"
+                where = (f"Move the row to {FILE} under the same ID" if moved or (root / FILE).is_file() else
+                         f"No {FILE} is linked from the master. Copy the blank register from the skill's assets to {FILE}, "
+                         "move the row there under the same ID and link it from the master")
+                found.append(f"{cells[0]}: internal/open-items.md {reason}, so the buyer must answer it. {where}.")
+            elif question is not None and question < len(cells) and (
+                    ADDRESSES_BUYER_RE.search(cells[question]) or (addresses_client and addresses_client.search(cells[question]))):
+                possible.append(f"{cells[0]}: {cells[question]}")
+    return found, possible
 
 
 def included(manifest):
@@ -271,6 +343,11 @@ def check_clarifications(root: Path, manifest, sections, report):
     if not path.is_file():
         if any(f"]({FILE})" in p.read_text(encoding="utf-8-sig") for p in root.glob("*proposal-master.md")):
             report.result("Buyer clarifications", [f"{FILE} is missing but the master links it. Restore the blank register from the skill's assets."])
+        else:
+            found, possible = buyer_rows_kept_inside(root, manifest)
+            if found:
+                report.incomplete("Buyer clarifications", found)
+            possible_buyer_questions(report, possible)
         return {}, {}
     rows, errors = register_rows(path.read_text(encoding="utf-8-sig"))
     if not rows and not errors and not any(tuple(h) == COLUMNS for h, _ in tables_in(path.read_text(encoding="utf-8-sig"))):
@@ -373,4 +450,20 @@ def check_clarifications(root: Path, manifest, sections, report):
     if unmarked:
         report.add("Buyer clarifications without markers for manual review", "Not run",
                    {"count": len(unmarked), "passages": unmarked[:100]})
+    kept, possible = buyer_rows_kept_inside(root, manifest, ids)
+    if kept:
+        report.incomplete("Buyer questions in the internal register", kept)
+    inside = [f"{row[0]}: {FILE} is sent to the buyer, but this row is for the bid team ({hit[0]!r}). Move it to "
+              f"internal/open-items.md under a new ID, or reword it as a question for the buyer."
+              for row in rows for hit in [INTERNAL_ASK_RE.search(" ".join(row[1:4]))] if hit]
+    if inside:
+        report.incomplete("Internal questions in the buyer register", inside)
+    possible_buyer_questions(report, possible)
     return states, asked
+
+
+def possible_buyer_questions(report, possible):
+    if possible:
+        report.add("Internal questions addressed to the buyer for manual review", "Not run",
+                   {"count": len(possible), "questions": possible[:100],
+                    "note": f"If the buyer must answer, move the row to {FILE} under the same ID."})

@@ -8,7 +8,7 @@ Use `from-sow` when there is no tender package and the client, or the bidder's p
 python scripts/init_proposal.py "<project>/proposal" --type technical --input from-sow --project "<name>" --client "<client>" --tender-ref "<SoW or BRD reference and version>" --source "<SoW file>" --source "<BRD folder or combined BRD file>"
 ```
 
-- A folder source registers each file in name order as its own `SRC-NNN`, skipping hidden folders. A combined BRD is one source.
+- A folder source registers each file as its own `SRC-NNN` ([init_proposal.py](scripts-and-checks.md#init_proposalpy)). A combined BRD is one source.
 - Keep `<project>/proposal/` beside the sources. Read `<RFP>/proposal` elsewhere in this skill as this same folder. When a source is not in English, translate it as in [intake](intake-and-translation.md), sections 1 to 4. Always write `business-overview.md` from the SoW or BRD (section 5).
 - In the source register give the author in Issuer/role and the approval state in Authority status: approved by the client, client draft, or written by the bidder. A BRD written by the bidder becomes a client requirement only once the client accepts it; say so. Mark a navigation file, such as a BRD master index, `Navigation only` in the use column.
 
@@ -18,7 +18,7 @@ A SoW or BRD rarely states precedence. When the SoW and the BRD disagree, ask th
 
 ## Requirements
 
-Split compound clauses into checkable obligations as for a tender. Keep the original ID with its source in register column 2, for example `SRC-007 In Scope, SCOPE-01`, `SRC-012 UC-03` or `SRC-009 NFR-04`. Take outcome measures, baselines and targets only from the source; raise a question for each missing one.
+Split compound clauses into checkable obligations as for a tender. Keep the original ID with its source in register column 2, for example `SRC-007 In Scope, SCOPE-01`, `SRC-012 UC-03` or `SRC-009 NFR-04`. In client text and problem evidence, cite a BRD by its chunk or section number, such as `BRD section 01, Background and Context` or `BRD chunk 04, Scope`; a heading without a number fails the validator. Take outcome measures, baselines and targets only from the source; raise a question for each missing one.
 
 ## Map to the template
 

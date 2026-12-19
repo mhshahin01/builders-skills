@@ -605,6 +605,24 @@ Triggered when the user asks for the deck brief, the architecture deck, or a pre
 6. **COMBINED mode.** Chunk 20 is a separate file, `./sdd-[project-slug]/20-for-ppt.md` (create the folder if it does not exist), and is never inside the combined file. Its links target `../SDD-[ProjectName]-v[X.X].md` with the same anchors, and the section name in the link text. There is no master: the status line of chunk 20 is the only record of the state, and `Locked` means the file does not exist. Its footer is `<!-- SDD: ../SDD-[ProjectName]-v[X.X].md | PREV: none | NEXT: none -->`. The combined file's name carries its version, so after every version bump the links of chunk 20 are repointed. Like a `Stale` mark, a repoint is not a write, so a shut gate allows it.
 7. **What chunk 20 stays outside.** Writing, refreshing, or marking chunk 20 `Stale` is not a content change of the SDD (§ Output conventions, Versions). It bumps no version, adds no Changes Log row, is named in no `Chunks:` list, and has no entry in the Table of Contents or the Figures index of chunk 00. It is outside the E3 body and the E4 hash (chunks 00 to 17), so writing it never shuts the e2e gate and never marks chunk 19 `Stale` (an open item that its writing raises is a separate change: item 3). Its `VERSION:` header and its Basis read the SDD version it was last written or verified against. It is never merged (`chunking.md` § Merge handling), and `lld-unifier` does not read it.
 
+### 8d. Update `traceability-map.md` (before the handoff)
+
+Every run that writes or changes the SDD (part 3 of `parts`, a `whole` run, or a step 10 update) updates `<project root>/traceability-map.md` before the step 9 handoff. The file sits beside the hop folders and links each use case to its screens, design, contracts, code and tests. `traceability-map-template.md` holds its layout, its Conventions, and the value format of every column. This skill owns these cells, each from its source by its rule, never free text:
+
+- **SDD:** the Owner (§17.X) and Flows cells of the use case's row in chunk 03 §7.3 Use Case Traceability (use case rows only, not the BRD group rows).
+- **APIs:** the Entry points and APIs (§15) cells of the same row.
+- **Events:** the Events cell of the same row.
+- **Cross-cutting table, SDD column:** the Realised in cell of the NFR's row in chunk 14 §18.5 NFR Targets; `NA` for the UI/UX standards row.
+- **Header:** the Snapshot (UTC) and the SDD entry of the Sources line.
+
+In COMBINED mode the sources are the same sections of the combined file.
+
+1. **Own cells only:** rewrite only these cells and header lines. Rows are the brd-unifier's.
+2. **Other columns:** a missing or wrong cell this skill does not own, a missing row included, goes to its owner as a handoff request on the board (§ Status board): Request `Traceability: <column> of <KEY>/UC-NN[, ...]: <what is missing or wrong>`, Link the file's absolute path. Never edit it.
+3. **Changed rows:** the handoff, and each request it raises, names the use case rows whose cells this run changed, so the next unifier knows which rows to revisit.
+4. **No file yet:** write nothing; raise a handoff request to the Product manager (brd-unifier) to create it, and name it in the handoff.
+5. **Links:** before the handoff, check that every relative link written resolves to an existing file and heading.
+
 ### 9. Present
 
 In `parts`, parts 1 and 2 end with the short part summary of `parts-mode.md` § The checkpoint, not with this handoff. This full handoff closes part 3, or a `whole` run. A targeted update (step 10) ends with a short one: the files it changed, the new version, the project files used, the step 6a result, the E2E gate line, and each step 9 line whose value changed (for example, a Child LLDs row now out of date). The next hops of the documents chain are reported on the Documents chain line below (step 9a), not offered. It ends with the one-line offer only when a next step is left that no hop covers.

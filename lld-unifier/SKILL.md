@@ -698,6 +698,21 @@ Triggered when the user asks for the deck brief, the implementation deck, or a p
 6. **COMBINED mode.** Chunk 19 is a separate file, `./lld-[project-slug]/19-for-ppt.md` (create the folder if it does not exist; the decision log lives there too), and is never inside the combined file. Its links target `../LLD-[ProjectName]-v[X.X].md`, with each anchor recomputed from the heading as it stands in the combined file (`chunking.md` § Heading map, Links), and the section name in the link text. There is no master: the status line of chunk 19 is the only record of the state, and `Locked` means the file does not exist. Its footer is `<!-- LLD: ../LLD-[ProjectName]-v[X.X].md | PREV: none | NEXT: none -->`. The combined file's name carries its version, so after every version bump the links of chunk 19 are repointed. Like a `Stale` mark, a repoint is not a write, so a shut gate allows it.
 7. **What chunk 19 stays outside.** Writing, refreshing, or marking chunk 19 `Stale` is not a content change of the LLD (§ Output conventions, Versions). It bumps no version, adds no Changes Log row, is named in no `Chunks:` list, and is not in the Table of Contents of a combined LLD. It is never merged (`chunking.md` § Merge handling), and no document reads it as a source. Its `VERSION:` header and its Basis read the LLD version it was last written or verified against. An open item that its writing raises is a separate change (item 3).
 
+### 7d. Update `traceability-map.md` (before the handoff)
+
+Every run that writes or changes the LLD (part 3 of `parts`, a `whole` run, or a step 9 update) updates `<project root>/traceability-map.md` before the step 8 handoff. The file sits beside the hop folders and links each use case to its screens, design, contracts, code and tests. `traceability-map-template.md` holds its layout, its Conventions, and the value format of every column. This skill owns one column, each cell from its source by its rule, never free text:
+
+- **LLD:** every `### <KEY>/UC-NN: <title>` and `### Participates in <KEY>/UC-NN: <title>` heading in the implementation chunks (`04-implementation/<module>.md` § 7.8), the owner blocks first; `GAP` for an active use case (Status `Active` in SDD §7.3) with no block, `NA` for one that is not Active.
+- **Header:** the Snapshot (UTC) and the LLD entry of the Sources line.
+
+In COMBINED mode the source is § 7.8 of the combined file.
+
+1. **Own cells only:** rewrite only these cells and header lines. Rows are the brd-unifier's.
+2. **Other columns:** a missing or wrong cell this skill does not own, a missing row included, goes to its owner as a handoff request on the board (§ Status board): Request `Traceability: <column> of <KEY>/UC-NN[, ...]: <what is missing or wrong>`, Link the file's absolute path. Never edit it.
+3. **Changed rows:** the handoff, and each request it raises, names the use case rows whose cells this run changed, so the next unifier knows which rows to revisit.
+4. **No file yet:** write nothing; raise a handoff request to the Product manager (brd-unifier) to create it, and name it in the handoff.
+5. **Links:** before the handoff, check that every relative link written resolves to an existing file and heading.
+
 ### 8. Present
 
 In `parts`, parts 1 and 2 end with the short part summary of `parts-mode.md` § The checkpoint, not with this handoff. This full handoff closes part 3, or a `whole` run.

@@ -67,6 +67,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 - **Step 8. Acceptance loop.** The user decides each Open Item (accept, choose another option, defer, or reject), or an answer policy the user set for the run accepts the recommended answers; accepted answers are applied to the body and recorded in `decision-log.md`. Every item still `Open`, including one left for later, is presented again by the next request's loop.
 - **Steps 8a and 9. Write the to-do, then present and hand off.** `14-todo.md`: the open-items register, consistency check (C1-C10), grill-me inputs, mockup coverage (each row lists the links in its frames and the URLs sent in emails or notifications, in their exact form, for the LLD's routes), gated-diagram tracking, and the delivery gate block. At the hand-off it offers the next hop, Pre-SDD (E2E Architect), now or later, and raises `Hand-off: BRD <KEY> v<version> is ready` on the status board (`unifier-status.md`; see SKILL.md § Status board). A Pre-SDD signed at G3 is required before any new SDD built from BRDs.
 - **Steps 8b, 8c, and 10. Gated follow-ons and later requests, on later invocations.** Step 8b adds use-case diagrams and flowcharts once to-do steps 1-3 are confirmed (in parallel with the to-do step 4 mockups). Step 8c writes chunks 15, 16, 17 in order, only once the delivery gate (G1-G5) verifies open against the files. Step 10 handles cross-mode conversion (merge, re-chunk, regenerate one chunk, refresh the to-do) on explicit request, and takes the board requests addressed to the Product manager: a pre-BRD hand-off, a "Create the BRD" request from `sdd-unifier`, follow-up questions from `pre-sdd-unifier` or `sdd-unifier`, and the implementation tracker's (or its doc worker's) two forms: `Doc gap <KEY>/GAP-NNN[ (DU-NNN)]: <question>` for a question nobody has decided, and `Decided change <KEY>/CHG-NNN[ (DU-NNN)]: <summary>` for a change already decided, whose CHG decider quote is the acceptance (SKILL.md step 10).
+- **Step 8d. Traceability map.** Before the handoff, every run that writes or changes the BRD updates `traceability-map.md` in the project root: its rows, the UC, Persona, Screens, and TC (UAT/BAT) columns, the cross-cutting NFR and UI/UX rows, and the Design file line. It creates the file from `traceability-map-template.md` when it does not exist, and raises a handoff request for a wrong cell it does not own.
 
 ### Outputs
 
@@ -76,13 +77,14 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 - Delivery chunks, once the gate opens: `15-implementation.md`, `16-uat-bat-test-cases.md`, `17-for-ppt.md` (in combined mode, 15 and 16 are appended as the last two sections).
 - Light run only: `./brd-[project-slug]/prototype/[project-slug]-prototype.html`, the offline HTML prototype of to-do step 4 (built, not approved).
 - Status board: `unifier-status.md` in the project root, shared by every chain skill. This skill keeps its own row (Product manager), raises its handoff requests, and takes the requests addressed to it (SKILL.md § Status board).
+- Traceability map: `traceability-map.md` in the project root, shared by every chain skill. This skill creates it and owns its rows and the BRD columns (SKILL.md step 8d).
 - Markdown only, UTF-8, pipe tables, no hard line wrap. No `.docx` or `.pdf` unless explicitly requested. A light run adds its one HTML prototype.
 
 ### Reference files
 
 | File | Contents |
 | ---- | -------- |
-| `SKILL.md` | The skill itself: arguments, the workflow steps (1 to 10, with 6a, 6b, 8a, 8b, 8c), principles, the Status board, and output conventions |
+| `SKILL.md` | The skill itself: arguments, the workflow steps (1 to 10, with 6a, 6b, 8a, 8b, 8c, 8d), principles, the Status board, and output conventions |
 | `TEMPLATE-COMBINED.md` | The single-file template, read at the start of any combined-mode generation |
 | `chunks/*.md` | The per-chunk template skeletons, read at the start of any chunks-mode generation |
 | `chunking.md` | Canonical chunk map, naming convention, heading map, merge and re-chunk rules |
@@ -92,6 +94,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 | `sow-transformation.md` | Mapping SoW or existing-BRD content into the template |
 | `mermaid-diagrams.md` | Inline Mermaid conventions for every diagram, plus the Miro-on-demand flow |
 | `mermaid-syntax.md` | Mermaid syntax cheatsheet for the five dialects; a shared file (line 1 names its copies) |
+| `traceability-map-template.md` | The layout, Conventions, and value format of every column of the project's `traceability-map.md`; a shared file (line 1 names its copies) |
 | `use-case-quality.md` | The bar for a substantive use case, flowchart quality, matrix consistency rules |
 | `writing-style.md` | The plain-language style: rules, word list, and the mandatory plain-language pass |
 | `decision-log.md` | The companion decision register: what belongs there, its structure, the companion-file rules |

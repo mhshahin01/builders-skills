@@ -355,6 +355,14 @@ The skill never signs, never ticks a checklist line, never records a decision fo
 
 A light run does not wait at this stop: with the label `Light - unsigned` it goes on to the hand-off, and a person may still sign here later (§ Light run, rule 6).
 
+### 13a. Check `traceability-map.md`
+
+Before the hand-off (step 14), read `traceability-map.md` in the project root, beside the hop folders. It links each use case to its screens, design, contracts, code and tests, and its Conventions section names the owner of each column. The Pre-SDD owns no column and writes nothing in it, the Snapshot and Sources lines included.
+
+- A row or cell the Pre-SDD relies on (a use case or NFR of its source BRDs) that is missing or wrong goes to its owner as a handoff request on the board (§ Status board): Request `Traceability: <column> of <KEY>/UC-NN[, ...]: <what is missing or wrong>`, Link the file's absolute path. The request names every row it concerns. Never edit the cell.
+- With no file yet there is nothing to check: the brd-unifier creates it.
+- The Pre-SDD writes no link in the file, so it has no link to check.
+
 ### 14. Hand-off
 
 **When G3 is signed** (the engine reads `Approved` or `Approved with conditions`, and the Pre-SDD is authorized for the SDD):

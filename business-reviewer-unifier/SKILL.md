@@ -362,6 +362,22 @@ rows that disagree with the version record at their other end. Fix what it
 confirms, except what belongs to the hand-off (`apply-and-verify.md` §
 Verify); record the pass and score in the tracker.
 
+### 6a. Check `traceability-map.md` (before the close)
+
+Read `traceability-map.md` in the project root, beside the hop folders. It
+links each use case to its screens, design, contracts, code and tests, and
+its Conventions section names the owner of each column. The review owns no
+column and writes nothing in it, the Snapshot and Sources lines included.
+When a decision this session applied changes the source of a cell (a use
+case, a persona, a screen, a test case), the hand-off to that column's owner
+names the use case rows to revisit. Any other row or cell the reviewed
+documents rely on that is missing or wrong goes to its owner as a handoff
+request on the board (§ Status board): Request `Traceability: <column> of
+<KEY>/UC-NN[, ...]: <what is missing or wrong>`, Link the file's absolute
+path, naming every row it concerns. Never edit a cell. With no file yet
+there is nothing to check: the brd-unifier creates it. The review writes no
+link in the file, so it has no link to check.
+
 ### 7. Close and hand off
 
 Add the verify fixes to each changed document's Changes Log row for this

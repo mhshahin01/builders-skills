@@ -113,6 +113,38 @@ Read **only** the file for the command being run (it holds every step), then fol
 A task run end to end reads `commands/start.md` and `commands/done-fast.md` once each; `commands/done-fix.md`
 only when an audit or pre-flight fails, so a task that passes never loads the fix rules.
 
+## The tracker's traceability columns
+
+At the end of `done`, `wave`, `discover`, `sync` and `verify`, before its board row, the tracker updates
+`traceability-map.md`, the file beside the board (the folder of the `Board` path in `tracking/config.md`). It links
+each use case to its screens, design, contracts, code and tests. `traceability-map-template.md` holds its layout, its
+Conventions, and the value format of every column. Besides the board row, it is the one file outside `./tracking/`
+the tracker writes. It owns these cells, each from the code by its rule, never free text:
+
+- **Code (backend):** every class or method in the main sources whose `@UseCase` value names the use case (a value
+  may name several, comma-separated), with its HTTP method and path when it has one. `GAP` for an active use case
+  (Status `Active` in SDD §7.3) with none, `NA` for one that is not Active.
+- **Code (frontend):** every route with a component whose `data.useCases` names the use case. `NA` when the row's
+  Screens cell is `NA`; `GAP` when it has a screen and no route names it.
+- **Tests (automated):** Java test classes with `@Tag("<KEY>/UC-NN")` on the class or a method, Jest specs (under the
+  unit test roots) that name `<KEY>/UC-NN`, and the Playwright spec (in the e2e test folder) named
+  `<key>-uc-NN-*.spec.ts` (`<key>` in lower case). `TBD` when there is none.
+- **Cross-cutting table:** Code (frontend) holds the routes with a component whose `data.screen` is one of the row's
+  screens; Tests (automated) holds the Playwright specs not named after a use case that the LLD testing chunk (13)
+  maps to the NFR, or to the UI/UX standards. `NA` when there is none.
+- **Findings (GAP):** recompute the table: one row per endpoint (HTTP method and path, path variable names ignored)
+  that a use case's APIs cell lists and its Code (backend) cell lacks, or the reverse.
+- **Header:** the Snapshot (UTC) and the code entry of the Sources line: the short HEAD commit, plus the note on
+  uncommitted work when the code folder has uncommitted changes.
+
+1. **Own cells only:** rewrite only these cells and header lines. Rows are the brd-unifier's.
+2. **Other columns:** a missing or wrong cell the tracker does not own, and each finding, becomes a gap
+   (`gap-rules.md`) routed to its owner. The tracker never edits the cell.
+3. **Changed rows:** its reply, and each request or DU it raises, names the use case rows whose cells the command
+   changed, so the next unifier knows which rows to revisit.
+4. **No file yet,** or a path it cannot reach: write nothing and say so in a note; the brd-unifier creates the file.
+5. **Links:** before finishing, check that every relative link written resolves to an existing file and heading.
+
 ## The tracker's board row
 
 The tracker runs in the code repo, and the status board lives in the docs root.

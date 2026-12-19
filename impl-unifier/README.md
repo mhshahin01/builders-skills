@@ -34,7 +34,9 @@ The DU queue is the tracker's only route for a doc change, in one of two run mod
 Either way the tracker starts only the first hop. The owning skill carries the change up or down the chain, every
 next-hop request keeps the CHG and DU IDs, and the tracker reads each request carrying them to fill the CHG
 Follow-up and the DU state. See `SKILL.md` § Documents chain and § The tracker's board row. The tracker also
-writes its own row on that board.
+writes its own row on that board. At the end of `done`, `wave`, `discover`, `sync`, and `verify` it also
+updates its columns of `traceability-map.md`, beside the board: the backend and frontend code and the automated
+tests of each use case, and the Findings (GAP) table (`SKILL.md` § The tracker's traceability columns).
 
 ## Why a custom skill instead of Spec Kit / Task Master / Backlog.md
 
@@ -91,8 +93,9 @@ worth it when several products share one tracker (not now).
 
 | File | Contents |
 |---|---|
-| `SKILL.md` | Commands, workflow per command, rules, documents chain, board row, quality checks |
+| `SKILL.md` | Commands, workflow per command, rules, documents chain, traceability columns, board row, quality checks |
 | `templates.md` | Templates for every file written in `./tracking/` |
+| `traceability-map-template.md` | The layout and value format of every column of the project's `traceability-map.md`; a shared file (line 1 names its copies) |
 | `task-splitting.md` | How LLD units become tasks (the unit map covers every buildable unit kind), sizing, dependencies, risk, the "why" rules |
 | `status-rules.md` | Task states, legal transitions, blocking and override |
 | `gap-rules.md` | Gap types, severity, owner routing, closing |

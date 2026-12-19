@@ -427,6 +427,25 @@ Triggered when the user asks for the implementation plan, the test cases, the pr
 4. **A gap found while writing** (a missing prerequisite, a circular dependency, an expected result the BRD does not state) becomes a `TD-NN`. Only the affected content is labelled: `Provisional (TD-NN)`, or `Blocked` for a task that cannot be delivered without the answer (`delivery-chunks.md` § Chunk 15). The chunk in hand is finished and **the next chunk is not started**. Report what must be decided.
 5. Run the plain-language pass on what was written, then both blocks of `delivery-chunks.md` § Verification before presenting. Update `14-todo.md` last (links, `Blocks`, Downstream outputs), and set the state of each chunk written in the three places of `delivery-chunks.md` § The delivery gate, Re-lock.
 
+### 8d. Update `traceability-map.md` (before the handoff)
+
+Every run that writes or changes the BRD (part 3 of `parts`, a `whole` run, or a step 10 update) updates `<project root>/traceability-map.md` before its handoff. The file sits beside the hop folders and links each use case to its screens, design, contracts, code and tests. `traceability-map-template.md` holds its layout, its Conventions, and the value format of every column. This skill owns the rows and these cells, each from its source by its rule, never free text, so two runs over the same sources give the same file:
+
+- **UC:** the use case's heading in the use case chunks (06a, 06b, ...): its keyed ID (`<KEY>/UC-NN`), linked, and its title. One row per use case, sorted by number.
+- **Persona:** the matrix columns marked Yes in chunk 07 (a footnoted Yes counts).
+- **Screens:** every screen whose Serves cell in the chunk 11 Screen Inventory names the use case (with no Screen Inventory, every chunk 14 Mockup coverage row whose Use cases cell names it), linked to its Figma `/design/` frame (the node named by its screen ID) and to its PNG and HTML mockup in `mockups/` when they exist.
+- **TC (UAT/BAT):** every chunk 16 test case whose Related UC cell names the use case; `TBD` while there is none.
+- **Cross-cutting table:** one row per chunk 10 NFR, with its Business Measure, and one UI/UX standards row for chunk 11. Its Screens cell lists the screens whose Serves cell names the NFR (`All` for the UI/UX row), and its TC cell the test cases whose Related UC cell names the NFR (for the UI/UX row, cites `11 / <section>`); `NA` when there is none.
+- **Header:** the Snapshot (UTC), the BRD entry of the Sources line, and the Design file line (the Figma file of the mockup rows, by the name and URL the BRD records).
+
+In COMBINED mode the sources are the same sections of the combined file.
+
+1. **Own cells only:** rewrite only these cells and header lines. A new row gets `TBD` in every other column, for its owner to fill; that raises no request.
+2. **Other columns:** a missing or wrong cell this skill does not own goes to its owner as a handoff request on the board (§ Status board): Request `Traceability: <column> of <KEY>/UC-NN[, ...]: <what is missing or wrong>`, Link the file's absolute path. Never edit it.
+3. **Changed rows:** the handoff, and each request it raises, names the use case rows whose cells this run changed, so the next unifier knows which rows to revisit.
+4. **No file yet:** create it from `traceability-map-template.md`, then fill the rows. The other unifiers wait for it.
+5. **Links:** before the handoff, check that every relative link written resolves to an existing file and heading.
+
 ### 9. Present
 
 In `parts`, parts 1 and 2 end with the short part summary of `parts-mode.md` § The checkpoint, not with this handoff. This full handoff closes part 3, or a `whole` run.

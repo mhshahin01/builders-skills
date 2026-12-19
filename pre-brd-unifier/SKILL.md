@@ -1,11 +1,11 @@
 ---
 name: pre-brd-unifier
 description: >-
-  Generate, transform, or reformat a pre-BRD (the discovery layer before a BRD) into the user's
+  Generate, transform, or reformat a pre-BRD (the discovery layer, usually before a BRD) into the user's
   standard 22-framework template across five tiers, ending in a go/no-go scoreboard and an investor
   assessment. Use when asked to create, draft, write, or build a pre-BRD, discovery doc, market
-  study, idea validation, or go/no-go analysis; to turn notes, an idea, a concept brief, or a Scope
-  of Work into the pre-BRD template; or to run a competitor, market-sizing, PESTLE, SWOT, or RICE
+  study, idea validation, or go/no-go analysis; to turn notes, an idea, a concept brief, a Scope of
+  Work, or an existing BRD into the pre-BRD template; or to run a competitor, market-sizing, PESTLE, SWOT, or RICE
   analysis, investor-style Go vs No-Go scoring, or go-to-market strategy as part of discovery. Runs
   multi-agent web research to fill the frameworks with sourced values. Arguments: [chunks|combined] [light].
   Output is Markdown; a styled .xlsx export is produced only on request, after the user approves the
@@ -77,7 +77,7 @@ Excel is NOT a mode. It is the on-demand step in `xlsx-export.md`, run only afte
 ## Workflow
 
 1. **Resolve the output mode** (above) and **intent** - generate vs transform per `transform-detection.md`.
-2. **Intake - ask at most 4 questions**, skipping anything already in context: product idea/concept; target segment/customer; geography/market footprint; currency + hard constraints. Under an answer policy, a missing one is flagged and the run continues (§ Answer policy). A light run does not ask them (§ Light run).
+2. **Intake - ask at most 4 questions**, skipping anything already in context or in the source (an existing BRD usually answers most of them): product idea/concept; target segment/customer; geography/market footprint; currency + hard constraints. Under an answer policy, a missing one is flagged and the run continues (§ Answer policy). A light run does not ask them (§ Light run).
 3. **Research fan-out** per `research-orchestration.md` → a sourced research bundle. A light run dispatches fewer agents (§ Light run).
 4. **Fill the 22 framework chunks (01-22)** tier by tier from the bundle, per `frameworks.md`. Replicate per-persona blocks. Add rows for variable-row frameworks. Flag gaps with `[NEEDS CLARIFICATION: ...]`. A light run fills only its set (§ Light run).
 5. **Investor assessment pass** (dedicated investor agent) → fill `23-investor-assessment.md` (chunks) or an appended Investor Assessment section (combined). Runs first so chunk 23 exists for the reviewer to check. See "Investor assessment pass" below.

@@ -12,10 +12,11 @@ from check_lld_trace import LINK, heading_anchors
 LIMIT = 1024
 PM = "Product Management & Business Development"
 SD = "Software Development & Delivery"
+COE = "CoE (Center of Excellence)"
 ROLES = {
     "pre-brd-unifier": ("Business development", PM),
     "brd-unifier": ("Product manager", PM),
-    "business-reviewer-unifier": ("Business owner", PM),
+    "business-reviewer-unifier": ("Business owner", COE),
     "pre-sdd-unifier": ("E2E Architect", SD),
     "sdd-unifier": ("Software Architect", SD),
     "lld-unifier": ("Tech Lead", SD),
@@ -69,7 +70,7 @@ def first_difference(a, b):
 
 def role_problem(lines, skill):
     employee, team = ROLES[skill]
-    expected = f"You act as the {employee} ({team}) in the unifier company."
+    expected = f"You act as the {employee} ({team})."
     flags = fence_flags(lines)
     found = [line.rstrip() for line, fenced in zip(lines, flags) if not fenced and line.startswith("You act as the ")]
     if not found:

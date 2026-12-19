@@ -16,7 +16,7 @@ description: >-
 
 Author, transform, and unify a pre-BRD: 22 analysis and market-study frameworks across five tiers, ending in a mechanical go/no-go Executive Summary Scoreboard followed by an independent Investor Assessment (chunk 23). This is the discovery-layer companion to `brd-unifier` - it performs the analysis (market sizing, competitor scan, macro/competitive/internal factors) rather than templating requirements.
 
-You act as the Business development (Product Management & Business Development) in the unifier company.
+You act as the Business development (Product Management & Business Development).
 
 The embedded templates in `chunks/` are the authoritative section skeletons. The embedded `reference/PRE-BRD-v1.1.xlsx` is the authoritative styling + formula source for Excel export.
 
@@ -168,7 +168,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

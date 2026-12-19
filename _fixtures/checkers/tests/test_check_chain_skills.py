@@ -10,10 +10,11 @@ import unittest
 CHECKERS = Path(__file__).resolve().parents[1]
 PM = 'Product Management & Business Development'
 SD = 'Software Development & Delivery'
+COE = 'CoE (Center of Excellence)'
 ROLES = {
     'pre-brd-unifier': ('Business development', PM),
     'brd-unifier': ('Product manager', PM),
-    'business-reviewer-unifier': ('Business owner', PM),
+    'business-reviewer-unifier': ('Business owner', COE),
     'pre-sdd-unifier': ('E2E Architect', SD),
     'sdd-unifier': ('Software Architect', SD),
     'lld-unifier': ('Tech Lead', SD),
@@ -61,7 +62,7 @@ def skill_md(skill, description=None, section=SECTION, role=True):
     employee, team = ROLES[skill]
     if description is None:
         description = folded('Short description of ' + skill + '.')
-    role_line = f'You act as the {employee} ({team}) in the unifier company.\n\n' if role else ''
+    role_line = f'You act as the {employee} ({team}).\n\n' if role else ''
     return (f'---\nname: {skill}\n{description}---\n\n# {skill}\n\nFirst paragraph.\n\n'
             f'{role_line}{section}\n{TAIL}')
 
@@ -170,24 +171,24 @@ class CheckChainSkills(unittest.TestCase):
         self.edit('brd-unifier/SKILL.md', 'You act as the Product manager (' + PM + ')',
                   'You act as the Software Architect (' + SD + ')')
         self.only(self.check(), 'brd-unifier/SKILL.md', 'role line',
-                  'You act as the Product manager (' + PM + ') in the unifier company.')
+                  'You act as the Product manager (' + PM + ').')
 
     def test_check_role_line_wrong_team_problem(self):
         self.edit('tutorialize-unifier/SKILL.md', 'Mentor / assistant (' + SD + ')', 'Mentor / assistant (' + PM + ')')
         self.only(self.check(), 'tutorialize-unifier/SKILL.md', 'role line')
 
     def test_check_role_line_twice_problem(self):
-        line = 'You act as the Tech Lead (' + SD + ') in the unifier company.\n\n'
+        line = 'You act as the Tech Lead (' + SD + ').\n\n'
         self.edit('lld-unifier/SKILL.md', line, line + line)
         self.only(self.check(), 'lld-unifier/SKILL.md', '2 role lines')
 
     def test_check_role_line_only_in_code_fence_problem(self):
-        line = 'You act as the E2E Architect (' + SD + ') in the unifier company.\n\n'
+        line = 'You act as the E2E Architect (' + SD + ').\n\n'
         self.edit('pre-sdd-unifier/SKILL.md', line, '```\n' + line + '```\n\n')
         self.only(self.check(), 'pre-sdd-unifier/SKILL.md', 'role line')
 
     def test_check_role_line_only_in_nested_code_fence_problem(self):
-        line = 'You act as the E2E Architect (' + SD + ') in the unifier company.\n\n'
+        line = 'You act as the E2E Architect (' + SD + ').\n\n'
         wrappers = {
             'longer outer fence': ('````\n```\n', '```\n````\n'),
             'tilde outer fence': ('~~~\n```\n', '~~~\n'),

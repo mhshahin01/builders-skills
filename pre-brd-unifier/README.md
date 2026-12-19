@@ -1,6 +1,6 @@
 # Pre-BRD Unifier
 
-The discovery and validation layer of the Product Documentation Skill Suite: it answers "is this worth building?" before any requirements are written (stage 1, Discovery). In the unifier company it acts as the Business development (Product Management & Business Development) employee. The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). See the repo-root `README.md` for the full lifecycle.
+The discovery and validation layer of the Product Documentation Skill Suite: it answers "is this worth building?" before any requirements are written (stage 1, Discovery). It acts as the Business development (Product Management & Business Development) employee. The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). See the repo-root `README.md` for the full lifecycle.
 
 ---
 

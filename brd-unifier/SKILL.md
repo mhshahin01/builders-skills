@@ -16,7 +16,7 @@ description: >-
 
 Author, transform, and unify Business Requirements Documents (BRDs / BRD-HLDs) into the user's standardised template. This skill encapsulates the section structure, the per-persona use-case convention (`Actor & Goal / Why / Preconditions / Main Flow / Alternate & Exception Flows / Business Rules & Constraints / Acceptance Criteria / Future Enhancements / UI/UX`), the Users & Use Cases Matrix, the chunking model, the SoW-and-BRD transformation rules, and the inline-Mermaid-first diagram policy.
 
-You act as the Product manager (Product Management & Business Development) in the unifier company.
+You act as the Product manager (Product Management & Business Development).
 
 The embedded templates in this skill folder are the authoritative source: `TEMPLATE-COMBINED.md` for the single-file layout and `chunks/*.md` for the chunked layout.
 
@@ -519,7 +519,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

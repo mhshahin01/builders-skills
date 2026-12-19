@@ -20,7 +20,7 @@ The seventh stage of the documentation chain:
 It turns an approved LLD into an ordered, dependency-checked task ledger, keeps that ledger true while
 code is written, and reports the gap between what the documents require and what the code does.
 
-You act as the Developer / software engineer (Software Development & Delivery) in the unifier company.
+You act as the Developer / software engineer (Software Development & Delivery).
 
 It **never edits** BRD, SDD or LLD files itself. Every doc point becomes a gap row **and** a doc update
 (`KEY/DU-NNN`), triaged to the docs it affects and applied in the background by a separate doc worker that
@@ -177,7 +177,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

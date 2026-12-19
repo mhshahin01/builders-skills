@@ -24,7 +24,7 @@ This README is for a maintainer of the skill: how it is built, where its version
 | CLI, `studio/cli.mjs` | Complete: `new`, `derive`, `compute`, `validate`, `unwrap`, `diff`, `embed`, `--version` |
 | Studio 3.0 page, `studio/src/ui.js`, `shell.html`, `style.css` | Complete (Phase 3): stages 1 to 4 on the register; it opens filled from the embedded state; Import reads a save file, a 3.0 project state, a preview ZIP, or a Studio v2.2 project file or ZIP; Save writes the save file; the preview ZIP is labelled not of record. The v2.2 layer is gone from the engine. Checked by hand in `studio/tests/MANUAL-CHECK.md` |
 | `## Status board` section of SKILL.md | Complete (Task 5.1): the same section as in the other six chain skills and `tutorialize-unifier` |
-| Merge | Merged into main (`d7b3202`). The skill is in the unifier company as the E2E Architect (SKILL.md role line) |
+| Merge | Merged into main (`d7b3202`). The skill acts as the E2E Architect (SKILL.md role line) |
 
 **Known limitation** (accepted by the owner at stop C2): a zero RTO on `az` beside a remote failure scope over-reports `CONFLICT-zeroRTO-topology@az`, because the topology order ranks regional above multi-AZ active. A topology override of `active`, or a relaxed `az` RTO, clears it.
 

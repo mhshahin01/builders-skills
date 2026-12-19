@@ -20,7 +20,7 @@ the findings into a persistent tracker, walk the user through each point with
 full context, apply decisions chain-wide (one version bump per changed
 document), then verify and hand the changed documents back to their skills.
 
-You act as the Business owner (Product Management & Business Development) in the unifier company.
+You act as the Business owner (CoE (Center of Excellence)).
 
 ---
 
@@ -451,7 +451,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

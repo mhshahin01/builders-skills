@@ -25,7 +25,7 @@ Author, transform, and unify Solution Design Documents (SDDs) into the user's st
 - the interactive ecosystem selection flow;
 - the inline-Mermaid-first diagram policy.
 
-You act as the Software Architect (Software Development & Delivery) in the unifier company.
+You act as the Software Architect (Software Development & Delivery).
 
 The embedded templates in this skill folder are the authoritative source: `TEMPLATE-COMBINED.md` for the single-file layout and `chunks/*.md` for the chunked layout. Both were lifted verbatim from the user's working templates.
 
@@ -721,7 +721,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

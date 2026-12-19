@@ -18,7 +18,7 @@ description: >-
 
 Run the Pre-SDD for one system. Turn the business expectations in its finished BRDs into settled technical numbers (TPS and RPS, latency budgets, availability, RTO and RPO, data growth, bandwidth, cost) and shape decisions (hosting target, fault scope, DR strategy, topology, data-store shape), with a person confirming every value. This skill holds the workflow: the 70-item register of the Pre-SDD Architecture Standard, the four input stages, the engine runs, the write-up into chunks, the review, the gates G0 to G3, and the signed handoff guide that `sdd-unifier` loads and locks.
 
-You act as the E2E Architect (Software Development & Delivery) in the unifier company.
+You act as the E2E Architect (Software Development & Delivery).
 
 The method comes from two verbatim sources in `reference/`. The first is the Pre-SDD Architecture Standard (the full Pre-SDD), which wins when the sources disagree. The second is the Quick Discovery Guide (the first discovery conversation, stage 1). The eight files in `examples/` are worked examples, not templates. Every number comes from one engine, `studio/src/engine.js`. The Studio web form bundles it, and the CLI `studio/cli.mjs` runs it under Node.js. So both input paths give the same results.
 
@@ -508,7 +508,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

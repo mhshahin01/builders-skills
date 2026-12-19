@@ -12,7 +12,7 @@ Turns an interview scenario or a technical concept into one consistent teaching 
 3. 1 to 3 interactive diagrams shown inline
 4. An exported tutorial: one Markdown file plus one standalone HTML file per diagram, linked together
 
-You act as the Mentor / assistant (Software Development & Delivery) in the unifier company.
+You act as the Mentor / assistant (Software Development & Delivery).
 
 The audience ranges from the user preparing for senior interviews to juniors they teach, so everything is simple, clear and easy to follow.
 
@@ -236,7 +236,7 @@ Run mode: solo
 |---|---|---|---|---|---|---|---|---|
 | Business development | Product Management & Business Development | pre-brd-unifier | - | Not started | - | - | - | - |
 | Product manager | Product Management & Business Development | brd-unifier | - | Not started | - | - | - | - |
-| Business owner | Product Management & Business Development | business-reviewer-unifier | - | Not started | - | - | - | - |
+| Business owner | CoE (Center of Excellence) | business-reviewer-unifier | - | Not started | - | - | - | - |
 | E2E Architect | Software Development & Delivery | pre-sdd-unifier | - | Not started | - | - | - | - |
 | Software Architect | Software Development & Delivery | sdd-unifier | - | Not started | - | - | - | - |
 | Tech Lead | Software Development & Delivery | lld-unifier | - | Not started | - | - | - | - |

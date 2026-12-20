@@ -1,0 +1,28 @@
+{
+  "skill": "impl-unifier",
+  "version": "1.0",
+  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/IMPL-Template-Sections-v1.0.pptx",
+      "bytes": 177606,
+      "sha256": "bcb53e464687b98d7b9b86f4f89ed6347bff02db7071c8e7253af03a2b4cffa4"
+    },
+    {
+      "path": "design-a/IMPL-Template-v1.0.docx",
+      "bytes": 469690,
+      "sha256": "ca1376445e431ab0bbbcd971833dc256349bece8f91fe0e8ef42cd35785b99e4"
+    },
+    {
+      "path": "design-b/IMPL-Template-Sections-v1.0.pptx",
+      "bytes": 224176,
+      "sha256": "17c021f03030120dbb8c4aa22e3c0e0d172e900404bdf4fa0cf5c8874f51b6e8"
+    },
+    {
+      "path": "design-b/IMPL-Template-v1.0.docx",
+      "bytes": 476099,
+      "sha256": "e32d665ab17e98a92244885bdc959b150f1f1a9f236f48d66410330a09b31db3"
+    }
+  ]
+}

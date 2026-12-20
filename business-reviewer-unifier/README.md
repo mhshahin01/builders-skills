@@ -1,6 +1,10 @@
 # Business Reviewer Unifier
 
+Version 1.0 (2026-12-20).
+
 A multi-angle adversarial review panel for business and design documents, driven all the way to resolution. Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
+
+Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 
 ---
 

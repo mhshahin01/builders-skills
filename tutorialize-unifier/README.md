@@ -1,6 +1,10 @@
 # Tutorialize Unifier
 
+Version 1.0 (2026-12-20).
+
 It acts as the Mentor / assistant (Software Development & Delivery). It is a companion skill, not a numbered stage of the product documentation chain: it turns an interview scenario or a technical concept into a teaching package. It reads `unifier-status.md` for context only and never writes it. See the repo-root `README.md` ("Companion skill: tutorialize-unifier") for how it sits beside the chain.
+
+Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 
 ---
 

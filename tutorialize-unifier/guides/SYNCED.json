@@ -1,0 +1,28 @@
+{
+  "skill": "tutorialize-unifier",
+  "version": "1.0",
+  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/Tutorial-Template-Sections-v1.0.pptx",
+      "bytes": 140670,
+      "sha256": "83b7683fd5d52f781175eb54f2a709f8408c52db3795625c8b1e6497d7e593fb"
+    },
+    {
+      "path": "design-a/Tutorial-Template-v1.0.docx",
+      "bytes": 413775,
+      "sha256": "836997b0f80e8541aa8a5e7d1a28ae776ca0a93fd898b6792557d01d6d22796c"
+    },
+    {
+      "path": "design-b/Tutorial-Template-Sections-v1.0.pptx",
+      "bytes": 188507,
+      "sha256": "01fbb71d65d70c99659c586ba0bbd27130f99c667ff7c693315897d40447bfd9"
+    },
+    {
+      "path": "design-b/Tutorial-Template-v1.0.docx",
+      "bytes": 427427,
+      "sha256": "b08830342f75191970b7898e7c8732fe2b65585f23336af5374876161ca9c15b"
+    }
+  ]
+}

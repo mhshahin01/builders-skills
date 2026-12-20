@@ -2,6 +2,8 @@
 
 Version 0.6 (2026-12-19). The proposal template is still v0.5. Use [SKILL.md](SKILL.md) for tender or statement-of-work preparation, proposal drafting, review and handover. Work in UTF-8 Markdown with separate technical and financial files. The Python scripts use the standard library.
 
+Guide documents (English Word and deck, two sample designs): [guides/](guides/).
+
 **Optional in the chain.** The product chain runs without it. It acts as Presales (Sales-Presales team), on the bid side, and joins the chain when a bid and a product meet; it does not read or write `unifier-status.md`.
 
 ## Invocation

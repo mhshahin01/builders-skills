@@ -1,0 +1,48 @@
+{
+  "skill": "proposal-unifier",
+  "version": "0.6",
+  "commit": "82fe39ef88e471be3b7a21a8cebaa8e8b191ce8e",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/Financial-Proposal-v0.5.docx",
+      "bytes": 13244,
+      "sha256": "17ed0e49eb29c79b6b9f4c0956ed434da254e5edecfaa13f142b386fab9dbc15"
+    },
+    {
+      "path": "design-a/Proposal-Template-Sections-v0.6.pptx",
+      "bytes": 182592,
+      "sha256": "37e65687ea3bd01f4575e2f383a741500d654d17a4ed2143823faabb12d0ae7e"
+    },
+    {
+      "path": "design-a/Proposal-Template-v0.5.docx",
+      "bytes": 34440,
+      "sha256": "aa12dc52434444e8aee26ffdbf1823e0f839596cafa65891e582927b7acd80ff"
+    },
+    {
+      "path": "design-a/Technical-Proposal-v0.5.docx",
+      "bytes": 31483,
+      "sha256": "07f52c7dd4c830116bbad6ffbadc28a5d519b1f0819769a13e270dd0efebbc6c"
+    },
+    {
+      "path": "design-b/Financial-Proposal-v0.5.docx",
+      "bytes": 71138,
+      "sha256": "117d6253ec8b0e3a6bc3f612c010a20fde14a1550e5198ee558352036076c6f6"
+    },
+    {
+      "path": "design-b/Proposal-Template-Sections-v0.6.pptx",
+      "bytes": 229126,
+      "sha256": "d4207d99afdaa4e6cf93122f747b5e16b279abffa830461998b04f55577b1bf5"
+    },
+    {
+      "path": "design-b/Proposal-Template-v0.5.docx",
+      "bytes": 92489,
+      "sha256": "47450be68cbf926827bfabac99b797d16a2205e8fc3f520f002e8e10b2fa7dc2"
+    },
+    {
+      "path": "design-b/Technical-Proposal-v0.5.docx",
+      "bytes": 89463,
+      "sha256": "6c689b9c797bf09d13bb7bd1e274d795c745466a6635c4ea59033f7ce5d16848"
+    }
+  ]
+}

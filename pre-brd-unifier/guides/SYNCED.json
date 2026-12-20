@@ -1,0 +1,28 @@
+{
+  "skill": "pre-brd-unifier",
+  "version": "1.0",
+  "commit": "a7f98f6cdca15a1499779d61c9eeff6dd3252e78",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/Pre-BRD-Template-Sections-v1.0.pptx",
+      "bytes": 189265,
+      "sha256": "63438d2badb544591f11783fd9af6c44d40252f17d33ac5b15183995de1fe719"
+    },
+    {
+      "path": "design-a/Pre-BRD-Template-v1.0.docx",
+      "bytes": 375053,
+      "sha256": "c2c1a4cda347487073d2d8fac41ed3c135d674800238ab2d5a8913a493169b3d"
+    },
+    {
+      "path": "design-b/Pre-BRD-Template-Sections-v1.0.pptx",
+      "bytes": 235496,
+      "sha256": "5a80fbefb6fd98c0a69e1662cbc7bea418db94af4bab39ecafa92ae93960383c"
+    },
+    {
+      "path": "design-b/Pre-BRD-Template-v1.0.docx",
+      "bytes": 381191,
+      "sha256": "1e2fa4ee4337308655e36955a8219828af0aa3af027859b0ca19a696dbb3012a"
+    }
+  ]
+}

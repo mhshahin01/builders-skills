@@ -1,0 +1,28 @@
+{
+  "skill": "business-reviewer-unifier",
+  "version": "1.0",
+  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/Business-Review-Template-Sections-v1.0.pptx",
+      "bytes": 147270,
+      "sha256": "4ee27ef1dcf7be0ef2a131db399f1db090605da5b58bf3b73f104357bd446bf1"
+    },
+    {
+      "path": "design-a/Business-Review-Template-v1.0.docx",
+      "bytes": 381523,
+      "sha256": "5ceaa2b7714a67e3415688ef828ed4868b784586cfc91119d6b4dc9449760571"
+    },
+    {
+      "path": "design-b/Business-Review-Template-Sections-v1.0.pptx",
+      "bytes": 194692,
+      "sha256": "c41c82bb452142b1dfe3d1c9028c45da7f897c96d19348457a54e814db6baae6"
+    },
+    {
+      "path": "design-b/Business-Review-Template-v1.0.docx",
+      "bytes": 397232,
+      "sha256": "4f4283635002c3049b13346ad7396656048abab0d1318c83796e6f5aace9dfe9"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skill": "lld-unifier",
+  "version": "1.0",
+  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/LLD-Template-Sections-v1.0.pptx",
+      "bytes": 181268,
+      "sha256": "f738f39340055af04176bd2808590b7fb79a841966c5ab97af6be405e71f4b92"
+    },
+    {
+      "path": "design-a/LLD-Template-v1.0.docx",
+      "bytes": 530775,
+      "sha256": "f82815e4f174db5454edbfc302374c99d8f52730e1823aeaa3135333508a3bc9"
+    },
+    {
+      "path": "design-b/LLD-Template-Sections-v1.0.pptx",
+      "bytes": 227654,
+      "sha256": "ee59414699dd5f8437ff1e165d41e8ebcd171a161c6090c759dad2bced12df44"
+    },
+    {
+      "path": "design-b/LLD-Template-v1.0.docx",
+      "bytes": 539691,
+      "sha256": "508940ae0cf1d664ed5d80e0422b96345996d5e68797b67d1ddd73f6bf8b55a1"
+    }
+  ]
+}

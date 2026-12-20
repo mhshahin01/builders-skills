@@ -1,8 +1,12 @@
 # Pre-SDD Unifier
 
+Version 1.0 (2026-12-20).
+
 Stage 3 of the chain, and the E2E Architect (Software Development & Delivery) hop between `brd-unifier` and `sdd-unifier` (BRD, then Pre-SDD, then SDD): it runs a Pre-SDD for one system from its finished BRDs, settles the numbers and the shape, and locks them for the SDD through a G3 sign-off per role. A G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
 
 This README is for a maintainer of the skill: how it is built, where its versions live, how to test it, and what not to break. A user, or an agent running the skill, starts at [SKILL.md](SKILL.md).
+
+Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 
 ---
 

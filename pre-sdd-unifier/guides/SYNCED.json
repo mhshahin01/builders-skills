@@ -1,0 +1,28 @@
+{
+  "skill": "pre-sdd-unifier",
+  "version": "1.0",
+  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
+  "date": "2026-12-20",
+  "files": [
+    {
+      "path": "design-a/Pre-SDD-Template-Sections-v1.0.pptx",
+      "bytes": 152884,
+      "sha256": "a13db28f5f059866c352886c5533180250ecc64689f9a8c330c41d99d6c0e16c"
+    },
+    {
+      "path": "design-a/Pre-SDD-Template-v1.0.docx",
+      "bytes": 603927,
+      "sha256": "9cdc73264138eab28fd8371f5fd8e401abaf578cecdf11142a1a738197d03765"
+    },
+    {
+      "path": "design-b/Pre-SDD-Template-Sections-v1.0.pptx",
+      "bytes": 200320,
+      "sha256": "0aa34beb81ebbc92566ceefb91d21748822a9bff494406dc088c06355933f4b9"
+    },
+    {
+      "path": "design-b/Pre-SDD-Template-v1.0.docx",
+      "bytes": 615980,
+      "sha256": "ad24ed8c7284141e5ae1dc0997b3ea549b6cfa1e242a1862d640b5dd9685741f"
+    }
+  ]
+}

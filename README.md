@@ -21,6 +21,7 @@ flowchart LR
     idea(["Idea, SoW, or brief"]) --> pre["1. pre-brd-unifier (optional)<br/>Is it worth building?"]
     pre -->|"go verdict"| brd["2. brd-unifier<br/>WHAT and WHY"]
     idea -.->|"SoW, spec, old BRD"| brd
+    brd -.->|"existing BRD, verdict only"| pre
     brd -->|"brd folder"| psdd["3. pre-sdd-unifier<br/>Which numbers and shape?"]
     psdd -->|"G3 signed, handoff guide"| sdd["4. sdd-unifier<br/>HOW, system-wide"]
     sdd -.->|"open item on a locked item"| psdd
@@ -37,7 +38,13 @@ flowchart LR
     sdd -.->|"optional review, before the LLD"| rev
 ```
 
-**Summary:** the solid arrows show the input and handoff flow; a BRD can also start straight from a SoW, spec, or old BRD. Every new SDD builds on the G3-signed Pre-SDD of its BRDs, and its only way back to the Pre-SDD is an open item with a handoff request, never an edit. The thick arrows are stage 7: the LLD hands its service files and its Specs to the tracker, which turns them into gated tasks and audits each task's commits against the LLD. Apart from the review panel's decided edits, the LLD's own row in its parent SDD is the only write a skill makes into another skill's document; a change that another document must state runs that document's skill, up or down the chain ([Lineage and change flow](#lineage-and-change-flow)). The tracker never edits a document itself: every doc point becomes a doc update (`KEY/DU-NNN`) for the owning skill (BRD, Pre-SDD, SDD, or LLD), applied by a background doc worker through that skill, or, in `team` run mode, sent to the folder's owner as a `Decided change` or `Doc gap` board request. The pre-BRD and the review panel are optional. The panel challenges the pre-BRD, BRD, Pre-SDD, and SDD; its place is after the SDD and before the LLD, and it can still run at any point.
+**Summary:** the solid arrows show the input and handoff flow; a BRD can also start straight from a SoW, spec, or old BRD, and a pre-BRD can also run after the BRD, on that BRD, and then reports its verdict only. Every new SDD builds on the G3-signed Pre-SDD of its BRDs, and its only way back to the Pre-SDD is an open item with a handoff request, never an edit. The thick arrows are stage 7: the LLD hands its service files and its Specs to the tracker, which turns them into gated tasks and audits each task's commits against the LLD. Apart from the review panel's decided edits, the LLD's own row in its parent SDD is the only write a skill makes into another skill's document; a change that another document must state runs that document's skill, up or down the chain ([Lineage and change flow](#lineage-and-change-flow)). The tracker never edits a document itself: every doc point becomes a doc update (`KEY/DU-NNN`) for the owning skill (BRD, Pre-SDD, SDD, or LLD), applied by a background doc worker through that skill, or, in `team` run mode, sent to the folder's owner as a `Decided change` or `Doc gap` board request. The pre-BRD and the review panel are optional. The panel challenges the pre-BRD, BRD, Pre-SDD, and SDD; its place is after the SDD and before the LLD, and it can still run at any point.
+
+**Supported orders:**
+
+- pre-BRD, then BRD: the pre-BRD hands off to the BRD (on a Conditional or No-Go verdict, only once the owner decides to go on).
+- BRD, then pre-BRD: the pre-BRD reads the BRD through `pre-brd-and-brd-mapping.md` § BRD to pre-BRD and reports its verdict only; it raises no hand-off to the BRD.
+- BRD, then proposal: `proposal-unifier from-sow` starts from the BRD.
 
 | Stage | Skill | Team | Represented employee | Question it answers | You give it | It writes | It stops for you |
 | ----- | ----- | ---- | -------------------- | ------------------- | ----------- | --------- | ---------------- |
@@ -376,7 +383,7 @@ The same chain, for every use case at once, is the project's traceability map (`
 
 **Reference files:** `modes.md`, `transform-detection.md`, `pre-brd-and-brd-mapping.md`, `frameworks.md`, `research-orchestration.md`, `xlsx-export.md`; the chunk templates in `chunks/`; the workbook and cell map in `reference/` and the exporter in `scripts/`. `pre-brd-and-brd-mapping.md` is a shared copy ([Shared conventions](#shared-conventions)). More detail: [`pre-brd-unifier/README.md`](pre-brd-unifier/README.md).
 
-**Feeds into:** the BRD. A validated pre-BRD supplies the problem statement, target users, market context, and prioritized scope. Give `brd-unifier` the pre-BRD folder as its source: it maps each framework chunk to its BRD home (`pre-brd-and-brd-mapping.md`), links the market figures and scores instead of copying them, and names a No-Go or Conditional verdict in its handoff.
+**Feeds into:** the BRD. A validated pre-BRD supplies the problem statement, target users, market context, and prioritized scope. Give `brd-unifier` the pre-BRD folder as its source: it maps each framework chunk to its BRD home (`pre-brd-and-brd-mapping.md`), links the market figures and scores instead of copying them, and names a No-Go or Conditional verdict in its handoff. A pre-BRD built from an existing BRD feeds nothing back yet: it reports its verdict and raises no hand-off.
 
 **Mapping with the BRD:** the pre-BRD and the BRD map onto each other in both directions, in one shared file both skills carry, `pre-brd-and-brd-mapping.md`: `brd-unifier` reads its § pre-BRD to BRD, and `pre-brd-unifier` its § BRD to pre-BRD. The two tables have the same rows, keyed by the pre-BRD chunks, so each row reads both ways:
 
@@ -385,7 +392,7 @@ The same chain, for every use case at once, is the project's traceability map (`
 | 01 Concept Sheet, 02 Product Charter, 15 OKRs | 01 Executive Summary, Problem Statement, Business Objectives | The problem and the goals are restated; a key result a use case can serve becomes an objective with its measure, and one needed before launch becomes a 02 dependency | The problem and the goals are restated; each objective's measure becomes a key result |
 | 03 Lean Canvas, 04 Value Proposition Canvas, 05 Empathy Map | 04 Personas, 05 User Journeys | Segments become personas; jobs, pains, and gains shape the journeys | Personas become segments; journeys give the jobs, pains, and gains |
 | 06-12 Market and competition | 01 Background and Context, 02 Constraints, 10 NFRs | One paragraph of market context and a link (the figures stay in the pre-BRD); each regulatory point becomes a 02 constraint, and one that sets a quality is also a 10 NFR candidate | Each 02 regulatory constraint becomes a PESTLE point; the rest is researched |
-| 13 RICE, 14 MoSCoW | 04 Project Scope, 12 Wishlist, 05 Use Case Priority | Must and Should go in scope, Could and Won't out of scope or to the wishlist; Must = `High`, Should = `Medium`, Could = `Low` | `High` = Must, `Medium` = Should, `Low` = Could; a wishlist item is Could, an out-of-scope item Won't |
+| 13 RICE, 14 MoSCoW | 04 Project Scope, 12 Wishlist, 05 Use Case Priority | Must and Should go in scope, Could and Won't out of scope or to the wishlist; Must = `High`, Should = `Medium`, Could = `Low` | `High` = Must, `Medium` = Should, `Low` = Could; a wishlist item or an out-of-scope item is Won't |
 | 16-20 Strategy | None | Context only | Researched |
 | 21 Roadmap and Project Plan | 04 Project Scope, 12 Wishlist, 05 Use Case Phase, 15 Implementation Plan | Roadmap row N becomes `Phase N` | `Phase N` becomes roadmap row N; the 15 sequence orders the work inside a phase |
 | 22 Executive Summary Scoreboard, 23 Investor Assessment | 01 Background and Context | The verdict word is cited with a link; the scores are never copied | Scored from scratch; the verdict is the pre-BRD's own |
@@ -926,7 +933,7 @@ Tips:
 
 ## Suggested workflow
 
-1. Optionally, run **pre-BRD** to validate the idea and get a go / no-go verdict.
+1. Optionally, run **pre-BRD** to validate the idea and get a go / no-go verdict. It can also run later, on an existing BRD; it then reports its verdict and raises no hand-off.
 2. Run the **BRD** skill on the validated concept after a go verdict, or straight on an inbound SoW or brief when there is no pre-BRD. Review after parts 1 and 2, decide the open items, then work through the to-do in chunk 14. Once the delivery gate is open, ask for the implementation plan, the UAT/BAT test cases, and the presentation brief.
 3. Run **Pre-SDD** on the finished BRD folder(s) of the system (the BRD's hand-off offers it). Answer each stage in the Studio or in chat, keeping or changing the pre-filled values and confirming them group by group; give the owners and due dates of what stays open; review at the G1 and G2 stops; take the stage 4 decisions; decide the open items; then each applicable role signs G3. A `quick` run gives the discovery only, and no SDD can start from it.
 4. Run **SDD** on the finished BRD folder(s) once their Pre-SDD is G3-signed (the E2E Architect's hand-off request starts it). Confirm the architecture and the ecosystem, review after parts 1 and 2, and decide the open items; settle the gate-blocking design choices and send owner-only questions to their owners; a disagreement with a locked Pre-SDD item goes back to the E2E Architect as an open item and a request; the end-to-end design follows once E1-E4 are met, and on request the architecture deck brief (chunk 20) behind the same gate.

@@ -274,6 +274,8 @@ def cmd_compare(args):
     guide = SKILLS[skill][0]
     synced = load_synced(repo, skill)
     base = synced["commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", str(base)):
+        sys.exit(f"{skill}: SYNCED.json commit is not a full commit hash")
     changed = []
     for line in git(repo, "diff", "--name-status", base, "--", skill).splitlines():
         status, *paths = line.split("\t")

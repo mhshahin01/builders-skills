@@ -8,7 +8,7 @@ Seven skills that take a product from a raw idea to built, audited code. Five au
 - [Shared conventions](#shared-conventions)
 - [How the skills link together](#how-the-skills-link-together)
 - [1. pre-BRD](#1-pre-brd-pre-brd-unifier) · [2. BRD](#2-brd-brd-unifier) · [3. Pre-SDD](#3-pre-sdd-pre-sdd-unifier) · [4. SDD](#4-sdd-sdd-unifier) · [5. Business reviewer](#5-business-reviewer-business-reviewer-unifier) · [6. LLD](#6-lld-lld-unifier) · [7. Implementation tracker](#7-implementation-tracker-impl-unifier)
-- [Companion skills: tutorialize-unifier](#companion-skill-tutorialize-unifier) · [proposal-unifier](#companion-skill-proposal-unifier)
+- [Companion skill: tutorialize-unifier](#companion-skill-tutorialize-unifier) · [Presales (optional): proposal-unifier](#presales-optional-proposal-unifier)
 - [Installation and usage](#installation-and-usage)
 - [Suggested workflow](#suggested-workflow) · [Known gaps](#known-gaps)
 
@@ -384,6 +384,8 @@ The same chain, for every use case at once, is the project's traceability map (`
 **Reference files:** `modes.md`, `transform-detection.md`, `pre-brd-and-brd-mapping.md`, `frameworks.md`, `research-orchestration.md`, `xlsx-export.md`; the chunk templates in `chunks/`; the workbook and cell map in `reference/` and the exporter in `scripts/`. `pre-brd-and-brd-mapping.md` is a shared copy ([Shared conventions](#shared-conventions)). More detail: [`pre-brd-unifier/README.md`](pre-brd-unifier/README.md).
 
 **Feeds into:** the BRD. A validated pre-BRD supplies the problem statement, target users, market context, and prioritized scope. Give `brd-unifier` the pre-BRD folder as its source: it maps each framework chunk to its BRD home (`pre-brd-and-brd-mapping.md`), links the market figures and scores instead of copying them, and names a No-Go or Conditional verdict in its handoff. A pre-BRD built from an existing BRD feeds nothing back yet: it reports its verdict and raises no hand-off.
+
+**Versions:** when the owner decides on a Conditional or No-Go verdict, the decision goes in chunk 23 and the approved files are frozen in `history/v<X.Y>/`. A later revisit answers the open items and markers, re-scores chunks 22 and 23, and makes the next version (`pre-brd-unifier/SKILL.md` § Versions, § Revisit run).
 
 **Mapping with the BRD:** the pre-BRD and the BRD map onto each other in both directions, in one shared file both skills carry, `pre-brd-and-brd-mapping.md`: `brd-unifier` reads its § pre-BRD to BRD, and `pre-brd-unifier` its § BRD to pre-BRD. The two tables have the same rows, keyed by the pre-BRD chunks, so each row reads both ways:
 
@@ -821,7 +823,7 @@ Side states: `Blocked` (a new blocker gap or a dependency regression), `Stale` (
 
 **Usage:** describe the scenario or concept in plain words, or call it by name (`/tutorialize-unifier`, `$tutorialize-unifier`, `/skill:tutorialize-unifier`). Its `SKILL.md` maps the tools for each agent in § Running in different agents. It acts as the Mentor / assistant, reads `unifier-status.md` for context only, and keeps no row on it. More detail: [`tutorialize-unifier/README.md`](tutorialize-unifier/README.md).
 
-## Companion skill: proposal-unifier
+## Presales (optional): proposal-unifier
 
 **Purpose:** optional, on the bid side: it joins the product chain when a bid and a product meet. It prepares, drafts, revises, validates, and combines technical and financial proposals, and optionally a client presentation deck, from an RFP and its tender annexes or from a statement of work or BRD (chunked or combined), with approved bidder inputs. Technical and financial drafts stay in separate files under `<RFP>/proposal/`, with the master, sources, and registers under `internal/`. It writes drafts and internal records only: it never submits, sends, signs, or approves a bid. An optional `brd-handoff` writes an internal BRD input for `brd-unifier`.
 
@@ -918,7 +920,7 @@ Call a skill by name with its arguments, or just describe the task in plain word
 | Business reviewer | `[panel\|walkthrough\|apply\|verify] [light]` | `/business-reviewer-unifier panel` | `$business-reviewer-unifier panel` | `/skill:business-reviewer-unifier panel` | "Review the BRD and SDD from different angles" |
 | Implementation tracker | `<command> [target] [flags]` | `/impl-unifier next` | `$impl-unifier next` | `/skill:impl-unifier next` | "Plan the REFUNDS feature from its LLD", then "what's next?" |
 | Tutorial (companion) | plain words | `/tutorialize-unifier` | `$tutorialize-unifier` | `/skill:tutorialize-unifier` | "Tutorialize this system design question: ..." |
-| Proposal (companion) | `[from-rfp\|from-sow] [chunks\|combined] [parts\|whole] [technical\|financial\|both] [brd-handoff] [deck]` | `/proposal-unifier from-rfp chunks` | `$proposal-unifier from-rfp chunks` | `/skill:proposal-unifier from-rfp chunks` | "Draft the technical proposal for this RFP and its annexes" |
+| Presales (optional) | `[from-rfp\|from-sow] [chunks\|combined] [parts\|whole] [technical\|financial\|both] [brd-handoff] [deck]` | `/proposal-unifier from-rfp chunks` | `$proposal-unifier from-rfp chunks` | `/skill:proposal-unifier from-rfp chunks` | "Draft the technical proposal for this RFP and its annexes" |
 
 Tips:
 

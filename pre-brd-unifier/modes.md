@@ -18,11 +18,13 @@ PART OF: PRE-BRD - [Project Name]
 -->
 ```
 
+The master's comment block also carries `VERSION: v<X.Y>` (`SKILL.md` § Versions) and, for a pre-BRD built from a BRD, `SOURCE: Built from BRD <KEY> v<X.Y>` with a link to the BRD folder (`pre-brd-and-brd-mapping.md` § BRD to pre-BRD).
+
 Prefer when: tiers are filled/reviewed by different people, the doc is large, or sections will be regenerated independently.
 
 ## COMBINED mode
 
-Output: a single `./PRE-BRD-[ProjectName]-v1.1.md`. Concatenate all frameworks top to bottom in tier order with a table of contents; no chunk comment blocks. The Investor Assessment becomes a `# Investor Assessment` section after the Scoreboard; the reviewer's Open Items become a final `# Open Items & Assumptions Log` section.
+Output: a single `./PRE-BRD-[ProjectName]-v1.1.md`. Concatenate all frameworks top to bottom in tier order with a table of contents; no chunk comment blocks. The Investor Assessment becomes a `# Investor Assessment` section after the Scoreboard; the reviewer's Open Items become a final `# Open Items & Assumptions Log` section. A `Version: v<X.Y>` line sits under the title, with the `Built from BRD <KEY> v<X.Y>` line under it for a pre-BRD built from a BRD.
 
 Prefer when: sharing as one attachment, formal review, or archiving.
 

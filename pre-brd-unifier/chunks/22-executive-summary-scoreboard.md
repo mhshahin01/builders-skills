@@ -50,6 +50,14 @@ Composite = sum of (already rounded signal score x weight), rounded to two decim
 |---|---|
 |  |  |
 
+## Score history
+
+One row per version (`SKILL.md` § Versions). A frozen version's row is never edited.
+
+| Date | Version | Composite | Verdict | Owner decision |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
 ## Conditions to resolve before full commitment
 
 Add prioritized conditions derived from the weakest signals. Condition 1 is always the lowest-scoring signal (the first in table order on a tie), with its score and rationale: the Excel writes that one itself. Later conditions add the next ones (for example: thin competitive moat per VRIO, modest market ceiling per Market Sizing, prioritization inputs not yet populated per RICE).

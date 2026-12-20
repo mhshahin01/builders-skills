@@ -47,6 +47,16 @@ Each aspect is scored **0 to 10** (10 = exceptional, fund-ready; 0 = fatal flaw)
 |---|---|
 |  |  |
 
+**Owner decision:** [`-` until the owner decides after a Conditional or No-Go verdict; then the decision as `SKILL.md` § Versions words it]
+
+## Score history
+
+One row per version (`SKILL.md` § Versions). A frozen version's row is never edited.
+
+| Date | Version | Composite | Verdict | Owner decision |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
 ## Executive summary - the Why
 
 A short, decisive narrative an investor would stand behind.

@@ -31,7 +31,7 @@ If the opportunity weights or strength weights sum to zero, flag that signal `[N
 - Competitive Risk: 7 - 2 x Porter's average threat (1 gives 5, 2 gives 3, 3 gives 1). It is inverted: high threat maps to a low score.
 - Strategic Fit: (EFAS total + IFAS total) / 2.
 
-Composite = sum of (already rounded signal score x weight), rounded to two decimals using decimal half-up. Retain the relevant live source questions on the composite when its inputs remain provisional. Verdict thresholds: 4.0 and above = Go; 3.0 to 3.99 = Conditional Go; below 3.0 = No-Go. Weights must sum to 1. End with a one-line **sensitivity check**: recompute each allowed single +1 or -1 notch within the 1 to 5 signal scale, and state whether any resulting composite crosses a verdict boundary. Show the decisive arithmetic with the declared rounding order and weight. A smaller counterexample must also cross the actual boundary: 3.04 - (0.05 x 0.2) = 3.03 does not fall below 3.0. Do not silently replace the prescribed mapping with an alternative model.
+Composite = sum of (already rounded signal score x weight), rounded to two decimals using decimal half-up. The composite row fills its Weighted cell (the composite) and its Rationale (the arithmetic); its Source signal and Score cells stay `-`. When its inputs remain provisional, its Rationale also names the provisional signal rows once, with links, and does not repeat their questions (`frameworks.md` § Tier-5 propagation map). Verdict thresholds: 4.0 and above = Go; 3.0 to 3.99 = Conditional Go; below 3.0 = No-Go. Weights must sum to 1. End the Result table's Recommendation cell, after the verdict, with a one-line **sensitivity check**: recompute each allowed single +1 or -1 notch within the 1 to 5 signal scale, and state whether any resulting composite crosses a verdict boundary. Show the decisive arithmetic with the declared rounding order and weight. A smaller counterexample must also cross the actual boundary: 3.04 - (0.05 x 0.2) = 3.03 does not fall below 3.0. Do not silently replace the prescribed mapping with an alternative model.
 
 ## Scoreboard
 
@@ -42,7 +42,7 @@ Composite = sum of (already rounded signal score x weight), rounded to two decim
 | Feasibility | IFAS strength rating |  | 0.2 |  |  |
 | Competitive Risk | Porter's threat (inverted) |  | 0.2 |  |  |
 | Strategic Fit | EFAS and IFAS totals, averaged (VRIO context) |  | 0.2 |  |  |
-| **Composite** |  |  | **1.0** |  | Weights sum to 100% |
+| **Composite** | - | - | **1.0** |  | Weights sum to 100% |
 
 ## Result
 

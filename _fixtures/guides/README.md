@@ -3,7 +3,7 @@
 Each unifier skill carries its guide documents in `<skill>/guides/`:
 
 - `design-a/` and `design-b/`: the English Word template and the explainer deck in two sample designs. proposal-unifier has three Word files and one deck per design.
-- `SYNCED.json`: the skill version, the skill's last commit when the guides were built, the date (UTC), and each file with its size and SHA-256.
+- `SYNCED.json`: the skill version (read from the `Version X.Y (YYYY-MM-DD).` line of the skill's `README.md`), the skill's last commit when the guides were built, the date (UTC), and each file with its size and SHA-256.
 
 `sync_guides.py` keeps these folders in step with the skills. It uses the Python standard library only. Run it from the repo root.
 
@@ -17,9 +17,11 @@ python -X utf8 -B _fixtures/guides/sync_guides.py check <skill|all> [--tools DIR
 
 `<skill>` is the folder name (`brd-unifier`) or the short name (`brd`).
 
-- `compare` lists the skill files changed since the commit in `SYNCED.json`, uncommitted and untracked files included, and the guide part each one likely touches. A numbered chunk maps to its Word section and deck slide; with `--build` the section title is shown too. Files with no clear mapping read `unmapped: read the change`. Turning a change into guide wording is review work: update the build inputs, then run `update`.
+- `compare` lists the skill files changed since the sync point, uncommitted and untracked files included, and the guide part each one likely touches. A numbered chunk maps to its Word section and deck slide; with `--build` the section title is shown too. Files with no clear mapping read `unmapped: read the change`. Turning a change into guide wording is review work: update the build inputs, then run `update`.
 - `update` rebuilds the English files of both designs with the build tools, runs every check below, and only then replaces `design-a/` and `design-b/` and rewrites `SYNCED.json`. If a check fails, `guides/` is left unchanged.
-- `check` runs the checks on the files in `guides/`. It also reports when the skill has commits after the one in `SYNCED.json`.
+- `check` runs the checks on the files in `guides/`. It fails when the README version differs from the `SYNCED.json` version, and notes when the skill has commits after the sync point.
+
+The sync point is the last commit that changed `SYNCED.json`, since that commit carries the skill change with its guides. While `SYNCED.json` has uncommitted changes, it is the commit recorded inside it. Changes under `guides/` are not counted as skill changes.
 
 ## Options
 

@@ -13,23 +13,25 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = {
-    "brd-unifier": ("brd", "1.0"),
-    "pre-brd-unifier": ("pre-brd", "1.0"),
-    "sdd-unifier": ("sdd", "1.0"),
-    "pre-sdd-unifier": ("pre-sdd", "1.0"),
-    "lld-unifier": ("lld", "1.0"),
-    "impl-unifier": ("impl", "1.0"),
-    "business-reviewer-unifier": ("business-reviewer", "1.0"),
-    "tutorialize-unifier": ("tutorialize", "1.0"),
-    "proposal-unifier": ("proposal", "0.6"),
+    "brd-unifier": "brd",
+    "pre-brd-unifier": "pre-brd",
+    "sdd-unifier": "sdd",
+    "pre-sdd-unifier": "pre-sdd",
+    "lld-unifier": "lld",
+    "impl-unifier": "impl",
+    "business-reviewer-unifier": "business-reviewer",
+    "tutorialize-unifier": "tutorialize",
+    "proposal-unifier": "proposal",
 }
+VERSION = re.compile(r"^Version (\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)\.", re.M)
+HASH = re.compile(r"[0-9a-f]{40}")
 DESIGNS = ("design-a", "design-b")
 PRIVATE = re.compile(r"(?<![A-Za-z])[A-Z]:[\\/]|[\w.+-]+@[\w-]+\.[A-Za-z]{2,}")
 DASHES = ("\u2013", "\u2014")
 
 
 def skill_dir(name):
-    for key, (guide, _) in SKILLS.items():
+    for key, guide in SKILLS.items():
         if name in (key, guide):
             return key
     raise SystemExit(f"unknown skill: {name}")
@@ -37,6 +39,23 @@ def skill_dir(name):
 
 def guides_dir(repo, skill):
     return repo / skill / "guides"
+
+
+def readme_version(repo, skill):
+    m = VERSION.search((repo / skill / "README.md").read_text(encoding="utf-8"))
+    if not m:
+        raise SystemExit(f"{skill}: README.md has no 'Version X.Y (YYYY-MM-DD).' line")
+    return m.group(1)
+
+
+def sync_point(repo, skill, synced):
+    path = f"{skill}/guides/SYNCED.json"
+    point = synced["commit"]
+    if not git(repo, "status", "--porcelain", "--", path).strip():
+        point = git(repo, "log", "-1", "--format=%H", "--", path).strip() or point
+    if not HASH.fullmatch(str(point)):
+        raise SystemExit(f"{skill}: SYNCED.json commit is not a full commit hash")
+    return point
 
 
 def sha256(path):
@@ -225,11 +244,14 @@ def cmd_check(args):
             if sha256(gdir / p) != listed[p]["sha256"]:
                 problems.append(f"changed since sync: {p}")
         files = [gdir / p for p in sorted(present)]
-        more, notes = check_files(files, args, skill, references(files, Path(args.baseline) / SKILLS[skill][0] if args.baseline else None))
+        more, notes = check_files(files, args, skill, references(files, Path(args.baseline) / SKILLS[skill] if args.baseline else None))
         problems += more
-        head = git(repo, "log", "-1", "--format=%H", "--", skill).strip()
-        if head != synced["commit"]:
-            notes.append(f"skill has commits after {synced['commit'][:7]}; run compare")
+        version = readme_version(repo, skill)
+        if version != synced.get("version"):
+            problems.append(f"README.md version {version} differs from SYNCED.json version {synced.get('version')}; run update")
+        point = sync_point(repo, skill, synced)
+        if git(repo, "log", "--format=%H", f"{point}..HEAD", "--", skill, f":(exclude){skill}/guides").strip():
+            notes.append(f"skill has commits after {point[:7]}; run compare")
         print(f"{skill}: {len(files)} files, {len(problems)} problems")
         for p in problems:
             print("  -", p)
@@ -271,16 +293,14 @@ def map_file(rel, titles):
 def cmd_compare(args):
     repo = Path(args.repo)
     skill = skill_dir(args.skill)
-    guide = SKILLS[skill][0]
+    guide = SKILLS[skill]
     synced = load_synced(repo, skill)
-    base = synced["commit"]
-    if not re.fullmatch(r"[0-9a-f]{40}", str(base)):
-        sys.exit(f"{skill}: SYNCED.json commit is not a full commit hash")
+    base = sync_point(repo, skill, synced)
     changed = []
-    for line in git(repo, "diff", "--name-status", base, "--", skill).splitlines():
+    for line in git(repo, "diff", "--name-status", base, "--", skill, f":(exclude){skill}/guides").splitlines():
         status, *paths = line.split("\t")
         changed.append((status[0], paths[-1]))
-    for line in git(repo, "ls-files", "--others", "--exclude-standard", "--", skill).splitlines():
+    for line in git(repo, "ls-files", "--others", "--exclude-standard", "--", skill, f":(exclude){skill}/guides").splitlines():
         changed.append(("?", line))
     titles = section_titles(args.build, guide)
     rows = []
@@ -306,7 +326,8 @@ def build(guide, args, out):
 def cmd_update(args):
     repo = Path(args.repo)
     skill = skill_dir(args.skill)
-    guide, version = SKILLS[skill]
+    guide = SKILLS[skill]
+    version = readme_version(repo, skill)
     if not args.terms:
         raise SystemExit("update needs --terms")
     scratch = Path(args.scratch) if args.scratch else Path(tempfile.mkdtemp(prefix="guides-"))

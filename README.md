@@ -863,6 +863,8 @@ These skills follow the open Agent Skills format (`SKILL.md` folders) and run in
 
 **Node.js is required for `pre-sdd-unifier`.** Its engine and CLI (`studio/cli.mjs`) run only under Node.js, with built-in modules only (no npm packages, no `package.json`); the build is tested with Node.js 24.14.0. The skill checks `node --version` before its first engine command and stops when Node.js is missing, so run it in an agent with a shell and Node.js on the PATH. Its Studio page needs only a browser and works offline. Python with `jsonschema` is needed only for its optional blueprint validator.
 
+To change a skill rather than use it, follow [AGENTS.md](AGENTS.md): the principles, the version rule, how each skill's `guides/` stay in step, and the checks to run.
+
 ### claude.ai (web or desktop)
 
 Upload each skill through Settings, under Capabilities or Customize, then Skills. Each skill must be a folder containing its `SKILL.md` (plus any reference files), zipped and uploaded individually, then toggled on. Custom skills are private to your account; on Team or Enterprise plans an owner can optionally share them org-wide.

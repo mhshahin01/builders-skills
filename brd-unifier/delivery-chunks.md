@@ -645,7 +645,8 @@ User phrases such as "refresh the delivery chunks", "update the todo", "regenera
   - the writing of 15-17;
   - a Reviewer Note whose choice is needed to finalise the current BRD (SKILL.md step 7, Editorial ownership);
   - a live remainder in a decision or marker record that needs a business choice (§ Step 1; for a business review record, SKILL.md step 10);
-  - a grill-me question the session leaves open that needs a business choice (§ Step 3).
+  - a grill-me question the session leaves open that needs a business choice (§ Step 3);
+  - a difference that a pre-BRD or a proposal brings to an existing BRD (`transform-detection.md` § Edge cases, which gives its `Where` text).
 
   Write them in chunk 13 with the full schema. Add "(raised by consistency check CF-NN)", "(raised while writing chunk NN)", "(raised from Reviewer Notes)", "(raised by business review [point ID])", or "(raised by the grill-me session of <date>, <question id>)" to their `Where` field (reuse an existing item only when it covers the same question from the same review point and tracker; otherwise raise a new item). Add the `TD-NN` row, and walk the user through them with the same acceptance loop (SKILL.md step 8) before anything is applied. Applying them is a content change: the rerun it needs counts toward the session's three runs (§ Step 2). Third-run discoveries follow § Step 2. A decision on one is recorded as `Decided - pending application` in its `TD-NN` row (§ Step 1), then applied and rechecked in the next request. Name unresolved counts and the next action in the handoff.
 - **Decisions with no open item.** A new or changed grilling choice with no OI gets a resolved TD, Changes Log pointer and companion decision record. Confirmation of an unchanged settled rule is evidence/history only, with its source and confirmer; it creates no TD or content bump.

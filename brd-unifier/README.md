@@ -1,6 +1,6 @@
 # BRD Unifier
 
-Version 1.2 (2026-12-23).
+Version 1.3 (2026-12-23).
 
 The requirements stage of the suite: it converts ideas, SoWs, and existing documents into the house-template Business Requirements Document (stage 2, Requirements). It acts as the Product manager (Product Management & Business Development). The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
 
@@ -62,7 +62,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 ### The workflow
 
 - **Step 1. Resolve mode and generation option.** From the arguments or the interactive prompt (chunks is the default; never guessed silently). A resume check on `[project-slug]-brd-master.md` runs first, so an interrupted parts run continues instead of restarting.
-- **Step 2. Resolve intent.** Generate (fresh BRD from a conversation, raw notes, or a seed) or transform (re-shape an existing document, such as a SoW, a pre-BRD, a proposal, or an old BRD, into the template), per `transform-detection.md`. Both end in the same output mode.
+- **Step 2. Resolve intent.** Generate (fresh BRD from a conversation, raw notes, or a seed) or transform (re-shape an existing document, such as a SoW, a pre-BRD, a proposal, or an old BRD, into the template), per `transform-detection.md`. Both end in the same output mode. When a pre-BRD or a proposal arrives and the BRD already exists, that BRD is updated instead: you see every difference in one list, then decide each one, and the accepted changes make one new version.
 - **Step 3. Intake.** At most three questions: project name, source material, personas. Answers already in the conversation are not re-asked.
 - **Steps 4 to 6. Plan, diagram policy, and generate.** Enumerate the chunks (one use-case chunk per persona, plus `14-todo.md`) and write them from the embedded skeletons. Diagrams are inline Mermaid with a prose summary; Miro only on explicit request. Transforms preserve verbatim numbers, dates, and commitments.
 - **Step 6a. Build the matrix.** The Users & Use Cases Matrix (chunk 07) is derived from the completed use cases, cross-checked in both directions, with conditional access footnoted.

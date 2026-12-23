@@ -12,6 +12,8 @@ The user almost never says "I want you to transform this" or "I want you to gene
 Is there a source document attached, pasted, or referenced by path?
 ├── No  → GENERATE (from conversation / topic seed)
 └── Yes → Inspect the source:
+         ├── Source is a pre-BRD or a proposal, and this product's BRD already exists?
+         │   → UPDATE that BRD (§ Edge cases)
          ├── Source already follows this BRD template structure?
          │   ├── Yes (single-file form, target is chunks)  → TRANSFORM (re-chunk)
          │   ├── Yes (chunked form, target is combined)    → TRANSFORM (merge)
@@ -139,6 +141,25 @@ Treat as TRANSFORM with targeted regeneration:
 - Regenerate only those (chunks: rewrite the affected chunk files; combined: rewrite the affected sections in place).
 - Bump the version in the Changes Log with a one-line description of what changed (one update, one version: `delivery-chunks.md` § Refresh triggers, Version).
 - Rerun the consistency check (SKILL.md step 7, On an update). Refresh `14-todo.md` per `delivery-chunks.md` § Refresh triggers, keeping every identifier stable. If chunks 15-17 exist and their source meaning changed, mark them `Stale` (`delivery-chunks.md` § The delivery gate, Re-lock). They are refreshed only while the delivery gate is open (SKILL.md step 8c). If the BRD predates the delivery chunks, generate `14-todo.md` (step 8a); a BRD with no chunk 13 gets the reviewer pass first (steps 7-8).
+
+### A pre-BRD or a proposal arrives and the BRD already exists
+
+It may be a pre-BRD built from this BRD, a new version of the pre-BRD or proposal this BRD came from, or one written on its own. Update the BRD in one request, as § "Update this BRD" says, and never write it again. Build a separate BRD only when the user asks for one. When more than one BRD could be meant, take the one the request or the source names, else ask.
+
+1. **Compare.** Read the source through its mapping (`pre-brd-and-brd-mapping.md` § pre-BRD to BRD, or `proposal-and-brd-mapping.md` § Proposal to BRD) and compare each item with its BRD home. List a difference only when the meaning differs or the BRD lacks it. A difference the owner already rejected is listed again only when the source value has changed since.
+2. **Keep to what the source may change.**
+   - A pre-BRD: the problem and objectives (01), assumptions, constraints, facts, challenges, and dependencies (02), scope and personas (04), priority and phase (05), and the wishlist (12). A Could item already in scope stays there: compare only its Priority. An update adds no market context. A journey, a use-case step, a rule, or an acceptance criterion changes only as a result of an accepted change to one of those.
+   - A proposal: every BRD home its table names. Prices, rates, and payment terms stay out.
+   - The handoff lists what this step kept out, prices excepted.
+3. **Recommend.** Take the first line that fits:
+   - The BRD value changed after the source was built: keep the BRD value and write `based on BRD v<X.Y>` in the row. The source names that version (`derived from BRD <KEY> v<X.Y>`, or a proposal's source register). For a new version of the BRD's own source, it is the BRD version that took the earlier one. When no version can be found, keep the BRD value and say so. A signed commitment is named as signed in the row. The Recommended Answer reads `No change: <evidence>`, and taking it marks the item `Rejected`.
+   - A signed commitment: take it.
+   - An unsigned offer: add it with its marker and what follows from it, such as its use case (`proposal-and-brd-mapping.md`, Unsigned offers). When it already has a marker, update that marker and keep the BRD value beside it. This settles nothing, so it is shown in the table and needs no open item.
+   - Anything else: take the source value.
+4. **Show the list, then decide one at a time.** Raise each difference as an open item in chunk 13, a pre-BRD open item included (it gets no marker as well), its Where ending `(raised by pre-BRD <slug> v<X.Y>, chunk NN)` or `(raised by proposal <slug> v<X.Y>, section N.N)`. First show all of them in one table: BRD value, new value, source, recommendation. Then run the acceptance loop (SKILL.md step 8), one question per item. A rejected item also gets its record in `decision-log.md`.
+5. **Cite the verdict (pre-BRD).** Name it in 01 with a link, whatever it is. It blocks nothing. Each condition of a Conditional or No-Go verdict becomes a dependency in 02 with its `TD-NN` row and no open item. Ask for its owner and when it is needed in the same walk; a missing one is a marker in its cell. With both given, the row is `Resolved`, although the condition itself is still pending. The handoff links the owner's decision in the pre-BRD's chunk 23, or says that it is still to be taken.
+6. **Light run.** A BRD value with no clarification marker and no `(proposed)` tag counts as accepted, and a light run never overwrites it: the item stays `Open`, also when the recommendation is to keep the BRD value. It counts as a person-only fact for the delivery gate. The run applies the rest: content the BRD does not have yet (a detail an accepted value does not state included) and gaps the source fills. An unsigned offer is applied as its marker, which stays open, and so does a condition with no owner or date. The handoff shows the table of item 4.
+7. **Close.** All accepted changes are one version. Its Changes Log row names the source and its version (for a proposal, also its status), and the source's row in the Appendix file table (12) is added or updated. The changes then go down the documents chain (SKILL.md principle 17); nothing goes back to the pre-BRD or the proposal. When nothing in chunks 00-13 changed, the version stays, and the handoff says `No change`.
 
 ### "Combine these into one BRD" (multiple source docs)
 

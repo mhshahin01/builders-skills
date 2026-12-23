@@ -28,6 +28,7 @@ Rules:
 - Business language only. A technical statement in the pre-BRD goes verbatim to Appendix § Technical Inputs for the SDD. A relative link inside it is repointed so it still resolves from the BRD folder; the words stay as they are.
 - Link each cited chunk from its BRD home, for example `[pre-BRD 07 Market Sizing](../pre-brd-[slug]/07-market-sizing-analysis.md)`.
 - A `No-Go` or `Conditional Go` verdict does not block the BRD. Name it, with its conditions, in the handoff.
+- When the BRD already exists, this table updates it and never builds it again: `transform-detection.md` § "A pre-BRD or a proposal arrives and the BRD already exists".
 - What the pre-BRD does not cover (detailed steps, exception flows, business rules, acceptance criteria) follows `sow-transformation.md` § "Deliverables" / "Features" / "Capabilities" / "Requirements": behaviour the source does not state is a proposal with the clarification marker.
 - An inline `[NEEDS CLARIFICATION: ...]` marker in pre-BRD chunks 01-23 goes where its content goes. When the BRD takes the marked content (a persona, a scope item, a rule, a measure, an assumption), the BRD text keeps a marker that names the pre-BRD chunk. A marker on content the BRD only links (market figures, scores, team) stays in the pre-BRD.
 
@@ -55,6 +56,6 @@ Rules:
 - The BRD source column names each framework's main sources. Another BRD chunk may add detail, linked the same way.
 - An inline `[NEEDS CLARIFICATION: ...]` marker on BRD content the pre-BRD takes goes with that content, keeps its words (even when it is not phrased as a question), and names the BRD chunk where it sits.
 - When a mapped BRD chunk is not written yet, the framework names it where its content would go, and the reviewer logs it in 24.
-- When research disagrees with the BRD (for example a market smaller than a business objective assumes, or a segment the research does not support), the framework keeps the BRD value as written. The conflict becomes an open item in 24, and 23 names it among its top risks or its conditions to clear. The pre-BRD never edits the BRD.
+- When research disagrees with the BRD (for example a market smaller than a business objective assumes, or a segment the research does not support), the framework keeps the BRD value as written. The conflict becomes an open item in 24, and 23 names it among its top risks or its conditions to clear. The pre-BRD never edits the BRD: its hand-off offers the difference to the BRD skill, and the owner decides.
 - A `No-Go` or `Conditional Go` verdict does not undo or block the BRD. It is advice for the BRD's owner, who may accept the risk and go on.
 - A light run uses only the rows of the frameworks its set fills (`SKILL.md` § Light run).

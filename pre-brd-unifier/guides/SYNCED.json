@@ -1,28 +1,28 @@
 {
   "skill": "pre-brd-unifier",
-  "version": "1.0",
-  "commit": "a7f98f6cdca15a1499779d61c9eeff6dd3252e78",
-  "date": "2026-12-20",
+  "version": "1.1",
+  "commit": "2bbf9cdd0010dce65c876851ae62650b44a04ce1",
+  "date": "2026-12-23",
   "files": [
     {
       "path": "design-a/Pre-BRD-Template-Sections-v1.0.pptx",
-      "bytes": 189265,
-      "sha256": "63438d2badb544591f11783fd9af6c44d40252f17d33ac5b15183995de1fe719"
+      "bytes": 189299,
+      "sha256": "857adf0b348dbeb25d90e2836928435bff89eceb8f99925352b6f3b9a0362dc4"
     },
     {
       "path": "design-a/Pre-BRD-Template-v1.0.docx",
-      "bytes": 375053,
-      "sha256": "c2c1a4cda347487073d2d8fac41ed3c135d674800238ab2d5a8913a493169b3d"
+      "bytes": 375063,
+      "sha256": "2eeb35bc018e79b722d7199eb45ec8db47ed7f3ad3b75bf35abb6e7d02c74ea0"
     },
     {
       "path": "design-b/Pre-BRD-Template-Sections-v1.0.pptx",
-      "bytes": 235496,
-      "sha256": "5a80fbefb6fd98c0a69e1662cbc7bea418db94af4bab39ecafa92ae93960383c"
+      "bytes": 235526,
+      "sha256": "0890b06e73da71817af3bf7605449d67ad88f750a7867b7870226447bcd5bc19"
     },
     {
       "path": "design-b/Pre-BRD-Template-v1.0.docx",
-      "bytes": 381191,
-      "sha256": "1e2fa4ee4337308655e36955a8219828af0aa3af027859b0ca19a696dbb3012a"
+      "bytes": 381200,
+      "sha256": "f6d764ee7fb080c1be2f6c5aeec35b9cd4f56c69b051c6478e620a9ae4837b98"
     }
   ]
 }

@@ -25,6 +25,8 @@ Each skill's README states its version on line 3, for example `Version 1.0 (2026
 
 Each skill keeps its guide documents in `guides/`: an English Word guide and deck in two sample designs (`design-a/` and `design-b/`), and `SYNCED.json`, which records the skill version and commit they match. `_fixtures/guides/sync_guides.py` compares a skill with its guides, rebuilds them and checks them. Its manual is [`_fixtures/guides/README.md`](_fixtures/guides/README.md). The build tools, the build inputs and the list of names that must not appear stay outside this repository.
 
+The root `README.md` links each guide file by name, and stays short: put detail in `docs/`. When a guide file is renamed or a skill joins, update its tables.
+
 ## Changing a skill
 
 Without a version bump (a typo fix):

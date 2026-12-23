@@ -23,7 +23,7 @@ Sample projects, run outputs, and checkers for regression-testing the unifier ch
 | `sdd-uc-trace/run-baseline/` | `sdd-refunds-portal` from refunds-portal alone, before SDD use-case traceability: no §7.3, no "Use cases (BRD)" column. |
 | `sdd-uc-trace/run-green/` | The same SDD with §7.3 and use-case links, before BRD keys (`check_uc_keys.py` reports 100 unkeyed links). |
 | `sdd-uc-trace/run-multi/` | Two-BRD SDD `sdd-retail-customer-platform` (chunks 00-09 only) with a Source BRDs register (REFUNDS, LOYALTY) and one Child LLDs row for the `lld-refunds-core` master stub (v0.1). |
-| `scenarios/` | One folder per path from the README's Known gaps, run on main 057f137 (step 3 of the readiness plan), plus the Pre-SDD stops of Task 7.4: `pre-sdd-missing/` (the first run, kept as the failing evidence), `pre-sdd-missing-rerun/` (the same stop after the Task 7.0a fix), and `pre-sdd-unsigned/` (case `a-pre-g3` in team mode and case `b-signed-then-changed` in solo mode). See [Scenarios](#scenarios). |
+| `scenarios/` | One folder per path from [Known gaps](known-gaps.md), run on main 057f137 (step 3 of the readiness plan), plus the Pre-SDD stops of Task 7.4: `pre-sdd-missing/` (the first run, kept as the failing evidence), `pre-sdd-missing-rerun/` (the same stop after the Task 7.0a fix), and `pre-sdd-unsigned/` (case `a-pre-g3` in team mode and case `b-signed-then-changed` in solo mode). See [Scenarios](#scenarios). |
 | `checkers/` | The scripts below. Python 3 standard library only. |
 | `notes/` | The readiness plan's step logs: findings (`stepN-findings.md`), run briefs (`stepN-plan.md`), and for step 5 the raw panel findings, the walkthrough and verify records (`step5-logs/`). |
 

@@ -29,6 +29,7 @@ The content chunks (00-17) hold only the settled design in plain present tense; 
   - a direct design instruction;
   - a decided change from the implementation tracker (a CHG row);
   - a business review point;
+  - the answer to the business review question (SKILL.md step 9b);
   - the record of an answer policy that answered a question;
   - the record of a light run that answered a question (SKILL.md § Light run).
 
@@ -138,6 +139,8 @@ MAINTENANCE: New decisions are added here, not in the content chunks. The chunks
 [How the decisions were walked through: one-at-a-time questions, batches, and every delegation the user gave ("apply all recommended answers for the low-priority items", on what date). An answer policy set for a run is one of these delegations: recorded once, as `Policy: <policy> (set by <name>, <date>)`, with the stops and the Approver stand-in it names (SKILL.md step 8, Answer policy). A light run is recorded the same way, once, as `Light run (<date>)`. The first full run after it that writes content lists the light self-answers for review and then adds `Full rules restored: <date>, SDD v<X.X>` to that entry (SKILL.md § Light run, A later full run). Only such an entry, a Source Pre-SDD Gate `Light - unsigned`, or a `Light run - e2e gate not checked` mark makes a full run restore the full rules: an SDD with `light` on its Generation line and none of them is treated as before. Progress notes live here, never in the chunks.]
 
 ### Action entries
+
+**Business review before the LLD, [YYYY-MM-DD]:** [Yes or No], answered by [name, or `Policy: <policy> (set by <name>, <date>)` when the policy names the business review]. Recommended: [Yes or No], because [one-line reason]. [Only once a full build has asked (SKILL.md step 9b).]
 
 **[Action], [YYYY-MM-DD]:** [What was done in that session: chunks written, back-fills, markers raised or resolved, contracts re-reconciled, what stays pending. A direct design instruction from the user, with no question behind it, is recorded here: the instruction as the user gave it, then `Rule home:` and the link to the section that now states it. A decided change from the implementation tracker is recorded the same way: the decision with its decider quote, `Source: <KEY>/CHG-NNN` linked to the CHG row in the tracker's `tracking/changes.md`, then `Rule home:` (SKILL.md step 10, `Decided change`).]
 

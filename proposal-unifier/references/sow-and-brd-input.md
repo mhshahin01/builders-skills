@@ -1,6 +1,6 @@
 # Statement of work and BRD input (`from-sow`)
 
-Use `from-sow` when there is no tender package and the client, or the bidder's product owner for its own product, supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
+Use `from-sow` when there is no tender package and the client, or the bidder's product owner for its own product, supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. A Solution Design Document (SDD) may come with the BRD, as the source of the technical solution. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
 
 ## Set up
 
@@ -34,6 +34,7 @@ Split compound clauses into checkable obligations as for a tender. Keep the orig
 | SoW assumptions | 16.1, 16.3 |
 | SoW payment terms and rates | 19, financial proposal only |
 | BRD, every chunk | [Proposal and BRD mapping](../proposal-and-brd-mapping.md), section "BRD to proposal" |
+| SDD, every chunk | [Proposal and SDD mapping](../proposal-and-sdd-mapping.md) |
 
 ## Parts with no tender equivalent
 

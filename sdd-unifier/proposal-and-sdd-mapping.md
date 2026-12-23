@@ -1,0 +1,33 @@
+<!-- SHARED: proposal-and-sdd-mapping.md | HOME: sdd-unifier | COPIES: proposal-unifier | Each skill reads only its own copy. Edit the HOME copy, then copy it byte for byte to every COPIES skill in the same change. _fixtures/checkers/check_shared.py compares the copies. -->
+# Proposal and SDD mapping
+
+An SDD answers "how does the whole system work?". A proposal answers "what do we offer the client, and on what terms?". The table below is read by `proposal-unifier`, when it writes a proposal from an SDD.
+
+It maps one way only. A proposal never feeds an SDD directly: its technical commitments go word for word into the BRD's Technical Inputs for the SDD, which the Pre-SDD and the SDD read.
+
+## SDD to proposal
+
+SDD numbers are chunks. Proposal numbers are sections of the proposal template.
+
+| SDD chunks | Proposal sections | How |
+|---|---|---|
+| 00 Cover and Changelog | Source register only | Record the SDD key, version, and approval state. |
+| 01 Executive Summary, Scope, Assumptions, Risks, Glossary | 3.2, 16.1, 16.4, 20.1 | Technical assumptions and risks only. The scope on offer comes from the BRD. |
+| 02 Ecosystem Overview | 6.4 | Name a product or version only when its row is Locked. A Proposed row is a bidder recommendation. |
+| 03 Users and Use Cases, 09 Services Summary, 13a onward Service Specs | 6.2, 6.3 | One capability per service or use case, with its outcome for the user. Leave out the internal detail of a service. |
+| 04 Architecture Style, 05 Workflows, 06 Principles and Decisions | 6.1, 6.3 | The style, the main diagram, and the decisions that matter to the client, each with its reason. |
+| 05a Infrastructure and Network, 15 Environments | 6.5 | Leave out addresses and internal network detail. |
+| 07 Cross-Cutting Concerns, 12 User Roles | 7.2, 9.2, 9.4 | Data handling, access, security, and audit. |
+| 08 Integrations, 10 Event Hub, 11 API Contracts | 7.3 | One row per integration with an outside system. Events and internal contracts stay in the SDD. |
+| 14 Performance and Capacity | 6.6 | Keep every target and its conditions as written. |
+| 16 Operations Runbook | 14.5 | Monitoring, backup, and recovery commitments. The procedures stay in the SDD. |
+| 17 Appendix and Wishlist | 5.2, 20.5 | A wishlist item is out of scope, or an option when the bid owner offers it. |
+| 18 Open Items | Internal open items only | Never shown to the client as they stand. |
+| 19 End-to-End System Design | 6.3 | One overview diagram. |
+| 20 Architecture Deck Brief | None | The client deck has its own rules. |
+
+Rules:
+
+- **With a BRD as well.** Business scope, users, and objectives come from the BRD. The technical solution comes from the SDD. When the two disagree, ask the bid owner.
+- **Open points stay visible.** A `[NEEDS CLARIFICATION: ...]` marker or a `TBD - external` contract in the SDD becomes an open item, never a commitment.
+- **Client names and secrets.** Leave out names, addresses, and credentials that belong to another client's project.

@@ -1,6 +1,6 @@
 # SDD Unifier
 
-Version 1.1 (2026-12-23).
+Version 1.2 (2026-12-23).
 
 The solution design skill: it generates, transforms, or derives a Solution Design Document (SDD) into the house template, owning the entire technical HOW (stage 4 of the lifecycle). It acts as the Software Architect (Software Development & Delivery). Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
 
@@ -118,6 +118,7 @@ A light run (`light`) runs straight through, with nothing to walk through:
 | `decision-log.md` | The decision register companion file: structure, relationship with ADRs, and the rule that chunks carry no decision narration |
 | `transform-detection.md` | Decision tree for generate / transform / derive-from-BRD, including how to recognize BRD and legacy SDD formats |
 | `source-transformation.md` | Mapping of SoW or existing-SDD content into this template |
+| `proposal-and-sdd-mapping.md` | Where each SDD chunk goes in a proposal. Shared byte for byte with `proposal-unifier`, which reads it |
 | `brd-to-sdd.md` | Explicit BRD-to-SDD field mapping: UC chunks, Users & Use Cases Matrix, parked technical inputs, legacy Specs handling; use-case traceability (UC link format, where each use case is cited, §7.3, its checks); the Source Pre-SDD row and the Pre-SDD inputs (locked) |
 | `sdd-quality.md` | What makes a substantive section versus a thin one |
 | `mermaid-diagrams.md` | Inline Mermaid conventions per diagram type, plus the Miro-on-demand flow |

@@ -11,13 +11,13 @@ These rules are for agents that change the skills in this repository. They do no
 - **No new dependency** without the owner's OK.
 - **Keep line endings.** Edit a file in its own line endings. A new file takes those of the files beside it.
 - **Share the checkout.** Other agents may work in this checkout at the same time. Run `git fetch` first, stage only the paths you changed, and tell the other agents before and after each push.
-- **proposal-unifier**, including its `guides/`, is maintained outside this repository and synced in. Do not edit or rebuild it here; send the change to its maintainer.
+- **proposal-unifier**, including its `guides/`, also has a source copy outside this repository. Change both copies together and keep them identical, so that a later sync does not undo the change.
 
 ## Versions
 
 Each skill's README states its version on line 3, for example `Version 1.0 (2026-12-20).`
 
-- The eight skills other than proposal-unifier started at 1.0 on 2026-12-20. proposal-unifier keeps its own version line, set by its maintainer.
+- The eight skills other than proposal-unifier started at 1.0 on 2026-12-20. proposal-unifier keeps its own version line.
 - A behaviour or template change bumps the minor version (1.0 to 1.1) and updates the date.
 - A typo fix needs no bump.
 
@@ -35,7 +35,7 @@ Without a version bump (a typo fix):
 With a version bump (a behaviour or template change):
 
 1. Make the change and set the new version on line 3 of the skill's README.
-2. Tell the guides maintainer the change and the new version, and wait until they have updated the working guides.
+2. Update the working guides (the build inputs, outside this repository) with the change.
 3. Run `sync_guides.py update <skill>` with `--tools`, `--build`, `--terms` (the private-name scan) and `--validate` (the Office schema check), then `sync_guides.py check <skill>`.
 4. Run the checks below. One commit holds the change, the bump and the guides; push it on the owner's word.
 

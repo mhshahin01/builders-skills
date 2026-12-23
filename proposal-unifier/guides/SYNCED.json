@@ -1,48 +1,48 @@
 {
   "skill": "proposal-unifier",
   "version": "0.7",
-  "commit": "f5aeda8a6530a6284fdbb2049a4823309f041a39",
+  "commit": "391f722dc9e6390c86548ee9c487b68940ff343a",
   "date": "2026-12-23",
   "files": [
     {
       "path": "design-a/Financial-Proposal-v0.6.docx",
       "bytes": 13249,
-      "sha256": "9552b0eb14eddd52920cb3b0b34215c8984f9c2307bf94ff2d5c90a5152ea37f"
+      "sha256": "041305a9854eb461129b0566a342470ef418fd76d94876cc1418c94a4edb0b74"
     },
     {
       "path": "design-a/Proposal-Template-Sections-v0.7.pptx",
       "bytes": 183025,
-      "sha256": "72de1ca2baee20f3f14405392c8acdaa515435c9042e20dd992a29a57012a3b0"
+      "sha256": "8592be395c21d216980f5cee5ec78e33f10aa239749b1fbbbdac030869c40801"
     },
     {
       "path": "design-a/Proposal-Template-v0.6.docx",
       "bytes": 36258,
-      "sha256": "c17d887ca16a8b6e7efa28bfb4b2bd8131b3ef5c23a754299a05516d75944cfb"
+      "sha256": "9c52173e700bc237d7743246c41b0468ffe6bb6029b5016cbcd040954d6cb6ad"
     },
     {
       "path": "design-a/Technical-Proposal-v0.6.docx",
       "bytes": 33319,
-      "sha256": "b552b151bbac132ad0d65ca10b2640a818fd356634c6502fe80a1fa0695bede6"
+      "sha256": "b26984c48e455e81c810e42ea3c5189bc53dd00978bc097ae929e0727f9627e0"
     },
     {
       "path": "design-b/Financial-Proposal-v0.6.docx",
       "bytes": 71144,
-      "sha256": "8621b287fc59a9d282bf015f970f4e32193072f251b4cf9d60b3b99c2213f5fb"
+      "sha256": "6b8adab3e18c7d4294e7f12f5740667a4e9705d6ec9893152fc8d1005f9818fc"
     },
     {
       "path": "design-b/Proposal-Template-Sections-v0.7.pptx",
       "bytes": 229570,
-      "sha256": "64b5113b30695484f68b50202e7b25bfc7d9e7b7510d8a5e8fbd95a768c4bb3a"
+      "sha256": "500ad3f55d240f16013c135990153e85559cc4c06cee116fe3f34a93b344bb77"
     },
     {
       "path": "design-b/Proposal-Template-v0.6.docx",
-      "bytes": 94299,
-      "sha256": "3b8108e0927a582871b352acb67dfaccdee716c8f807bfa499a81e6ef7e022eb"
+      "bytes": 94298,
+      "sha256": "9d44c7a1258ba52a1e077ec8e497c377cb4f24c37d9edb917f9f29ef3655cdc1"
     },
     {
       "path": "design-b/Technical-Proposal-v0.6.docx",
       "bytes": 91294,
-      "sha256": "449ff56832b7f905fa629c0ee68587059cd0d1aa46b958171f7e131d07921d44"
+      "sha256": "349e993556cb3f3d2b365ceba1f68985228072c814a8322b7f5c1a850447bbb8"
     }
   ]
 }

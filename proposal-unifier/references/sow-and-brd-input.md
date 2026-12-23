@@ -10,11 +10,11 @@ python scripts/init_proposal.py "<project>/proposal" --type technical --input fr
 
 - A folder source registers each file as its own `SRC-NNN` ([init_proposal.py](scripts-and-checks.md#init_proposalpy)). A combined BRD is one source.
 - Keep `<project>/proposal/` beside the sources. Read `<RFP>/proposal` elsewhere in this skill as this same folder. When a source is not in English, translate it as in [intake](intake-and-translation.md), sections 1 to 4. Always write `business-overview.md` from the SoW or BRD (section 5).
-- In the source register give the author in Issuer/role and the approval state in Authority status: approved by the client, client draft, or written by the bidder. A BRD written by the bidder becomes a client requirement only once the client accepts it; say so. An SDD is the design, not a client requirement, unless the client approved it. Mark a navigation file, such as a BRD master index, `Navigation only` in the use column.
+- In the source register give the author in Issuer/role and the approval state in Authority status: approved by the client, client draft, or written by the bidder. A BRD written by the bidder becomes a client requirement only once the client accepts it; say so. An SDD is the design, not a client requirement, unless it names the client as its approver. Mark a navigation file, such as a BRD master index, `Navigation only` in the use column.
 
 ## Authority
 
-A SoW or BRD rarely states precedence. When the SoW and the BRD disagree, ask the bid owner which governs, record the answer in the decision log and summarise it above the source register table. In the requirement register, `Mandatory` means part of the firm offer. Give optional or later-phase items their phase.
+A SoW or BRD rarely states precedence. When the SoW and the BRD disagree, or one source disagrees with itself, ask the bid owner which governs, record the answer in the decision log and summarise it above the source register table. In the requirement register, `Mandatory` means part of the firm offer. Give optional or later-phase items their phase.
 
 ## Requirements
 

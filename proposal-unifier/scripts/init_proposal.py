@@ -186,7 +186,7 @@ def main() -> int:
     parser.add_argument("--client", required=True)
     parser.add_argument("--slug", help="Default: derived from the project name")
     parser.add_argument("--input", choices=INPUTS, default="from-rfp",
-                        help="from-rfp: a tender package. from-sow: a statement of work or a BRD, chunked or combined.")
+                        help="from-rfp: a tender package. from-sow: a statement of work or a BRD, chunked or combined, with an SDD when there is one.")
     parser.add_argument("--tender-ref", help="Tender, statement of work or BRD reference")
     parser.add_argument("--baseline", default="v0.1")
     parser.add_argument("--language", default="English")

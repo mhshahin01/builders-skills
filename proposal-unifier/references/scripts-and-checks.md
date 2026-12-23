@@ -15,7 +15,7 @@ Exit codes: 0 means no failed mechanical check for that mode. 1 means a failed c
 - It hashes each `--source`, derives a Unicode slug from the project, including Arabic titles, unless `--slug` is given (it drops marks such as the hamza, so `إدارة` becomes `ادارة`; pass `--slug` to keep them), and refuses to overwrite any existing file. Use `--dry-run` to print the manifest only.
 - With `--source` it also creates `internal/source-register.md` with IDs, paths and hashes, and sets `source_register_required` to `true`. Complete the rest as set out in the [source register](records.md#source-register).
 - It also writes `internal/requirement-register.md`, `internal/open-items.md`, `internal/decision-log.md`, `internal/evidence-register.md` and `internal/review-checklist.md` with the table headers from [records](records.md), skipping any that already exist.
-- `--input from-sow` records a statement of work or BRD as the source and needs at least one `--source`. A `--source` folder registers each file in name order, skipping hidden folders.
+- `--input from-sow` records a statement of work or BRD, with an SDD when there is one, as the source and needs at least one `--source`. A `--source` folder registers each file in name order, skipping hidden folders.
 - For technical runs it pre-fills 20.7 with `Not applicable: this technical volume excludes priced schedules.`
 
 ## mark_not_applicable.py

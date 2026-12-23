@@ -114,7 +114,7 @@ This covers the mode prompt (`chunks`), the proposed Phase, Priority, and Comple
 **Clarification markers.** A light run sorts each inline `[NEEDS CLARIFICATION: ...]` marker where a full run would ask the user about it: the Phase, Priority, and Complexity proposals and the rubric recheck at the part 1 and part 2 checkpoints (in `whole`, at the same points of the run), and every other marker in part 3 (or in `whole`), after the review (step 7) and before the acceptance loop (step 8).
 
 - A marker that a source fact or an earlier answer settles: apply that answer.
-- A `proposed` marker: take its proposal. For Complexity, the value the rubric recheck gives (§ Use-case attributes) is the recommended option.
+- A `proposed` marker: take its proposal, except one that `proposal-and-brd-mapping.md` § Proposal to BRD (Rules, Light run) leaves open. For Complexity, the value the rubric recheck gives (§ Use-case attributes) is the recommended option.
 - A marker that asks for a business choice and holds no proposal: raise it as an `OI-NN` with the full schema of chunk 13 (its Where adds `(raised from an inline marker, light run)`), so the acceptance loop takes its Recommended Answer.
 - A marker that asks for a person-only fact: it stays (below).
 

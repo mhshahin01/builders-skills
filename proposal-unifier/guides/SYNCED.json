@@ -1,8 +1,8 @@
 {
   "skill": "proposal-unifier",
   "version": "0.6",
-  "commit": "82fe39ef88e471be3b7a21a8cebaa8e8b191ce8e",
-  "date": "2026-12-20",
+  "commit": "53605f6779356868121db589bbefa57fa3355125",
+  "date": "2026-12-23",
   "files": [
     {
       "path": "design-a/Financial-Proposal-v0.5.docx",
@@ -11,8 +11,8 @@
     },
     {
       "path": "design-a/Proposal-Template-Sections-v0.6.pptx",
-      "bytes": 182592,
-      "sha256": "37e65687ea3bd01f4575e2f383a741500d654d17a4ed2143823faabb12d0ae7e"
+      "bytes": 182858,
+      "sha256": "28d2180c68d736674a81effbc87ed660ea0cf82fb1654b2f21a5f7a6d6652247"
     },
     {
       "path": "design-a/Proposal-Template-v0.5.docx",
@@ -31,8 +31,8 @@
     },
     {
       "path": "design-b/Proposal-Template-Sections-v0.6.pptx",
-      "bytes": 229126,
-      "sha256": "d4207d99afdaa4e6cf93122f747b5e16b279abffa830461998b04f55577b1bf5"
+      "bytes": 229392,
+      "sha256": "df59834d60f0273065c96216ec7e7a7effc229c45fc957698a98f469bed45b3e"
     },
     {
       "path": "design-b/Proposal-Template-v0.5.docx",

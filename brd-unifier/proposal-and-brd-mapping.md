@@ -36,11 +36,11 @@ Rules:
 | Hand-off heading | BRD source | Proposal sections | How |
 |---|---|---|---|
 | Baseline and sources | 00 | Source register only | Record the BRD key, version, and approval state. |
-| Business problems | 01 Background and Context / Problem Statement; 02 Facts, Challenges | 3.1, 4.2 | One `PRB` per problem, citing the BRD chunk. |
-| Business need | 01 Executive Summary, Business Objectives; 02 Glossary, Assumptions / Constraints, Challenges, Dependencies; 03 | 4.1, 4.3, 16, 20.1; 6.2 (business rules from 03) | One `OBJ` per objective, with its measure as written. |
-| Scope and authority | 04 Project Scope; 12 Wishlist | 4.5, 5.1, 5.2 | Keep each item's phase. A wishlist item is out of scope, or an option when the bid owner offers it. |
-| Personas and journeys | 04 Personas; 05 to 07 | 4.4, 6.2, 13.2, 15.1 | Acceptance criteria give the checks in 13.2. Personas give the training audiences in 15.1. |
-| Shared expectations | 08 to 11 | 7.3 (from 08); 8.1, 8.3 (from 09); 6.6, 14.3 (from 10); 6.7 (from 11) | Keep every measure as written. |
+| Business problems | 01 Background and Context / Problem Statement; 02 Facts, Challenges | 3.1, 4.2 | One `PRB` per current problem, citing the BRD chunk. A challenge that only may happen is a risk, in 16.4 alone. A problem with no objective gets one marked `(proposed)`, with its target as a question. |
+| Business need | 01 Executive Summary, Business Objectives; 02 Glossary, Assumptions / Constraints, Challenges, Dependencies; 03 | 4.1, 4.3, 16, 20.1; 6.2 (business rules from 03); 9.6 (retention) | One `OBJ` per objective, with its measure as written. A constraint that is an obligation goes to the section it governs, not to 16. |
+| Scope and authority | 04 Project Scope; 12 Wishlist | 4.5, 5.1 to 5.3, 11.2, 18.1 | Keep each item's phase. Derive the deliverables in 5.3 from the scope items. A wishlist item is out of scope, or an option when the bid owner offers it. |
+| Personas and journeys | 04 Personas; 05 to 07 | 4.4, 6.2, 9.2 (from 07), 13.2, 15.1 | A stakeholder named in any other chunk also goes to 4.4. Acceptance criteria give the checks in 13.2. Personas give the training audiences in 15.1. |
+| Shared expectations | 08 to 11 | 7.3 (from 08); 8.1, 8.3 (from 09); 6.6, 14.3 (from 10); 6.7 (from 11) | Keep every measure as written, once: a live service level in 14.3, any other target in 6.6. |
 | Technical inputs for the SDD | 12 Technical Inputs for the SDD | 6.3 to 6.5, 9 | A mandate stays a mandate. The rest of the solution is the bidder's. |
 | Decisions and unresolved questions | 13, 14, `decision-log.md`, clarification markers | `open-items.md`, internal open items, decision log | Route each question by who can answer it. |
-| Never enters the BRD | None | The sections the first table names in this row, except 15.1 | Written from the bidder's inputs. |
+| Never enters the BRD | None | The sections the first table names in this row, except 15.1 | Written from the bidder's inputs, like any section no row names, unless the BRD states its content. |

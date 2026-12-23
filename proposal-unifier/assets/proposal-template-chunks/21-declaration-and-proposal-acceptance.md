@@ -4,7 +4,7 @@
 
 <!-- Conditional. Include only required declarations and authorization records. Cross-reference the prescribed submission letter where it covers the same obligation. -->
 
-## 21.1 Bidder Declaration and Authorized Signature
+## 21.1 Service Provider Declaration and Authorized Signature
 
 <!-- Provide the required statement of commitment, authorized representative details, signature, date, and company stamp where requested. -->
 

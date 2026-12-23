@@ -40,7 +40,7 @@ The tracking capability addresses PRB-001 and OBJ-001. Applicants sign in, selec
 
 We propose to read the latest status and history from the existing case system when the applicant opens or refreshes a request. An open request page will also refresh automatically. This approach avoids maintaining a second case history, but increases read traffic and depends on the availability of the case system. If the source is unavailable, the portal will mark the information as unavailable and offer a retry. It will never present an old status as current.
 
-The integration lead will verify that the case system exposes ownership, status history and change timestamps. The service owner will confirm the bilingual status labels. During design, the team will agree the refresh interval and check that source processing, refresh and display time together fit within the five-minute limit. These dependencies need confirmation before the bidder makes an unconditional commitment.
+The integration lead will verify that the case system exposes ownership, status history and change timestamps. The service owner will confirm the bilingual status labels. During design, the team will agree the refresh interval and check that source processing, refresh and display time together fit within the five-minute limit. These dependencies need confirmation before the service provider makes an unconditional commitment.
 
 ## Acceptance plan
 
@@ -60,7 +60,7 @@ For clause 4.2, the portal team supplies DEL-001, the request tracking feature. 
 | §§3.1, 4.2 and 4.3 Problem and objectives | PRB-001 with evidence and the Q-007 marker for the missing baseline, OBJ-001 with its measure, and a one-sentence summary in 3.1. |
 | §5.3 Deliverable register | DEL-001 request tracking feature, owned by the portal delivery lead, due for user acceptance testing before launch. It cites AT-001 through AT-004. The client service owner accepts the feature. |
 | §5.2 In scope and out of scope | Request status and history are in scope. Paper status letters are out of scope and stay with the client, as in PRB-002. |
-| §10.4 Responsibilities | The bidder builds the feature and runs AT-001 through AT-004. The client confirms the status labels and accepts the feature. The case-system owner provides access and timestamps. |
+| §10.4 Responsibilities | The service provider builds the feature and runs AT-001 through AT-004. The client confirms the status labels and accepts the feature. The case-system owner provides access and timestamps. |
 | §§6.2, 6.6 and 7.3 Solution and integration | Request-tracking capability citing PRB-001 and OBJ-001, user journey, timing budget, source dependency, failure behavior and design tradeoff. |
 | §§9.2 and 13.2 Access and verification | Ownership enforcement and the four acceptance checks above. |
 | §13.5 Outcome review | Dates of the first and later reviews of OBJ-001, who decides and the records kept. The measure itself is in 4.3. |

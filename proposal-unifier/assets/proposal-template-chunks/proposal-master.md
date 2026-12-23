@@ -1,6 +1,6 @@
 # Proposal master index
 
-**Template v0.5 · Internal working file**
+**Template v0.6 · Internal working file**
 
 Start here. Select a section to open its template. Use a separate working copy for each proposal. Keep this index and the BRD handoff out of client files.
 

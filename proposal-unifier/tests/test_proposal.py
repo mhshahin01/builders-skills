@@ -37,19 +37,19 @@ SCOPE = (
     "| Case system changes | Owned by another supplier | Client IT |\n"
 )
 RESPONSIBILITIES = (
-    "| Activity | Bidder | Client | Third party |\n| --- | --- | --- | --- |\n"
-    "| Requirements | Clarify and document | Approve within the review period | None |\n"
+    "| Category | Activity | Example Co | Client | Third party |\n| --- | --- | --- | --- | --- |\n"
+    "| Design | Requirements | Clarify and document | Approve within the review period | None |\n"
 )
 T_ZERO = "T0 is the kickoff date agreed by both parties after contract signature. Every later date counts from T0."
 SUPPORT_ROWS = {
     "L1 support": "Out of scope | Client service desk | From launch",
     "L2 support": "Out of scope | Client IT | From launch",
-    "L3 support": "Optional | Bidder support lead | 12 months after warranty, business hours",
+    "L3 support": "Optional | Provider support lead | 12 months after warranty, business hours",
     "Operations": "Out of scope | Client IT | From launch",
     "Preventive maintenance": "Out of scope | Client IT | From launch",
-    "Corrective maintenance": "In scope | Bidder support lead | During warranty",
+    "Corrective maintenance": "In scope | Provider support lead | During warranty",
     "Enhancements": "Out of scope | Client product owner | Through change control",
-    "Warranty": "In scope | Bidder support lead | One month after final release",
+    "Warranty": "In scope | Provider support lead | One month after final release",
 }
 SUPPORT = "| Service | Status | Owner | Period and coverage |\n| --- | --- | --- | --- |\n" + "".join(
     f"| {k} | {v} |\n" for k, v in SUPPORT_ROWS.items())
@@ -551,7 +551,7 @@ class ProposalTest(unittest.TestCase):
         self.change("16", "Response for 16.1.", "Assumption for Q-102: all data stays in the Kingdom.")
         self.clarifications(
             "Q-101 | Network & Connectivity | Should we offer a discount to beat competitors? | Ask the bid owner | Pending | - | 6.4 | - | Open",
-            "Q-102 | Security and Privacy | Should the bidder assume data is hosted in-country? | Cyber clause 11 | No reply by the deadline. Assumption in 16.1. | - | 9.4, 16.1 | Round 1, 2026-11-20, inquiry 4 | Closed without answer")
+            "Q-102 | Security and Privacy | Should the service provider assume data is hosted in-country? | Cyber clause 11 | No reply by the deadline. Assumption in 16.1. | - | 9.4, 16.1 | Round 1, 2026-11-20, inquiry 4 | Closed without answer")
         found = self.clarification_check("Internal questions in the buyer register")
         self.assertEqual("Partial", found["result"])
         self.assertIn("Q-101", str(found["evidence"]))
@@ -562,7 +562,7 @@ class ProposalTest(unittest.TestCase):
         name = "Internal questions in the buyer register"
         for question, flagged in (("Do we have a reference for this work?", True), ("Can we reuse the old design?", True),
                                   ("We still need to ask the team about hosting.", True),
-                                  ("Should the bidder assume hosting in-country?", False),
+                                  ("Should the service provider assume hosting in-country?", False),
                                   ("Will the client provide test data?", False)):
             with self.subTest(question=question):
                 self.clarifications(f"Q-101 | Network & Connectivity | {question} | Clause 4 | Pending | - | 6.4 | - | Open")
@@ -1072,8 +1072,12 @@ class ProposalTest(unittest.TestCase):
             "OptionalWithoutPeriod": ("14", "| 12 months after warranty, business hours |", "|  |", "L3"),
             "StartUsedButUndefined": ("11", T_ZERO, "We complete release two at T0 plus eight weeks after the design approval.", "11.1"),
             "StartWithoutEvent": ("11", T_ZERO, "T0 is the reference point that we use for every date in this plan.", "11.1"),
-            "OfferedWithoutOwner": ("14", "| Optional | Bidder support lead |", "| Optional | None |", "L3"),
+            "OfferedWithoutOwner": ("14", "| Optional | Provider support lead |", "| Optional | None |", "L3"),
             "NoExclusionNamed": ("5", "| Case system changes | Owned by another supplier | Client IT |", "| None | None | None |", "5.2"),
+            "NoCategory": ("10", "| Design | Requirements |", "|  | Requirements |", "give the category of 'Requirements'"),
+            "SplitCategory": ("10", "| Design | Requirements | Clarify and document | Approve within the review period | None |\n",
+                              "| Design | Requirements | Clarify | Approve | None |\n| Support | L3 support | Fix | None | None |\n"
+                              "| Design | Architecture | Design | Approve | None |\n", "keep the rows of one category together"),
             "DutyForNobody": ("10", "| Clarify and document | Approve within the review period |", "| None | None |", "10.4"),
             "DependencyWithoutOwner": ("16", "| Test environment access | Client IT |", "| Test environment access | None |", "16.2"),
             "DependencyVagueEffect": ("16", "| The milestone moves day for day |", "| Possible delay |", "16.2"),
@@ -1100,10 +1104,33 @@ class ProposalTest(unittest.TestCase):
         self.check("Delivery boundaries and dependencies")
 
     def test_validate_deliveryBoundaries_acceptsNamedPartiesAndCombinedRows(self):
-        self.change("10", "| Activity | Bidder | Client | Third party |", "| Activity | Supplier | Buyer | Others |")
+        self.change("10", "| Category | Activity | Example Co | Client | Third party |", "| Category | Activity | Supplier | Buyer | Others |")
         rows = SUPPORT.splitlines(keepends=True)
         self.change("14", rows[2] + rows[3], "| L1 and L2 support | Out of scope | Client service desk | From launch |\n")
         self.check("Delivery boundaries and dependencies")
+
+    def test_validate_draftFromOlderTemplate_acceptsFormerHeadingsAndMatrix(self):
+        self.change("1", "Service Provider and Contact Information", "Bidder and Contact Information")
+        self.change("10", "Governance and Responsibility Matrix", "Governance and Decision Rights")
+        self.change("10", RESPONSIBILITIES, "| Activity | Bidder | Client | Third party |\n| --- | --- | --- | --- |\n"
+                    "| Requirements | Clarify and document | Approve within the review period | None |\n")
+        self.manifest["skill_version"] = "0.6"
+        self.check("Included chunk headings, content and applicability")
+        self.check("Delivery boundaries and dependencies")
+        self.manifest["skill_version"] = "0.7"
+        self.check("Included chunk headings, content and applicability", "Failed")
+
+    def test_validate_serviceProviderPlaceholder_isOpenInDraftAndBlocksRelease(self):
+        self.change("10", "| Example Co |", "| {service-provider} |")
+        for release, expected in ((False, "Partial"), (True, "Failed")):
+            with self.subTest(release=release):
+                report = Report(release)
+                validate(self.root, self.manifest, report)
+                found = {c["check"]: c for c in report.checks}["Placeholders in client text"]
+                self.assertEqual(expected, found["result"])
+                self.assertIn("set_service_provider.py", str(found["evidence"]))
+                boundaries = {c["check"]: c for c in report.checks}["Delivery boundaries and dependencies"]
+                self.assertEqual("Passed", boundaries["result"], boundaries)
 
     def test_validate_deliveryBoundaries_acceptsArabicTables(self):
         self.change("5", SCOPE, (
@@ -1151,7 +1178,7 @@ class ProposalTest(unittest.TestCase):
         (self.internal / "open-items.md").write_text(
             "| ID | Question | Owner |\n| --- | --- | --- |\n| Q-004 | Which position applies? | Bid owner |\n", encoding="utf-8")
         cases = {
-            "L3": ("14", "| Optional | Bidder support lead | 12 months after warranty, business hours |", f"| {marker} |  |  |", "14.1"),
+            "L3": ("14", "| Optional | Provider support lead | 12 months after warranty, business hours |", f"| {marker} |  |  |", "14.1"),
             "Exclusion": ("5", "| Owned by another supplier | Client IT |", f"| {marker} |  |", "5.2"),
             "Duty": ("10", "| Approve within the review period |", f"| {marker} |", "10.4"),
             "Start": ("11", T_ZERO, f"The tender does not settle the start event. {marker}", "11.1"),
@@ -1177,8 +1204,8 @@ class ProposalTest(unittest.TestCase):
         marker = "[NEEDS CLARIFICATION Q-004: question](../../internal/open-items.md)"
         (self.internal / "open-items.md").write_text(
             "| ID | Question | Owner |\n| --- | --- | --- |\n| Q-004 | Which position applies? | Bid owner |\n", encoding="utf-8")
-        self.change("14", "| Optional | Bidder support lead | 12 months after warranty, business hours |", f"| {marker} |  |  |")
-        self.change("14", "| In scope | Bidder support lead | One month after final release |", "| In scope |  |  |")
+        self.change("14", "| Optional | Provider support lead | 12 months after warranty, business hours |", f"| {marker} |  |  |")
+        self.change("14", "| In scope | Provider support lead | One month after final release |", "| In scope |  |  |")
         self.check("Delivery boundaries and dependencies", "Failed", release=False)
 
     def test_validate_deliveryBoundariesPending_isPartialNotFailed(self):
@@ -1659,7 +1686,7 @@ class ProposalTest(unittest.TestCase):
         (self.internal / "open-items.md").write_text(header +
             "| Q-102 | Decision | 5.5 | What monthly ticket volume does the client expect? | - | Ask the client | Bid owner | Open | - |\n"
             "| Q-103 | Decision | 5.5 | What hosting does the client use today? | - | Size from the BRD | Bid owner | Open | - |\n"
-            "| Q-104 | Decision | 14.1 | Does the bidder offer a warranty? | - | Decide internally | Management | Open | - |\n"
+            "| Q-104 | Decision | 14.1 | Does the service provider offer a warranty? | - | Decide internally | Management | Open | - |\n"
             "| Q-105 | Decision | 2.1 | What is the client's legal name? | - | Keep generic | Business development | Open | - |\n"
             "| Q-106 | Decision | 5.5 | Will the client host the data? | - | Ask the client | Bid owner | Resolved | D-001 |\n",
             encoding="utf-8")

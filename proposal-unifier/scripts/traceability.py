@@ -27,7 +27,7 @@ LOCATOR_RE = re.compile(
     r"(?<!\w)(?:ص(?:فحة)?\.?|(?:ال)?(?:بند|مادة|فصل|ملحق|قسم|جدول)))\s*\d", re.I)
 ASSUMPTION_RE = re.compile(r"\b(?:assum(?:ption|ed)|infer(?:ence|red)|hypothesis|(?:ال)?(?:افتراض|استنتاج|فرضية))\b", re.I)
 SOLUTION_RE = re.compile(
-    r"^(?:(?:(?:we|the bidder) (?:will|shall) |to )?(?:implement|deploy|build|develop|provide|deliver|introduce|"
+    r"^(?:(?:(?:we|the bidder|(?:the )?service provider|\{service-provider\}) (?:will|shall) |to )?(?:implement|deploy|build|develop|provide|deliver|introduce|"
     r"adopt|procure|install|migrate|upgrade|supply|replace|automate|digiti[sz]e|launch|establish a new|create a new)"
     r"|سنقوم|سننفذ|سنوفر|سنطور|سنبني|(?:تحتاج|يحتاج|نحتاج)\s+(?:\S+\s+){0,3}[إا]لى\s+(?:بناء|تطوير|تنفيذ|توريد)"
     r"|(?:the\s+)?(?:agency|client|authority|buyer)\s+needs\s+to\s+(?:build|deploy|procure|implement))\b", re.I)
@@ -39,7 +39,7 @@ SELF_REFERENCE_RE = re.compile(
     r"\b18\.1\b|\b(?:same|this|own|current|the)\s+(?:compliance\s+)?(?:matrix|row|entry)\b|"
     r"\b(?:itself|self-reference)\b|(?:المصفوفة|الصف) نفسه", re.I)
 COMPLIANCE_ONLY_RE = re.compile(
-    r"(?:(?:we|the (?:bidder|supplier|company))\s+)?(?:(?:will|are|is|shall|fully|completely)\s+)*"
+    r"(?:(?:we|the (?:bidder|service provider|supplier|company)|\{service-provider\})\s+)?(?:(?:will|are|is|shall|fully|completely)\s+)*"
     r"(?:compl(?:y|ies|iant)|conform|agree|accept)(?:\s+(?:in full|fully|with (?:all|this|the) requirements?))?"
     r"|(?:نحن )?(?:نلتزم|ملتزمون|متوافقون)(?: بالكامل| بهذا المتطلب)?", re.I)
 EXCLUSION_RE = re.compile(
@@ -279,9 +279,9 @@ def check_problem_framing(manifest, texts, report, marketing_re=None):
     if "3.1" in bodies:
         words = prose_words(bodies["3.1"])
         pitch = re.match(
-            r"^(?:(?:our\b(?:\s+[\w-]+){1,5}|we|the bidder|the supplier)\s+(?:will\s+)?"
+            r"^(?:(?:our\b(?:\s+[\w-]+){1,5}|we|the bidder|the service provider|\{service-provider\}|the supplier)\s+(?:will\s+)?"
             r"(?:offers?|proposes?|delivers?|provides?|introduces?|presents?|brings?)\b|"
-            r"(?:نقدم|نقترح|نوفر|(?:يقدم|يقترح|يوفر) (?:فريقنا|المورد|مقدم العرض)))", bodies["3.1"], re.I)
+            r"(?:نقدم|نقترح|نوفر|(?:يقدم|يقترح|يوفر) (?:فريقنا|المورد|مقدم العرض|مقدم الخدمة)))", bodies["3.1"], re.I)
         if len(words) < 10 or len(set(words)) < 6 or SOLUTION_RE.match(bodies["3.1"]) or pitch:
             errors.append("3.1: summarize the affected people, current problem, impact and intended outcome")
     sources = {s.get("id") for s in manifest.get("sources", [])}

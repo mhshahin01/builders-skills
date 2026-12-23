@@ -6,6 +6,7 @@ REQUIRED_BOUNDARIES = ("5.2", "10.4", "11.1", "14.1", "16.2")
 EXCLUDED_RE = re.compile(r"exclu|out[- ]of[- ]scope|not (?:covered|included|in scope)|مستبعد|مستثن|استثناء|خارج|غير مشمول")
 INCLUDED_RE = re.compile(r"includ|in[- ]scope|covered|مشمول|يشمل|ضمن النطاق|داخل النطاق")
 ACTIVITY_RE = re.compile(r"activit|responsib|\btask|نشاط|انشطة|مسوولي|مهام|مهمة")
+CATEGORY_RE = re.compile(r"categor|\bgroup|فية|فئة|تصنيف")
 DEPENDENCY_RE = re.compile(r"dependenc|prerequisite|needed input|required input|اعتمادي|اعتماديات|متطلب مسبق|مدخلات")
 EFFECT_RE = re.compile(r"affect|effect|impact|if late|delay|اثر|تاثير|يوثر|تاخر")
 STATUS_HEADER_RE = re.compile(r"status|الحالة|حالة")
@@ -86,14 +87,27 @@ def check_scope(value, errors, waiting):
 
 
 def check_responsibilities(value, errors, waiting):
-    rows = list(data_rows(tables_in(value), lambda h: len(h) >= 3 and ACTIVITY_RE.search(h[0])))
+    def grouped(header):
+        return len(header) >= 4 and CATEGORY_RE.search(header[0]) and ACTIVITY_RE.search(header[1])
+
+    rows = list(data_rows(tables_in(value), lambda h: grouped(h) or len(h) >= 3 and ACTIVITY_RE.search(h[0])))
     if not rows:
-        errors.append("10.4: add a responsibility matrix with an activity, the bidder's duty and the client's duty")
-    for _, row in rows:
+        errors.append("10.4: add a responsibility matrix with an activity, the service provider's duty and the client's duty")
+    seen, current = set(), None
+    for header, row in rows:
+        if grouped(header):
+            category, row = normalize(row[0]).strip(), row[1:]
+            if not named(category):
+                errors.append(f"10.4: give the category of {row[0]!r}")
+            elif category != current:
+                if category in seen:
+                    errors.append(f"10.4: keep the rows of one category together, starting with {row[0]!r}")
+                seen.add(category)
+                current = category
         if undecided("10.4", row, waiting):
             continue
         if not all(filled(cell) for cell in row[:3]):
-            errors.append(f"10.4: state the bidder's and the client's duty for {row[0]!r}, or write None")
+            errors.append(f"10.4: state the service provider's and the client's duty for {row[0]!r}, or write None")
         elif not any(named(cell) for cell in row[1:]):
             errors.append(f"10.4: name at least one party with a duty for {row[0]!r}")
 

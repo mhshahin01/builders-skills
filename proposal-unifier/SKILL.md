@@ -1,11 +1,11 @@
 ---
 name: proposal-unifier
-description: Prepare, draft, revise, validate and combine technical or financial proposals, and client presentation decks, from an RFP and its tender annexes or from a statement of work or BRD (chunked or combined), with approved bidder inputs. Use for bid responses, compliance and evaluation mapping, submission drafts, proposal decks, or an optional proposal-to-BRD handoff. For a full BRD or solution design use the corresponding authoring skill.
+description: Prepare, draft, revise, validate and combine technical or financial proposals, and client presentation decks, from an RFP and its tender annexes or from a statement of work or BRD (chunked or combined), with approved service provider inputs. Use for bid responses, compliance and evaluation mapping, submission drafts, proposal decks, or an optional proposal-to-BRD handoff. For a full BRD or solution design use the corresponding authoring skill.
 ---
 
-# Proposal Unifier (v0.6)
+# Proposal Unifier (v0.7)
 
-Prepare a defensible offer in English. Write an Arabic version, or one in another language, only when the user asks for it, and only after the English version is complete. This covers proposals, decks and buyer questions. When the buyer requires another language, say so at intake and offer that version. Show first that the bidder understands the client's business problem, its impact and why change is justified, then what the bidder will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
+Prepare a defensible offer in English. Write an Arabic version, or one in another language, only when the user asks for it, and only after the English version is complete. This covers proposals, decks and buyer questions. When the buyer requires another language, say so at intake and offer that version. Show first that the service provider understands the client's business problem, its impact and why change is justified, then what the service provider will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
 
 You act as the Presales (Sales-Presales).
 
@@ -61,8 +61,10 @@ Read applicable project instructions. For a new tender, or a non-English stateme
 Record the engagement model and the buyer's submission rules first, as in [plan evaluation](references/source-to-proposal.md#plan-evaluation-before-drafting). Once the audience is known, run:
 
 ```sh
-python scripts/init_proposal.py <RFP>/proposal --type technical|financial|both --input from-rfp|from-sow --project "<name>" --client "<buyer>" --source <file or folder> [--brd-handoff]
+python scripts/init_proposal.py <RFP>/proposal --type technical|financial|both --input from-rfp|from-sow --project "<name>" --client "<buyer>" [--service-provider "<name>"] --source <file or folder> [--brd-handoff]
 ```
+
+The service provider is the company that makes the offer. When its name is known, pass it. Otherwise ask for it once and go on: the files keep the placeholder `{service-provider}`. When the name comes later, run `python scripts/set_service_provider.py <RFP>/proposal --name "<name>"`. Never guess the name. A final file cannot keep the placeholder.
 
 Repeat `--source` for each governing file. What setup creates is in [init_proposal.py](references/scripts-and-checks.md#init_proposalpy). Then complete the [source register](references/records.md#source-register) and start the [requirement register](references/records.md#requirement-register) and the section 18 map.
 

@@ -8,7 +8,7 @@
 
 <!-- State the project title, client name, proposal type, tender reference, proposal reference, and submission date. -->
 
-## 1.2 Bidder and Contact Information
+## 1.2 Service Provider and Contact Information
 
 <!-- Identify the submitting legal entity, responsible department, authorized contact, and official contact details. -->
 

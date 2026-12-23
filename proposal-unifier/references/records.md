@@ -61,7 +61,7 @@ The validator compares single percentages and durations in milliseconds, seconds
 | `technical:12.2, technical:EV-001` | A substantive staffing response and the actual packaged certificate are both required. |
 | `technical:5.5, financial:19.3` | Reconcile unpriced quantities and the priced schedule in a two-audience run. |
 
-For mandatory technical responses in the main register, put the deliverable DEL-NNN and acceptance check AT-NNN in column 6. Define those aliases in 5.3 and 13.2 alongside any buyer IDs. Keep a single authoritative 5.3 row per deliverable. Show the DEL and AT pair together in a substantive row or paragraph in at least one of those locations. Put the linked PRB-NNN and OBJ-NNN in column 10. If a relationship genuinely does not apply, give a specific reason in that cell, for example `Not applicable: bidder registration is an administrative condition.` A row whose only problem is outside the proposed scope also needs a reason, for example `Not applicable: PRB-004 is outside the proposed scope beyond the handover.` Financial-only and evidence-only rows do not require a manufactured business linkage. Include only relevant IDs. The compact product register can keep its first five columns.
+For mandatory technical responses in the main register, put the deliverable DEL-NNN and acceptance check AT-NNN in column 6. Define those aliases in 5.3 and 13.2 alongside any buyer IDs. Keep a single authoritative 5.3 row per deliverable. Show the DEL and AT pair together in a substantive row or paragraph in at least one of those locations. Put the linked PRB-NNN and OBJ-NNN in column 10. If a relationship genuinely does not apply, give a specific reason in that cell, for example `Not applicable: supplier registration is an administrative condition.` A row whose only problem is outside the proposed scope also needs a reason, for example `Not applicable: PRB-004 is outside the proposed scope beyond the handover.` Financial-only and evidence-only rows do not require a manufactured business linkage. Include only relevant IDs. The compact product register can keep its first five columns.
 
 In column 11 name the person or role on the bid team who owns the answer. In column 12 write `Bid` when the proof goes in with the proposal. Otherwise give the delivery milestone or check that produces it. Both columns stay internal. Older registers with ten columns still validate, and the missing cells are listed under `Requirement owners for manual review`.
 
@@ -84,7 +84,7 @@ Problems and objectives are client-facing and live in the proposal, not in a sep
 | Requirement to deliverable and acceptance | 5.3 names the check, 13.2 holds its pass condition and record |
 | Acceptance to success measure | 4.3 cites the check where one applies. 13.5 gives the review dates after go-live |
 
-Open with the affected people and their business need before describing the bidder’s offer. Use at least 10 words in 3.1 and 60 words of explanatory prose in 4.2 in addition to the table. Each 4.2 row needs a stable ID, a problem statement of at least five words, affected people, impact of at least three words, evidence and an objective or an outside-scope reason. Each 4.3 row has seven complete fields including the reverse PRB links. Quote official program names exactly.
+Open with the affected people and their business need before describing the service provider’s offer. Use at least 10 words in 3.1 and 60 words of explanatory prose in 4.2 in addition to the table. Each 4.2 row needs a stable ID, a problem statement of at least five words, affected people, impact of at least three words, evidence and an objective or an outside-scope reason. Each 4.3 row has seven complete fields including the reverse PRB links. Quote official program names exactly.
 
 Link each problem to at least one `OBJ-NNN` objective in 4.3, or write `Outside proposed scope: <reason>`. Link back from each objective to the same problems in 4.3. Write each in-scope PRB and OBJ pair together in a substantive solution paragraph or table row in 5 to 15, typically 6.2, excluding 13.2 and 13.5. A reference in an assumption, risk or company profile cannot establish solution coverage. An acceptance test or metric alone cannot stand in for a solution. Reference 4.2 elsewhere instead of repeating it.
 
@@ -98,7 +98,7 @@ When the user has asked for an Arabic version, its working tables can use these 
 | 4.3 | معرف الهدف والهدف، المشكلات، خط الأساس، المستهدف، المقياس والطريقة والمصدر، دورية القياس، المسؤول |
 | 5.2, in scope | المجال، المشمول، الحدود |
 | 5.2, out of scope | البند المستبعد، السبب أو الحد الفاصل، الجهة التي تتولاه |
-| 10.4 | النشاط، مقدم العرض، العميل، طرف ثالث |
+| 10.4 | الفئة، النشاط، مقدم الخدمة، العميل، طرف ثالث |
 | 13.2 | فحص القبول، المتطلب والمخرج، طريقة التحقق، شرط النجاح، المسؤول، السجل |
 | 14.1 | الخدمة، الحالة، المسؤول، المدة والتغطية |
 | 16.2 | الاعتمادية، المسؤول، مطلوب بحلول، يؤثر في T0 أو في معلم رئيسي، الأثر في المواعيد عند التأخر |
@@ -116,13 +116,13 @@ Use `EV-NNN`. Distinguish `Not supplied`, `Supplied, not verified`, `Verified fo
 
 ## Buyer clarifications
 
-`init_proposal.py` creates `open-items.md` beside the master from the [blank register](../assets/open-items.md). It is the working register of questions for the buyer. It stays out of every merge and is never sent as it is. Internal decisions, bidder tasks and consistency findings go in [internal open items](#open-items). Define each `Q-NNN` in one of the two files only. Delete an unsent row that the original tender already answers; record an answer from a numbered addendum or a numbered published answer as `Answered`. Every other row keeps its final status. The decision log may cite the ID.
+`init_proposal.py` creates `open-items.md` beside the master from the [blank register](../assets/open-items.md). It is the working register of questions for the buyer. It stays out of every merge and is never sent as it is. Internal decisions, service provider tasks and consistency findings go in [internal open items](#open-items). Define each `Q-NNN` in one of the two files only. Delete an unsent row that the original tender already answers; record an answer from a numbered addendum or a numbered published answer as `Answered`. Every other row keeps its final status. The decision log may cite the ID.
 
 | Clarification ID | Clarification category | Clarification description | Clarification details | Clarification answer | Answer source | Affected sections | Sent | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Q-012 | Network & Connectivity | Will the team have remote access for out-of-hours incidents? | Tender Data, place of execution: the Authority provides the workplace and system permissions. Remote access is not mentioned. | Pending | - | 9.2, 12.5, 14.4 | - | Open |
 
-- **Buyer columns.** The first four columns go to the buyer and never carry comments or the bid price. Write the description and details in English; markers repeat the description. When the buyer accepts questions only in another language, offer that version and write it when the user asks, after the English one. Ask about one subject per row; parts that one answer settles may share a row. Name the bidder or the client, never "we". Cite the buyer's own document and clause. Leave out internal IDs, such as `SRC-001`, `REQ-P-004-001` or another `Q-NNN`, and the bidder's reasoning. The validator flags these formats; write a tender's own ID in the same format with a space, such as `REQ 001`.
+- **Buyer columns.** The first four columns go to the buyer and never carry comments or the bid price. Write the description and details in English; markers repeat the description. When the buyer accepts questions only in another language, offer that version and write it when the user asks, after the English one. Ask about one subject per row; parts that one answer settles may share a row. Name the service provider or the client, never "we". Cite the buyer's own document and clause. Leave out internal IDs, such as `SRC-001`, `REQ-P-004-001` or another `Q-NNN`, and the service provider's reasoning. The validator flags these formats; write a tender's own ID in the same format with a space, such as `REQ 001`.
 - **Before asking.** Check the tender documents, the portal page and any addenda. Ask only what they do not answer. Fix your own copy problems, such as a clipped download, by downloading again before asking. Keep a question that waits for such a check in internal open items until the check fails.
 - **Affected sections.** List every subsection the answer changes, such as `5.2`, `20A` or `financial:19.4`, including financial ones when it can change quantities, price or terms. In a technical-only proposal, still list the financial subsections, such as `financial:19.4`; the validator accepts them, and the financial proposal owner applies the answer. Put at least one `[NEEDS CLARIFICATION Q-NNN: question]` marker where the text waits for the answer, and only in listed sections. Repeat the description as the question. A marker may link to `open-items.md`; the merge keeps the marker text and drops the link. Remove every marker before setting `Applied`, `Closed without answer` or `Superseded`.
 - **Sent.** Record the round, the date as YYYY-MM-DD and the buyer's reference, separated by commas, such as the portal inquiry number.
@@ -161,7 +161,7 @@ Choose the category by what the question asks about, using the Covers column. A 
 
 ## Open items
 
-`init_proposal.py` titles the internal file `# Internal open items` with the line "Internal questions, decisions and findings for the bid team. Never sent to the buyer." Keep that heading. It holds internal decisions, bidder tasks and consistency findings.
+`init_proposal.py` titles the internal file `# Internal open items` with the line "Internal questions, decisions and findings for the bid team. Never sent to the buyer." Keep that heading. It holds internal decisions, service provider tasks and consistency findings.
 
 | Item ID | Type | Source and affected section | Specific question or finding | Options and tradeoffs | Recommendation and reason | Owner | Status | Decision reference |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -175,7 +175,7 @@ Record each decision in one row. State the selected answer in concrete terms and
 | Question ID | Original question | Options | Selected answer | Decision source or person | Decided at UTC | Rationale | Affected requirements and chunks | Supersedes | Application status | Verification result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Do not replace the user's answer with a broader interpretation. If the user accepts a qualification for submission, record bidder approval separately from any later client acceptance.
+Do not replace the user's answer with a broader interpretation. If the user accepts a qualification for submission, record service provider approval separately from any later client acceptance.
 
 ## Review checklist
 

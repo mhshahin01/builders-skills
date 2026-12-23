@@ -28,7 +28,8 @@ class DeckFixture(unittest.TestCase):
         (self.base / "sow.md").write_text("# Statement of work\n", encoding="utf-8")
         self.root = self.base / "proposal"
         cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "init_proposal.py"), str(self.root), "--type", "technical",
-               "--input", "from-sow", "--project", "Service Desk", "--client", "Client", "--source", str(self.base / "sow.md")]
+               "--input", "from-sow", "--project", "Service Desk", "--client", "Client",
+               "--service-provider", "Example Co", "--source", str(self.base / "sow.md")]
         self.assertEqual(0, subprocess.run(cmd, capture_output=True, encoding="utf-8").returncode)
         chunk = self.root / "technical" / "chunks" / "04-understanding-of-the-project-and-requirements.md"
         text = chunk.read_text(encoding="utf-8")
@@ -115,10 +116,10 @@ class DeckTest(DeckFixture):
             self.assertNotRegex(core, r"<dc:creator>[^<]+|<cp:lastModifiedBy>[^<]+")
         for where, text in deck_text(DEFAULT_TEMPLATE):
             if not where.endswith("notes"):
-                rest = re.sub(r"\[[^\]]*\]|[•/\s\d]", "", text)
+                rest = re.sub(r"\[[^\]]*\]|\{service-provider\}|[•/\s\d]", "", text)
                 self.assertTrue(not rest or text in LABELS, (where, text))
         findings = check(self.root, DEFAULT_TEMPLATE, "technical")
-        self.assertTrue(any("placeholder [Bidder]" in f for f in findings))
+        self.assertTrue(any("placeholder {service-provider}" in f for f in findings))
         self.assertTrue(any("template guidance" in f for f in findings))
 
     def test_check_builtDeck_reportsEachProblem(self):
@@ -401,7 +402,7 @@ class DeckBuildTest(DeckFixture):
                     ElementTree.fromstring(deck.read(name))
             text = deck_text(target)
         self.assertIn("Staff re-enter every request by hand", " ".join(t for _, t in text))
-        self.assertNotRegex(" ".join(t for _, t in text), r"\[(?:Bidder|Card heading|One sentence)")
+        self.assertNotRegex(" ".join(t for _, t in text), r"\[(?:Card heading|One sentence)")
 
     def test_build_notes_citeSectionsWithoutOpenQuestions(self):
         self.ready()
@@ -730,14 +731,18 @@ class DeckBuildTest(DeckFixture):
         self.assertIn(long, text)
         self.assertNotIn("...", text)
 
-    def test_build_noBidder_movesHeaderClientToTheBadgePlace(self):
+    def test_build_serviceProvider_showsTheNameOrKeepsThePlaceholder(self):
         self.ready()
         target, *_ = build(self.root, "technical")
-        with zipfile.ZipFile(target) as deck:
-            xml = deck.read("ppt/slides/slide1.xml").decode("utf-8")
-        shape = re.search(r'<p:sp>(?:(?!</p:sp>).)*?<a:t>Client</a:t>.*?</p:sp>', xml, re.S)[0]
-        self.assertLess(int(re.search(r'<a:off x="(\d+)"', shape)[1]), 12700 * 80)
-        self.assertNotIn("[Bidder]", xml)
+        shown = " ".join(self.shown_texts(target).values())
+        self.assertIn("Example Co", shown)
+        self.assertNotIn("{service-provider}", shown)
+        manifest = self.manifest()
+        manifest["service_provider"] = ""
+        (self.root / "internal" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        target, *_ = build(self.root, "technical", force=True)
+        self.assertIn("{service-provider}", " ".join(self.shown_texts(target).values()))
+        self.assertTrue(any("placeholder {service-provider}" in f for f in check(self.root, target, "technical")))
 
     def test_cli_buildExitCodes(self):
         cmd = [sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "deck.py"), "build", str(self.root), "--audience", "technical"]

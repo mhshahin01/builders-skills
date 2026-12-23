@@ -67,7 +67,7 @@ The four studies used a private corpus of past tenders and proposals that is not
 | W03 | Study A BOQ workbook | BOQ rows 5-8, units, quantities, formula structure, and tax-inclusive instructions. |
 | W04 | Study D questionnaire and pricing workbook | Questioners sheet, especially entity/facility relationship statements in rows 9-16; accompanying latest PDF is a verified duplicate of the root latest proposal. |
 
-Study D archives were inventoried to distinguish RFP documents from bidder evidence and identify actual member names. CV contents, contracts, and facility authorizations were not exhaustively verified. Presence of an archive is not evidence that all claims it is intended to support are verified.
+Study D archives were inventoried to distinguish RFP documents from service provider evidence and identify actual member names. CV contents, contracts, and facility authorizations were not exhaustively verified. Presence of an archive is not evidence that all claims it is intended to support are verified.
 
 ## Traceability limits
 

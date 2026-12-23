@@ -1,6 +1,6 @@
 # Common transformation patterns and BRD handoff
 
-## Applying the v0.5 template
+## Applying the v0.6 template
 
 Apply the [full template](../assets/proposal-template.md) as set out in [chunking and parts](chunking-and-parts.md).
 
@@ -10,7 +10,7 @@ The sample comparisons informed the workflow. The examples are historical. Never
 
 | Pattern | Study A, managed services | Study B, data and AI | Study C, digital platform | Study D, call-offs | Instruction adopted |
 | --- | --- | --- | --- | --- | --- |
-| Client problems and objectives become bidder value narrative | Existing platform and beneficiary services. | Unified journey and proactive analytics. | Portfolio integration and operational continuity. | Scalable technical capability. | Establish the business problem and its impact in 4.2 before the solution. Write the executive summary from the supported detailed response. |
+| Client problems and objectives become service provider value narrative | Existing platform and beneficiary services. | Unified journey and proactive analytics. | Portfolio integration and operational continuity. | Scalable technical capability. | Establish the business problem and its impact in 4.2 before the solution. Write the executive summary from the supported detailed response. |
 | Scope becomes organized workstreams | Development plus concurrent L3 operation. | Data, AI, dashboards, integration, and support. | Platforms, identity, forms, monitoring, demands, and operations. | Call-off, screening, onboarding, reporting, and replacement. | Identify engagement type and preserve all workstreams. |
 | Requirements expand into delivery methods | Sprints, transition, estimation, and governance. | Phases, design approvals, model evaluation, and handover. | Release control, QA audit, managed-service processes. | Supplier/client gates and resource lifecycle. | Add activities, ownership, dependencies, outputs, and acceptance evidence. |
 | Numbers recur across sections | Sprints, months, story points, SLA. | Availability, latency, refresh, accuracy, roles, months. | Contract term, QA duration, capacity, SLA. | Experience, CV counts, deadlines, bands, working calendar. | Use a controlled fact register and cross-section reconciliation. |

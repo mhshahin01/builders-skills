@@ -79,7 +79,7 @@ DATE_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 BUYER_OWNER_RE = re.compile(r"\b(?:client|buyer|customer|purchaser|the authority)\b|العميل|المشتري|الجهة المستفيدة", re.I)
 INTERNAL_ASK_RE = re.compile(
     r"\b(?:bid|proposal|sales|pricing|tender|delivery) (?:owner|team|manager|lead|director|committee)s?\b"
-    r"|\b(?:our|the bidder's) (?:margin|bid price|pricing strategy|discount|cost price)\b|\bcompetitors?\b"
+    r"|(?:\b(?:our|the bidder's|the service provider's)|\{service-provider\}'s) (?:margin|bid price|pricing strategy|discount|cost price)\b|\bcompetitors?\b"
     r"|\b(?:decide|agree|confirm|check|settle) (?:this |it )?internally\b|\bnote to self\b"
     r"|\b(?:do|did|can|could|should|shall|have|must|will|would|are) we\b|\bwe (?:still )?need to (?:ask|check|confirm|decide|find)\b|\bwe still need\b"
     r"|(?:فريق|مدير|لجنة) (?:العرض|العطاء)|هامش الربح|المنافسين", re.I)

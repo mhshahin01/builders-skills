@@ -602,7 +602,7 @@ def lost_labels(merged: Path, deck: Path) -> list:
                         and not unlabelled_source(plain, key, plain_in_merge)):
                     reported.add((where, key))
                     found.append(f"{where}: \"{match[0]}\" is marked proposed in {merged.name} but not on the slide. "
-                                 "Keep the (proposed) label beside a bidder-set figure.")
+                                 "Keep the (proposed) label beside a figure the service provider set.")
     return found
 
 

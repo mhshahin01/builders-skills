@@ -54,7 +54,7 @@ Contents, in short sentences and simple tables, each fact with a page reference 
 6. Commercial and submission points: guarantees, pricing schedule, submission language and format, site visits, key dates.
 7. Open points and source defects: clipped or truncated pages, missing attachments, missing dates, conflicts, items to clarify with the client.
 
-Keep it plain: no proposal content, no bidder claims, no prices from samples.
+Keep it plain: no proposal content, no service provider claims, no prices from samples.
 
 ## 6. Hand-off to proposal work
 

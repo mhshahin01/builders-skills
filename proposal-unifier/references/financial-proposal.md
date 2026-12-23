@@ -45,7 +45,7 @@ Record calculations and discrepancies internally. Correct a mechanical error tra
 
 Compare the entire financial document to the RFP and technical proposal, including boilerplate after the price table. Check payment days and trigger, minimum billing, ramp-down notice, replacement conditions, taxes, audit rights, licenses, cloud overages, liability/guarantee statements, and pricing-form restrictions.
 
-If a bidder proposes a departure, label it a qualification internally, identify the affected requirement and compliance status, and ask whether to retain, revise, or withdraw it. Do not present “fully compliant” alongside unresolved contradictory terms. Bidder approval to propose a departure is not client approval of that departure.
+If the service provider proposes a departure, label it a qualification internally, identify the affected requirement and compliance status, and ask whether to retain, revise, or withdraw it. Do not present “fully compliant” alongside unresolved contradictory terms. Service provider approval to propose a departure is not client approval of that departure.
 
 When the RFP forbids notes or modifications to its pricing form, preserve that form's structure. Raise conflicting assumptions separately for clarification. Do not hide them in a footnote or silently omit required cost lines.
 

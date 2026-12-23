@@ -1,6 +1,6 @@
 # Statement of work and BRD input (`from-sow`)
 
-Use `from-sow` when there is no tender package and the client, or the bidder's product owner for its own product, supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. A Solution Design Document (SDD) may come with the BRD, as the source of the technical solution. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
+Use `from-sow` when there is no tender package and the client, or the service provider's product owner for its own product, supplies a drafted requirements statement of work (SoW) or a Business Requirements Document (BRD), as one combined file or as chunk files. A Solution Design Document (SDD) may come with the BRD, as the source of the technical solution. The template, records, IDs, validator, merge and release checks are the same as for `from-rfp`. This page covers only what differs.
 
 ## Set up
 
@@ -10,7 +10,7 @@ python scripts/init_proposal.py "<project>/proposal" --type technical --input fr
 
 - A folder source registers each file as its own `SRC-NNN` ([init_proposal.py](scripts-and-checks.md#init_proposalpy)). A combined BRD is one source.
 - Keep `<project>/proposal/` beside the sources. Read `<RFP>/proposal` elsewhere in this skill as this same folder. When a source is not in English, translate it as in [intake](intake-and-translation.md), sections 1 to 4. Always write `business-overview.md` from the SoW or BRD (section 5).
-- In the source register give the author in Issuer/role and the approval state in Authority status: approved by the client, client draft, or written by the bidder. A BRD written by the bidder becomes a client requirement only once the client accepts it; say so. An SDD is the design, not a client requirement, unless it names the client as its approver. Mark a navigation file, such as a BRD master index, `Navigation only` in the use column.
+- In the source register give the author in Issuer/role and the approval state in Authority status: approved by the client, client draft, or written by the service provider. A BRD written by the service provider becomes a client requirement only once the client accepts it; say so. An SDD is the design, not a client requirement, unless it names the client as its approver. Mark a navigation file, such as a BRD master index, `Navigation only` in the use column.
 
 ## Authority
 
@@ -52,8 +52,8 @@ Route each question by who can answer it.
 | Who answers | Register | Example |
 | --- | --- | --- |
 | Client owner of the SoW or BRD: the buyer, or the client's own product owner | Root `open-items.md`, sent through the buyer copy | What monthly application volume should the 4.3 baseline use? |
-| Bid owner: the person who runs this bid for the bidder | `internal/open-items.md`, then the decision log | Whether to offer the BRD's later-phase items as options in 5.2 |
-| Bidder's product owner, when the bidder wrote the BRD for its own product | `internal/open-items.md` | Does the current product release already provide the BRD 08 integration? |
+| Bid owner: the person who runs this bid for the service provider | `internal/open-items.md`, then the decision log | Whether to offer the BRD's later-phase items as options in 5.2 |
+| Service provider's product owner, when the service provider wrote the BRD for its own product | `internal/open-items.md` | Does the current product release already provide the BRD 08 integration? |
 
 Record the channel in Sent, for example `Round 1, 2026-12-18, email to the client's product owner`. An answer in numbered meeting minutes is a valid answer source.
 

@@ -16,21 +16,52 @@
 
 <!-- Conditional. Explain backlog and change control, iterative delivery, repositories, build checks, deployment, release approval and rollback. Link the live transition plan in 10.8. -->
 
-## 10.4 Governance and Decision Rights
+## 10.4 Governance and Responsibility Matrix
 
-<!-- Define governance forums, decision rights and escalation routes. Complete the responsibility matrix. Describe what each party does in its column and write “None” where a party has no duty. Add, split or remove rows to fit the scope. Put dated inputs in 16.2. -->
+**Tag:** Decision Rights
 
-| Activity | Bidder | Client | Third party |
-| --- | --- | --- | --- |
-| Requirements |   |   |   |
-| Design |   |   |   |
-| Environments and access |   |   |   |
-| Development and integration |   |   |   |
-| System testing |   |   |   |
-| User acceptance testing |   |   |   |
-| Release and cutover |   |   |   |
-| Training and handover |   |   |   |
-| Support and warranty |   |   |   |
+<!-- Define governance forums, decision rights and escalation routes. Complete the responsibility matrix. Describe what each party does in its column and write “None” where a party has no duty. Add, split or remove rows to fit the scope. Fill the category in every row and keep the rows of one category together. The support, operations and maintenance rows must agree with 14.1. Put dated inputs in 16.2. -->
+
+| Category | Activity | {service-provider} | Client | Third party |
+| --- | --- | --- | --- | --- |
+| Governance | Project management and reporting |   |   |   |
+| Governance | Steering and escalation |   |   |   |
+| Governance | Risks and issues |   |   |   |
+| Governance | Change requests |   |   |   |
+| Requirements and design | Requirements |   |   |   |
+| Requirements and design | Solution architecture |   |   |   |
+| Requirements and design | UX and UI design |   |   |   |
+| Development and integration | Development |   |   |   |
+| Development and integration | Integration with client systems |   |   |   |
+| Development and integration | Data migration |   |   |   |
+| DevOps and environments | Environments and access |   |   |   |
+| DevOps and environments | Hosting, infrastructure and licences |   |   |   |
+| DevOps and environments | Source control and CI/CD pipeline |   |   |   |
+| DevOps and environments | Monitoring and logging setup |   |   |   |
+| Security and compliance | Security controls and hardening |   |   |   |
+| Security and compliance | Security testing and fixes |   |   |   |
+| Security and compliance | Privacy and regulatory compliance |   |   |   |
+| Testing and acceptance | System testing |   |   |   |
+| Testing and acceptance | Performance testing |   |   |   |
+| Testing and acceptance | User acceptance testing |   |   |   |
+| Testing and acceptance | Deliverable acceptance |   |   |   |
+| Deployment and release | Release approval (go or no-go) |   |   |   |
+| Deployment and release | Production deployment |   |   |   |
+| Deployment and release | Cutover and rollback |   |   |   |
+| Deployment and release | Stabilization after go-live |   |   |   |
+| Training and handover | Training |   |   |   |
+| Training and handover | Documentation and knowledge transfer |   |   |   |
+| Training and handover | Handover and exit |   |   |   |
+| Support | L1 support |   |   |   |
+| Support | L2 support |   |   |   |
+| Support | L3 support |   |   |   |
+| Support | Major incidents |   |   |   |
+| Operations and maintenance | Operations |   |   |   |
+| Operations and maintenance | Backup and recovery |   |   |   |
+| Operations and maintenance | Preventive maintenance |   |   |   |
+| Operations and maintenance | Corrective maintenance |   |   |   |
+| Operations and maintenance | Enhancements |   |   |   |
+| Operations and maintenance | Warranty |   |   |   |
 
 ## 10.5 Communication and Progress Reporting
 

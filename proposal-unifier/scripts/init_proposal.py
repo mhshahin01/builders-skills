@@ -12,9 +12,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mark_not_applicable import TECHNICAL_PRICING_REASON, mark
 from merge_proposal import output_path
 from proposal_master import SECTIONS, console, master_name, project_pointer, render_master
-from proposal_template import TEMPLATE_PATH, asset_text, parse_template, render_chunk, slugify
+from proposal_template import (TEMPLATE_PATH, asset_text, parse_template, provider_name, render_chunk, slugify,
+                               with_provider)
 
-VERSION = "0.6"
+VERSION = "0.7"
 AUDIENCE_KEYS = ("technical", "financial")
 INPUTS = ("from-rfp", "from-sow")
 HANDOFF_TEMPLATE = TEMPLATE_PATH.parent / "internal" / "brd-handoff.md"
@@ -75,6 +76,7 @@ def plan(root: Path, args) -> dict:
         "skill_version": VERSION,
         "project": project,
         "client": args.client.strip(),
+        "service_provider": provider_name(args.service_provider),
         "slug": args.slug or slugify(project),
         "input": args.input,
         "tender_ref": args.tender_ref or "",
@@ -133,8 +135,9 @@ def create(root: Path, manifest: dict) -> list:
     registers = [(root / "internal" / name, "\n\n".join(filter(None, (f"# {title}", INTRO.get(name), record_table(heading)))) + "\n")
                  for name, heading, title in REGISTERS if not (root / "internal" / name).exists()]
     sections = parse_template()
-    handoff = asset_text(HANDOFF_TEMPLATE) if manifest["brd_handoff"] else ""
-    questions = asset_text(CLARIFICATIONS_TEMPLATE)
+    provider = manifest["service_provider"]
+    handoff = with_provider(asset_text(HANDOFF_TEMPLATE), provider) if manifest["brd_handoff"] else ""
+    questions = with_provider(asset_text(CLARIFICATIONS_TEMPLATE), provider)
     index = render_master(sections, manifest)
     by_number = {s.number: s for s in sections}
     (root / "internal").mkdir(parents=True, exist_ok=True)
@@ -161,7 +164,7 @@ def create(root: Path, manifest: dict) -> list:
         (root / audience / "attachments").mkdir(parents=True, exist_ok=True)
         for entry in manifest[audience]:
             section = by_number[entry["section"]]
-            text = render_chunk(section, working_copy=True)
+            text = with_provider(render_chunk(section, working_copy=True), manifest["service_provider"])
             if audience == "technical" and section.number == "20":
                 text = mark(text, section, ["20.7"], TECHNICAL_PRICING_REASON, False)
             with (root / entry["file"]).open("x", encoding="utf-8", newline="\n") as stream:
@@ -184,6 +187,8 @@ def main() -> int:
     parser.add_argument("--type", choices=["technical", "financial", "both"], required=True)
     parser.add_argument("--project", required=True)
     parser.add_argument("--client", required=True)
+    parser.add_argument("--service-provider", default="",
+                        help="Name of the company that makes the offer. Without it the files keep the placeholder {service-provider}.")
     parser.add_argument("--slug", help="Default: derived from the project name")
     parser.add_argument("--input", choices=INPUTS, default="from-rfp",
                         help="from-rfp: a tender package. from-sow: a statement of work or a BRD, chunked or combined, with an SDD when there is one.")
@@ -208,6 +213,8 @@ def main() -> int:
         return 2
     print(f"Created {len(written)} file(s) under {root}")
     print(f"Start with {master_name(manifest)}.")
+    if not manifest["service_provider"]:
+        print("No service provider name given. The files keep {service-provider}; fill it with set_service_provider.py.")
     if manifest["sources"]:
         print("Complete the Pending fields in internal/source-register.md before release.")
     else:

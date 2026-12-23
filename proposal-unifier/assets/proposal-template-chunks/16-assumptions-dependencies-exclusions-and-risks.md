@@ -6,7 +6,7 @@
 
 ## 16.1 Proposal Assumptions
 
-<!-- State the assumptions that affect scope, solution, resources and schedule. Identify their basis and effect. Resolve material questions before release and disclose relevant qualifications. Mark figures that the bidder sets itself as proposed, here and wherever they appear. -->
+<!-- State the assumptions that affect scope, solution, resources and schedule. Identify their basis and effect. Resolve material questions before release and disclose relevant qualifications. Mark figures that {service-provider} sets itself as proposed, here and wherever they appear. -->
 
 ## 16.2 Client Responsibilities and External Dependencies
 
@@ -18,7 +18,7 @@
 
 ## 16.3 Qualifications
 
-<!-- State each qualification, the affected clause, its consequence and any alternative. Link to 18.2 and distinguish a bidder position from a buyer-approved change. Reference 5.2 for exclusions and 14.1 for support limits without repeating them. -->
+<!-- State each qualification, the affected clause, its consequence and any alternative. Link to 18.2 and distinguish a {service-provider} position from a buyer-approved change. Reference 5.2 for exclusions and 14.1 for support limits without repeating them. -->
 
 ## 16.4 Risk and Issue Register
 

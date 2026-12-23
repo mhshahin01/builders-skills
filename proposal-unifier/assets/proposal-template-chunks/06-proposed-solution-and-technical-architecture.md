@@ -6,7 +6,7 @@
 
 ## 6.1 Solution Overview and Design Principles
 
-<!-- Explain the proposed approach and which problems (PRB) and objectives (OBJ) from 4.2 and 4.3 each major element addresses. Distinguish mandated choices from bidder recommendations. Compare material alternatives, tradeoffs, compatibility and consequences for delivery and operation. -->
+<!-- Explain the proposed approach and which problems (PRB) and objectives (OBJ) from 4.2 and 4.3 each major element addresses. Distinguish mandated choices from {service-provider} recommendations. Compare material alternatives, tradeoffs, compatibility and consequences for delivery and operation. -->
 
 ## 6.2 Functional Components and User Journeys
 

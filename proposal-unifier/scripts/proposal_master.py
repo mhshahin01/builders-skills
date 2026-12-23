@@ -171,7 +171,7 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
     if manifest is None:
         lines = [
             f"# {title}", "",
-            "**Template v0.5 · Internal working file**", "",
+            "**Template v0.6 · Internal working file**", "",
             "Start here. Select a section to open its template. Use a separate working copy for each proposal. "
             "Keep this index and the BRD handoff out of client files.", "",
             "Ask the buyer through [open items](../open-items.md). Keep internal questions in internal/open-items.md.", "",
@@ -195,6 +195,7 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
             "Pending sections still need a response. Keep this index out of client files.", "",
             "| Project details | Current value |", "| --- | --- |",
             f"| Client | {cell(manifest['client'])} |",
+            f"| Service provider | {cell(manifest.get('service_provider') or '{service-provider}')} |",
             f"| Input | {manifest.get('input', 'from-rfp')} |",
             f"| {'SoW or BRD' if manifest.get('input') == 'from-sow' else 'Tender'} reference | {cell(manifest['tender_ref']) or '-'} |",
             f"| Proposal and version | {manifest['proposal_type']} · {cell(manifest['baseline'])} |",

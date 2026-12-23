@@ -12,6 +12,7 @@ from deck import (DEFAULT_TEMPLATE, OPEN_CELL_RE, OPEN_RE, OUTLINE_PROPOSAL_RE, 
 from editorial import FIGURE_RE, figure_key
 from traceability import normalize
 from merge_proposal import output_path
+from proposal_template import SERVICE_PROVIDER
 from validate_proposal import PLACEHOLDER_RE, QID_RE
 
 EMU_PT = 12700
@@ -432,7 +433,8 @@ class Slide:
 
     def clean(self, placeholder_re):
         for shape in self.shapes:
-            if not shape.removed and shape.kind == "sp" and placeholder_re.search(html.unescape("".join(TEXT_RE.findall(shape.xml)))):
+            text = html.unescape("".join(TEXT_RE.findall(shape.xml)))
+            if not shape.removed and shape.kind == "sp" and placeholder_re.search(text.replace(SERVICE_PROVIDER, "")):
                 shape.removed = True
         live = [s for s in self.shapes if not s.removed]
         for box in self.boxes:
@@ -516,17 +518,14 @@ def bullets_fit(slide, shape, items: list, bottom: int) -> tuple:
 
 
 def header(slide: Slide, ctx: dict, plan: dict, lead: str, takeaway: tuple):
-    badge = next((s for s in slide.shapes if s.text == "[Bidder]"), None)
     for shape in sorted(slide.shapes, key=lambda s: not s.text.startswith("[Label]")):
         if shape.removed:
             continue
         text = shape.text
-        if text == "[Bidder]":
-            set_text(shape, ctx["bidder"], 1, None, "heading")
+        if text == SERVICE_PROVIDER:
+            set_text(shape, ctx["provider"], 1, None, "heading")
         elif text in ("[Client]", "[CLIENT NAME]"):
             set_text(shape, ctx["client"], 1, None, "heading")
-            if not ctx["bidder"] and badge is not None and badge.x < shape.x:
-                shape.x, shape.moved = badge.x, True
         elif text == "[SECTION KICKER]":
             set_text(shape, section_label([k for k in plan["used"] if k in slide.shown] or plan["used"]).upper(), 1, None, "whole")
         elif "[Message headline]" in text:
@@ -1018,29 +1017,28 @@ def compose(xml: str, pattern: str, plan: dict, content: dict, ctx: dict, placeh
 
 
 def cover_values(content: dict, ctx: dict) -> dict:
-    values = {"bidder": "", "date": "", "reference": ctx.get("tender_ref", ""), "outcome": ctx.get("outcome", "")}
+    values = {"provider": "", "date": "", "reference": ctx.get("tender_ref", ""), "outcome": ctx.get("outcome", "")}
     for table in content["tables"]:
         for row in table["rows"]:
             cells = row["cells"]
             if len(cells) < 2 or 1 in row["open"] or 1 in row["priced"]:
                 continue
             field, value = cells[0].lower(), cells[1]
-            if re.search(r"\bbidder\b|\bsubmitted by\b|\bprepared by\b|\bcompany\b", field) and not values["bidder"]:
-                values["bidder"] = value
+            if re.search(r"\bbidder\b|\bservice provider\b|\bsubmitted by\b|\bprepared by\b|\bcompany\b", field) and not values["provider"]:
+                values["provider"] = value
             elif re.search(r"\bdate\b", field) and not values["date"] and re.search(r"\d", value):
                 values["date"] = value
             elif re.search(r"\breference\b|\btender\b", field) and re.search(r"\d", value):
                 values["reference"] = value
     for _, _, said in content["paras"]:
-        match = re.match(r"^\s*(?:Bidder|Submitted by|Prepared by)\s*:\s*([^,.;]+)", " ".join(said), re.I)
-        if match and not values["bidder"]:
-            values["bidder"] = match[1].strip()
+        match = re.match(r"^\s*(?:Bidder|Service provider|Submitted by|Prepared by)\s*:\s*([^,.;]+)", " ".join(said), re.I)
+        if match and not values["provider"]:
+            values["provider"] = match[1].strip()
     return values
 
 
 def cover(slide: Slide, content: dict, ctx: dict):
     values = cover_values(content, ctx)
-    ctx["bidder"] = ctx.get("bidder") or values["bidder"]
     labels = {}
     for shape in slide.shapes:
         if shape.text in ("PREPARED BY", "VERSION", "DATE"):
@@ -1048,8 +1046,8 @@ def cover(slide: Slide, content: dict, ctx: dict):
     for shape in slide.shapes:
         text = shape.text
         value = None
-        if text == "[Bidder]":
-            value = ctx["bidder"]
+        if text == SERVICE_PROVIDER:
+            value = ctx["provider"]
         elif text == "[CLIENT NAME]":
             value = ctx["client"]
         elif text == "[v0.1]":
@@ -1537,13 +1535,15 @@ def build(root: Path, audience: str, template: Path = None, out: Path = None, fo
     ready = [s for s in slides if buildable(s)]
     summary = any(s["pattern"] != "cover" and any(k == "3.1" and points for k, _, points in s["items"]) for s in ready)
     ctx = {"project": manifest["project"], "client": manifest["client"], "baseline": manifest["baseline"],
-           "tender_ref": manifest.get("tender_ref", ""), "audience": audience, "bidder": "",
+           "tender_ref": manifest.get("tender_ref", ""), "audience": audience,
+           "provider": str(manifest.get("service_provider") or "").strip(),
            "outcome": "" if summary else outcome(slides)}
     cover_plan = next((s for s in slides if s["pattern"] == "cover"), None)
     if cover_plan:
         cover_content = content_of(cover_plan, audience)
-        ctx["bidder"] = cover_values(cover_content, ctx)["bidder"]
+        ctx["provider"] = ctx["provider"] or cover_values(cover_content, ctx)["provider"]
         ctx["outcome"] = ctx["outcome"] or identity(cover_content, manifest["project"])
+    ctx["provider"] = ctx["provider"] or SERVICE_PROVIDER
     if not ready:
         raise ValueError(f"No slide in internal/{plan_path.name} is Ready, or Check only for open questions. "
                          "Draft the cited sections, settle their decisions, merge and run the outline again.")

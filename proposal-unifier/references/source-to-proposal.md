@@ -2,9 +2,9 @@
 
 ## Establish what the sources can support
 
-Prepare the sources first, as set out in [tender intake and translation](intake-and-translation.md). Work from the English working set and cite original pages. Inventory amendments, official clarifications, product annexes, bidder evidence and commercial inputs. Preserve document authority, versions, hashes, original clauses, exact quantities, triggers and qualifications. Do not infer approval from a filename, a sample or a previous offer.
+Prepare the sources first, as set out in [tender intake and translation](intake-and-translation.md). Work from the English working set and cite original pages. Inventory amendments, official clarifications, product annexes, service provider evidence and commercial inputs. Preserve document authority, versions, hashes, original clauses, exact quantities, triggers and qualifications. Do not infer approval from a filename, a sample or a previous offer.
 
-Inventory documents by issuer, role, version, language, and relevance. A folder called `RFP` can contain bidder-generated office profiles, CVs, and response templates. Classify each document by content and provenance.
+Inventory documents by issuer, role, version, language, and relevance. A folder called `RFP` can contain office profiles, CVs, and response templates that the service provider wrote. Classify each document by content and provenance.
 
 Read the relevant current RFP and annexes across scope, eligibility, evaluation, deliverables, quantities, staffing, SLAs, security, commercial conditions, and submission instructions. Use headings and search to locate relevant clauses, then read the complete requirements and tables.
 
@@ -24,9 +24,9 @@ Classify disputed statements by authority.
 | --- | --- |
 | Current client requirement | Preserve the obligation and source locator. |
 | Official clarification/amendment | Record which requirement it changes and evidence of its authority. |
-| Bidder-approved commitment or price | Record who approved it, its scope, and the source. |
+| Commitment or price approved by the service provider | Record who approved it, its scope, and the source. |
 | Existing proposal statement | Verify the statement independently before asserting compliance or acceptance. |
-| Bidder capability claim | Require relevant and current supporting evidence. |
+| Service provider capability claim | Require relevant and current supporting evidence. |
 | Proposed approach or assumption | Present clearly for confirmation when it creates a material commitment. |
 | Analyst-derived result | Record the calculation and inputs and distinguish it from a source-stated number. |
 
@@ -46,13 +46,13 @@ A monthly support unit is not a person-month unless the source says so. Twenty r
 
 ## Plan evaluation before drafting
 
-Identify the engagement model and the buyer's submission rules before drafting; with `from-sow`, ask the bid owner for them. Record required language, mandatory forms, filing order, page limits, file constraints, eligibility gates and submission audience. Map pass/fail gates separately from scored criteria, including subcriteria, published weights, threshold definitions and required proof. Flag missing weights or ambiguous denominators for clarification. Do not assign the bidder a score.
+Identify the engagement model and the buyer's submission rules before drafting; with `from-sow`, ask the bid owner for them. Record required language, mandatory forms, filing order, page limits, file constraints, eligibility gates and submission audience. Map pass/fail gates separately from scored criteria, including subcriteria, published weights, threshold definitions and required proof. Flag missing weights or ambiguous denominators for clarification. Do not assign the service provider a score.
 
 Give each obligation a response owner (column 11), exact planned location (column 5) and evidence deadline (column 12). Separate documents required with the bid from records the team will produce at delivery. A future test plan cannot satisfy a request for an existing certificate. Start this map in Part 1 and complete the evaluator guide from settled responses in Part 3. Use 18.1 for exact responses and locations, 18.2 for deviations and clarifications, 18.3 for actual attachments and 18.4 for the evaluator guide.
 
 ## Frame the business problem
 
-A technical proposal earns the right to propose a solution by showing that the bidder understands the client's problem, its impact and why change is justified. Follow the progression current state (4.1), problem statement and business impact (4.2), objectives and success measures (4.3), proposed solution (5, 6), measurable outcomes (4.3, 13). Draft 4.1 to 4.3 in Part 1 from the sources, and 3.1 last as a short executive summary of them. Write the executive summary last using substantiated, relevant differentiators. 3.1 and 4.2 are never `Not applicable` in a technical draft.
+A technical proposal earns the right to propose a solution by showing that the service provider understands the client's problem, its impact and why change is justified. Follow the progression current state (4.1), problem statement and business impact (4.2), objectives and success measures (4.3), proposed solution (5, 6), measurable outcomes (4.3, 13). Draft 4.1 to 4.3 in Part 1 from the sources, and 3.1 last as a short executive summary of them. Write the executive summary last using substantiated, relevant differentiators. 3.1 and 4.2 are never `Not applicable` in a technical draft.
 
 For each material problem record, in prose and in the 4.2 table:
 
@@ -89,7 +89,7 @@ Settle these five points in Part 1. They are required in every technical proposa
 | Point | Home | Rule |
 | --- | --- | --- |
 | In scope and out of scope | 5.2 | List included and excluded items side by side. Give each exclusion its boundary and who covers it. State it once and reference it elsewhere. Keep qualifications in 16.3. |
-| Responsibilities | 10.4 | Describe what the bidder, the client and any third party does for each activity. Use the parties' names in the column headings if preferred. |
+| Responsibilities | 10.4 | Describe what the service provider, the client and any third party does for each activity. Fill the category in every row and keep the rows of one category together. Remove activities outside the scope and add missing ones. Name each party in its column heading. 14.1 decides whether a support, operations or maintenance service is offered; the 10.4 row only says who does what. |
 | T0 | 11.1 | T0 is the kickoff or agreed start date after signature, unless the tender sets another trigger. If the tender is silent, draft with the kickoff date and raise a question to confirm it. List the prerequisites for kickoff. None of them may be the result of a later phase, such as a scope that discovery selects. |
 | Support position | 14.1 | Mark L1, L2, L3, operations, preventive and corrective maintenance, enhancements and warranty as `In scope`, `Optional` or `Out of scope`. Name the owner. Give the period and coverage for anything offered. |
 | Dependencies | 16.2 | Name one owner and the date needed. State whether a delay moves T0 or a milestone, and by how much. Include every prerequisite in 11.2 and 11.3 that the client or a third party supplies. |
@@ -118,7 +118,7 @@ There is no default support position. Never copy one from a sample or an earlier
 | Support levels, operations, maintenance, warranty, incident categories, SLA, penalties | 14, with every position stated in 14.1 | Operational capacity, reporting, commercial exposure. |
 | Training, documentation, transfer, exit | 15 | Deliverable register and closure milestones. |
 | Included items, exclusions and limits | 5.2 | Reference from 16.3 and 18.2. Keep the price and schedule consistent with the boundary. |
-| Duties of the client, the bidder and third parties | 10.4 | Dated inputs go to 16.2. |
+| Duties of the client, the service provider and third parties | 10.4 | Dated inputs go to 16.2. |
 | Contract start and commencement conditions | 11.1 | Define T0 once and count later dates from it. |
 | Dependencies, assumptions, qualifications, unresolved conflicts | 16 | Effect on T0 or milestones in 16.2. Decision register and affected compliance status. |
 | Qualifications, comparable work, facility/partner proof | 17 | Eligibility evidence and scoring coverage. |
@@ -146,7 +146,7 @@ Use the level of detail needed by an evaluator. A proposal can outline architect
 | Direct commitment | If the RFP asks for 24 sprints, retain 24 in scope and schedule. | Preserve “at least” and the source's sprint duration. |
 | Decomposition | A portal requirement becomes analysis, design, build, integration, testing, and deployment activities. | Do not add unrequested products or commercial limits. |
 | Delivery planning | A requirement becomes an output with owner, phase, review, and acceptance evidence. | An unstated date, staffing allocation, or approval period needs confirmation. |
-| Technical response | Data processing becomes source, ingestion, storage, analytics, and monitoring components. | Label product choices as bidder proposals unless mandated. |
+| Technical response | Data processing becomes source, ingestion, storage, analytics, and monitoring components. | Label product choices as service provider proposals unless mandated. |
 | Evidence mapping | Experience criterion becomes case studies plus certificates and references. | A case-study narrative alone does not prove the claim. |
 | Commercial mapping | Approved cost inputs are mapped to the customer's BOQ units. | Never infer equal cost allocation merely because a sample used it. |
 

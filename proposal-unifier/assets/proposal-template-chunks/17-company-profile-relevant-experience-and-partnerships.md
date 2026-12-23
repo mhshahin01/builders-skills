@@ -6,11 +6,11 @@
 
 ## 17.1 Company Overview and Delivery Capabilities
 
-<!-- Summarize the bidder's legal identity, background, operating locations, relevant services, and delivery capacity. -->
+<!-- Summarize the legal identity, background, operating locations, relevant services, and delivery capacity of {service-provider}. -->
 
 ## 17.2 Relevant Projects and Case Studies
 
-<!-- Describe comparable projects, the bidder's actual role, dates, scale, verified outcomes and relevance to this tender. Link each case to evidence in 20.4. -->
+<!-- Describe comparable projects, the actual role of {service-provider}, dates, scale, verified outcomes and relevance to this tender. Link each case to evidence in 20.4. -->
 
 ## 17.3 Project Values, References, and Completion Evidence
 

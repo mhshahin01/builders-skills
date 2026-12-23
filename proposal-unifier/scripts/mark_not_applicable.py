@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from merge_proposal import chunk_path, read_manifest
 from proposal_master import console, update_master_status
-from proposal_template import COMMENT_RE, FENCE_RE, parse_template
+from proposal_template import COMMENT_RE, FENCE_RE, TAG_RE, parse_template
 from validate_proposal import MANDATORY_HOMES, MARKER_RE, NA_DEFERRED_RE, REQUIRED_TECHNICAL, STOCK_REASON_RE, mandatory_requirements
 
 TECHNICAL_PRICING_REASON = "this technical volume excludes priced schedules."
@@ -45,7 +45,7 @@ def heading_positions(lines):
 def remaining(body_lines, template_table):
     table_rows = {row.strip() for row in template_table.split("\n") if row.strip()}
     return [line for line in COMMENT_RE.sub("", "\n".join(body_lines)).split("\n")
-            if line.strip() and line.strip() not in table_rows]
+            if line.strip() and line.strip() not in table_rows and not TAG_RE.match(line.strip())]
 
 
 def is_untouched(body_lines, template_table):

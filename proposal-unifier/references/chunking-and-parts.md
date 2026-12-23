@@ -2,7 +2,7 @@
 
 ## Canonical structure
 
-Start with the [proposal master](../assets/proposal-template-chunks/proposal-master.md) for links to the [numbered chunks](../assets/proposal-template-chunks/README.md) from the [v0.5 template](../assets/proposal-template.md). Setup creates the working master and a short README at the project root. Preserve the exact `# N.` and `## N.M` headings in their original order. Replace each guidance comment with the response and remove the comment. Use deeper headings for detail. Populate relevant table rows, adapting them to required forms or an equivalent clear presentation. Remove empty rows and unused tables. Keep a stable working structure while following the buyer's required final presentation.
+Start with the [proposal master](../assets/proposal-template-chunks/proposal-master.md) for links to the [numbered chunks](../assets/proposal-template-chunks/README.md) from the [v0.6 template](../assets/proposal-template.md). Setup creates the working master and a short README at the project root. Preserve the exact `# N.` and `## N.M` headings in their original order. Replace each guidance comment with the response and remove the comment. Use deeper headings for detail. Populate relevant table rows, adapting them to required forms or an equivalent clear presentation. Remove empty rows and unused tables. Keep a stable working structure while following the buyer's required final presentation.
 
 Split long schedules by product or annex into lettered chunks immediately after their parent. For example, `20a-<slug>.md` begins with `# 20A. <Title>` and uses section ID `20A`. Its inner headings are free. Keep all of a numbered chapter's own subsections in that chapter.
 
@@ -97,9 +97,15 @@ For an existing merge, reformat, resumption or targeted change, first read the m
 
 Inspect legacy projects before running current tools. A v0.1 draft may live under a translation folder, use an older manifest location or store entries as paths or arrays. A v0.2 draft may still use the earlier chapter 8 name and 98 subsections. A v0.3 draft lacks 4.2 and uses the old 3.1 name; follow the v0.4 upgrade steps below and then the v0.5 steps. A v0.4 draft lacks the delivery boundary tables; follow the v0.5 steps. Read the recorded skill version separately from the bid's own version. For the v0.3 to v0.4 and v0.4 to v0.5 upgrades below, do not migrate automatically, and never touch historical submissions. Upgrade only on request, on a copy, and record the decision in the master. For a requested upgrade, work on a copy, map the old records to [the current schema](records.md), preserve source IDs, approvals, original versions, links and evidence, and reconcile changed headings with the master. Review 9.5, 9.6, 10.7, 10.8, 12, 18.2 and 18.4 explicitly. Recheck reporting versus AI and restore valid references after moving files. Never mark missing content complete by changing a version label.
 
-### v0.5 drafts under v0.6
+### v0.5 and v0.6 drafts under v0.7
 
-v0.6 renames the skill, adds the `from-sow` input and client decks, and keeps the v0.5 template. A v0.5 draft validates unchanged, and its manifest may keep `skill_version` `"0.5"`. A manifest without `input` counts as `from-rfp`. To record a statement of work or BRD as the source, add `"input": "from-sow"` to the manifest on a copy.
+v0.7 brings the v0.6 template. A draft on the v0.5 template validates unchanged while its manifest keeps `skill_version` `"0.5"` or `"0.6"`: the validator accepts its former headings and its 10.4 table without categories. To move a draft to the v0.6 template, on request and on a copy:
+
+1. Rename `## 1.2 Bidder and Contact Information` to `## 1.2 Service Provider and Contact Information`, `## 10.4 Governance and Decision Rights` to `## 10.4 Governance and Responsibility Matrix`, and `## 21.1 Bidder Declaration and Authorized Signature` to `## 21.1 Service Provider Declaration and Authorized Signature`. Add the line `**Tag:** Decision Rights` under the 10.4 heading. Update anchors, submission mappings and references to these headings.
+2. Add the Category column to the 10.4 table and arrange the rows by category, following the [template](../assets/proposal-template.md). Keep every agreed duty. Split "Support and warranty" and "Release and cutover" into their separate rows, and ask for a duty that no source settles.
+3. Add `service_provider` to the manifest with the name, and set `skill_version` to `"0.7"`. Then validate and merge again.
+
+The v0.5 template came with skill versions 0.5 and 0.6. A manifest without `input` counts as `from-rfp`. To record a statement of work or BRD as the source, add `"input": "from-sow"` to the manifest on a copy.
 
 ### Upgrade an existing proposal from v0.4 to the v0.5 template
 
@@ -111,7 +117,7 @@ Start from a complete v0.4 draft. For a v0.3 draft, finish the v0.4 steps first.
 4. Define T0 in 11.1 and express later dates as T0 plus a duration. Ask the bid owner when no source sets the trigger.
 5. Add the support table in 14.1. Ask for each position that no source or decision settles. Never infer that support is included or excluded.
 6. Turn 16.2 into the dependency table. Give each row an owner, a needed-by date, the affected T0 or milestone and how far the dates move. The default is day for day.
-7. Update headings, anchors such as `#163-out-of-scope-items-and-qualifications`, register homes, submission mappings and in-text references. Set `skill_version` to the current skill version, `"0.6"` (the template stays v0.5; only drafts already on v0.5 may keep `"0.5"`), only after these steps, then run the validator and any merge again. The validator rejects older manifests so that an unmigrated draft cannot pass as current.
+7. Update headings, anchors such as `#163-out-of-scope-items-and-qualifications`, register homes, submission mappings and in-text references. Set `skill_version` to `"0.6"` only after these steps, then run the validator and any merge again. The validator rejects older manifests so that an unmigrated draft cannot pass as current.
 8. If the proposal has Word or PowerPoint versions, rebuild them from the updated chunks under the new baseline name. List sections and subsections in the Word contents and take page numbers from Word. Update version labels, slide cards, open questions and page references. Compare the text with the chunks and check the pages by eye. Keep the earlier files with the earlier baseline.
 
 A v0.5 draft created before 2026-12-17 may keep all questions in `internal/open-items.md`. On request, copy the [blank register](../assets/open-items.md) to `open-items.md`, move the questions for the buyer there under the same IDs and link it from the master. The validator checks the file only when it exists. Once it exists, each moved row's markers must repeat its description.

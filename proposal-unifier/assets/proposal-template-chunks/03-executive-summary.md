@@ -2,7 +2,7 @@
 
 # 3. Executive Summary
 
-<!-- Write this summary last. Connect the buyer's highest priorities to the proposed approach, measurable outcomes and verified reasons to choose the bidder. -->
+<!-- Write this summary last. Connect the buyer's highest priorities to the proposed approach, measurable outcomes and verified reasons to choose {service-provider}. -->
 
 ## 3.1 Business Problem and Intended Outcomes
 

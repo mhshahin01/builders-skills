@@ -17,6 +17,7 @@ from proposal_template import (
     expected_chunk_files,
     heading_anchor,
     headings,
+    SERVICE_PROVIDER,
     parse_template,
     strip_comments,
 )
@@ -31,8 +32,13 @@ from traceability import (
     units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize, cites_source, REQ_RE as REQ_ID_RE, requirement_rows,
 )
 
-VERSION = "0.6"
-COMPATIBLE_VERSIONS = ("0.5", "0.6")
+VERSION = "0.7"
+COMPATIBLE_VERSIONS = ("0.5", "0.6", "0.7")
+RENAMED_HEADINGS = {
+    "1.2 Bidder and Contact Information": "1.2 Service Provider and Contact Information",
+    "10.4 Governance and Decision Rights": "10.4 Governance and Responsibility Matrix",
+    "21.1 Bidder Declaration and Authorized Signature": "21.1 Service Provider Declaration and Authorized Signature",
+}
 AUDIENCES = ("technical", "financial")
 MARKER_RE = re.compile(r"\[NEEDS CLARIFICATION\b|\b(?:TBD|TBC|TODO)\b|<reason>|\[insert\b", re.I)
 NA_RE = re.compile(r"Not applicable:\s*([^\n]+)")
@@ -70,7 +76,7 @@ CLIENT_ID_RE = re.compile(
     r"|(?i:req)[-\u2010\u2011\u2013](?=[\w\u2010\u2011\u2013-]*\d)[A-Za-z0-9]+(?:[-\u2010\u2011\u2013][A-Za-z0-9]+)*)(?![\w-])")
 EM_DASH = "\u2014"
 EM_DASH_RE = re.compile(r"\u2014|&mdash;|&#0*8212;|&#x0*2014;", re.I)
-PLACEHOLDER_RE = re.compile(r"\[(?!NEEDS CLARIFICATION)(?:[^\W\d_][^\[\]\n]{0,59}|0+%?)\]|\{\{[^{}\n]{1,60}\}\}", re.I)
+PLACEHOLDER_RE = re.compile(r"\[(?!NEEDS CLARIFICATION)(?:[^\W\d_][^\[\]\n]{0,59}|0+%?)\]|\{\{[^{}\n]{1,60}\}\}|\{service-provider\}", re.I)
 ANGLE_RE = re.compile(r"<(?!/)([^\W\d_][^<>\n=\"']{0,59})>")
 FILLER_X_RE = re.compile(r"(?<![\w-])X{2,}(?![\w-])")
 LOREM_RE = re.compile(r"\blorem ipsum\b|\bdolor sit amet\b", re.I)
@@ -161,6 +167,8 @@ def check_manifest(root, manifest, sections_by_num, report):
     for field in ("project", "client", "slug", "baseline", "language"):
         if not isinstance(manifest.get(field), str) or not manifest[field].strip():
             errors.append(f"Missing or empty {field}")
+    if not isinstance(manifest.get("service_provider", ""), str):
+        errors.append("service_provider must be text")
     if not isinstance(manifest.get("brd_handoff", False), bool):
         errors.append("brd_handoff must be boolean")
     if not isinstance(manifest.get("proposal_master_required", False), bool):
@@ -305,6 +313,8 @@ def check_chunks(root, manifest, sections, report):
                     errors.append(f"{file}: expected a titled {sec} schedule with content")
                 continue
             section = sections[sec]
+            if str(manifest.get("skill_version")) != VERSION:
+                found = [(lvl, RENAMED_HEADINGS.get(t, t)) for lvl, t in found]
             expected = [(1, section.heading)] + [(2, s.heading) for s in section.subsections]
             if found != expected:
                 errors.append(f"{file}: headings differ from template v{VERSION}. Check names, order and new subsections.")
@@ -390,7 +400,7 @@ def output_labels(manifest, report):
 def check_submission_language(manifest, path, errors):
     if str(manifest["language"]).strip().lower() not in {"ar", "arabic", "العربية", "ar-sa"}:
         return
-    original = {sub.heading for chapter in parse_template() for sub in chapter.subsections}
+    original = {sub.heading for chapter in parse_template() for sub in chapter.subsections} | set(RENAMED_HEADINGS)
     for level, title in headings(read(path)):
         if level == 3 and title in original:
             errors.append(f"{path.name}: unmapped English heading {title}. Provide the Arabic heading in submission_order.")
@@ -866,8 +876,9 @@ def check_placeholders(manifest, texts, report):
                 continue
             for where, value in bodies(text).items():
                 for token in dict.fromkeys(placeholders(value)):
-                    found.append(f"{entry['file']}{' ' + where if where else ''}: placeholder {token}. Replace it with the "
-                                 "approved value, or use a [NEEDS CLARIFICATION Q-NNN: question] marker while it is open.")
+                    fix = ("Fill in the name with set_service_provider.py before release." if token.lower() == SERVICE_PROVIDER else
+                           "Replace it with the approved value, or use a [NEEDS CLARIFICATION Q-NNN: question] marker while it is open.")
+                    found.append(f"{entry['file']}{' ' + where if where else ''}: placeholder {token}. {fix}")
     if found:
         report.incomplete("Placeholders in client text", found)
 

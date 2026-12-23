@@ -38,7 +38,7 @@ class InitProposalTest(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         manifest = self.manifest()
         self.assertEqual("data-operations", manifest["slug"])
-        self.assertEqual("0.6", manifest["skill_version"])
+        self.assertEqual("0.7", manifest["skill_version"])
         self.assertEqual(20, len(manifest["technical"]))
         self.assertEqual(["1", "2", "19", "20", "21"], [e["section"] for e in manifest["financial"]])
         self.assertNotIn("19", [e["section"] for e in manifest["technical"]])
@@ -554,9 +554,52 @@ class InitProposalTest(unittest.TestCase):
             self.assertIn(label, subs["5.2"].table)
         for row in ("L1", "L2", "L3", "Operations", "Preventive", "Corrective", "Enhancements", "Warranty"):
             self.assertIn(f"| {row}", subs["14.1"].table)
-        for row in ("Requirements", "Design", "Environments and access", "Development and integration", "System testing",
-                    "User acceptance testing", "Release and cutover", "Training and handover", "Support and warranty"):
-            self.assertIn(f"| {row} |", subs["10.4"].table)
+        self.assertEqual("Governance and Responsibility Matrix", subs["10.4"].title)
+        self.assertEqual("**Tag:** Decision Rights", subs["10.4"].tag)
+        rows = [[c.strip() for c in line.strip("|").split("|")] for line in subs["10.4"].table.split("\n")]
+        self.assertEqual(["Category", "Activity", "{service-provider}", "Client", "Third party"], rows[0])
+        activities = [row[1] for row in rows[2:]]
+        self.assertEqual(len(activities), len(set(activities)))
+        for activity in ("Requirements", "Source control and CI/CD pipeline", "User acceptance testing", "Production deployment",
+                         "L1 support", "L2 support", "L3 support", "Warranty"):
+            self.assertIn(activity, activities)
+        categories = [row[0] for row in rows[2:]]
+        self.assertTrue(all(categories))
+        self.assertEqual(len(set(categories)), 1 + sum(a != b for a, b in zip(categories, categories[1:])))
+
+    def proposal_text(self):
+        return {p.relative_to(self.root).as_posix(): p.read_text(encoding="utf-8") for p in self.root.rglob("*.md")}
+
+    def test_init_serviceProviderGiven_replacesPlaceholderEverywhere(self):
+        result = self.run_init("--type", "both", "--brd-handoff", "--service-provider", "Example | Co")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertEqual("Example | Co", self.manifest()["service_provider"])
+        texts = self.proposal_text()
+        self.assertFalse([name for name, text in texts.items() if "{service-provider}" in text])
+        chunk = next(text for name, text in texts.items() if "/10-" in name)
+        self.assertIn("| Category | Activity | Example \\| Co | Client | Third party |", chunk)
+
+    def test_init_noServiceProvider_keepsPlaceholderAndFillsItLater(self):
+        result = self.run_init("--type", "both")
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("set_service_provider.py", result.stdout)
+        self.assertEqual("", self.manifest()["service_provider"])
+        self.assertTrue([name for name, text in self.proposal_text().items() if "{service-provider}" in text])
+        def fill(name):
+            return subprocess.run([sys.executable, "-B", "-X", "utf8", str(SCRIPTS / "set_service_provider.py"), str(self.root),
+                                   "--name", name], capture_output=True, encoding="utf-8")
+        merged = self.root / "TECHNICAL-data-operations-v0.1-MERGED.md"
+        merged.write_text("{service-provider}", encoding="utf-8")
+        self.assertEqual(2, fill("Bad {name}").returncode)
+        self.assertEqual(0, fill("Example Co").returncode)
+        self.assertEqual("{service-provider}", merged.read_text(encoding="utf-8"))
+        merged.unlink()
+        self.assertFalse([name for name, text in self.proposal_text().items() if "{service-provider}" in text])
+        self.assertEqual("Example Co", self.manifest()["service_provider"])
+        self.assertEqual(0, fill("Example Co").returncode)
+        other = fill("Other Co")
+        self.assertEqual(2, other.returncode)
+        self.assertIn("already 'Example Co'", other.stderr)
 
     def test_template_measuresTargetsAndChecks_haveOneHome(self):
         subs = {sub.number: sub for section in parse_template() for sub in section.subsections}

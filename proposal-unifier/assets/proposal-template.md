@@ -1,12 +1,12 @@
 # Proposal Template
 
 <!--
-Proposal template v0.5. The numbered headings form the internal authoring structure for technical and financial drafts.
+Proposal template v0.6. The numbered headings form the internal authoring structure for technical and financial drafts.
 Keep the existing workflow and generation modes. Regenerate the numbered template chunks with scripts/build_template_chunks.py after template edits.
 
 Authoring
 - Retain all applicable audience headings exactly and in order in canonical chunks and merged Markdown. Use deeper headings for detail and lettered extensions for long product or annex schedules.
-- Replace guidance with the bidder's answer. Remove all template comments. For each inapplicable heading write one line in the form "Not applicable: <reason>." Preserve IDs and numbering internally.
+- Replace guidance with the answer from {service-provider}. Replace {service-provider} with the name once it is known. Remove all template comments. For each inapplicable heading write one line in the form "Not applicable: <reason>." Preserve IDs and numbering internally.
 - Fill or adapt each applicable table using supported facts. Repeat data rows as needed and remove unused rows. When the buyer provides a form, use that form. Replace inapplicable tables with the reason under the original heading.
 - Technical drafts use sections 1 through 18, 20 and 21. Keep 20.7 as a reasoned non-applicability line only. Financial drafts use 1, 2, 19, 20 and 21. Tailor shared sections to each file. Keep bid prices and priced schedules exclusively financial.
 - Capture eligibility gates, scoring, formats, submission language and required evidence at intake. Complete the evaluator guide and executive summary from settled answers. Never infer weights, obligations, sign-off or credentials.
@@ -29,7 +29,7 @@ Client publication
 
 <!-- State the project title, client name, proposal type, tender reference, proposal reference, and submission date. -->
 
-### 1.2 Bidder and Contact Information
+### 1.2 Service Provider and Contact Information
 
 <!-- Identify the submitting legal entity, responsible department, authorized contact, and official contact details. -->
 
@@ -55,7 +55,7 @@ Client publication
 
 ## 3. Executive Summary
 
-<!-- Write this summary last. Connect the buyer's highest priorities to the proposed approach, measurable outcomes and verified reasons to choose the bidder. -->
+<!-- Write this summary last. Connect the buyer's highest priorities to the proposed approach, measurable outcomes and verified reasons to choose {service-provider}. -->
 
 ### 3.1 Business Problem and Intended Outcomes
 
@@ -103,7 +103,7 @@ Client publication
 
 ## 5. Scope of Work and Deliverables
 
-<!-- Define what the bidder will provide and the tangible outputs against which delivery will be assessed. -->
+<!-- Define what {service-provider} will provide and the tangible outputs against which delivery will be assessed. -->
 
 ### 5.1 Included Services and Workstreams
 
@@ -151,7 +151,7 @@ Client publication
 
 ### 6.1 Solution Overview and Design Principles
 
-<!-- Explain the proposed approach and which problems (PRB) and objectives (OBJ) from 4.2 and 4.3 each major element addresses. Distinguish mandated choices from bidder recommendations. Compare material alternatives, tradeoffs, compatibility and consequences for delivery and operation. -->
+<!-- Explain the proposed approach and which problems (PRB) and objectives (OBJ) from 4.2 and 4.3 each major element addresses. Distinguish mandated choices from {service-provider} recommendations. Compare material alternatives, tradeoffs, compatibility and consequences for delivery and operation. -->
 
 ### 6.2 Functional Components and User Journeys
 
@@ -281,21 +281,52 @@ Client publication
 
 <!-- Conditional. Explain backlog and change control, iterative delivery, repositories, build checks, deployment, release approval and rollback. Link the live transition plan in 10.8. -->
 
-### 10.4 Governance and Decision Rights
+### 10.4 Governance and Responsibility Matrix
 
-<!-- Define governance forums, decision rights and escalation routes. Complete the responsibility matrix. Describe what each party does in its column and write “None” where a party has no duty. Add, split or remove rows to fit the scope. Put dated inputs in 16.2. -->
+**Tag:** Decision Rights
 
-| Activity | Bidder | Client | Third party |
-| --- | --- | --- | --- |
-| Requirements |   |   |   |
-| Design |   |   |   |
-| Environments and access |   |   |   |
-| Development and integration |   |   |   |
-| System testing |   |   |   |
-| User acceptance testing |   |   |   |
-| Release and cutover |   |   |   |
-| Training and handover |   |   |   |
-| Support and warranty |   |   |   |
+<!-- Define governance forums, decision rights and escalation routes. Complete the responsibility matrix. Describe what each party does in its column and write “None” where a party has no duty. Add, split or remove rows to fit the scope. Fill the category in every row and keep the rows of one category together. The support, operations and maintenance rows must agree with 14.1. Put dated inputs in 16.2. -->
+
+| Category | Activity | {service-provider} | Client | Third party |
+| --- | --- | --- | --- | --- |
+| Governance | Project management and reporting |   |   |   |
+| Governance | Steering and escalation |   |   |   |
+| Governance | Risks and issues |   |   |   |
+| Governance | Change requests |   |   |   |
+| Requirements and design | Requirements |   |   |   |
+| Requirements and design | Solution architecture |   |   |   |
+| Requirements and design | UX and UI design |   |   |   |
+| Development and integration | Development |   |   |   |
+| Development and integration | Integration with client systems |   |   |   |
+| Development and integration | Data migration |   |   |   |
+| DevOps and environments | Environments and access |   |   |   |
+| DevOps and environments | Hosting, infrastructure and licences |   |   |   |
+| DevOps and environments | Source control and CI/CD pipeline |   |   |   |
+| DevOps and environments | Monitoring and logging setup |   |   |   |
+| Security and compliance | Security controls and hardening |   |   |   |
+| Security and compliance | Security testing and fixes |   |   |   |
+| Security and compliance | Privacy and regulatory compliance |   |   |   |
+| Testing and acceptance | System testing |   |   |   |
+| Testing and acceptance | Performance testing |   |   |   |
+| Testing and acceptance | User acceptance testing |   |   |   |
+| Testing and acceptance | Deliverable acceptance |   |   |   |
+| Deployment and release | Release approval (go or no-go) |   |   |   |
+| Deployment and release | Production deployment |   |   |   |
+| Deployment and release | Cutover and rollback |   |   |   |
+| Deployment and release | Stabilization after go-live |   |   |   |
+| Training and handover | Training |   |   |   |
+| Training and handover | Documentation and knowledge transfer |   |   |   |
+| Training and handover | Handover and exit |   |   |   |
+| Support | L1 support |   |   |   |
+| Support | L2 support |   |   |   |
+| Support | L3 support |   |   |   |
+| Support | Major incidents |   |   |   |
+| Operations and maintenance | Operations |   |   |   |
+| Operations and maintenance | Backup and recovery |   |   |   |
+| Operations and maintenance | Preventive maintenance |   |   |   |
+| Operations and maintenance | Corrective maintenance |   |   |   |
+| Operations and maintenance | Enhancements |   |   |   |
+| Operations and maintenance | Warranty |   |   |   |
 
 ### 10.5 Communication and Progress Reporting
 
@@ -478,7 +509,7 @@ Client publication
 
 ### 16.1 Proposal Assumptions
 
-<!-- State the assumptions that affect scope, solution, resources and schedule. Identify their basis and effect. Resolve material questions before release and disclose relevant qualifications. Mark figures that the bidder sets itself as proposed, here and wherever they appear. -->
+<!-- State the assumptions that affect scope, solution, resources and schedule. Identify their basis and effect. Resolve material questions before release and disclose relevant qualifications. Mark figures that {service-provider} sets itself as proposed, here and wherever they appear. -->
 
 ### 16.2 Client Responsibilities and External Dependencies
 
@@ -490,7 +521,7 @@ Client publication
 
 ### 16.3 Qualifications
 
-<!-- State each qualification, the affected clause, its consequence and any alternative. Link to 18.2 and distinguish a bidder position from a buyer-approved change. Reference 5.2 for exclusions and 14.1 for support limits without repeating them. -->
+<!-- State each qualification, the affected clause, its consequence and any alternative. Link to 18.2 and distinguish a {service-provider} position from a buyer-approved change. Reference 5.2 for exclusions and 14.1 for support limits without repeating them. -->
 
 ### 16.4 Risk and Issue Register
 
@@ -506,11 +537,11 @@ Client publication
 
 ### 17.1 Company Overview and Delivery Capabilities
 
-<!-- Summarize the bidder's legal identity, background, operating locations, relevant services, and delivery capacity. -->
+<!-- Summarize the legal identity, background, operating locations, relevant services, and delivery capacity of {service-provider}. -->
 
 ### 17.2 Relevant Projects and Case Studies
 
-<!-- Describe comparable projects, the bidder's actual role, dates, scale, verified outcomes and relevance to this tender. Link each case to evidence in 20.4. -->
+<!-- Describe comparable projects, the actual role of {service-provider}, dates, scale, verified outcomes and relevance to this tender. Link each case to evidence in 20.4. -->
 
 ### 17.3 Project Values, References, and Completion Evidence
 
@@ -636,7 +667,7 @@ Client publication
 
 <!-- Conditional. Include only required declarations and authorization records. Cross-reference the prescribed submission letter where it covers the same obligation. -->
 
-### 21.1 Bidder Declaration and Authorized Signature
+### 21.1 Service Provider Declaration and Authorized Signature
 
 <!-- Provide the required statement of commitment, authorized representative details, signature, date, and company stamp where requested. -->
 

@@ -2,7 +2,7 @@
 
 # 5. Scope of Work and Deliverables
 
-<!-- Define what the bidder will provide and the tangible outputs against which delivery will be assessed. -->
+<!-- Define what {service-provider} will provide and the tangible outputs against which delivery will be assessed. -->
 
 ## 5.1 Included Services and Workstreams
 

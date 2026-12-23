@@ -6,10 +6,11 @@ Exit codes: 0 means no failed mechanical check for that mode. 1 means a failed c
 
 ## init_proposal.py
 
-`python scripts/init_proposal.py <proposal> --type technical|financial|both --project "<name>" --client "<buyer>" [--input from-rfp|from-sow] [--source <file or folder>] [--tender-ref "<reference>"] [--slug <slug>] [--baseline v0.1] [--language English] [--mode chunks|combined] [--generation parts|whole] [--brd-handoff] [--dry-run]`
+`python scripts/init_proposal.py <proposal> --type technical|financial|both --project "<name>" --client "<buyer>" [--service-provider "<name>"] [--input from-rfp|from-sow] [--source <file or folder>] [--tender-ref "<reference>"] [--slug <slug>] [--baseline v0.1] [--language English] [--mode chunks|combined] [--generation parts|whole] [--brd-handoff] [--dry-run]`
 
 - Defaults: `--input from-rfp`, `--baseline v0.1`, `--language English`, `--mode chunks`, `--generation parts`. `--baseline` is the first version label used in merged file names. `--language` is the proposal language recorded in the manifest; keep `English` unless the user asked for a version in another language and the English one is complete. `--mode combined` also requires a current merge of each requested audience before release. `--generation` sets the [staged generation](chunking-and-parts.md#staged-generation): `parts` pauses at each checkpoint, `whole` runs on. Each value can be changed later in the [manifest](manifest.md#manifest-internalmanifestjson).
 
+- `--service-provider` puts that name in place of `{service-provider}` in every file it creates and records it in the manifest. Without it the placeholder stays.
 - It creates `internal/manifest.json`, the requested audience `chunks/` with every planned section copied from the template as `Pending`, empty `attachments/` folders, a blank `open-items.md` for questions to the buyer and, with `--brd-handoff`, a blank `internal/brd-handoff.md`.
 - It creates the project `README.md` and the working [proposal master](records.md#proposal-master) `<slug>-proposal-master.md` in the project root. The README links to the master.
 - It hashes each `--source`, derives a Unicode slug from the project, including Arabic titles, unless `--slug` is given (it drops marks such as the hamza, so `إدارة` becomes `ادارة`; pass `--slug` to keep them), and refuses to overwrite any existing file. Use `--dry-run` to print the manifest only.
@@ -17,6 +18,13 @@ Exit codes: 0 means no failed mechanical check for that mode. 1 means a failed c
 - It also writes `internal/requirement-register.md`, `internal/open-items.md`, `internal/decision-log.md`, `internal/evidence-register.md` and `internal/review-checklist.md` with the table headers from [records](records.md), skipping any that already exist.
 - `--input from-sow` records a statement of work or BRD, with an SDD when there is one, as the source and needs at least one `--source`. A `--source` folder registers each file in name order, skipping hidden folders.
 - For technical runs it pre-fills 20.7 with `Not applicable: this technical volume excludes priced schedules.`
+
+## set_service_provider.py
+
+`python scripts/set_service_provider.py <proposal> --name "<name>"`
+
+- It puts the name in place of `{service-provider}` in the chunks, the master and the internal records, records it in the manifest and lists the changed files. Merge again, and rebuild any deck, afterwards.
+- It leaves merged files, buyer copies and deck outlines alone. It refuses to change a name that is already set.
 
 ## mark_not_applicable.py
 

@@ -40,7 +40,7 @@ Use one row per selected requirement. Give its REQ ID and original SRC locator i
 | --- | --- | --- | --- | --- |
 | [REQ ID, product, SRC ID, version, original clause and page] | [What the user must be able to do or what is excluded] | [§, DEL and AT IDs and any deviation] | [Included, excluded, conditional or future, with stated phase or period] | [Authorizing SRC ID, clause, date and scope, or Pending] |
 
-Separate tender obligations, bidder proposals and client decisions. For call-off services, identify which work orders activate which scope. Carry exclusions from §5.2 and support positions from §14.1. Record exclusions and future options separately from work the client has authorized.
+Separate tender obligations, {service-provider} proposals and client decisions. For call-off services, identify which work orders activate which scope. Carry exclusions from §5.2 and support positions from §14.1. Record exclusions and future options separately from work the client has authorized.
 
 ## Personas and journeys | BRD 04 to 07
 
@@ -72,7 +72,7 @@ Repeat the following block for each distinct user goal, grouped by primary perso
 
 ## Technical inputs for the SDD | BRD 12
 
-Keep technical mandates in the appendix for the Solution Design Document (SDD). Preserve the original wording and distinguish mandates from bidder design options. Leave proposal pricing and internal costing out of the handoff.
+Keep technical mandates in the appendix for the Solution Design Document (SDD). Preserve the original wording and distinguish mandates from {service-provider} design options. Leave proposal pricing and internal costing out of the handoff.
 
 | Verbatim mandate or link to a proposed design | Source version and location | Status and related requirement IDs |
 | --- | --- | --- |

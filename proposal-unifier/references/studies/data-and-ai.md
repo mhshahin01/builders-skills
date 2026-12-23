@@ -24,7 +24,7 @@ Compared the supplied technical and financial DOCX proposals against the English
 - **Cloud overage qualification:** the financial terms separately price usage above listed assumptions, while the RFP assigns full required cloud consumption cost to the vendor. Confirm the sizing and contractual treatment instead of treating this qualification as automatically compliant.
 - **Displayed arithmetic:** the monthly support rate times 24 differs by a few halalas from the displayed support total (about SAR 2 to 3 million). Nine displayed lump-sum rows plus the displayed support total also differ by a few halalas from the stated service subtotal (about SAR 10 to 15 million). Record the rounding policy and reconcile displayed values.
 - **Role evidence remains distinct:** the technical proposal explicitly says names and full CVs are to be supplied and approved. Role descriptions are useful draft content but do not establish that candidates are already approved.
-- **Phase timing versus contract term:** the technical proposal places initial implementation in the first ten months of a 24-month engagement. The extracted RFP establishes the overall term and desired phases; the allocation into ten months is a bidder plan whose feasibility and approval must be established.
+- **Phase timing versus contract term:** the technical proposal places initial implementation in the first ten months of a 24-month engagement. The extracted RFP establishes the overall term and desired phases; the allocation into ten months is a service provider plan whose feasibility and approval must be established.
 
 ## Pattern
 

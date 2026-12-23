@@ -5,7 +5,7 @@ A deck presents one audience's combined proposal to the client. It adds no commi
 ## Inputs
 
 - **Content.** The current combined proposal, `<AUDIENCE>-<slug>-v<baseline>-MERGED.md`. Run `merge_proposal.py` first. The outline step refuses a missing or stale merge. In `parts` generation a deck cannot be planned from a preview merge: wait until no included section is `Pending` and run the canonical merge. When the client asked for a mapped submission, plan from the canonical merge and use the submission's headings on the slides.
-- **Design.** When the client or bid owner supplies a sample deck, follow its layouts, fonts, colours, logo placement and slide size. Pass it with `--template` and record in the outline which sample layout serves each pattern. Without a sample, use the [default template](../assets/deck-template/proposal-deck-template.pptx). It is anonymous: seven pattern slides in a dark theme, with bracketed placeholders and no names or logos.
+- **Design.** When the client or bid owner supplies a sample deck, follow its layouts, fonts, colours, logo placement and slide size. Pass it with `--template` and record in the outline which sample layout serves each pattern. Without a sample, use the [default template](../assets/deck-template/proposal-deck-template.pptx). It is anonymous: seven pattern slides in a dark theme, with placeholders and no names or logos.
 
 | Default slide | Pattern | Use |
 | --- | --- | --- |
@@ -30,5 +30,5 @@ A deck presents one audience's combined proposal to the client. It adds no commi
 
 - Prices appear only in a financial deck, built from the financial merge after the prices are approved.
 - Use the proposal's IDs, terms and figures unchanged. Leave out open questions, internal records and the BRD handoff.
-- Keep the default template anonymous. Put the bidder's name and logo only where its placeholders ask, from approved inputs.
+- Keep the default template anonymous. The build puts the service provider's name in its place, or keeps `{service-provider}` until the name is known; `deck.py check` reports it until then. Add a logo only from approved inputs.
 - The deck is a draft until the bid owner approves it. The scripts never send, sign or approve it.

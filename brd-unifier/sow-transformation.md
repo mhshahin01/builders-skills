@@ -175,6 +175,12 @@ The table and its rules are in `pre-brd-and-brd-mapping.md` § pre-BRD to BRD. T
 
 ---
 
+## Proposal (proposal-unifier output) to BRD
+
+The table and its rules are in `proposal-and-brd-mapping.md` § Proposal to BRD. What a proposal does not cover follows the SoW rules above.
+
+---
+
 ## Handling voice and audience shift
 
 Source docs are often written for one audience; the BRD targets the delivery team.

@@ -4,7 +4,7 @@ description: >-
   Generate, transform, or reformat a Business Requirements Document (BRD or BRD-HLD) into the user's
   standard template. Use when asked to create, draft, write, or build a BRD or BRD-HLD (business
   high-level design), or to convert a Scope of Work, Statement of Work, project brief, product spec,
-  RFP scope, or old BRD into this template. Also use to update a BRD's to-do (14-todo.md), add
+  RFP scope, proposal, or old BRD into this template. Also use to update a BRD's to-do (14-todo.md), add
   use-case diagrams and flowcharts, or generate the implementation plan, UAT/BAT test cases, or
   presentation brief. Arguments: [chunks|combined] [parts|whole] [light]. The BRD is business language only
   (the WHAT); the technical HOW belongs to sdd-unifier. A technical HLD or architecture design
@@ -216,7 +216,7 @@ Per the Argument parsing section above, including `light` when the request gives
 See `transform-detection.md` for the decision rules. In short:
 
 - **GENERATE**: fresh BRD from a conversation, a topic seed, or raw notes (meeting notes, a chat or email thread).
-- **TRANSFORM**: re-shape an existing document (a SoW, Statement of Work, or RFP scope, a pre-BRD from `pre-brd-unifier`, an old-format BRD, a flat scope doc, a single-file BRD that needs chunking, or a chunked BRD that needs combining) into this template.
+- **TRANSFORM**: re-shape an existing document (a SoW, Statement of Work, or RFP scope, a pre-BRD from `pre-brd-unifier`, a proposal from `proposal-unifier`, an old-format BRD, a flat scope doc, a single-file BRD that needs chunking, or a chunked BRD that needs combining) into this template.
 
 Both intents end in the same output mode (CHUNKS or COMBINED, per step 1). The difference is in step 6 (TRANSFORM intent).
 
@@ -225,7 +225,7 @@ Both intents end in the same output mode (CHUNKS or COMBINED, per step 1). The d
 Ask at most **three** questions before starting, only those that genuinely block quality:
 
 - **Project / system name**: if neither the request nor the source states it.
-- **Source material**: SoW attached? A pre-BRD from `pre-brd-unifier`? Existing BRD to migrate? Conversation context only? From scratch?
+- **Source material**: SoW attached? A pre-BRD from `pre-brd-unifier`? A proposal from `proposal-unifier`? Existing BRD to migrate? Conversation context only? From scratch?
 - **Personas**: if the source does not make clear who the users are, ask for the user types once; personas drive the use-case chunks and the matrix.
 
 If an answer is already in the conversation, do not re-ask.
@@ -570,6 +570,7 @@ Run mode: solo
 - `transform-detection.md`: rules for deciding generate vs transform.
 - `sow-transformation.md`: how to map SoW or existing-BRD content into this template.
 - `pre-brd-and-brd-mapping.md`: how to map a pre-BRD into this template (§ pre-BRD to BRD); shared with `pre-brd-unifier`, which uses its § BRD to pre-BRD.
+- `proposal-and-brd-mapping.md`: how to map a proposal into this template (§ Proposal to BRD); shared with `proposal-unifier`, which uses its § BRD to proposal.
 - `mermaid-diagrams.md`: inline Mermaid conventions for every diagram the template implies (including the gated use-case diagram and flowchart notation), plus the Miro-on-demand flow.
 - `mermaid-syntax.md`: the Mermaid syntax cheatsheet for the five dialects; a shared file (line 1 names its copies). Its unquoted examples never override `mermaid-diagrams.md` § Label and syntax safety.
 - `use-case-quality.md`: what makes a substantive use case vs a thin one, the flowchart quality bar, and the matrix consistency rules.

@@ -20,7 +20,7 @@ The default is `from-rfp chunks parts both`.
 | Option | Meaning | Home |
 | --- | --- | --- |
 | `from-rfp` | Start from a tender package. | [Intake](references/intake-and-translation.md) |
-| `from-sow` | Start from a drafted requirements statement of work or a BRD, chunked or combined. | [SoW and BRD input](references/sow-and-brd-input.md) |
+| `from-sow` | Start from a drafted requirements statement of work or a BRD, chunked or combined. | [SoW and BRD input](references/sow-and-brd-input.md), [proposal and BRD mapping](proposal-and-brd-mapping.md) |
 | `chunks`, `combined` | Work in section chunks. `combined` also merges each requested audience. | [Combination](references/chunking-and-parts.md#canonical-combination-and-mapped-submission) |
 | `parts`, `whole` | `parts` pauses at each checkpoint. `whole` runs on and keeps unresolved decisions explicit. | [Staged generation](references/chunking-and-parts.md#staged-generation) |
 | `technical`, `financial`, `both` | The audiences. Keep them separate. | [Audience mapping](references/chunking-and-parts.md#audience-mapping) |

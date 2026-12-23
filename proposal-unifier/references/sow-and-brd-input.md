@@ -33,18 +33,7 @@ Split compound clauses into checkable obligations as for a tender. Keep the orig
 | SoW support and warranty | 14.1, 14.3 |
 | SoW assumptions | 16.1, 16.3 |
 | SoW payment terms and rates | 19, financial proposal only |
-| BRD 00 cover and changelog | Source register only |
-| BRD 01 executive summary and context | 3.1, 4.1 |
-| BRD 02 facts, challenges and assumptions | 4.2 problems, 16.1 |
-| BRD 03 definitions and business rules | 6.2, 20.1 |
-| BRD 04 scope and personas | 4.4, 5.1, 5.2 |
-| BRD 05 to 07 journeys, use cases and actor matrix | 6.2, 13.2, 15.1 |
-| BRD 08 integrations | 7.3 |
-| BRD 09 reporting | 8.1, 8.3 |
-| BRD 10 service quality | 6.6, 14.3 |
-| BRD 11 user experience | 6.7 |
-| BRD 12 technical inputs | 6.3 to 6.5, 9 |
-| BRD 13 and 14 decisions and open questions | `open-items.md`, internal open items, decision log |
+| BRD, every chunk | [Proposal and BRD mapping](../proposal-and-brd-mapping.md), section "BRD to proposal" |
 
 ## Parts with no tender equivalent
 

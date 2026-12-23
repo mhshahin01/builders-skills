@@ -19,6 +19,8 @@ Is there a source document attached, pasted, or referenced by path?
          │   └── Yes, but stale (template evolved)         → TRANSFORM (migrate to current template)
          ├── Source is a pre-BRD (pre-brd-unifier output: pre-brd-[slug]/ or PRE-BRD-*.md)?
          │   → TRANSFORM (pre-BRD → BRD; see pre-brd-and-brd-mapping.md)
+         ├── Source is a proposal (proposal-unifier output: a proposal/ folder or TECHNICAL-*-MERGED.md)?
+         │   → TRANSFORM (proposal → BRD; see proposal-and-brd-mapping.md)
          ├── Source is a SoW / Statement of Work / RFP scope?
          │   → TRANSFORM (SoW → BRD; see sow-transformation.md)
          ├── Source is a different BRD format (Word doc, old template, vendor format)?
@@ -53,6 +55,15 @@ Signs:
 - Discovery content rather than requirements: canvases, market sizing, PESTLE, SWOT, RICE, MoSCoW, an Executive Summary Scoreboard, and an Investor Assessment with a `Go`, `Conditional Go`, or `No-Go` verdict.
 
 Intent: TRANSFORM. Apply `pre-brd-and-brd-mapping.md` § pre-BRD to BRD. The pre-BRD answers "is this worth building?"; the BRD takes its idea, users, scope, and priorities and states the requirements.
+
+### Proposal (proposal-unifier output)
+
+Signs:
+
+- A `proposal/` folder with `<slug>-proposal-master.md`, `internal/`, and `technical/chunks/` files such as `05-scope-of-work-and-deliverables.md`, or a combined `TECHNICAL-<slug>-v<X.Y>-MERGED.md`.
+- Or its hand-off file on its own, `internal/brd-handoff.md`, titled "Proposal to BRD handoff".
+
+Intent: TRANSFORM. Apply `proposal-and-brd-mapping.md` § Proposal to BRD.
 
 ### SoW / Statement of Work
 
@@ -99,7 +110,7 @@ Do NOT treat as a transform target. Treat as raw context for GENERATE: extract d
 
 ## Transform and the generation option
 
-A transform from a source that needs authoring (SoW, pre-BRD, a BRD in another format, a loose spec) uses the generation option like a fresh generation: `parts` by default in CHUNKS mode (`parts-mode.md`). Pure conversions (merge, re-chunk) and targeted updates of an existing BRD always run `whole`: there is nothing to review between parts. A pure conversion runs only SKILL.md step 10 and `chunking.md` § Merge handling or § Re-chunk handling: no `sow-transformation.md` mapping or sanity checks, no reviewer pass, and no version bump.
+A transform from a source that needs authoring (SoW, pre-BRD, proposal, a BRD in another format, a loose spec) uses the generation option like a fresh generation: `parts` by default in CHUNKS mode (`parts-mode.md`). Pure conversions (merge, re-chunk) and targeted updates of an existing BRD always run `whole`: there is nothing to review between parts. A pure conversion runs only SKILL.md step 10 and `chunking.md` § Merge handling or § Re-chunk handling: no `sow-transformation.md` mapping or sanity checks, no reviewer pass, and no version bump.
 
 A substantive older-template migration follows the review-coverage trigger in SKILL.md step 7. A pure conversion (merge, re-chunk) does not. Record the coverage comparison so the author does not infer that old review evidence covers new risk areas.
 

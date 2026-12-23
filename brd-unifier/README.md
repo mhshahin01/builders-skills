@@ -1,6 +1,6 @@
 # BRD Unifier
 
-Version 1.0 (2026-12-20).
+Version 1.1 (2026-12-23).
 
 The requirements stage of the suite: it converts ideas, SoWs, and existing documents into the house-template Business Requirements Document (stage 2, Requirements). It acts as the Product manager (Product Management & Business Development). The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
 
@@ -10,7 +10,7 @@ Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 
 ## What
 
-`brd-unifier` generates, transforms, or reformats a Business Requirements Document (BRD or BRD-HLD) into the user's standardised template. It can build a fresh BRD from a conversation, topic seed, or raw notes, and it can re-shape an existing document (a SoW, project brief, product spec, or RFP scope, a pre-BRD from `pre-brd-unifier`, an old-format BRD, a flat scope doc, a single-file BRD that needs chunking, or a chunked BRD that needs combining) into the template.
+`brd-unifier` generates, transforms, or reformats a Business Requirements Document (BRD or BRD-HLD) into the user's standardised template. It can build a fresh BRD from a conversation, topic seed, or raw notes, and it can re-shape an existing document (a SoW, project brief, product spec, or RFP scope, a pre-BRD from `pre-brd-unifier`, a proposal from `proposal-unifier`, an old-format BRD, a flat scope doc, a single-file BRD that needs chunking, or a chunked BRD that needs combining) into the template.
 
 The BRD is business language only: the WHAT, never the HOW. No technology names, protocols, or implementation terminology in the body. Technical mandates found in source material are parked verbatim in Appendix § Technical Inputs for the SDD, and the technical design itself belongs to `sdd-unifier`.
 
@@ -62,7 +62,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 ### The workflow
 
 - **Step 1. Resolve mode and generation option.** From the arguments or the interactive prompt (chunks is the default; never guessed silently). A resume check on `[project-slug]-brd-master.md` runs first, so an interrupted parts run continues instead of restarting.
-- **Step 2. Resolve intent.** Generate (fresh BRD from a conversation, raw notes, or a seed) or transform (re-shape an existing document, such as a SoW, a pre-BRD, or an old BRD, into the template), per `transform-detection.md`. Both end in the same output mode.
+- **Step 2. Resolve intent.** Generate (fresh BRD from a conversation, raw notes, or a seed) or transform (re-shape an existing document, such as a SoW, a pre-BRD, a proposal, or an old BRD, into the template), per `transform-detection.md`. Both end in the same output mode.
 - **Step 3. Intake.** At most three questions: project name, source material, personas. Answers already in the conversation are not re-asked.
 - **Steps 4 to 6. Plan, diagram policy, and generate.** Enumerate the chunks (one use-case chunk per persona, plus `14-todo.md`) and write them from the embedded skeletons. Diagrams are inline Mermaid with a prose summary; Miro only on explicit request. Transforms preserve verbatim numbers, dates, and commitments.
 - **Step 6a. Build the matrix.** The Users & Use Cases Matrix (chunk 07) is derived from the completed use cases, cross-checked in both directions, with conditional access footnoted.
@@ -97,6 +97,7 @@ Invocation prefix depends on the agent: `/brd-unifier chunks parts` in Claude Co
 | `transform-detection.md` | Rules for deciding generate vs transform |
 | `sow-transformation.md` | Mapping SoW or existing-BRD content into the template |
 | `pre-brd-and-brd-mapping.md` | Mapping a pre-BRD into the template (§ pre-BRD to BRD), beside the reverse table `pre-brd-unifier` uses, row for row. Shared byte for byte with `pre-brd-unifier` |
+| `proposal-and-brd-mapping.md` | Mapping a proposal into the template (§ Proposal to BRD), beside the reverse table `proposal-unifier` uses. Shared byte for byte with `proposal-unifier` |
 | `mermaid-diagrams.md` | Inline Mermaid conventions for every diagram, plus the Miro-on-demand flow |
 | `mermaid-syntax.md` | Mermaid syntax cheatsheet for the five dialects; a shared file (line 1 names its copies) |
 | `traceability-map-template.md` | The layout, Conventions, and value format of every column of the project's `traceability-map.md`; a shared file (line 1 names its copies) |

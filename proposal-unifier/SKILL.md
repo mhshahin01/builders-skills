@@ -5,7 +5,7 @@ description: Prepare, draft, revise, validate and combine technical or financial
 
 # Proposal Unifier (v0.6)
 
-Prepare a defensible offer in the requested language. Show first that the bidder understands the client's business problem, its impact and why change is justified, then what the bidder will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
+Prepare a defensible offer in English. Write an Arabic version, or one in another language, only when the user asks for it, and only after the English version is complete. This covers proposals, decks and buyer questions. When the buyer requires another language, say so at intake and offer that version. Show first that the bidder understands the client's business problem, its impact and why change is justified, then what the bidder will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
 
 You act as the Presales (Sales-Presales).
 

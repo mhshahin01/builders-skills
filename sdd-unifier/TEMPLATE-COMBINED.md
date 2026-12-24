@@ -133,7 +133,7 @@ Key technical bets and trade-offs:
 
 ## 2.2 Out of Scope
 
-<!-- Explicitly excluded from this SDD. Reference the deferral reason or the document where it is handled. A phase-based source BRD's later-phase scope items are listed here as the phasing boundary, one line per later phase (brd-to-sdd.md § Phase-based BRDs). -->
+<!-- Explicitly excluded from this SDD. Reference the deferral reason or the document where it is handled. A use case is never listed here because of its phase. Only an older BRD's later-phase scope items with no use case yet are listed, as the phasing boundary, one line per later phase (brd-to-sdd.md § Phase-based BRDs, rule 2). -->
 
 - [Out-of-scope item 1, with justification or deferral note]
 - [Out-of-scope item 2]

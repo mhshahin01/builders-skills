@@ -1,28 +1,28 @@
 {
   "skill": "sdd-unifier",
-  "version": "1.3",
-  "commit": "53605f6779356868121db589bbefa57fa3355125",
-  "date": "2026-12-23",
+  "version": "1.4",
+  "commit": "b06c5db1d494bc2ee18f9a9735fec09d8dcb43b3",
+  "date": "2026-12-24",
   "files": [
     {
       "path": "design-a/SDD-Template-Sections-v1.0.pptx",
       "bytes": 186634,
-      "sha256": "8626381c8b49bef9bad75d5ccfddc8821d1e7981c37fe417efb71183e9b1654d"
+      "sha256": "08cdc72a447c88af25a07efb9a8d854eef9c0692ef5417b86bf894aec85fe9bd"
     },
     {
       "path": "design-a/SDD-Template-v1.0.docx",
-      "bytes": 1331062,
-      "sha256": "da3d0393387d883eba20041a739b033d51fd3e66d08aec37cd44aa638697075f"
+      "bytes": 1331100,
+      "sha256": "0d261770e1dd57ac2216ab9573db39abc87c0861d2ca22eb7ec01b6ad710f8f1"
     },
     {
       "path": "design-b/SDD-Template-Sections-v1.0.pptx",
       "bytes": 232938,
-      "sha256": "d55c5d46adea7fa1424a9f5f0a809ebf1cc0d35f1b25bc153cce10975a655e67"
+      "sha256": "e82381d9562f93122a5454b1fa6a7d1a66f2eba37cd5f48efe31c88e623ac7bb"
     },
     {
       "path": "design-b/SDD-Template-v1.0.docx",
-      "bytes": 1342307,
-      "sha256": "377b499b8f6dcd29bac1e6b4e019901d2f3d8fea888324d3dd77d41ba438b3ac"
+      "bytes": 1342337,
+      "sha256": "0009153819fdb5e337479d5e138b7fdfb1bdb20c213d00b9bc03e0e8fb54947d"
     }
   ]
 }

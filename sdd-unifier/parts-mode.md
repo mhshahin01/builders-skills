@@ -124,7 +124,7 @@ Chunk 20 is not written here: it follows only on a request (step 8c). The indepe
   No IP range, CIDR, hostname, or vendor product appears that no source states.
 - [ ] Every actor in 03 traces to a BRD persona (derive-from-BRD) or to the source; none is invented.
 - [ ] Authentication descriptions distinguish sourced existing capability from Proposed flows/reuse; an actor or persona alone is not authentication evidence (SKILL.md principle 8).
-- [ ] Every service in 09 has a bounded context, owns its data, and serves at least one use case or platform concern (a later-phase scope item of a phase-based BRD is neither until its use cases exist: `brd-to-sdd.md` § Phase-based BRDs). No entity is owned by two services.
+- [ ] Every service in 09 has a bounded context, owns its data, and serves at least one use case or platform concern (a use case of any phase counts; a phasing-boundary item of an older BRD is neither until its use cases exist: `brd-to-sdd.md` § Phase-based BRDs, rule 2). No entity is owned by two services.
 - [ ] Derive-from-BRD:
   - chunk 00 § Document Lineage lists every source BRD with its key, version, and link, and Child LLDs reads `None yet` (or the LLDs found);
   - every BRD reference in 00-09 carries its key;

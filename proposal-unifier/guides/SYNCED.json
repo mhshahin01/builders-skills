@@ -1,7 +1,7 @@
 {
   "skill": "proposal-unifier",
   "version": "0.8",
-  "commit": "61f179678b810eda43c71dcadf732d362a345dd8",
+  "commit": "f17ddf767e74319a4fbcef17a3a6d784d8a39228",
   "date": "2026-12-24",
   "files": [
     {
@@ -12,7 +12,7 @@
     {
       "path": "design-a/Proposal-Template-Sections-v0.8.pptx",
       "bytes": 187649,
-      "sha256": "ecb07770c4107d15e5050432e1e39aca367b33ad5cb6715a807192fe386eed3c"
+      "sha256": "42351b8a81e3e835dbf726df9206a6e155884f46b6814a3a26040e5e65066711"
     },
     {
       "path": "design-a/Proposal-Template-v0.6.docx",
@@ -32,7 +32,7 @@
     {
       "path": "design-b/Proposal-Template-Sections-v0.8.pptx",
       "bytes": 234031,
-      "sha256": "3320ae2fe2c304978c629e2edbc0cd074de435781629b7b8199892ded65683b1"
+      "sha256": "d640b24fb7550755adc76b7008c8443dbb38b103dfea22512b88b6476ef59b15"
     },
     {
       "path": "design-b/Proposal-Template-v0.6.docx",

@@ -1,28 +1,28 @@
 {
   "skill": "impl-unifier",
   "version": "1.1",
-  "commit": "2bbf9cdd0010dce65c876851ae62650b44a04ce1",
+  "commit": "0139a2714f61a601c40af538c60e53a1b65ccc1c",
   "date": "2026-12-24",
   "files": [
     {
       "path": "design-a/IMPL-Template-Sections-v1.0.pptx",
       "bytes": 177606,
-      "sha256": "e75eefd8137ed2fe3a1fd3e1b6c9748f140f52488c2f4f6ffc78a617d137227f"
+      "sha256": "929630290114c836aa2f81ce711f77eae116035fc0131c0ddc33d8ec6f7d81b2"
     },
     {
       "path": "design-a/IMPL-Template-v1.0.docx",
-      "bytes": 469690,
-      "sha256": "e3faf962ec2be7e067c53f15b31753c9a497c77756fa2da5e97cb7572eac0664"
+      "bytes": 469732,
+      "sha256": "f36f58fbd77cc278e1e5233620b3484cb3682d34a3b998d3f3b6e72720d03f93"
     },
     {
       "path": "design-b/IMPL-Template-Sections-v1.0.pptx",
       "bytes": 224176,
-      "sha256": "13d2c62ca1fb835d5701c7c8be725a13b6947989de6356f552c73bae9cb10e54"
+      "sha256": "4456d999b0ef9ddb46324abc306bddad4e1c1c17ea6c6bd974f8c0e835754ab1"
     },
     {
       "path": "design-b/IMPL-Template-v1.0.docx",
-      "bytes": 476099,
-      "sha256": "c56cd4871ab60ab655a23628b73cfa73cb4663ae0e1651836268fd673ef93821"
+      "bytes": 476140,
+      "sha256": "97878d05ac83d2a8948f12ff30d94d367576f573363572fc77b6ee650533d7c2"
     }
   ]
 }

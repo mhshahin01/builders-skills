@@ -64,7 +64,7 @@ GENERATED_BY: pre-brd-unifier post-generation reviewer (cleared-context subagent
 
 | ID | Resolution Date | Resolved In | Outcome |
 |----|----------------|-------------|---------|
-| [OI-XX] | [YYYY-MM-DD] | [Chunk and section] | [Accepted recommendation | Adjusted: short note | Deferred | Rejected] |
+| [OI-XX] | [YYYY-MM-DD] | [Chunk and section] | [Accepted recommendation / Adjusted: short note / Deferred / Rejected] |
 
 ---
 

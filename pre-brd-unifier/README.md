@@ -1,6 +1,6 @@
 # Pre-BRD Unifier
 
-Version 1.1 (2026-12-23).
+Version 1.2 (2026-12-24).
 
 The discovery and validation layer of Enterprise Builders Studio (EBS): it answers "is this worth building?", usually before any requirements are written (stage 1, Discovery), and sometimes later, from an existing BRD. It is optional: a BRD can start without it, from a SoW, a brief, or an old BRD. It acts as the Business development (Product Management & Business Development) employee. The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). See the repo-root `README.md` for the full lifecycle.
 

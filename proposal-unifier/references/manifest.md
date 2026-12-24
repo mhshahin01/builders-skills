@@ -10,7 +10,7 @@ This example shows a complete financial-only plan at intake. Replace the illustr
 
 ```json
 {
-  "skill_version": "0.7",
+  "skill_version": "0.8",
   "project": "Service renewal",
   "client": "Example authority",
   "service_provider": "",
@@ -44,7 +44,7 @@ This example shows a complete financial-only plan at intake. Replace the illustr
 
 - Setup sets `proposal_master_required` to `true` for new projects. The README must link the working master. The master must link the manifest, each included numbered section, the source register when required and the BRD handoff when requested. Missing links or a section status that conflicts with the manifest in the generated table are partial during drafting and block release. Older manifests without this flag retain their original checks.
 - `input` is `from-rfp` for a tender package or `from-sow` for a statement of work or BRD. A manifest without it counts as `from-rfp`. `tender_ref` holds the tender, SoW or BRD reference.
-- `service_provider` holds the name of the company that makes the offer. While it is empty the files keep `{service-provider}`. Fill it with [set_service_provider.py](scripts-and-checks.md#set_service_providerpy).
+- `service_provider` holds the name of the company that makes the offer. While it is empty the files keep `{service-provider}`. The proposal master keeps the placeholder for good, and `{client}` for the buyer, so read both names here. Fill it with [set_service_provider.py](scripts-and-checks.md#set_service_providerpy).
 - `proposal_type` is `technical`, `financial` or `both`. Keep unused lists empty. Include all planned canonical chapters in ascending order from the first checkpoint. Use unique string IDs and increasing integer order. A lettered extension such as `20A` immediately follows its parent or previous sibling.
 - Each file lives directly in its audience's `chunks/` directory. Use `Pending` for unwritten work, `Draft` for written work, `Needs decision` for unresolved commitments, `Reviewed` after actual review, and `Not applicable` for chapters with reasoned lines under every subsection. Reviewed is distinct from signed or approved.
 - Keep `include` true for planned deliverables. Excluding a file requires an `exclusion_reason` before release. An excluded or pending file cannot substantiate a submitted response. Prefer the mapping below for presentation changes.

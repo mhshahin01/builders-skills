@@ -3,7 +3,7 @@ name: proposal-unifier
 description: Prepare, draft, revise, validate and combine technical or financial proposals, and client presentation decks, from an RFP and its tender annexes or from a statement of work or BRD (chunked or combined), with approved service provider inputs. Use for bid responses, compliance and evaluation mapping, submission drafts, proposal decks, or an optional proposal-to-BRD handoff. For a full BRD or solution design use the corresponding authoring skill.
 ---
 
-# Proposal Unifier (v0.7)
+# Proposal Unifier (v0.8)
 
 Prepare a defensible offer in English. Write an Arabic version, or one in another language, only when the user asks for it, and only after the English version is complete. This covers proposals, decks and buyer questions. When the buyer requires another language, say so at intake and offer that version. Show first that the service provider understands the client's business problem, its impact and why change is justified, then what the service provider will deliver, how it works, who owns it, when it is due, how the buyer can check it and which proof is available. Keep pricing separate. This skill creates drafts and internal records. It never submits, sends, signs or approves a bid.
 
@@ -39,7 +39,8 @@ One line each. The link holds the full rule.
 
 - No approval comes from drafting, merging, silence, continuation or a mechanical pass. See [readiness states](references/review-and-clarification.md#readiness-states).
 - No bid price in technical files or a technical deck. See [financial rules](references/financial-proposal.md).
-- Internal records (master, README, registers, decisions, previews, BRD handoff) stay out of client files. See [proposal master](references/records.md#proposal-master).
+- Internal records (master, README, to-do, registers, decisions, previews, BRD handoff) stay out of client files. See [proposal master](references/records.md#proposal-master).
+- The proposal master names no company. It keeps `{client}` and `{service-provider}`. See [proposal master](references/records.md#proposal-master).
 - Never fabricate problems, causes, losses, baselines or benefits. See [problem framing](references/source-to-proposal.md#frame-the-business-problem).
 - 3.1 and 4.2 are never `Not applicable` in a technical draft. Minimum lengths and links are in [business problems and objectives](references/records.md#business-problems-and-objectives).
 - 6.1 and 18.1 are never `Not applicable` while the requirement register holds a mandatory requirement. See [requirement register](references/records.md#requirement-register).
@@ -70,7 +71,7 @@ Repeat `--source` for each governing file. What setup creates is in [init_propos
 
 ### 3. Ask
 
-Ask the bid owner only what the sources do not settle, following the [clarification loop](references/review-and-clarification.md#clarification-loop). Always ask when the tender does not settle T0, a 14.1 support position or a scope exclusion. Continue independent work. Track buyer questions in `open-items.md` as set out in [buyer clarifications](references/records.md#buyer-clarifications), and internal ones in [internal open items](references/records.md#open-items).
+Ask the bid owner only what the sources do not settle, following the [clarification loop](references/review-and-clarification.md#clarification-loop). Always ask when the tender does not settle T0, a 14.1 support position or a scope exclusion. Continue independent work. Track buyer questions in `open-items.md` as set out in [buyer clarifications](references/records.md#buyer-clarifications), and internal ones in [internal open items](references/records.md#open-items). Setup also creates `22-todo.md`, the presales team's list of next actions. Fill in the deadlines from the sources and ask for the owners, as set out in [presales to-do](references/records.md#presales-to-do).
 
 ### 4. Draft
 
@@ -98,7 +99,7 @@ Keep the master and manifest in step at every checkpoint, as set out in [proposa
 python scripts/validate_proposal.py <RFP>/proposal
 ```
 
-Run it at every checkpoint and after each merge. Follow the [review sequence](references/review-and-clarification.md#review-sequence): fix failures, review partial results and work every list for manual review. The checks are listed in [validate_proposal.py](references/scripts-and-checks.md#validate_proposalpy).
+Run it at every checkpoint and after each merge. Follow the [review sequence](references/review-and-clarification.md#review-sequence): fix failures, review partial results and work every list for manual review. Then refresh the [presales to-do](references/records.md#presales-to-do) before you pause. The checks are listed in [validate_proposal.py](references/scripts-and-checks.md#validate_proposalpy).
 
 ### 6. Merge
 
@@ -120,7 +121,7 @@ Then inspect the actual package as set out in the [review sequence](references/r
 
 ### 8. Hand over
 
-Deliver the actual files. Identify the current baseline, completed sections, outstanding decisions and proof, checks run, remaining packaging and next review. Report a requested handoff separately from the client files.
+Deliver the actual files. Identify the current baseline, completed sections, outstanding decisions and proof, checks run, remaining packaging and next review. Give the next action and the open steps from `22-todo.md`. Approval, signature and submission (step 6) belong to the presales team. Report a requested handoff separately from the client files.
 
 ## Optional outputs
 

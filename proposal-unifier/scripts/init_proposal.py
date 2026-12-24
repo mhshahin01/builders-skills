@@ -11,15 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from mark_not_applicable import TECHNICAL_PRICING_REASON, mark
 from merge_proposal import output_path
-from proposal_master import SECTIONS, console, master_name, project_pointer, render_master
+from proposal_master import SECTIONS, cell, console, master_name, project_pointer, render_master
 from proposal_template import (TEMPLATE_PATH, asset_text, parse_template, provider_name, render_chunk, slugify,
                                with_provider)
+from todo import FILE as TODO, blank_todo
 
-VERSION = "0.7"
+VERSION = "0.8"
 AUDIENCE_KEYS = ("technical", "financial")
 INPUTS = ("from-rfp", "from-sow")
 HANDOFF_TEMPLATE = TEMPLATE_PATH.parent / "internal" / "brd-handoff.md"
 CLARIFICATIONS_TEMPLATE = TEMPLATE_PATH.parent / "open-items.md"
+TODO_TEMPLATE = TEMPLATE_PATH.parent / TODO
 RECORDS = Path(__file__).resolve().parents[1] / "references" / "records.md"
 REGISTERS = (("requirement-register.md", "Requirement register", "Requirement register"),
              ("open-items.md", "Open items", "Internal open items"),
@@ -121,7 +123,7 @@ def create(root: Path, manifest: dict) -> list:
     register = root / "internal" / "source-register.md"
     master = root / master_name(manifest)
     readme = root / "README.md"
-    targets = [manifest_path, master, readme, root / "open-items.md"]
+    targets = [manifest_path, master, readme, root / "open-items.md", root / TODO]
     if manifest["sources"]:
         targets.append(register)
     for audience in AUDIENCE_KEYS:
@@ -138,6 +140,7 @@ def create(root: Path, manifest: dict) -> list:
     provider = manifest["service_provider"]
     handoff = with_provider(asset_text(HANDOFF_TEMPLATE), provider) if manifest["brd_handoff"] else ""
     questions = with_provider(asset_text(CLARIFICATIONS_TEMPLATE), provider)
+    todo = with_provider(blank_todo(asset_text(TODO_TEMPLATE), manifest, cell), provider)
     index = render_master(sections, manifest)
     by_number = {s.number: s for s in sections}
     (root / "internal").mkdir(parents=True, exist_ok=True)
@@ -172,6 +175,7 @@ def create(root: Path, manifest: dict) -> list:
     if manifest["brd_handoff"]:
         (root / "internal" / "brd-handoff.md").write_text(handoff, encoding="utf-8", newline="\n")
     (root / "open-items.md").write_text(questions, encoding="utf-8", newline="\n")
+    (root / TODO).write_text(todo, encoding="utf-8", newline="\n")
     for path, text in ((master, index), (readme, project_pointer(manifest))):
         with path.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(text)

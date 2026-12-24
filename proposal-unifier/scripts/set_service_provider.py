@@ -11,7 +11,7 @@ from merge_proposal import read_manifest
 from proposal_master import console
 from proposal_template import SERVICE_PROVIDER, provider_name, with_provider
 
-BUILT_RE = re.compile(r"-(?:MERGED|SUBMISSION|PREVIEW|BUYER|deck-outline)\.md$")
+BUILT_RE = re.compile(r"-(?:MERGED|SUBMISSION|PREVIEW|BUYER|deck-outline|proposal-master)\.md$")
 
 
 def working_files(root: Path) -> list:

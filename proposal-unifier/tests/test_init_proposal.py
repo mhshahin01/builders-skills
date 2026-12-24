@@ -38,7 +38,7 @@ class InitProposalTest(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         manifest = self.manifest()
         self.assertEqual("data-operations", manifest["slug"])
-        self.assertEqual("0.7", manifest["skill_version"])
+        self.assertEqual("0.8", manifest["skill_version"])
         self.assertEqual(20, len(manifest["technical"]))
         self.assertEqual(["1", "2", "19", "20", "21"], [e["section"] for e in manifest["financial"]])
         self.assertNotIn("19", [e["section"] for e in manifest["technical"]])
@@ -575,7 +575,9 @@ class InitProposalTest(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertEqual("Example | Co", self.manifest()["service_provider"])
         texts = self.proposal_text()
-        self.assertFalse([name for name, text in texts.items() if "{service-provider}" in text])
+        master = "data-operations-proposal-master.md"
+        self.assertEqual([master], [name for name, text in texts.items() if "{service-provider}" in text])
+        self.assertNotIn("Example", texts[master])
         chunk = next(text for name, text in texts.items() if "/10-" in name)
         self.assertIn("| Category | Activity | Example \\| Co | Client | Third party |", chunk)
 
@@ -594,7 +596,10 @@ class InitProposalTest(unittest.TestCase):
         self.assertEqual(0, fill("Example Co").returncode)
         self.assertEqual("{service-provider}", merged.read_text(encoding="utf-8"))
         merged.unlink()
-        self.assertFalse([name for name, text in self.proposal_text().items() if "{service-provider}" in text])
+        texts = self.proposal_text()
+        master = "data-operations-proposal-master.md"
+        self.assertEqual([master], [name for name, text in texts.items() if "{service-provider}" in text])
+        self.assertNotIn("Example Co", texts[master])
         self.assertEqual("Example Co", self.manifest()["service_provider"])
         self.assertEqual(0, fill("Example Co").returncode)
         other = fill("Other Co")

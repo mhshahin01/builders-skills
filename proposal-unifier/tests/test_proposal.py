@@ -13,6 +13,9 @@ from proposal_template import TEMPLATE_PATH, parse_template
 from validate_proposal import Report, validate
 
 CLARIFICATIONS_TEMPLATE = TEMPLATE_PATH.parent / "open-items.md"
+CLOSED_TODO = re.sub(r"(?m)^(\| [1-5] \| [^|]+ \| )- \| - \| Not started \| - \|$", r"\1Bid manager | 2026-12-20 | Complete | Checked |",
+                     (TEMPLATE_PATH.parent / "22-todo.md").read_text(encoding="utf-8")).replace(
+                         "buyer due | - |", "buyer due | 2026-12-10 |").replace("Submission due | - |", "Submission due | 2026-12-30 |")
 
 PROBLEM = (
     "Applicants cannot see where their service requests stand, so they call the contact centre to ask. "
@@ -952,6 +955,7 @@ class ProposalTest(unittest.TestCase):
             f"| SRC-001 | tender.txt | Agency | 1 | English | Governing | Read p1 | Scope | {self.manifest['sources'][0]['sha256']} |\n",
             encoding="utf-8")
         (self.root / "open-items.md").write_text(CLARIFICATIONS_TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8")
+        (self.root / "22-todo.md").write_text(CLOSED_TODO, encoding="utf-8")
         text = render_master(parse_template(), self.manifest)
         master.write_text(text, encoding="utf-8")
         self.check("Proposal master coverage")
@@ -1117,8 +1121,12 @@ class ProposalTest(unittest.TestCase):
         self.manifest["skill_version"] = "0.6"
         self.check("Included chunk headings, content and applicability")
         self.check("Delivery boundaries and dependencies")
-        self.manifest["skill_version"] = "0.7"
-        self.check("Included chunk headings, content and applicability", "Failed")
+        for version in ("0.7", "0.8"):
+            with self.subTest(version=version):
+                self.manifest["skill_version"] = version
+                report = Report(True)
+                validate(self.root, self.manifest, report)
+                self.assertEqual("Failed", {c["check"]: c["result"] for c in report.checks}["Included chunk headings, content and applicability"])
 
     def test_validate_serviceProviderPlaceholder_isOpenInDraftAndBlocksRelease(self):
         self.change("10", "| Example Co |", "| {service-provider} |")

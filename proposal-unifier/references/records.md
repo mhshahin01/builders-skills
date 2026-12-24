@@ -4,9 +4,11 @@ The records below support traceability and resuming work. They are internal auth
 
 ## Proposal master
 
-Open `README.md` at the project root. Setup links it to `<slug>-proposal-master.md`, a working copy tailored to the requested audiences. See the [template index](../assets/proposal-template-chunks/proposal-master.md) for the full section map. Keep the master's links, section status, decisions and next step in sync with `internal/manifest.json` at every checkpoint, and maintain the decision log at each pause. Exclude the master, README and BRD handoff from all client files.
+Open `README.md` at the project root. Setup links it to `<slug>-proposal-master.md`, a working copy tailored to the requested audiences. See the [template index](../assets/proposal-template-chunks/proposal-master.md) for the full section map. Keep the master's links, section status, decisions and next step in sync with `internal/manifest.json` at every checkpoint, and maintain the decision log at each pause. Exclude the master, README, to-do and BRD handoff from all client files.
 
-Record project/client/tender identity, language, technical and financial baseline version, mode, generation option, overall status, source-baseline decisions, last update in UTC, and the next action.
+**The master names no company.** Write `{client}` and `{service-provider}` in it, and roles such as "partner" for others. The client and service provider names stay in the manifest. Setup writes the placeholders, also where the project title or tender reference holds one of the two names. The validator reports either name in the master (Partial in draft, Failed in release). It skips a name that is also a word of the standard index, such as "Data", and it cannot know other company names. Check for those by eye.
+
+Record project and tender identity, language, technical and financial baseline version, mode, generation option, overall status, source-baseline decisions, last update in UTC, and the next action.
 
 Record progress at each review.
 
@@ -19,6 +21,17 @@ Use a separate table for each requested audience. In the section file column, li
 | --- | --- | --- | --- | --- | --- |
 
 Link the registers and all existing section files, including Pending starters. Use plain text for planned files until they exist. Link the optional BRD handoff only when requested. For every substantive baseline update, record what changed and which technical and financial sections need reconciliation. Do not fill an approver field without actual authorization evidence.
+
+## Presales to-do
+
+`init_proposal.py` creates `22-todo.md` beside the master from the [blank form](../assets/22-todo.md). It tells the presales team what to do next and serves both audiences. It stays out of every merge, preview, deck and client file.
+
+- **Steps.** Six rows, always in this order: 1 open items and buyer questions, 2 proof and forms, 3 consistency, 4 challenge of the key decisions, 5 price approval, 6 approval, signature and submission. Steps can overlap, but close them in order. Step 5 is `Not applicable` when there is no financial proposal. The team does step 6 itself, except the merge.
+- **Step statuses.** `Not started`, `In progress`, `Blocked`, `Complete`, `Not applicable`. `Complete` needs its proof in Evidence, `Blocked` its reason. Never set a step `Complete` on your own judgment when it needs a person: steps 4, 5 and 6 need the name of who confirmed or approved, and the date.
+- **Actions.** One row per action, with an ID `TODO-NNN` that is never reused. Cite the item it settles in Source, such as `Q-012`, `CF-003` or `EV-007`. Do not copy the question or answer here; it stays in its register. Give every open question, finding and evidence item an action. Statuses are `Open`, `In progress`, `Blocked`, `Done` and `Dropped`. `Done` needs proof, `Dropped` a reason. Drop an evidence item only when it is not due with the bid, and a `Deferred` internal question only when no commitment in the bid depends on it. Any other open question must be settled in its register.
+- **Details.** Fill in the buyer's deadlines for questions and submission, or `Not applicable: <reason>`. Next action is one sentence: what happens next, and who does it.
+- **When to refresh.** At setup, after each part, after each buyer answer and after each review. Update the date, the statuses, the actions and the next action. Leave owners and due dates empty until someone gives them, and ask.
+- **Checks.** `Presales to-do` fails in both modes when the file breaks these rules, for example a step closed while its items are open. `Presales to-do awaiting completion` lists what is left in steps 1 to 5, and steps closed out of order: Partial in draft, Failed in release. Step 6 comes after the release check, so it never blocks it; its faults are listed as `step_6_notes`. The checks read statuses and IDs. They cannot tell whether the work was done well.
 
 ## Validation results (`internal/validation-results.json`)
 

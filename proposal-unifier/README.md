@@ -1,6 +1,6 @@
 # proposal-unifier
 
-Version 0.7 (2026-12-23). The proposal template is v0.6. Use [SKILL.md](SKILL.md) for tender or statement-of-work preparation, proposal drafting, review and handover. Work in UTF-8 Markdown with separate technical and financial files. The Python scripts use the standard library.
+Version 0.8 (2026-12-23). The proposal template is v0.6. Use [SKILL.md](SKILL.md) for tender or statement-of-work preparation, proposal drafting, review and handover. Work in UTF-8 Markdown with separate technical and financial files. The Python scripts use the standard library.
 
 Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 
@@ -26,11 +26,11 @@ proposal-unifier [from-rfp|from-sow] [chunks|combined] [parts|whole] [technical|
 
 ## Template and audiences
 
-The [full template](assets/proposal-template.md) defines 21 sections, 103 subsections and 27 editable tables. Technical volumes use sections 1 to 18, 20 and 21. Financial volumes use 1, 2, 19, 20 and 21. Internal records (master, sources, decisions, evidence, findings and the optional [BRD handoff](assets/internal/brd-handoff.md)) stay out of client files. The rules are in the [staged workflow](references/chunking-and-parts.md), including its [audience mapping](references/chunking-and-parts.md#audience-mapping). The [worked example](references/technical-response-example.md) shows the expected level of detail.
+The [full template](assets/proposal-template.md) defines 21 sections, 103 subsections and 27 editable tables. Technical volumes use sections 1 to 18, 20 and 21. Financial volumes use 1, 2, 19, 20 and 21. Internal records (master, [presales to-do](assets/22-todo.md), sources, decisions, evidence, findings and the optional [BRD handoff](assets/internal/brd-handoff.md)) stay out of client files. The rules are in the [staged workflow](references/chunking-and-parts.md), including its [audience mapping](references/chunking-and-parts.md#audience-mapping). The [worked example](references/technical-response-example.md) shows the expected level of detail.
 
 ## Proposal sections (chunks)
 
-Every proposal uses the same 21 sections, one chunk file each, in this order; a combined draft merges them in the same order. Audience: **T** technical volume, **F** financial volume (section 19 is financial only; in a technical volume 20.7 holds one `Not applicable:` line). **Bold** subsections carry draft or release checks in `validate_proposal.py` (see [scripts and checks](references/scripts-and-checks.md#validate_proposalpy)). The [proposal master](assets/proposal-template-chunks/proposal-master.md) tracks each section's status and dependencies.
+Every proposal uses the same 21 sections, one chunk file each, in this order; a combined draft merges them in the same order. Audience: **T** technical volume, **F** financial volume (section 19 is financial only; in a technical volume 20.7 holds one `Not applicable:` line). **Bold** subsections carry draft or release checks in `validate_proposal.py` (see [scripts and checks](references/scripts-and-checks.md#validate_proposalpy)). The [proposal master](assets/proposal-template-chunks/proposal-master.md) tracks each section's status and dependencies, and names no company. One more numbered file, [`22-todo.md`](assets/22-todo.md), is internal: it tells the presales team what to do next, in six steps from open items to submission. It is never merged and never goes to the buyer. See [presales to-do](references/records.md#presales-to-do).
 
 | # | Section (chunk) | Audience | Subsections |
 | --- | --- | --- | --- |
@@ -58,13 +58,13 @@ Every proposal uses the same 21 sections, one chunk file each, in this order; a 
 
 ## Companion templates
 
-For external authors, look for `proposal-templates-v0.7/` at the root of the proposal preparation workspace, or in the distributed `unifier-guide/proposal/v0.7/` folder under Downloads. Earlier packs (v0.2 to v0.6) are kept in the `archive-ignore/` folder beside it, for proposals started on those versions. Check the package README and version. The skill can run independently of these files.
+For external authors, look for `proposal-templates-v0.8/` at the root of the proposal preparation workspace, or in the distributed `unifier-guide/proposal/v0.8/` folder under Downloads. Earlier packs (v0.2 to v0.7) are kept in the `archive-ignore/` folder beside it, for proposals started on those versions. Check the package README and version. The skill can run independently of these files.
 
 - The Word and PowerPoint templates come in more than one branded design with the same content, one folder per design under `templates/`. Ask the bid owner which one to use. Client presentation decks follow [presentation decks](references/decks.md) instead.
 - Use a copy of `Technical-Proposal-v0.6.docx` or `Financial-Proposal-v0.6.docx` for the matching audience when no prescribed form supersedes it. The full `Proposal-Template-v0.6.docx` is a reference for both audiences. The Word and PowerPoint files in the pack's `examples/` folder show a fictional worked example.
 - The skill writes English first, and Arabic only on request after the English version is complete. For an Arabic proposal, use the right-to-left Word files ending in `-AR` in any design. Set the tender's font size in the `Normal` and `Table Text` styles. Have an Arabic reviewer check the final wording.
-- Start in `templates/chunks/proposal-master.md` in the author pack. The same folder includes `brd-handoff.md` copied from the [blank handoff](assets/internal/brd-handoff.md) and `open-items.md` copied from the [blank clarification register](assets/open-items.md). Save a completed handoff in the project's internal folder and the clarification register beside the master. Never concatenate every file in the pack.
-- Use `Proposal-Template-Sections-v0.7.pptx` to guide authors. Keep the presentation, unused starters, internal handoff, costing and working records outside the bid.
+- Start in `templates/chunks/proposal-master.md` in the author pack. The same folder includes `brd-handoff.md` copied from the [blank handoff](assets/internal/brd-handoff.md) and `open-items.md` copied from the [blank clarification register](assets/open-items.md). `22-todo.md` is a copy of the [blank to-do](assets/22-todo.md). Save a completed handoff in the project's internal folder, and the clarification register and the to-do beside the master. Never concatenate every file in the pack.
+- Use `Proposal-Template-Sections-v0.8.pptx` to guide authors. Keep the presentation, unused starters, internal handoff, costing and working records outside the bid.
 - When preparing Word deliverables, transfer the reviewed content into the required order, remove guidance, refresh the contents table so that it lists sections and subsections (levels 1 and 2), then verify references, page limits, layout and language in the final files.
 
 ## Commands
@@ -113,6 +113,7 @@ The transformation workflow was studied on four RFP-to-proposal pairs (studies A
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 0.8 | 2026-12-23 | New internal `22-todo.md` for the presales team: six steps from open items to submission, each with an owner, due date, status and evidence, and a table of actions that point to the registers. Setup creates it. The validator checks it, and a release fails until steps 1 to 5 are closed. The proposal master names no company: it keeps `{client}` and `{service-provider}`, `set_service_provider.py` leaves it alone, and the validator reports a name in it. The template stays v0.6. Older drafts stay valid without the new file. |
 | 0.7 | 2026-12-23 | Template v0.6. 10.4 is renamed Governance and Responsibility Matrix, tagged Decision Rights. Its table gains a Category column and grows from 9 activities to 38, in ten categories that now include DevOps, deployment, security and L1 to L3 support. "Bidder" becomes `{service-provider}`: `init_proposal.py --service-provider` or the new `set_service_provider.py` puts the name in its place, and a release fails while the placeholder is left. 1.2 and 21.1 are renamed to match. The validator checks the categories and still accepts drafts on the v0.5 template. |
 | 0.6 | 2026-12-23 | The BRD rows of `references/sow-and-brd-input.md` moved to the new `proposal-and-brd-mapping.md`, shared with `brd-unifier`. It maps a BRD to a proposal and a proposal to a BRD, with the same rows. `from-sow` also takes an SDD beside the BRD, through the new `proposal-and-sdd-mapping.md`, shared with `sdd-unifier`. Every output is written in English first; an Arabic version is written only on request, after the English one. |
 | 0.6 | 2026-12-19 | Review fixes: `deck.py build` works in whole sentences and cells only, splits long tables and leaves out thin slides with notices; `deck.py check` fails cut text and lost `(proposed)` labels; 6.1 and 18.1 cannot be `Not applicable` while mandatory requirements exist; explicit author notes fail release; more deferral, placeholder, record-name, first-person and duration checks; linked markers merge; manifest rules moved to `references/manifest.md`. Then: each fact on one slide, fill re-checked after drops, section tags match what is shown, repeated rows fail the deck check, `proposal_master.py sync` also copies inclusion and exclusion reasons, and every refusal names its fix. |

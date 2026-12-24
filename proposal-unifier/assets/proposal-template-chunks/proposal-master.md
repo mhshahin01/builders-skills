@@ -4,7 +4,9 @@
 
 Start here. Select a section to open its template. Use a separate working copy for each proposal. Keep this index and the BRD handoff out of client files.
 
-Ask the buyer through [open items](../open-items.md). Keep internal questions in internal/open-items.md.
+Follow the [presales to-do](../22-todo.md) for the next actions. Ask the buyer through [open items](../open-items.md). Keep internal questions in internal/open-items.md.
+
+Name no company in this index. Keep `{service-provider}` and `{client}`.
 
 ## Section index
 

@@ -1,8 +1,8 @@
 {
   "skill": "proposal-unifier",
-  "version": "0.7",
-  "commit": "391f722dc9e6390c86548ee9c487b68940ff343a",
-  "date": "2026-12-23",
+  "version": "0.8",
+  "commit": "61f179678b810eda43c71dcadf732d362a345dd8",
+  "date": "2026-12-24",
   "files": [
     {
       "path": "design-a/Financial-Proposal-v0.6.docx",
@@ -10,14 +10,14 @@
       "sha256": "041305a9854eb461129b0566a342470ef418fd76d94876cc1418c94a4edb0b74"
     },
     {
-      "path": "design-a/Proposal-Template-Sections-v0.7.pptx",
-      "bytes": 183025,
-      "sha256": "8592be395c21d216980f5cee5ec78e33f10aa239749b1fbbbdac030869c40801"
+      "path": "design-a/Proposal-Template-Sections-v0.8.pptx",
+      "bytes": 187649,
+      "sha256": "ecb07770c4107d15e5050432e1e39aca367b33ad5cb6715a807192fe386eed3c"
     },
     {
       "path": "design-a/Proposal-Template-v0.6.docx",
-      "bytes": 36258,
-      "sha256": "9c52173e700bc237d7743246c41b0468ffe6bb6029b5016cbcd040954d6cb6ad"
+      "bytes": 36269,
+      "sha256": "94a09645009dd8f19191b2e6b5e3f020d0f0eee8605753f7c70f9aff342aea3a"
     },
     {
       "path": "design-a/Technical-Proposal-v0.6.docx",
@@ -30,14 +30,14 @@
       "sha256": "6b8adab3e18c7d4294e7f12f5740667a4e9705d6ec9893152fc8d1005f9818fc"
     },
     {
-      "path": "design-b/Proposal-Template-Sections-v0.7.pptx",
-      "bytes": 229570,
-      "sha256": "500ad3f55d240f16013c135990153e85559cc4c06cee116fe3f34a93b344bb77"
+      "path": "design-b/Proposal-Template-Sections-v0.8.pptx",
+      "bytes": 234031,
+      "sha256": "3320ae2fe2c304978c629e2edbc0cd074de435781629b7b8199892ded65683b1"
     },
     {
       "path": "design-b/Proposal-Template-v0.6.docx",
-      "bytes": 94298,
-      "sha256": "9d44c7a1258ba52a1e077ec8e497c377cb4f24c37d9edb917f9f29ef3655cdc1"
+      "bytes": 94309,
+      "sha256": "0ccad9f0e1b53bac19604f0b9abcff1d070b6e5b5ee34be8f887335d5fdce746"
     },
     {
       "path": "design-b/Technical-Proposal-v0.6.docx",

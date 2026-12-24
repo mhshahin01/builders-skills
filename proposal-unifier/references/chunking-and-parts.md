@@ -18,6 +18,7 @@ Work under `<RFP>/proposal/` outside the translation folder.
   proposal/
     README.md                    short pointer to the master
     <slug>-proposal-master.md
+    22-todo.md                   next actions for the presales team, outside every merge
     open-items.md                working register of questions for the buyer, outside every merge
     open-items-round-<N>-BUYER.md   buyer copy written by scripts/export_clarifications.py
     internal/
@@ -83,7 +84,7 @@ Use `chunks` and `parts` by default. Apply the following stages only to the requ
 
 Technical-only work keeps unpriced quantities, periods, staffing and service targets, and records dependencies that may affect later pricing. Never require prices for a technical-only draft, and do not wait for prices to finish it. For financial-only work, establish the source-backed scope, quantities and periods, then price them without drafting a technical volume. Record shortened stage coverage in the master.
 
-At each checkpoint validate as set out in the [review sequence](review-and-clarification.md#review-sequence). Record the result, written sections, open decisions and next action. In `parts` pause after each applicable part for explicit continuation. In `whole` omit routine pauses and keep material unresolved items visible. Continuation never approves assumptions or commitments, and silence or permission to continue confers no approval. For a reviewer read of the work so far, write a [preview](scripts-and-checks.md#merge_proposalpy) of drafted sections.
+At each checkpoint validate as set out in the [review sequence](review-and-clarification.md#review-sequence). Record the result, written sections, open decisions and next action, and refresh the [presales to-do](records.md#presales-to-do). In `parts` pause after each applicable part for explicit continuation. In `whole` omit routine pauses and keep material unresolved items visible. Continuation never approves assumptions or commitments, and silence or permission to continue confers no approval. For a reviewer read of the work so far, write a [preview](scripts-and-checks.md#merge_proposalpy) of drafted sections.
 
 ## Optional BRD handoff
 
@@ -97,13 +98,21 @@ For an existing merge, reformat, resumption or targeted change, first read the m
 
 Inspect legacy projects before running current tools. A v0.1 draft may live under a translation folder, use an older manifest location or store entries as paths or arrays. A v0.2 draft may still use the earlier chapter 8 name and 98 subsections. A v0.3 draft lacks 4.2 and uses the old 3.1 name; follow the v0.4 upgrade steps below and then the v0.5 steps. A v0.4 draft lacks the delivery boundary tables; follow the v0.5 steps. Read the recorded skill version separately from the bid's own version. For the v0.3 to v0.4 and v0.4 to v0.5 upgrades below, do not migrate automatically, and never touch historical submissions. Upgrade only on request, on a copy, and record the decision in the master. For a requested upgrade, work on a copy, map the old records to [the current schema](records.md), preserve source IDs, approvals, original versions, links and evidence, and reconcile changed headings with the master. Review 9.5, 9.6, 10.7, 10.8, 12, 18.2 and 18.4 explicitly. Recheck reporting versus AI and restore valid references after moving files. Never mark missing content complete by changing a version label.
 
+### v0.7 drafts under v0.8
+
+v0.8 keeps the v0.6 template and adds the [presales to-do](records.md#presales-to-do). A draft stays valid while its manifest keeps `skill_version` `"0.7"`. To move it to v0.8, on request:
+
+1. Copy the [blank to-do](../assets/22-todo.md) to `22-todo.md` beside the master and link it from the master. Fill in the project, version and dates, and add an action for each open item. Without a financial proposal, set step 5 to `Not applicable` with the reason.
+2. Replace company names in the master with `{client}` and `{service-provider}`.
+3. Set `skill_version` to `"0.8"` and validate.
+
 ### v0.5 and v0.6 drafts under v0.7
 
 v0.7 brings the v0.6 template. A draft on the v0.5 template validates unchanged while its manifest keeps `skill_version` `"0.5"` or `"0.6"`: the validator accepts its former headings and its 10.4 table without categories. To move a draft to the v0.6 template, on request and on a copy:
 
 1. Rename `## 1.2 Bidder and Contact Information` to `## 1.2 Service Provider and Contact Information`, `## 10.4 Governance and Decision Rights` to `## 10.4 Governance and Responsibility Matrix`, and `## 21.1 Bidder Declaration and Authorized Signature` to `## 21.1 Service Provider Declaration and Authorized Signature`. Add the line `**Tag:** Decision Rights` under the 10.4 heading. Update anchors, submission mappings and references to these headings.
 2. Add the Category column to the 10.4 table and arrange the rows by category, following the [template](../assets/proposal-template.md). Keep every agreed duty. Split "Support and warranty" and "Release and cutover" into their separate rows, and ask for a duty that no source settles.
-3. Add `service_provider` to the manifest with the name, and set `skill_version` to `"0.7"`. Then validate and merge again.
+3. Add `service_provider` to the manifest with the name, and set `skill_version` to `"0.7"`, or follow the v0.8 steps above as well. Then validate and merge again.
 
 The v0.5 template came with skill versions 0.5 and 0.6. A manifest without `input` counts as `from-rfp`. To record a statement of work or BRD as the source, add `"input": "from-sow"` to the manifest on a copy.
 

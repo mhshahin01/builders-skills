@@ -20,6 +20,41 @@ def master_name(manifest):
     return f"{manifest['slug']}-proposal-master.md"
 
 
+def name_patterns(manifest):
+    found = {}
+    for field, placeholder in (("service_provider", "{service-provider}"), ("client", "{client}")):
+        full = " ".join(str(manifest.get(field) or "").split())
+        if not full or full.startswith("{"):
+            continue
+        short = [part.strip() for group in re.findall(r"\(([^)]*)\)", full) for part in re.split(r"[/,;]", group)]
+        for name in (full, " ".join(re.sub(r"\([^)]*\)", " ", full).split()), *(s for s in short if len(s) > 2)):
+            if name:
+                found.setdefault(name, placeholder)
+    patterns = []
+    for name, placeholder in sorted(found.items(), key=lambda n: -len(n[0])):
+        prefix = "[\u0648\u0641\u0628\u0643\u0644]{0,2}" if re.match("[\u0600-\u06ff]", name) else ""
+        body = r"\s+".join(re.escape(word) for word in name.split())
+        patterns.append((re.compile(rf"(?<!\w)({prefix}){body}(?!\w)", 0 if len(name) < 4 else re.I), placeholder))
+    return patterns
+
+
+def anonymous(value, manifest):
+    text = str(value)
+    for pattern, placeholder in name_patterns(manifest):
+        text = pattern.sub(lambda m, p=placeholder: m[1] + p, text)
+    return text
+
+
+def named_line(text, manifest, sections):
+    entries = {a: [{"order": 1, "section": s.number, "file": s.filename, "status": status}
+                   for s in sections if int(s.number) in numbers for status in STATUSES] for a, numbers in SECTIONS.items()}
+    fixed = html.unescape(render_master(sections, {
+        "project": "-", "tender_ref": "-", "proposal_type": "both", "baseline": "-", "language": "English", "mode": "chunks combined",
+        "generation": "parts whole", "status": " ".join(STATUSES), "updated_utc": "-", "sources": ["-"], "brd_handoff": True, **entries}))
+    patterns = [p for p, _ in name_patterns(manifest) if not p.search(fixed)]
+    return next((line.strip() for line in text.splitlines() if any(p.search(line) for p in patterns)), None)
+
+
 def section_rows(lines):
     active = False
     for index, line in enumerate(lines):
@@ -37,10 +72,10 @@ def section_rows(lines):
                 yield index, target, cells
 
 
-def inclusion(entry):
+def inclusion(entry, manifest=None):
     if entry.get("include", True) is not False:
         return "Yes", "-"
-    return "No", cell(entry.get("exclusion_reason") or "") or "-"
+    return "No", cell(anonymous(entry.get("exclusion_reason") or "", manifest or {})) or "-"
 
 
 def update_master_status(root, manifest, entry, previous_status=None):
@@ -60,7 +95,7 @@ def update_master_status(root, manifest, entry, previous_status=None):
     if current != entry["status"] and current in ((previous_status,) if previous_status else STATUSES):
         cells[4] = cells[4].replace(current, entry["status"])
         changed = True
-    include, reason = inclusion(entry)
+    include, reason = inclusion(entry, manifest)
     for position, value in ((5, include), (6, reason)):
         if cells[position].strip() != value:
             cells[position] = f" {value} "
@@ -82,7 +117,8 @@ def project_pointer(manifest):
         f"Start with the [proposal master]({master_name(manifest)}) for the section files and review progress. "
         f"The drafting language is {cell(manifest['language'])}. Confirm the submission language "
         f"{'with the bid owner' if manifest.get('input') == 'from-sow' else 'in the tender'}.\n\n"
-        "Keep this README, the master and all internal records out of client files.\n"
+        "See the [presales to-do](22-todo.md) for the next actions.\n\n"
+        "Keep this README, the to-do, the master and all internal records out of client files.\n"
     )
 
 
@@ -174,7 +210,9 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
             "**Template v0.6 · Internal working file**", "",
             "Start here. Select a section to open its template. Use a separate working copy for each proposal. "
             "Keep this index and the BRD handoff out of client files.", "",
+            "Follow the [presales to-do](../22-todo.md) for the next actions. "
             "Ask the buyer through [open items](../open-items.md). Keep internal questions in internal/open-items.md.", "",
+            "Name no company in this index. Keep `{service-provider}` and `{client}`.", "",
             "## Section index", "",
             "| No. | Section | Use in | Subsections |",
             "| --- | --- | --- | --- |",
@@ -190,14 +228,15 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
     else:
         title_by_number = {s.number: s.title for s in sections}
         lines = [
-            f"# {title} | {cell(manifest['project'])}", "",
+            f"# {title} | {cell(anonymous(manifest['project'], manifest))}", "",
             "**Internal working file.** Open a section below. A link means the file exists. "
-            "Pending sections still need a response. Keep this index out of client files.", "",
+            "Pending sections still need a response. Keep this index out of client files. "
+            "It names no company: the names are in the manifest.", "",
             "| Project details | Current value |", "| --- | --- |",
-            f"| Client | {cell(manifest['client'])} |",
-            f"| Service provider | {cell(manifest.get('service_provider') or '{service-provider}')} |",
+            "| Client | {client} |",
+            "| Service provider | {service-provider} |",
             f"| Input | {manifest.get('input', 'from-rfp')} |",
-            f"| {'SoW or BRD' if manifest.get('input') == 'from-sow' else 'Tender'} reference | {cell(manifest['tender_ref']) or '-'} |",
+            f"| {'SoW or BRD' if manifest.get('input') == 'from-sow' else 'Tender'} reference | {cell(anonymous(manifest['tender_ref'], manifest)) or '-'} |",
             f"| Proposal and version | {manifest['proposal_type']} · {cell(manifest['baseline'])} |",
             f"| Language | {cell(manifest['language'])} |",
             f"| Mode and generation | {manifest['mode']} · {manifest['generation']} |",
@@ -209,7 +248,8 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
         ]
         if manifest["sources"]:
             lines += ["", "Check the [source register](internal/source-register.md) before drafting."]
-        lines += ["", "Ask the buyer through [open items](open-items.md). Keep internal questions in internal/open-items.md."]
+        lines += ["", "Follow the [presales to-do](22-todo.md) for the next actions.",
+                  "", "Ask the buyer through [open items](open-items.md). Keep internal questions in internal/open-items.md."]
         for audience in SECTIONS:
             if not manifest[audience]:
                 continue
@@ -219,7 +259,7 @@ def render_master(sections, manifest=None, handoff="../internal/brd-handoff.md")
             for entry in manifest[audience]:
                 num = entry["section"]
                 label = f"{num}. {title_by_number[num]}"
-                include, reason = inclusion(entry)
+                include, reason = inclusion(entry, manifest)
                 lines.append(f"| {entry['order']} | [{label}]({quote(entry['file'])}) | Same as section | "
                              f"{entry['status']} | {include} | {reason} |")
         handoff = "internal/brd-handoff.md" if manifest["brd_handoff"] else None

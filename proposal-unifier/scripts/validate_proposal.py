@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import html
 import json
 import re
 import sys
@@ -9,7 +10,7 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from proposal_master import console, inclusion, master_name, section_rows
+from proposal_master import console, inclusion, master_name, named_line, section_rows
 from proposal_template import (
     CHUNKS_DIR,
     TEMPLATE_PATH,
@@ -26,14 +27,16 @@ from boundaries import REQUIRED_BOUNDARIES, check_delivery_boundaries
 from clarifications import CURRENCY, EXPORT_GLOB, FILE as CLARIFICATIONS, MARKER_LINK_RE, PRICE_RE, check_clarifications
 from editorial import check_editorial
 from merge_proposal import HANDOFF_RE, chunk_path, output_path, read_manifest, render
+from todo import FILE as TODO, FIRST_VERSION, check_todo, version_of
 from traceability import (
     PRB_RE, OBJ_RE, SRC_RE, DEL_RE, AT_RE, retained_locations, delivery_ids,
     check_problem_framing, check_requirements, problem_rows, objective_links, tables_in, split_row,
     units, substantive, ASSUMPTION_RE, FREQUENCY_RE, normalize, cites_source, REQ_RE as REQ_ID_RE, requirement_rows,
 )
 
-VERSION = "0.7"
-COMPATIBLE_VERSIONS = ("0.5", "0.6", "0.7")
+VERSION = "0.8"
+COMPATIBLE_VERSIONS = ("0.5", "0.6", "0.7", "0.8")
+CURRENT_TEMPLATE_VERSIONS = ("0.7", "0.8")
 RENAMED_HEADINGS = {
     "1.2 Bidder and Contact Information": "1.2 Service Provider and Contact Information",
     "10.4 Governance and Decision Rights": "10.4 Governance and Responsibility Matrix",
@@ -83,8 +86,8 @@ LOREM_RE = re.compile(r"\blorem ipsum\b|\bdolor sit amet\b", re.I)
 INTERNAL_FILE_RE = re.compile(
     r"(?<![\w-])(?:\.\./)*internal/(?!external\b)[\w./-]*(?<!\.)|[\w.-]*(?:open-items(?:-round-\d+-BUYER)?\.md"
     r"|(?:decision-log|source-register|requirement-register|evidence-register|review-checklist|brd-handoff|deck-outline)(?:\.md)?"
-    r"|product-requirements\.md|manifest\.json|validation-results\.json|proposal-master\.md|-PREVIEW\b(?:\.md)?)"
-    r"|\bsource registers?\b|\bbrd hand-?off\b|\bdecision logs?\b|\breview checklists?\b|(?<!submission )\bevidence registers?\b"
+    r"|product-requirements\.md|manifest\.json|validation-results\.json|22-todo\.md|proposal-master\.md|-PREVIEW\b(?:\.md)?)"
+    r"|\bpresales to-?do\b|\bsource registers?\b|\bbrd hand-?off\b|\bdecision logs?\b|\breview checklists?\b|(?<!submission )\bevidence registers?\b"
     r"|\brequirements? registers?\b", re.I)
 RECORD_ID_RE = re.compile(r"(?<![\w-])(?i:d|chk)[-\u2010\u2011\u2013]\d{3,}(?![\w-])")
 ROMAN_CONTEXT_RE = re.compile(r"\b(?:article|chapter|part|section|clause|annex|appendix|schedule|volume|book|title)\s*$", re.I)
@@ -313,7 +316,7 @@ def check_chunks(root, manifest, sections, report):
                     errors.append(f"{file}: expected a titled {sec} schedule with content")
                 continue
             section = sections[sec]
-            if str(manifest.get("skill_version")) != VERSION:
+            if str(manifest.get("skill_version")) not in CURRENT_TEMPLATE_VERSIONS:
                 found = [(lvl, RENAMED_HEADINGS.get(t, t)) for lvl, t in found]
             expected = [(1, section.heading)] + [(2, s.heading) for s in section.subsections]
             if found != expected:
@@ -497,6 +500,8 @@ def check_proposal_master(root, manifest, report):
         expected.add(handoff)
     if (root / CLARIFICATIONS).is_file():
         expected.add(CLARIFICATIONS)
+    if (root / TODO).is_file():
+        expected.add(TODO)
     errors = []
     for path, required in ((master, expected), (pointer, {master.name})):
         if not path.is_file() or path.is_symlink() or not (text := read(path).strip()):
@@ -507,6 +512,12 @@ def check_proposal_master(root, manifest, report):
         for target in sorted(required - targets):
             errors.append(f"{path.name}: missing link to {target}")
         if path == master:
+            if version_of(manifest) >= FIRST_VERSION:
+                shown = re.sub(r"\]\([^)]*\)", "]", html.unescape(strip_comments(strip_fences(text))))
+                named = named_line(shown, manifest, parse_template())
+                if named:
+                    errors.append(f"{path.name}: names the client or the service provider in {named[:120]!r}. "
+                                  "Write {client} or {service-provider}; the names stay in the manifest.")
             for _, target, cells in section_rows(visible.splitlines()):
                 if target in sections and cells[4].strip() != sections[target]["status"]:
                     errors.append(f"{target}: master status {cells[4].strip()!r} differs from manifest {sections[target]['status']!r}. "
@@ -765,7 +776,7 @@ def check_handoff(root, manifest, texts, report):
 
 def check_attachments(root, manifest, report):
     errors, pending, available, paths = [], [], set(), set()
-    private = [root / "README.md", root / "proposal-master.md", root / CLARIFICATIONS, *proposal_masters(root)]
+    private = [root / "README.md", root / "proposal-master.md", root / CLARIFICATIONS, root / TODO, *proposal_masters(root)]
     if manifest.get("attachments"):
         private.extend((root / "internal").rglob("*"))
     private_hashes = {hashlib.sha256(p.read_bytes()).hexdigest() for p in private if p.is_file() and not p.is_symlink()}
@@ -1052,6 +1063,7 @@ def validate(root, manifest, report):
     check_client_ids(root, manifest, texts, report)
     check_internal_records(root, manifest, texts, report)
     record_columns(root, report)
+    check_todo(root, manifest, report)
     check_placeholders(manifest, texts, report)
     check_sources(root, manifest, report)
     check_price_separation(root, manifest, {**texts, **labels}, report)
@@ -1062,7 +1074,7 @@ def validate(root, manifest, report):
                  (p.name.endswith(("-register.md", "-proposal-master.md")) or p.name == "review-checklist.md")]
         if empty:
             report.result("Internal review records", [f"Complete the empty record {name}." for name in empty])
-    for name in ("README.md", CLARIFICATIONS):
+    for name in ("README.md", CLARIFICATIONS, TODO):
         if (root / name).is_file():
             files.append(root / name)
     files += sorted(p for p in root.glob(EXPORT_GLOB) if p.is_file())

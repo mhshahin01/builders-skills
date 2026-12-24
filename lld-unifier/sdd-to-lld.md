@@ -85,7 +85,7 @@ BRD chunk 14 is a working artifact: the LLD reads its Mockup coverage rows (the 
    | Active use case | Its `UC-NN: Title` heading in the BRD (level 2 in a chunked BRD, level 4 in a combined one) |
    | Merged or removed use case | The `## Use Case Summary` heading (`#use-case-summary`) in the BRD file that holds it: `05-user-journeys-overview.md` in a chunked BRD, `05-user-journeys-and-use-cases.md` in a small one, or the combined file |
    | SDD §7.3 | The §7.3 heading in SDD chunk 03, or in the combined SDD |
-   | Test case | The BRD chunk 16 feature-area heading (`## N. [Feature area] (...)`) that holds it |
+   | Test case | The BRD chunk 16 feature-area heading that holds it: `### n. [Feature area] (...)` inside its `## Phase N` block, or `## n. [Feature area] (...)` in a BRD written before the phase blocks |
    | A screen with a chunk 14 Mockup coverage row (the screen reference), cited by that row's ID: its `MK-NN`, or the screen ID that keys it in a BRD written before `MK-NN` | BRD chunk 14 `### Mockup coverage` (`14-todo.md#mockup-coverage`) |
    | A screen ID with no chunk 14 row (only where the BRD text carries one) | The BRD heading whose text carries it |
    | LLD workflow block | The `### KEY/UC-NN: Title` heading in the owner's `04-implementation/<service>.md` (a same-file anchor in a combined LLD) |

@@ -151,7 +151,7 @@ flowchart LR
     class A dev
 ```
 
-These two directions have [no saved test run yet](_fixtures/known-gaps.md).
+These two directions have no saved test run yet.
 
 ### 5. Get a fast first draft
 
@@ -243,7 +243,7 @@ flowchart TB
 
 "The code already does it this way" is never a reason to change a document. Builders never edit documents: the skill that owns the document applies the update. A change you already decided is not asked again.
 
-The rules for both directions are in the skills, but [no saved test run covers the full chain yet](_fixtures/known-gaps.md).
+The rules for both directions are in the skills, but no saved test run covers the full chain yet.
 
 ## How documents stay consistent
 
@@ -322,5 +322,4 @@ Each skill has an English Word guide and a slide deck, in two sample designs.
 | [The stages in detail](docs/stages.md) | Every file each skill writes, what it asks, and when it stops |
 | [Conventions and mappings](docs/conventions-and-mappings.md) | Shared rules, who owns each fact, chunk-to-chunk mappings, and the full change flow |
 | [Setup and workflow](docs/setup.md) | Installation per agent, all arguments, and the suggested order |
-| [Known gaps](_fixtures/known-gaps.md) | What the saved test runs prove, and what they do not |
 | [AGENTS.md](AGENTS.md) | How to change a skill: principles, versions, guides, and checks |

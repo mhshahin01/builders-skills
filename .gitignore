@@ -14,7 +14,6 @@ __pycache__/
 
 # Tool output written into the working tree (Playwright MCP snapshots and logs)
 .playwright-mcp/
-_fixtures/runs-wip/
 
 # Local planning file for parallel agent work (not part of this suite)
 /PARALLEL-PLAN.md
@@ -24,3 +23,7 @@ docs/superpowers/
 
 # Company role files, kept local (not published)
 hivantic-org-unifier/
+
+# Test fixtures, checkers and the closed enhancements plan, kept local (not published)
+_fixtures/
+/UNIFIER-ENHANCEMENTS.md

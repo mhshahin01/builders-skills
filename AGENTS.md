@@ -23,7 +23,7 @@ Each skill's README states its version on line 3, for example `Version 1.0 (2026
 
 ## Guides
 
-Each skill keeps its guide documents in `guides/`: an English Word guide and deck in two sample designs (`design-a/` and `design-b/`), and `SYNCED.json`, which records the skill version and commit they match. `_fixtures/guides/sync_guides.py` compares a skill with its guides, rebuilds them and checks them. Its manual is [`_fixtures/guides/README.md`](_fixtures/guides/README.md). The build tools, the build inputs and the list of names that must not appear stay outside this repository.
+Each skill keeps its guide documents in `guides/`: an English Word guide and deck in two sample designs (`design-a/` and `design-b/`), and `SYNCED.json`, which records the skill version and commit they match. `_fixtures/guides/sync_guides.py` compares a skill with its guides, rebuilds them and checks them. Its manual is `_fixtures/guides/README.md`. The `_fixtures/` folder is git-ignored: it exists only in the owner's checkout. The build tools, the build inputs and the list of names that must not appear stay outside this repository.
 
 The root `README.md` links each guide file by name, and stays short: put detail in `docs/`. When a guide file is renamed or a skill joins, update its tables.
 
@@ -43,7 +43,7 @@ With a version bump (a behaviour or template change):
 
 ## Checks before each commit
 
-From the repository root:
+From the repository root, in a checkout that has the local `_fixtures/` folder:
 
 ```text
 python -B _fixtures/checkers/check_shared.py .
@@ -56,4 +56,4 @@ python -X utf8 -B _fixtures/guides/sync_guides.py check all
 - `check_chain_skills.py` reports some known problems today. It must report no new one.
 - `sync_guides.py check all` reports 0 problems. Its notes are for information.
 - Run the tests of the skill you changed too, for example `python -B -m pytest -q -p no:cacheprovider tests` from `pre-brd-unifier/scripts/`, or `node --test "pre-sdd-unifier/studio/tests/*.test.mjs"`.
-- The other checkers and their fixtures are listed in [`_fixtures/README.md`](_fixtures/README.md).
+- The other checkers and their fixtures are listed in `_fixtures/README.md`.

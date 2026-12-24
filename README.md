@@ -1,6 +1,6 @@
-# Product Documentation Skill Suite
+# Enterprise Builders Studio (EBS)
 
-Nine skills that take a product from an idea or a tender to built, audited code. Each skill acts as one employee: it reads the documents before it, writes its own, and hands over to the next. You make the decisions; the skills draft, check, and keep every document consistent with the others and with the code.
+EBS is a suite of nine skills that take a product from an idea or a tender to built, audited code. Each skill acts as one employee: it reads the documents before it, writes its own, and hands over to the next. You make the decisions; the skills draft, check, and keep every document consistent with the others and with the code.
 
 **On this page:** [The big picture](#the-big-picture) · [Skills by domain](#skills-by-domain) · [Use cases](#use-cases) · [How changes travel](#how-changes-travel) · [How documents stay consistent](#how-documents-stay-consistent) · [Quick start](#quick-start) · [Guides](#guides) · [More detail](#more-detail)
 

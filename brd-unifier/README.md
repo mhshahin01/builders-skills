@@ -2,7 +2,7 @@
 
 Version 1.3 (2026-12-23).
 
-The requirements stage of the suite: it converts ideas, SoWs, and existing documents into the house-template Business Requirements Document (stage 2, Requirements). It acts as the Product manager (Product Management & Business Development). The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of the Product Documentation Skill Suite (see the repo-root `README.md` for the full lifecycle).
+The requirements stage of the suite: it converts ideas, SoWs, and existing documents into the house-template Business Requirements Document (stage 2, Requirements). It acts as the Product manager (Product Management & Business Development). The chain runs pre-BRD, then BRD, then Pre-SDD, then SDD: a G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of Enterprise Builders Studio (EBS) (see the repo-root `README.md` for the full lifecycle).
 
 Guide documents (English Word and deck, two sample designs): [guides/](guides/).
 

@@ -43,7 +43,7 @@ def set_status(tracking, full, state, reason, agent):
     old = m.group(1).strip()
     card = card[:m.start()] + "| Status | %s |" % state + card[m.end():]
     if state == "Done":
-        card = re.sub(r"^(\| Agent / started / finished \| [^/|]*/ [^/|]*/ )—( \|)",
+        card = re.sub(r"^(\| Agent / started / finished \| [^/|]*/ [^/|]*/ )(?:-|\u2014)( \|)",
                       lambda g: g.group(1) + _today() + g.group(2), card, flags=re.M)
     card = card.rstrip("\n") + "\n| %s | %s | %s → %s | %s |\n" % (_today(), agent, old, state, reason)
     open(path, "w", encoding="utf-8").write(card)
@@ -100,7 +100,7 @@ def gap_du(tracking, full, gap, du, agent):
     lines.insert(at, row)
     open(gpath, "w", encoding="utf-8").write("\n".join(lines))
     if did:
-        drow = "| %s | Queued | %s | %s | %s | %s | %s | %s | %s | — | — | — | — | %s |" % (
+        drow = "| %s | Queued | %s | %s | %s | %s | %s | %s | %s | - | - | - | - | %s |" % (
             did, d[0], d[1], full, gid, d[2], d[3], d[4], _today())
         open(dpath, "w", encoding="utf-8").write(dtext.rstrip("\n") + "\n" + drow + "\n")
     print("gap-du: %s%s" % (gid, " + " + did if did else ""))

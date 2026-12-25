@@ -243,7 +243,7 @@ flowchart TB
 
 "The code already does it this way" is never a reason to change a document. Builders never edit documents: the skill that owns the document applies the update. A change you already decided is not asked again.
 
-The rules for both directions are in the skills, but no saved test run covers the full chain yet.
+The rules for both directions are in the skills. One test run covers the chain from the BRD to the code, with one change in each direction. It was a light run on a small example.
 
 ## How documents stay consistent
 

@@ -1,28 +1,28 @@
 {
   "skill": "tutorialize-unifier",
   "version": "1.0",
-  "commit": "9985f0a2e91b77179e482323fca6a2c48cc31067",
-  "date": "2026-12-20",
+  "commit": "2bbf9cdd0010dce65c876851ae62650b44a04ce1",
+  "date": "2026-12-25",
   "files": [
     {
       "path": "design-a/Tutorial-Template-Sections-v1.0.pptx",
       "bytes": 140670,
-      "sha256": "83b7683fd5d52f781175eb54f2a709f8408c52db3795625c8b1e6497d7e593fb"
+      "sha256": "adc6f2a28a401471a29c1d04c95a7bb4cdaa37d7568fd5d6e8989a2c47f0a768"
     },
     {
       "path": "design-a/Tutorial-Template-v1.0.docx",
       "bytes": 413775,
-      "sha256": "836997b0f80e8541aa8a5e7d1a28ae776ca0a93fd898b6792557d01d6d22796c"
+      "sha256": "a0fb59da3f9accb86e6364a2c8781dcac6fd7be60fcdfd00c281bda74cdfbbff"
     },
     {
       "path": "design-b/Tutorial-Template-Sections-v1.0.pptx",
-      "bytes": 188507,
-      "sha256": "01fbb71d65d70c99659c586ba0bbd27130f99c667ff7c693315897d40447bfd9"
+      "bytes": 188508,
+      "sha256": "f0261175a9cc8d5d93e8d0118672f89b2b1596f30780a5e2bdfbbe2d99741b22"
     },
     {
       "path": "design-b/Tutorial-Template-v1.0.docx",
       "bytes": 427427,
-      "sha256": "b08830342f75191970b7898e7c8732fe2b65585f23336af5374876161ca9c15b"
+      "sha256": "426f7d549be46d20080d204e647cdc03325b41e0ccd709d88897c0be4a3d8c67"
     }
   ]
 }

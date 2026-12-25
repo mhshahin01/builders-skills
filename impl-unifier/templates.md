@@ -156,7 +156,7 @@ Route a new match to Quick Review or drop it, per Review-mode rules.
 ## Owns
 - class `RoutingServiceImpl`
 - interface `RoutingService`
-- file `autoapply/src/main/java/com/chagaf/autoapply/routing/RoutingServiceImpl.java`
+- file `autoapply/src/main/java/com/example/autoapply/routing/RoutingServiceImpl.java`
 
 ## Touches (files outside Owns this task may change, with the reason)
 - `autoapply-api/pom.xml` - adds the AWS SDK dependency this task needs

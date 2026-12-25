@@ -72,7 +72,7 @@ The auditor never works in the repository's working tree:
 
 1. Tracker: `git worktree add --detach <short path> <task head commit>` (preferred: short path, avoids
    Windows path limits) or `git archive <head> | tar -x -C <short path>`. The prompt names that folder.
-   When the code root is a subfolder of the git root (here `implement-chagaf/` under `chagaf-platform`), the
+   When the code root is a subfolder of the git root (for example `backend/` under `acme-app`), the
    export holds the whole repository: the prompt names `<export>/<code root relative to the git root>` as the
    work folder (`git rev-parse --show-prefix` in the code root gives it).
    A stale export at that path is removed with `git worktree remove --force <path>` (then `git worktree prune`),

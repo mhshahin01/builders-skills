@@ -114,7 +114,7 @@ value means ask.
 | AUTOAPPLY/T-001 | Flyway: autoapply schema baseline | P1 | - | data | Done | - | - | codex | 2026-10-18 |
 | AUTOAPPLY/T-014 | RoutingServiceImpl.route (Review only) | P2 | - | domain | Planned | T-009, T-011 | UC-23 | - | 2026-10-19 |
 
-Slice is `-` for keys in layer mode. In slice mode, a second table follows: `| Slice | Order | Title | Status | Tasks done / total | Delivered |`.
+The ID cell holds the plain ID or a link to the card (`[AUTOAPPLY/T-001](...)`). Slice is `-` for keys in layer mode. In slice mode, a second table follows: `| Slice | Order | Title | Status | Tasks done / total | Delivered |`.
 ~~~
 
 ## Task card `tracking/AUTOAPPLY/tasks/T-014-routing-service-route.md`

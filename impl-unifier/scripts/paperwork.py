@@ -22,6 +22,16 @@ def _today():
     return datetime.date.today().isoformat()
 
 
+def _write(path, text):
+    """An existing file keeps its line endings; a new one gets LF."""
+    nl = "\n"
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            nl = "\r\n" if b"\r\n" in f.read() else "\n"
+    with open(path, "w", encoding="utf-8", newline=nl) as f:
+        f.write(text)
+
+
 def _card(tracking, full):
     key, tid = full.split("/")
     cards = glob.glob(os.path.join(tracking, key, "tasks", tid + "-*.md"))
@@ -46,13 +56,13 @@ def set_status(tracking, full, state, reason, agent):
         card = re.sub(r"^(\| Agent / started / finished \| [^/|]*/ [^/|]*/ )(?:-|\u2014)( \|)",
                       lambda g: g.group(1) + _today() + g.group(2), card, flags=re.M)
     card = card.rstrip("\n") + "\n| %s | %s | %s → %s | %s |\n" % (_today(), agent, old, state, reason)
-    open(path, "w", encoding="utf-8").write(card)
+    _write(path, card)
 
     ipath = os.path.join(tracking, "index.md")
     lines = open(ipath, encoding="utf-8").read().split("\n")
     hit = False
     for i, l in enumerate(lines):
-        if l.startswith("| [%s]" % full):
+        if re.match(r"\|\s*(?:\[%s\]|%s\s*\|)" % (re.escape(full), re.escape(full)), l):
             c = _cells(l)
             head = next(x for x in lines if x.startswith("| Task") or x.startswith("| ID"))
             names = [h.lower() for h in _cells(head)]
@@ -64,7 +74,7 @@ def set_status(tracking, full, state, reason, agent):
             hit = True
     if not hit:
         sys.exit("paperwork: %s has no index.md row" % full)
-    open(ipath, "w", encoding="utf-8").write("\n".join(lines))
+    _write(ipath, "\n".join(lines))
     print("set-status: %s %s → %s" % (full, old, state))
 
 
@@ -96,13 +106,13 @@ def gap_du(tracking, full, gap, du, agent):
         gid, g[0], g[1], _today(), agent, full, g[2], g[3], owner, full)
     lines = gtext.split("\n")
     last = [i for i, l in enumerate(lines) if l.startswith("| %s/GAP-" % key)]
-    at = (last[-1] + 1) if last else len(lines)
+    at = (last[-1] + 1) if last else len(gtext.rstrip("\n").split("\n"))
     lines.insert(at, row)
-    open(gpath, "w", encoding="utf-8").write("\n".join(lines))
+    _write(gpath, "\n".join(lines))
     if did:
         drow = "| %s | Queued | %s | %s | %s | %s | %s | %s | %s | - | - | - | - | %s |" % (
             did, d[0], d[1], full, gid, d[2], d[3], d[4], _today())
-        open(dpath, "w", encoding="utf-8").write(dtext.rstrip("\n") + "\n" + drow + "\n")
+        _write(dpath, dtext.rstrip("\n") + "\n" + drow + "\n")
     print("gap-du: %s%s" % (gid, " + " + did if did else ""))
     return gid, did
 
@@ -121,8 +131,8 @@ def close_out(tracking, full, evidence, gaps, reason, journal, agent, audit_repo
         text = open(audit_report, encoding="utf-8").read()
         verdict = re.search(r"\b(PASS-minor|PASS|FAIL)\b", text)
         verdict = verdict.group(1) if verdict else "PASS"
-        open(os.path.join(adir, "%s-audit-%d.md" % (tid, n)), "w", encoding="utf-8").write(
-            "# %s audit %d: %s\n\n%s\n" % (full, n, verdict, text.strip()))
+        _write(os.path.join(adir, "%s-audit-%d.md" % (tid, n)),
+               "# %s audit %d: %s\n\n%s\n" % (full, n, verdict, text.strip()))
         evidence = [e for e in evidence if not e.startswith("Audit:")] + [
             "Audit: [%s-audit-%d](../audits/%s-audit-%d.md) %s" % (tid, n, tid, n, verdict)]
     for g in gaps:
@@ -134,7 +144,7 @@ def close_out(tracking, full, evidence, gaps, reason, journal, agent, audit_repo
             m = re.search(r"^## Doc updates[^\n]*\n", card, re.M)
             line = "- %s (%s)\n" % (did, gid)
             card = card[:m.end()] + line + card[m.end():] if m else card.rstrip("\n") + "\n\n## Doc updates\n" + line
-            open(path, "w", encoding="utf-8").write(card)
+            _write(path, card)
     fpath = os.path.join(tracking, "flakes.md")
     if os.path.exists(fpath):
         for line in open(fpath, encoding="utf-8").read().splitlines():
@@ -142,25 +152,24 @@ def close_out(tracking, full, evidence, gaps, reason, journal, agent, audit_repo
             if len(c) >= 3 and c[1]:
                 gap_du(tracking, full, "test|minor|%s|order or start-up flake: %s failed in the %s run and passed "
                        "alone (pre-flight re-run once)|tracker" % (c[1], c[1], c[2]), "-", agent)
-        open(fpath, "w", encoding="utf-8").write("")
+        _write(fpath, "")
     if evidence:
         path = _card(tracking, full)
         card = open(path, encoding="utf-8").read()
         bullets = "".join("- %s\n" % e for e in evidence)
-        m = re.search(r"^## Evidence\n", card, re.M)
+        m = re.search(r"^## Evidence\b[^\n]*\n", card, re.M)
         if m:
             card = card[:m.end()] + bullets + card[m.end():]
         else:
             h = re.search(r"^## History", card, re.M)
             at = h.start() if h else len(card)
             card = card[:at] + "## Evidence\n" + bullets + "\n" + card[at:]
-        open(path, "w", encoding="utf-8").write(card)
+        _write(path, card)
     set_status(tracking, full, "Done", reason or "Done", agent)
     if journal:
         jdir = os.path.join(tracking, "journal")
         os.makedirs(jdir, exist_ok=True)
         jpath = os.path.join(jdir, _today() + ".md")
-        head = "" if os.path.exists(jpath) else "# Journal %s\n\n" % _today()
-        with open(jpath, "a", encoding="utf-8") as f:
-            f.write(head + "- %s\n" % journal)
+        text = open(jpath, encoding="utf-8").read() if os.path.exists(jpath) else "# Journal %s\n\n" % _today()
+        _write(jpath, text + "- %s\n" % journal)
     print("close-out: %s Done" % full)

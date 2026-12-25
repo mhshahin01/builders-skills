@@ -1,6 +1,6 @@
 # LLD Unifier
 
-Version 1.1 (2026-12-24).
+Version 1.2 (2026-12-25).
 
 The detailed-design stage of the suite: authors, transforms, or unifies a Low-Level Design (LLD) for the services of an SDD (by default all of them, one `04-implementation/` file per service, or per module in a modular monolith) into the user's standard template (stage 6, Detailed design). It acts as the Tech Lead (Software Development & Delivery). Part of Enterprise Builders Studio (EBS) (see the repo-root `README.md` for the full lifecycle).
 

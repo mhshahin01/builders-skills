@@ -11,7 +11,7 @@ Read from SKILL.md § Workflow per command. Rules, read budget and quality check
    `13-testing.md` § E2E Spec Traceability, `17-specs.md` § Roadmap. Record paths in `config.md`.
 3. Write `tracking/config.md` (incl. § Audit checks: detect migration tool, API spec, test, lint commands
    from the repo and propose them), empty `index.md`, `gaps.md`, `ownership.md`, `lessons.md`,
-   `changes.md`, `doc-updates.md`, `journal/`; config § Doc updates with the defaults (LLD/SDD `auto`,
+   `changes.md`, `doc-updates.md`, `journal/`, and `.gitignore` with the line `.preflight.lock`; config § Doc updates with the defaults (LLD/SDD `auto`,
    BRD/SoW `ask`) and the docs repo path (doc-impact-rules.md § 4), and the `Board` row: `<docs root>/unifier-status.md` (§ The tracker's board row).
 3b. **Inventory existing code** (discovery-rules.md § 1) → `tracking/inventory.md`. Print counts by kind
    and key guess ("found 14 endpoints, 6 screens, 9 migrations"). Nothing is marked done here.

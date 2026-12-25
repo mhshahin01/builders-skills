@@ -106,7 +106,8 @@ user made in chat, an approach the tracker or agent chose (pattern, library, sch
 
 Effects:
 
-1. Affected not-started tasks → `Stale`; affected Done/Verified → `Done-stale`; rework task created.
+1. Affected not-started tasks → `Stale`; affected Done/Verified → `Done-stale`; rework task created. When it is Done, each
+   corrected card gets the new rule (status-rules.md § Corrected card rule).
 2. Superseded planning decisions and lessons → marked `Superseded by CHG-NNN` (not deleted).
 3. **Anti-resurrection:** `start` and the double-build gate grep `changes.md` for every owned item; an item
    listed as removed/replaced in an active CHG → stop and show the CHG. Audit flags code that brings a

@@ -37,7 +37,7 @@ def stamp_start(tracking, full):
         print("history: %s start already stamped %s (kept)" % (full, clock[full]))
         return
     clock[full] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
-    with open(p, "w", encoding="utf-8") as f:
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
         json.dump(clock, f, indent=1, sort_keys=True)
     print("history: %s start stamped %s" % (full, clock[full]))
 

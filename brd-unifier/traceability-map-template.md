@@ -49,7 +49,7 @@ One row per NFR of BRD chunk 10, sorted by number, then one UI/UX standards row 
 | SDD | sdd-unifier | The Realised in cell of the NFR's row in SDD chunk 14, §18.5 NFR Targets | As written; NA for the UI/UX standards row |
 | Code (frontend) | impl-unifier | The routes with a component whose `data.screen` is one of the row's screens | As in the Use cases table; NA when none, and for the UI/UX standards row |
 | TC (UAT/BAT) | brd-unifier | Every test case in BRD chunk 16 whose Related UC cell names the NFR; for the UI/UX standards row, whose Related UC cell cites `11 / [section]` | As in the Use cases table; NA when none |
-| Tests (automated) | impl-unifier | The Playwright specs not named after a use case that the LLD testing chunk (13) maps to the NFR, or to the UI/UX standards | ``` `[file].spec.ts` (Playwright) ```; NA when none |
+| Tests (automated) | impl-unifier | Java test classes with `@Tag("[KEY]/NFR-NN")` on the class or a method, Jest specs that name `[KEY]/NFR-NN`, and the Playwright specs not named after a use case that the LLD testing chunk (13) maps to the NFR, or to the UI/UX standards | ``` `[TestClass]` ```, ``` `[file].spec.ts` (Jest) ```, ``` `[file].spec.ts` (Playwright) ```; NA when none |
 
 | Requirement | Screens | SDD | Code (frontend) | TC (UAT/BAT) | Tests (automated) |
 |---|---|---|---|---|---|

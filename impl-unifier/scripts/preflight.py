@@ -12,7 +12,7 @@ Checks per task (rows: PASS / FAIL / INFO / SKIPPED; any FAIL fails the run):
   P1 clean tree      code root has no uncommitted or untracked change outside tracking/
   P2 commits         start commit is an ancestor of HEAD; no merges; every code commit since it has
                      exactly one `Task:` trailer (git trailer parsing); at least one is this task's
-  P3 status          card Status equals index.md and is In progress, In review or Adopted
+  P3 status          card Status equals index.md and is In progress, In review or Adopted (with --lint also Done or Verified)
   P4 owned items     every Owns bullet parses and its item exists (types, files, migrations, tables,
                      endpoints, screens, jobs); unparsable bullets or no items FAIL
   P5 related tests   the --quick set (own, always-run, migration neighbours, covering tests), reused from a passing
@@ -90,7 +90,8 @@ GREP_EXCLUDES = " ".join("--exclude-dir=" + d for d in SKIP_DIRS)
 RISK_PATTERNS = (r"Cipher|_enc\b|encrypt|decrypt|KmsClient|@RequiresPermission|@PreAuthorize|authorize\(|"
                  r"AccessPort|volatile|synchronized|ReentrantLock|Atomic[A-Z]|ConcurrentHashMap|FOR UPDATE|"
                  r"SKIP LOCKED|[Cc]onsent|\bsend[A-Z(]|[Ss]ubmi(t|ssion)|DELETE FROM|UPDATE [a-z_.]+ SET|"
-                 r"[Rr]etention|password|credential|[Ss]ecret")
+                 r"class \w*Retention|minus\w*\(.*[Rr]etention|\b(?:delete|purge)\w*(?:Before|OlderThan|Expired)\w*\(|"
+                 r"password|credential|[Ss]ecret")
 # template bindings that change behaviour (not display): state, focus, events, control flow
 TEMPLATE_BINDINGS = (r"\[(?:disabled|hidden|required|readonly|attr\.[\w-]+|tabindex)\]=\"[^\"]+\"|"
                      r"\((?!ngModelChange\b)[\w.]+\)=\"[^\"]+\"|"
@@ -342,14 +343,15 @@ def migration_neighbours(start, files, code_root, repo_prefix):
     """{test FQCN: schema.table}: test classes naming a table that a migration the task adds writes or alters but did
     not create (seed rows, a new column). They count or pin that table's rows and break without any change to their
     files (PLATFORM/T-029: V1_009 seeded an eighth config_setting row; ConfigurationControllerIT pinned seven). A
-    table name without an underscore must appear schema-qualified, so a plain word never matches."""
+    table name without an underscore must appear schema-qualified, or in SQL when the migration sits in db/migration
+    itself, so a plain word never matches."""
     tables = set()
     for f in sorted(files):
         if not MIGRATION.search(f) or not os.path.isfile(os.path.join(code_root, f)):
             continue
         if start and git(["cat-file", "-e", "%s:%s%s" % (start, repo_prefix, f)], code_root)[0] == 0:
             continue
-        schema = f.split("/")[-2].lower()
+        schema = migration_schema(f).lower()
         sql = re.sub(r"--[^\n]*", "", open(os.path.join(code_root, f), encoding="utf-8", errors="replace").read())
         created = {t.split(".")[-1].lower() for t in CREATE_SQL.findall(sql)}
         for t in WRITE_SQL.findall(sql):
@@ -359,8 +361,9 @@ def migration_neighbours(start, files, code_root, repo_prefix):
     out = {}
     for fq, (_, text) in sorted(test_sources(code_root).items()) if tables else []:
         for schema, bare in sorted(tables):
-            if re.search(r"\b%s\.%s\b" % (schema, bare) if "_" not in bare else r"\b%s\b" % bare, text):
-                out[fq] = "%s.%s" % (schema, bare)
+            plain = r"\b%s\.%s\b" % (schema, bare) if schema else r"(?i)\b(?:from|into|update|join|table)\s+%s\b" % bare
+            if re.search(plain if "_" not in bare else r"\b%s\b" % bare, text):
+                out[fq] = "%s.%s" % (schema, bare) if schema else bare
                 break
     return out
 
@@ -550,7 +553,7 @@ def quick_tests(cfg, tracking, code_root, rel_tracking, repo_prefix, tasks, extr
             cache.pop(key, None)
         else:
             cache[key] = {"tree": tree, "detail": ", ".join("%s %d" % kv for kv in why.items())}
-        json.dump(cache, open(cache_path, "w", encoding="utf-8"), indent=1)
+        json.dump(cache, open(cache_path, "w", encoding="utf-8", newline="\n"), indent=1)
     print("\n%s: %s" % ("OWN" if own_only else "QUICK", "FAIL" if failed else "PASS"))
     return 1 if failed else 0
 
@@ -715,6 +718,7 @@ def task_commit(code_root, full, message, paths, tracking_only, coauthor):
     trailers and P2 then rejects the commit."""
     if not paths:
         sys.exit("commit: --paths is required")
+    paths = paths + [":(exclude,glob)**/" + RUN_LOCK]
     rc, _, err = git(["add", "--"] + paths, code_root)
     if rc != 0:
         sys.exit("commit: git add failed: " + err.strip())
@@ -994,7 +998,21 @@ def bean_types(code_root):
     return out
 
 
-MIGRATION = re.compile(r"(^|/)db/migration/[^/]+/V(\d+)_(\d+)__[^/]*\.sql$")
+MIGRATION = re.compile(r"(?:^|/)db/migration/(?:[^/]+/)*V(\d+(?:[._]\d+)*)__[^/]*\.sql$")
+
+
+def version_key(text):
+    """Flyway's order: numbers split by a dot or an underscore, trailing zeros ignored."""
+    parts = [int(n) for n in re.split(r"[._]", text)]
+    while len(parts) > 1 and not parts[-1]:
+        parts.pop()
+    return parts
+
+
+def migration_schema(f):
+    """The sub-folder of db/migration that holds the file, '' for a file in db/migration itself."""
+    folder = f.rsplit("/", 2)[-2]
+    return "" if folder == "migration" else folder
 
 
 def migration_order(start, mine, code_root, repo_prefix):
@@ -1008,26 +1026,27 @@ def migration_order(start, mine, code_root, repo_prefix):
             continue
         folder = f[:f.rfind("/")]
         names = git(["ls-tree", "--name-only", start, "--", folder + "/"], code_root)[1].split()
-        present = [(int(x.group(1)), int(x.group(2))) for n in names for x in [re.search(r"V(\d+)_(\d+)__", n)] if x]
-        new = (int(m.group(2)), int(m.group(3)))
-        if present and new <= max(present):
-            bad.append("%s: V%d_%03d is not above the highest version at start V%d_%03d (use the next free version)"
-                       % (f, new[0], new[1], max(present)[0], max(present)[1]))
-        elif present:
-            bad += pinned_versions(code_root, folder.rsplit("/", 1)[-1], max(present))
+        present = [x.group(1) for n in names for x in [re.search(r"(?:^|/)V(\d+(?:[._]\d+)*)__", n)] if x]
+        top = max(present, key=version_key, default=None)
+        if top and version_key(m.group(1)) <= version_key(top):
+            bad.append("%s: V%s is not above the highest version at start V%s (use the next free version)"
+                       % (f, m.group(1), top))
+        elif top and migration_schema(f):
+            bad += pinned_versions(code_root, migration_schema(f), top)
     return bad
 
 
 def pinned_versions(code_root, schema, old):
     """A test line that names the schema and the old highest version ('1.007' or V1_007) still pins it after a new
     migration: it fails in the full run, so name it now (SHAREDKERNEL/T-009 pre-flight 1)."""
-    lit = re.compile(r"(?<![\d.])(?:%d\.%03d|V%d_%03d)(?![\d])" % (old[0], old[1], old[0], old[1]))
+    dotted = re.sub("_", ".", old)
+    forms = ["V" + re.escape(old)] + ([re.escape(dotted)] if "." in dotted else [])
+    lit = re.compile(r"(?<![\d.])(?:%s)(?!\d)" % "|".join(forms))
     out = []
     for fq, (rel, text) in test_sources(code_root).items():
         for n, line in enumerate(text.splitlines(), 1):
             if schema in line and lit.search(line):
-                out.append("%s:%d still pins %s %d.%03d (the new migration is the highest now)"
-                           % (rel, n, schema, old[0], old[1]))
+                out.append("%s:%d still pins %s %s (the new migration is the highest now)" % (rel, n, schema, dotted))
     return out
 
 
@@ -1582,8 +1601,8 @@ def main():
                             mine.add(f)
 
         idx = (index_status(tracking, full) or "").split(" (")[0]
-        # a Done card at close-out is not a lint failure (S-17 wave 3)
-        ok = status == idx and status in ("In progress", "In review", "Adopted") + (("Done",) if a.lint else ())
+        # a finished card is not a lint failure (S-17 wave 3)
+        ok = status == idx and status in ("In progress", "In review", "Adopted") + (DONE_STATES if a.lint else ())
         rows.append((OK if ok else FAIL, "P3 status", "card=%s index=%s" % (status, idx)))
 
         items, bad = owned_items(card)
@@ -1782,7 +1801,7 @@ def main():
             out_dir = os.path.join(tracking, key, "preflight")
             os.makedirs(out_dir, exist_ok=True)
             path = os.path.join(out_dir, "%s-%s.md" % (tid, task_head[:7]))
-            open(path, "w", encoding="utf-8").write(text)
+            open(path, "w", encoding="utf-8", newline="\n").write(text)
             print("report: %s" % os.path.relpath(path, tracking).replace("\\", "/"))
     print("\n%s: %s" % ("LINT" if a.lint else "PRE-FLIGHT", "FAIL" if failed else "PASS"))
     sys.exit(1 if failed else 0)

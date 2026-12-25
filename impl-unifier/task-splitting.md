@@ -90,7 +90,8 @@ Every task card has `Risk`: `low`, `medium` or `high`, with a short reason. It s
 - Unsure → `medium`. `high` is for the list above only: 181 of the first 204 tasks were `high`, 81 of them
   size S, because one high-risk word anywhere in a touched file forced it, and each paid for the full audit.
 - Pre-flight P9 enforces the floor from the diff: a high-risk pattern on a line the task added, changed or
-  removed needs `high`; one elsewhere in a file the task edits needs at least `medium`. A `high` card whose
+  removed needs `high`; one elsewhere in a file the task edits needs at least `medium`. The word `retention` in a
+  setting or an answer field is no such pattern; the delete and the cut-off date it uses are. A `high` card whose
   diff changes no high-risk line may be set to `medium (P9: no high-risk line in the diff)` when nothing on
   the high list applies. Going below the P9 floor needs the user's words, quoted on the card.
 

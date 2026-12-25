@@ -130,8 +130,9 @@ the tracker writes. It owns these cells, each from the code by its rule, never f
   unit test roots) that name `<KEY>/UC-NN`, and the Playwright spec (in the e2e test folder) named
   `<key>-uc-NN-*.spec.ts` (`<key>` in lower case). `TBD` when there is none.
 - **Cross-cutting table:** Code (frontend) holds the routes with a component whose `data.screen` is one of the row's
-  screens; Tests (automated) holds the Playwright specs not named after a use case that the LLD testing chunk (13)
-  maps to the NFR, or to the UI/UX standards. `NA` when there is none.
+  screens; Tests (automated) holds the Java test classes with `@Tag("<KEY>/NFR-NN")` on the class or a method, the
+  Jest specs that name `<KEY>/NFR-NN`, and the Playwright specs not named after a use case that the LLD testing chunk
+  (13) maps to the NFR, or to the UI/UX standards. `NA` when there is none.
 - **Findings (GAP):** recompute the table: one row per endpoint (HTTP method and path, path variable names ignored)
   that a use case's APIs cell lists and its Code (backend) cell lacks, or the reverse.
 - **Header:** the Snapshot (UTC) and the code entry of the Sources line: the short HEAD commit, plus the note on

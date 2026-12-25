@@ -246,6 +246,22 @@ test('writers_lightPersonOnlyFacts_listFactsOnlyYouCanGive', (t) => {
   assert.deepEqual(schema.errors, []);
 });
 
+test('writers_lightOpenFactRow_isListedAndHoldsNoGate', () => {
+  const state = apply(unsignedLight(), [{ op: 'set', entry: 'CAP-10.1', value: null, owner_name: 'Dana Reyes', due: '2026-12-01' }]);
+  const model = E.compute(state, { now: NOW });
+  assert.deepEqual([model.gate.label, model.gate.lightFacts], [LIGHT, []]);
+  const f = E.fragments(state, model, { now: NOW });
+  for (const name of ['11-gate.md', '12-locked-items.md']) {
+    assert.ok(f[name].includes('| CAP-10.1 is Open. |'), name);
+    assert.ok(!f[name].includes('| HDR-07.1 is Open. |'), name);
+  }
+  const both = factsLight();
+  const text = E.fragments(both, E.compute(both, { now: NOW }), { now: NOW })['12-locked-items.md'];
+  const rows = text.split('| Fact only a person gives |')[1].split('\n').slice(2).filter((l) => l.startsWith('| '));
+  assert.equal(new Set(rows).size, rows.length);
+  assert.equal(rows.filter((l) => l.startsWith('| HDR-02.1 is Open')).length <= 2, true);
+});
+
 test('cli_validate_lightPersonOnlyFacts_notesEachFact', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'pre sdd light facts '));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

@@ -189,7 +189,7 @@ node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" embed "D:
 node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" --version
 ```
 
-It prints `engine 3.0.0, skill 1.0.0`. Run it once per run; chunk 00 and the handoff guide record the engine version.
+It prints `engine 3.0.0, skill 1.1.0`. Run it once per run; chunk 00 and the handoff guide record the engine version.
 
 ### Exit codes
 
@@ -321,7 +321,7 @@ The engine reads a light run from the state's `run.light`. With `run.light` fals
 | `09-rule-trace.md` | The rule trace |
 | `10-validation.md` | The blockers, conflicts, advisories, and unknowns |
 | `11-gate.md` | The gate result, the checklist, the sign-offs, the conditions, and the exceptions; with the label `Light - unsigned`, also the line `**Authorized for a light SDD only (Light - unsigned):** Yes` |
-| `12-locked-items.md` | Four tables: each locked entry with what it measures (the row's title and the entry's label or scope, in the register's words), its value (a data workload's value with its store kind, for example `(storeKind: relational)` on DAT-01), its status, its owner (as the register prints it, or the row's owner when the entry has none), and where it lands in the SDD; the calculations, each `CALC-NN` of `04-calculations.md` with what it measures and its value (TBD when open), which §18 cites; the target-shape decisions (hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option once one is set); and the landing table, each SDD place with the rows that land there, from the engine's landing map. With the label `Light - unsigned` it ends with a note and the table **What G3 still needs** (the engine's G3 problems) |
+| `12-locked-items.md` | Four tables: each locked entry with what it measures (the row's title and the entry's label or scope, in the register's words), its value with what it needs to be read alone (the store kind of DAT-01, for example `(storeKind: relational)`; the retention of DAT-02 and the locations of DAT-04, each with its own status where that differs from the entry's; the entry's window; the mark `P99` on CAP-07), its status, its owner (as the register prints it, or the row's owner when the entry has none), and where it lands in the SDD; the calculations, each `CALC-NN` of `04-calculations.md` with what it measures and its value (TBD when open; CALC-13 and CALC-14 say that they count every hour), which §18 cites; the target-shape decisions (hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option once one is set); and the landing table, each SDD place with the rows that land there, from the engine's landing map. With the label `Light - unsigned` it ends with a note and the table **What G3 still needs** (the engine's G3 problems) |
 
 The chunk templates (`chunks/*.md`, `TEMPLATE-COMBINED.md`) place a pair of markers wherever a fragment goes. The name in the marker is the fragment's file name:
 

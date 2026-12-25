@@ -445,7 +445,7 @@ test('cli_unknownCommand_exit3', (t) => {
 test('cli_version_printsBoth', () => {
   const run = cli(['--version']);
   assert.equal(run.code, 0);
-  assert.equal(run.out, 'engine 3.0.0, skill 1.0.0\n');
+  assert.equal(run.out, 'engine 3.0.0, skill 1.1.0\n');
 });
 
 test('cli_version_insideEsmProject_loadsEngine', (t) => {
@@ -455,7 +455,7 @@ test('cli_version_insideEsmProject_loadsEngine', (t) => {
   for (const name of ['cli.mjs', 'build.mjs', 'src', 'schema']) cpSync(join(studioDir, name), join(copy, name), { recursive: true });
   const run = spawnSync(process.execPath, [join(copy, 'cli.mjs'), '--version'], { cwd: root, encoding: 'utf8', windowsHide: true });
   assert.equal(run.status, 0, run.stderr);
-  assert.equal(run.stdout, 'engine 3.0.0, skill 1.0.0\n');
+  assert.equal(run.stdout, 'engine 3.0.0, skill 1.1.0\n');
 });
 
 function schemaKeywords(node, out = new Set()) {

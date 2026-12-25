@@ -36,6 +36,14 @@
 - Facts only a person gives may stay open in a light run (owner decision, 2026-12-18): HDR-02 or HDR-04 still `Open`, the `DT-01-STOP` that rests on HDR-02 alone, and an `Open` entry without an owner name or a due date do not hold G0 or G1. Nothing is invented: each is listed in the gate result's `lightFacts`, in the table **Facts only you can give** of `11-gate.md` and `12-locked-items.md`, and in `validate` `NOTE` lines. The first G3 problem says facts are still open, so G3 never reads approved while one is open. The finding stays in the validation fragment and `validation.blockers`; the blueprint's `export_status` reads `provisional` for it. Without `light`, the same states read exactly as before (`Draft`, `G0`, `G1`): 64 more old-against-new comparisons with these facts open are byte-identical.
 - New tests: `tests/light.test.mjs` (19).
 
+### Lock list and downtime budget (2026-12-25)
+
+- `12-locked-items.md`: a value now carries what it needs to be read alone: `P99` on CAP-07, the entry's window, the retention factor of DAT-02, and the primary and recovery location of DAT-04. A factor whose status differs from its entry's shows its own status.
+- Four rows now reach the lock list: OPS-03 (§11, §20), OPS-05 (§11), OPS-08 (§18.5) and REL-09 (§20).
+- CALC-13 and CALC-14 say in their label and note that they count every hour. Their values are unchanged. The allowance inside a REL-01 service window is stated by the SDD in §18.5.
+- The table **Facts only you can give** (gate fragment, locked-items fragment, Studio count) lists every open entry of a person-only row. `lightFacts` still lists only the facts that would hold G0 or G1 in a full run.
+- No computed value, gate rule, project-state field or content hash changes, so the engine version stays 3.0.0 and a signed Pre-SDD stays signed. The skill version goes to 1.1.0.
+
 ### Versions and formats
 
 - Engine and Studio 3.0.0, skill 1.0.0: `ENGINE_VERSION` and `SKILL_VERSION` in `src/engine.js`, stamped into the blueprint's `sources.engine` and `sources.skill`.

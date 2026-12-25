@@ -123,6 +123,27 @@ test('fragments_calculations_tbdNeverZero', () => {
   assert.ok(!options.split('\n').some((l) => cells(l).includes('0')), 'no zero stands in for a missing cost');
 });
 
+test('fragments_lockedItems_valueReadsAlone', () => {
+  const state = apply(approvedState(), [
+    { op: 'set', entry: 'REL-01.1', value: 99.7, window: 'Working days 06:00 to 20:00 UTC' },
+    { op: 'set', entry: 'DAT-04.1', value: 'yes' },
+    { op: 'set-factor', entry: 'DAT-04.1', factor: 'primaryLocation', value: 'Data center A' },
+    { op: 'set-factor', entry: 'DAT-04.1', factor: 'recoveryLocation', value: null },
+    { op: 'set', entry: 'DAT-02.1', value: null },
+    { op: 'set-factor', entry: 'DAT-02.1', factor: 'retentionDays', value: 365 },
+  ]);
+  const text = frag(state)['12-locked-items.md'];
+  const value = (id) => rowOf(text, id)[2];
+  assert.equal(value('REL-01.1'), '99.7 % (window: Working days 06:00 to 20:00 UTC)');
+  assert.match(value('CAP-07.1'), /^P99 [\d,]+ ms/);
+  assert.match(value('DAT-04.1'), /^yes \(primaryLocation: Data center A(, \w+)?; recoveryLocation: TBD/);
+  assert.match(value('DAT-02.1'), /^TBD \(retentionDays: 365, (Estimated|Confirmed)/);
+  for (const id of ['CALC-13', 'CALC-14']) assert.match(rowOf(text, id)[1], /, every hour counted$/);
+  for (const id of ['OPS-03.1', 'OPS-05.1', 'OPS-08.1', 'REL-09.1']) assert.equal(rowOf(text, id)[0], id);
+  const noP99 = frag(apply(state, [{ op: 'set', entry: 'CAP-07.1', value: null }]))['12-locked-items.md'];
+  assert.match(rowOf(noP99, 'CAP-07.1')[2], /^TBD/);
+});
+
 test('fragments_lockedItems_usesLandings', () => {
   const state = approvedState();
   const text = frag(state)['12-locked-items.md'];
@@ -147,7 +168,7 @@ test('fragments_lockedItems_usesLandings', () => {
   const noKind = frag(apply(state, [{ op: 'set-factor', entry: 'DAT-01.1', factor: 'storeKind', value: null }]))['12-locked-items.md'];
   assert.equal(rowOf(noKind, 'DAT-01.1')[2], 'Refund ledger, the system of record (storeKind: TBD)');
   const sentence = frag(apply(state, [{ op: 'set', entry: 'DAT-01.1', value: 'Refund requests and their decisions (REFUNDS 03).' }]))['12-locked-items.md'];
-  assert.equal(rowOf(sentence, 'DAT-01.1')[2], 'Refund requests and their decisions (REFUNDS 03) (storeKind: relational)', 'no trailing period before the factor');
+  assert.equal(rowOf(sentence, 'DAT-01.1')[2], 'Refund requests and their decisions (REFUNDS 03) (storeKind: relational, Confirmed)', 'no trailing period before the factor');
   const naData = frag(apply(state, [{ op: 'add', row: 'DAT-01', label: 'Audit trail' }, { op: 'na', entry: 'DAT-01.2', reason: 'No second store' }]))['12-locked-items.md'];
   assert.equal(rowOf(naData, 'DAT-01.2')[2], 'N/A: No second store');
   assert.deepEqual(['INT-03.1', 'CAP-08.1', 'REL-10.1'].map((id) => rowOf(text, id)[5]), ['§8.3, §18', '§18, §18.5', '§8.6, §11, §18.5']);

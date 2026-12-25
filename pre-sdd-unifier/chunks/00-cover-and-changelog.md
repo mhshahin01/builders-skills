@@ -13,7 +13,7 @@ PART OF: Pre-SDD - [Project Name]
 **Version:** [X.X] <!-- The current Pre-SDD version (project.pre_sdd_version); the master carries the same. -->
 **Mode:** [full | quick][, light] <!-- As the master's Generation line records it. -->
 **Gate:** [the engine's gate label: Draft | G0 | G1 | G2 | Blocked | G3 Approved | G3 Approved with conditions | Discovery | Light - unsigned] <!-- Copied from the gate fragment in chunk 11 (quick mode: from the engine's gate result, which reads Discovery). Never written from memory. -->
-**Engine:** pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.0.0] <!-- As `cli.mjs --version` prints them. -->
+**Engine:** pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.1.0] <!-- As `cli.mjs --version` prints them. -->
 **Author:** E2E Architect (pre-sdd-unifier)
 **Confirmer:** [Name of the person whose answers and confirmations this run records; one line per person who answered]
 **Signers:** [Each G3 signer with the roles they signed, or "Not signed"] <!-- From chunk 11; writing a signature here bumps nothing. -->
@@ -36,7 +36,7 @@ PART OF: Pre-SDD - [Project Name]
 
 ### Consuming SDD (child)
 
-<!-- The SDD that loads this Pre-SDD (sdd-unifier). This skill never writes into the SDD: it fills this row from the SDD's own chunk 00, whose Source Pre-SDD row names this Pre-SDD, the first time it finds one beside this folder. Filling the row adds a link, which is not a content change: it bumps nothing. Before any SDD exists: one row "None yet". -->
+<!-- The SDD that loads this Pre-SDD (sdd-unifier). This skill never writes into the SDD: it fills this row from the SDD's own chunk 00, whose Source Pre-SDD row names this Pre-SDD, the first time it finds one beside this folder, and brings Version and the loaded version in line with that chunk 00 in every later update. Filling the row adds a link, which is not a content change: it bumps nothing. Before any SDD exists: one row "None yet". -->
 
 | SDD | Version | Pre-SDD version it loaded | Link |
 |-----|---------|---------------------------|------|

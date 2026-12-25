@@ -43,7 +43,7 @@ const factorRows = {
 const landingTargets = ['Project Type', 'Q3', 'Q7', 'Q8', '§6 Notes', '§8.3', '§8.6', '§8.7', '§11', '§18', '§18.5', '§19', '§20'];
 
 test('versions_matchGlobalConstraints', () => {
-  assert.deepEqual([E.ENGINE_VERSION, E.SKILL_VERSION, E.STATE_SCHEMA_VERSION, E.BLUEPRINT_SCHEMA_VERSION], ['3.0.0', '1.0.0', '3.0.0', '2.0.0']);
+  assert.deepEqual([E.ENGINE_VERSION, E.SKILL_VERSION, E.STATE_SCHEMA_VERSION, E.BLUEPRINT_SCHEMA_VERSION], ['3.0.0', '1.1.0', '3.0.0', '2.0.0']);
 });
 
 test('GROUPS_namesAndChunkLetters_matchPlan', () => {
@@ -239,7 +239,10 @@ test('LANDINGS_rows_matchPlan', () => {
     ...land(['REL-01'], ['§8.6', '§18.5', 'Q3']),
     ...land(['REL-02'], ['§18.5', 'Q3']),
     ...land(numbered('REL', 3, 5), ['§8.6', '§11', '§18.5', '§19', '§20']),
-    ...land(['REL-06', 'REL-07', 'OPS-06'], ['§20']),
+    ...land(['REL-06', 'REL-07', 'REL-09', 'OPS-06'], ['§20']),
+    ...land(['OPS-03'], ['§11', '§20']),
+    ...land(['OPS-05'], ['§11']),
+    ...land(['OPS-08'], ['§18.5']),
     ...land(['DAT-09'], ['§8.6', '§20']),
     ...land(['DAT-03', 'DAT-06', 'SEC-01', 'SEC-02', 'SEC-05', 'SEC-06', 'SEC-08'], ['§11', '§6 Notes']),
     ...land(['DAT-04'], ['§8.6', '§8.7', '§11', '§6 Notes']),
@@ -263,7 +266,7 @@ test('LANDINGS_hardRows_allLandInTheSdd', () => {
   const hard = rowIds(allRows().filter((row) => row.defaultKind === 'hard'));
   assert.deepEqual(hard, ['BUS-07', 'BUS-08', 'DAT-03', 'DAT-04', 'DAT-06', 'SEC-01', 'SEC-04']);
   for (const id of hard) assert.ok((E.LANDINGS.rows[id] || []).includes('§11'), id);
-  assert.deepEqual(E.LANDINGS.factors, { 'DAT-01': ['storeKind'] });
+  assert.deepEqual(E.LANDINGS.factors, { 'DAT-01': ['storeKind'], 'DAT-02': ['retentionDays'], 'DAT-04': ['primaryLocation', 'recoveryLocation'] });
 });
 
 test('LANDINGS_preSddAnswers_landInTheSdd', () => {

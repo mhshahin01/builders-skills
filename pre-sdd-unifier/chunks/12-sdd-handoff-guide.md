@@ -27,7 +27,7 @@ AUDIENCE: sdd-unifier (the Software Architect). It reads this chunk first, then 
 | Authorized to start the SDD | [Yes / No] |
 | Authorized for a light SDD only | [Yes; only when the Gate reads Light - unsigned: omit the row otherwise] |
 | Signers | [Role: name, decision, YYYY-MM-DD, one per applicable role; a stand-in marked as one; or "Not signed"] |
-| Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.0.0] |
+| Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.1.0] |
 
 **How the SDD reads this gate:**
 
@@ -38,7 +38,7 @@ AUDIENCE: sdd-unifier (the Software Architect). It reads this chunk first, then 
 
 ## 12.2 Locked Items
 
-<!-- The engine renders the lock list (fragment `12-locked-items.md`): one row per entry of every row in the landing map, in register order, with the entry ID, what it measures (the row's title and the entry's label or scope, in the register's words), the value with its unit (TBD when it has none) and, for a data workload (DAT-01), its store kind, the status, the owner (as the register prints it; the row's owner when the entry has none), and where it lands in the SDD; then the calculations: each `CALC-NN` of chunk 04 with what it measures and its value with its unit (TBD when it is open), in chunk 04's words, which §18 cites; then the target-shape decisions: hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option when one is set; then the landing table: each SDD place with the rows that land there, in register order, from the engine's landing map. Paste it unchanged between the markers. -->
+<!-- The engine renders the lock list (fragment `12-locked-items.md`): one row per entry of every row in the landing map, in register order, with the entry ID, what it measures (the row's title and the entry's label or scope, in the register's words), the value with its unit (TBD when it has none) and what the value needs to be read alone (a P99 mark, the window, a data workload's store kind, the retention, the allowed locations), the status, the owner (as the register prints it; the row's owner when the entry has none), and where it lands in the SDD; then the calculations: each `CALC-NN` of chunk 04 with what it measures and its value with its unit (TBD when it is open), in chunk 04's words, which §18 cites (the two downtime budgets say that they count every hour); then the target-shape decisions: hosting, topology, the DR strategy per failure scope, the data shape (store kind and consistency), and the chosen option when one is set; then the landing table: each SDD place with the rows that land there, in register order, from the engine's landing map. Paste it unchanged between the markers. -->
 
 <!-- ENGINE-FRAGMENT: 12-locked-items.md -->
 | ID | Measures | Value | Status | Owner | Lands in the SDD |
@@ -78,11 +78,11 @@ The lock is on numbers and shape, never on the SDD's own questions. Which rows l
 | §8.3 (high-level architecture) | The diagram follows the hosting, data, integration, and network shape: the data workloads and their store kind (DAT-01), and the external dependencies with the partner quotas, latencies, SLAs, maintenance windows, and rate limits they impose (INT-03). |
 | §8.6 (infrastructure architecture) | The deployment topology follows the hosting target, the topology, the availability targets, the failure scopes, the residency, and the client and edge locations: the regions or sites, the zones, and the redundancy cite them as `PSDD/<ID>`. §8.6.4 (backup and disaster recovery) is the home of the RTO and RPO per failure scope, with the DR strategy of each scope and the restore granularity; the §18.5 row of a recovery NFR links there and restates neither figure. The storage redundancy and replication meet the durability and correctness targets (REL-10). |
 | §8.7 (network architecture) | The zones, the ingress and egress paths, TLS termination, the network policies, and administrative access follow the network constraints: address ranges and private connectivity, allow-lists, firewall, DNS and proxy dependencies, client and edge locations, where residency lets data flow, the threat posture, encryption in transit, and privileged access, each cited as `PSDD/<ID>`. |
-| §11 (cross-cutting concerns) | The defaults follow the DR strategy, the data classification, residency and retention, the isolation level, the security obligations, the business prohibitions and obligations (BUS-07, BUS-08), and the durability and correctness targets (REL-10). |
+| §11 (cross-cutting concerns) | The defaults follow the DR strategy, the data classification, residency and retention, the isolation level, the security obligations, the business prohibitions and obligations (BUS-07, BUS-08), and the durability and correctness targets (REL-10). The deployment default follows the release, rollback and freeze rules (OPS-03), and the observability default the log, trace and metric rules (OPS-05). |
 | §18 (performance and capacity) | §18 cites the `PSDD/CALC-NN` values from the calculations table of § 12.2, each linked to its chunk 04 anchor (§ 12.7), and never recomputes them. It sizes within the partner quotas and latencies (INT-03) and for the peak simultaneously active users (CAP-03), which no calculation reads, and its latency targets are measured where CAP-08 says, with what counts as a failure. |
-| §18.5 (NFR targets) | The settled targets; each BRD NFR row cites the entry that quantifies it. A latency target states its measurement point and what counts as a failure (CAP-08); a durability or correctness NFR takes its target from REL-10. |
+| §18.5 (NFR targets) | The settled targets; each BRD NFR row cites the entry that quantifies it. A latency target states its measurement point and what counts as a failure (CAP-08); a durability or correctness NFR takes its target from REL-10. The tests that prove the targets are those of OPS-08. Where REL-01 names a service window, the row states the allowance inside that window, never `CALC-13` or `CALC-14`, which count every hour. |
 | §19 (environments) | The environments follow the DR strategy and the environment list. |
-| §20 (operations runbook) | The runbook follows the DR strategy, the recovery sequence, the failover authority, and the restore granularity. |
+| §20 (operations runbook) | The runbook follows the DR strategy, the recovery sequence, the failover authority, and the restore granularity. The restore and failover drills follow REL-09, and the release and rollback steps OPS-03. |
 
 ## 12.4 Left to the SDD
 

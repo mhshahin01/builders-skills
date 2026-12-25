@@ -102,7 +102,7 @@ Every other row holds exactly one entry. `add` works only on the repeating rows,
 - **DAT-01 and DAT-05 are read per data workload:** entry 2 onwards of both rows describe the extra workloads, matched by entry number.
 - **CAP-01, CAP-07, and REL-01 are read through their primary entry**. So are DAT-05's factor `transactionNeed` and the OVL-07, OVL-08, and OVL-09 factors (`migrationGB`, `linkMbps`, `cutoverHours`). The transfer math reads the OVL factors only from the primary entry, the first workload's. The calculations and rules size for the primary entry. When another entry holds a different value, the engine raises the advisory `PRIMARY-ONLY-<row>`, which names the entries it did not read. So make the primary entry the one to size for (the busiest transaction type, the strictest journey), and let the others carry their own values to the chunks and the SDD.
 - **BUS-02, INT-01, and INT-03 feed no calculation.** Their entries carry their values to the chunks and the SDD.
-- **CAP-03 feeds no calculation either.** No calculation of engine 3.0 reads CAP-03, the peak simultaneously active users (a stage 1 row), so its value feeds no `CALC-NN`. It is locked and lands in the SDD for the SDD's sizing, in §18 (concurrency and session sizing) and as evidence for Q3 (load and availability), as the locked-items fragment's landing table shows.
+- **CAP-03 feeds no calculation either.** No calculation of the engine reads CAP-03, the peak simultaneously active users (a stage 1 row), so its value feeds no `CALC-NN`. It is locked and lands in the SDD for the SDD's sizing, in §18 (concurrency and session sizing) and as evidence for Q3 (load and availability), as the locked-items fragment's landing table shows.
 
 **Labels.** Give every entry of a repeating row a `label` that names its journey, transaction type, dataset, workload, or external system, as the BRD names it, and a `scope` where the row is read per scope (REL-03, REL-04).
 
@@ -156,7 +156,7 @@ Convert a value to the row's unit. The engine refuses a change of unit. An enume
 | HDR-10 | `none`, `onprem-to-cloud`, `cloud-to-cloud`, `cloud-to-onprem`, `same-platform`, `mixed` |
 | REL-05 | `host`, `az`, `site`, `region`, `provider`, `cyber` |
 | DAT-03 | `public`, `internal`, `sensitive` |
-| DAT-04 | `yes`, `no` |
+| DAT-04 | `yes` (the data may be kept or processed only in named places; the factor `primaryLocation` names the approved one), `no` (no such limit) |
 | DAT-05 | `strong`, `mixed`, `eventual` |
 | DAT-07 | `single`, `shared-logical`, `schema-isolated`, `database-isolated`, `deployment-isolated` |
 | INT-08 | `public`, `private`, `hybrid`, `partner` |

@@ -51,7 +51,7 @@ RULES: delivery-chunks.md in the brd-unifier skill.
 
 ## Downstream outputs
 
-<!-- State: Locked (not written yet: it waits for the gate, or for the chunk before it) / Up to date ([date], BRD v[X.X]) / Provisional (TD-NN: a gap found while writing it) / Stale (a change listed in delivery-chunks.md § Refresh triggers came after it was written; locked until the gate is open again). -->
+<!-- State: Locked (not written yet: it waits for the gate, or for the chunk before it) / Up to date ([date], BRD v[X.X]) / Provisional (TD-NN: a gap found while writing it, or a fact already open before it) / Stale (a change listed in delivery-chunks.md § Refresh triggers came after it was written; locked until the gate is open again). -->
 
 | Output | File | State | Waiting for |
 |--------|------|-------|-------------|

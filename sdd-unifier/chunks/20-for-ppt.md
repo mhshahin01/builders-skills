@@ -191,7 +191,7 @@ DESIGN STANDARD: The project-level ui-ux-global-constitution.md when it exists (
 - **Key message:** [How many synchronous contracts exist, of which kinds, and how many are settled]
 - **Talking points:**
   - [The total of API-NN contracts, counted from §15.2]
-  - [The count by Type: Internal, Internal (in-process), External outbound, External inbound]
+  - [The count by Type: Internal, Internal (in-process), External outbound, External inbound, Client inbound]
   - [The count by Status: Defined, TBD - external, Flagged]
   - [The conventions every contract shares, by name only (§15.1)]
 - **Suggested visual:** [Stacked bar of the counts by Type and Status, computed from §15.2; no contract field is shown]

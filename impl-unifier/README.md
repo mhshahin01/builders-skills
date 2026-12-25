@@ -1,6 +1,6 @@
 # impl-unifier
 
-Version 1.3 (2026-12-25).
+Version 1.4 (2026-12-25).
 
 Stage 7 of the suite: tracks implementation against the BRD, SDD and LLD. It acts as the Developer / software engineer (Software Development & Delivery). Entry point: [SKILL.md](SKILL.md). Below are the design decisions behind it.
 

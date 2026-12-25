@@ -92,7 +92,7 @@ Flags: `deep` (plan only: one sub-agent per UC block), `dry` (show changes, writ
 `agent=<name>` (attribution; default: the running agent's name, e.g. `claude-opus-5-5`, `codex`, `human`).
 
 Natural language maps to commands: "what's next" → `next`; "do several at once / be faster" → `wave`; "I'm starting X" → `start`; "finished X" →
-`done`; "found a bug" → `gap`; "check it's all consistent" → `audit`; "you did this wrong / remember this" →
+`done`; "found a bug" → `gap` (a bug report that carries a decision is a `change` when the decision alters what a document says, otherwise a `gap`); "check it's all consistent" → `audit`; "you did this wrong / remember this" →
 `lesson`; "we changed the use case / let's do it another way" → `change`; "why is it like this" → `changes.md`; "what did we do yesterday" → `standup`; "where are we" → `status`; "feature by feature / end to end / slices" → `plan KEY slice`; "I finished X e2e / deliver it" → `slice deliver`; "what do I tell my manager" → `report`; "update the docs / are the docs in sync" → `docs`.
 
 ---

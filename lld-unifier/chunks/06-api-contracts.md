@@ -31,7 +31,7 @@ PART OF: LLD - [Project Name]
 >
 > **Traced entry points:** every HTTP entry point that a 04 traceability line names is a row here, and a row the trace names but this table lacks is a gap to fix before review.
 >
-> **API ID:** the SDD §15 HTTP contract (Type Internal or External) the endpoint implements, linked to its block; `-` for an endpoint no §15 contract covers (for example one only the frontend calls). Every row has one block in § 9.2. A call a service makes to a provider is not a § 9.1 row: it is recorded in the § 12.3 Instances table of `09-cross-cutting.md`, and the provider's contract (its SDD §15 entry, or the provider LLD) holds the block. The owner's 04 file names the controller, and a client is the one that the HTTP client rows of `03a-libraries-and-conventions.md` § 6.5.1 give that service: this chunk names none. Permission tokens are SDD §16 tokens, verbatim. An endpoint whose SDD contract has no token copies the SDD's cell verbatim (`None - public`); any reason goes in § 9.3, never in the cell (never `- (<reason>)`).
+> **API ID:** the SDD §15 HTTP contract (Type Internal, External, or Client inbound) the endpoint implements, linked to its block; `-` for an endpoint no §15 contract covers (for example one only the frontend calls). Every row has one block in § 9.2. A call a service makes to a provider is not a § 9.1 row: it is recorded in the § 12.3 Instances table of `09-cross-cutting.md`, and the provider's contract (its SDD §15 entry, or the provider LLD) holds the block. The owner's 04 file names the controller, and a client is the one that the HTTP client rows of `03a-libraries-and-conventions.md` § 6.5.1 give that service: this chunk names none. Permission tokens are SDD §16 tokens, verbatim. An endpoint whose SDD contract has no token copies the SDD's cell verbatim (`None - public`); any reason goes in § 9.3, never in the cell (never `- (<reason>)`).
 
 ### Service: `[service-b]`
 
@@ -51,7 +51,7 @@ PART OF: LLD - [Project Name]
 | Path and query parameters | Each parameter: name, where, type, required, constraints | Omitted |
 | Request body | The record, and each field: name, type, required, constraints; the body limit when it differs from the default of `09-cross-cutting.md` § 12.6a | The request record, and each field in the same table |
 | Responses | Each success status: meaning, body record, response headers; then each body record's fields | The response record, and each field in the same table |
-| Errors | Each error status of the row that is not a shared error: Problem Details `type`, `errorCode`, when | Each error the operation raises: `errorCode`, when. No status and no `type` |
+| Errors | Each error status of the row that is not a shared error: Problem Details `type`, `errorCode`, when, and the consumer action | Each error the operation raises: `errorCode`, when, and the consumer action. No status and no `type` |
 | Idempotency | `Required` or `N/A` as the row says, then the key, the dedup window, what a repeat returns, and for `Required` what a repeat after the dedup window returns (`09-cross-cutting.md` § 12.2 Replay after TTL) | The key and what a repeated call returns, and `Transaction` as the row says |
 | Authentication, Permission token | The scheme; the SDD §16 token, verbatim | The token, verbatim, checked at the port |
 
@@ -137,11 +137,11 @@ PART OF: LLD - [Project Name]
 
 **Errors** (RFC 9457 Problem Details; `type` and `errorCode` as the owner's `04-implementation/<service>.md` § 7.7)
 
-| Status | Problem Details `type` | `errorCode` | When |
-|--------|------------------------|-------------|------|
-| 400 | `https://errors.example.com/foo/validation` | `VALIDATION_FAILED` | Bean Validation or a domain rule fails; `errors[]` lists each field |
-| 409 | `https://errors.example.com/idempotency/conflict` | `CONFLICT` | The key is in flight on another request, or was used with a different body |
-| 422 | `https://errors.example.com/foo/[rule]` | `[DOMAIN_CODE]` | [The domain rule the request breaks] |
+| Status | Problem Details `type` | `errorCode` | When | Consumer action |
+|--------|------------------------|-------------|------|-----------------|
+| 400 | `https://errors.example.com/foo/validation` | `VALIDATION_FAILED` | Bean Validation or a domain rule fails; `errors[]` lists each field | [Correct the fields; do not retry unchanged] |
+| 409 | `https://errors.example.com/idempotency/conflict` | `CONFLICT` | The key is in flight on another request, or was used with a different body | [What the SDD contract says] |
+| 422 | `https://errors.example.com/foo/[rule]` | `[DOMAIN_CODE]` | [The domain rule the request breaks] | [What the SDD contract says] |
 
 <!-- Repeat the block for each § 9.1 row of the group, in the row order, and the group for each service. -->
 
@@ -174,9 +174,9 @@ PART OF: LLD - [Project Name]
 
 **Errors raised** (typed errors carrying the `errorCode`; no status and no `type`)
 
-| Error | `errorCode` | When |
-|-------|-------------|------|
-| `[DomainError]` | `[DOMAIN_CODE]` | [Condition] |
+| Error | `errorCode` | When | Consumer action |
+|-------|-------------|------|-----------------|
+| `[DomainError]` | `[DOMAIN_CODE]` | [Condition] | [What the SDD contract says] |
 
 ## 9.3 Authentication & Authorisation
 

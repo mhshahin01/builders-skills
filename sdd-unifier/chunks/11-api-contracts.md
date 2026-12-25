@@ -14,7 +14,7 @@ EXTERNAL_RULE: A contract whose other side is an external system is `TBD - exter
 
 > **What this chunk is.** One contract block per synchronous domain or provider integration API (`API-NN`; standard operational infrastructure is out of scope, §15.1), with everything an implementer on either side needs: endpoint, security, headers, parameters, body, responses, error codes, and behaviour (idempotency, timeouts, retries). Internal contracts are fully defined here. External contracts are placeholders marked `TBD - external` for the user to complete from the provider's documentation.
 >
-> **What this chunk is not.** It does not list client-facing endpoints that no other service or external party calls (those stay in each service's "List of APIs" in chunks 13x and in the OpenAPI specs, §21). It does not hold event contracts (§14, chunk 10).
+> **What this chunk is not.** It does not list client-facing endpoints that no other service, external party, or client of another team calls (those stay in each service's "List of APIs" in chunks 13x and in the OpenAPI specs, §21). It does not hold event contracts (§14, chunk 10).
 
 ---
 
@@ -31,7 +31,7 @@ API-NN covers domain/provider integrations, including internal business ports. S
 | URI pattern | `/v{major}/[resource]` (URI-prefix versioning; a breaking change is a new major version, never an in-place change) | §9 principles, platform doctrine |
 | Transport | [e.g., TLS 1.2+ everywhere; mTLS inside the mesh] | §6, §11.6 |
 | Internal authentication | [e.g., OAuth2 client credentials issued by the platform IAM; service identity per service] | §6 IAM row, §11.6 |
-| Authorization | Per contract type (table below): a permission token from §16 on internal contracts; the provider's scheme on external ones | §16 (chunk 12) |
+| Authorization | Per contract type (table below): a permission token from §16 on internal and Client inbound contracts; the provider's scheme on external ones | §16 (chunk 12) |
 | Tenant context | Carried on every call ([header or token claim]) | §11.2 |
 | Correlation | Carried on every call and propagated downstream ([header name]); W3C trace context for tracing | §11.4 |
 | Idempotency | `Idempotency-Key` header required on every write a client may retry; a write that touches money, wallet, notifications, or an external provider always requires it and is never excluded. Every consumer dedupes on `(consumer, event_id)` (§14.2.1). A route excluded from the key, with its own duplicate guard, is named in the owning LLD | §9 principles, platform doctrine |
@@ -45,7 +45,7 @@ API-NN covers domain/provider integrations, including internal business ports. S
 
 ### Authorization by contract type
 
-<!-- One row per §15.2 Type. SKILL.md step 6a checks the token of every Internal and Internal (in-process) contract against chunk 12. -->
+<!-- One row per §15.2 Type. SKILL.md step 6a checks the token of every Internal, Internal (in-process), and Client inbound contract against chunk 12. -->
 
 | Type | Authorization value | §16 permission token |
 |------|---------------------|----------------------|
@@ -53,6 +53,7 @@ API-NN covers domain/provider integrations, including internal business ports. S
 | Internal (in-process) | A permission token from §16, verbatim, checked at the port | Required |
 | External outbound | None on our side: the provider authorizes the call with its own scheme (the Authentication row, `TBD` until the provider documentation is supplied) | None |
 | External inbound | Our endpoint verifies the provider's signature or auth scheme (callback, webhook), `TBD - external` until the provider documentation is supplied | None |
+| Client inbound | A client that another team builds (web pages, a mobile app) calls our endpoint for a signed-in user: a permission token from §16, verbatim, that the user's role holds, checked on the user's access token | Required |
 
 ### Standard headers
 
@@ -92,7 +93,7 @@ API-NN covers domain/provider integrations, including internal business ports. S
 
 ## 15.2 Contract Index
 
-<!-- One row per API-NN. Type: Internal (service -> service over HTTP), Internal (in-process) (module -> module through a port, in a modular monolith or hybrid: architecture-questionnaire.md § Effect on the SDD), External outbound (service -> external system), External inbound (external system -> service). Method & URI: an Internal (in-process) contract shows its port operation (`[ProviderPort].[operation]`) instead, never an invented URI. Status: Defined / TBD - external / Flagged (see §15.5). Use case ref (derive-from-BRD): the BRD use cases the call serves, each as a link to its BRD heading (brd-to-sdd.md § Use-case traceability), or "-" for a call that serves no use case; §7.3 reads its APIs column from here. Callers: the Consumer (caller) cell lists every consumer of the API-NN, separated by `, `. The list is derived from the §7.3 rows and the BRD use case steps that need the capability, never from the contract's own text or the Integrations tables alone. A consumer that needs the capability and is missing from the cell is a gap, flagged in §15.5. -->
+<!-- One row per API-NN. Type: Internal (service -> service over HTTP), Internal (in-process) (module -> module through a port, in a modular monolith or hybrid: architecture-questionnaire.md § Effect on the SDD), External outbound (service -> external system), External inbound (external system -> service), Client inbound (a client that another team builds, with a signed-in user -> service). Method & URI: an Internal (in-process) contract shows its port operation (`[ProviderPort].[operation]`) instead, never an invented URI. Status: Defined / TBD - external / Flagged (see §15.5). Use case ref (derive-from-BRD): the BRD use cases the call serves, each as a link to its BRD heading (brd-to-sdd.md § Use-case traceability), or "-" for a call that serves no use case; §7.3 reads its APIs column from here. Callers: the Consumer (caller) cell lists every consumer of the API-NN, separated by `, `. The list is derived from the §7.3 rows and the BRD use case steps that need the capability, never from the contract's own text or the Integrations tables alone. A consumer that needs the capability and is missing from the cell is a gap, flagged in §15.5. -->
 
 | API ID | Operation | Consumer (caller) | Provider (callee) | Type | Method & URI | Integration ref | Use case ref | Status |
 |--------|-----------|-------------------|-------------------|------|--------------|-----------------|--------------|--------|

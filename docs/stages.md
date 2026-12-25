@@ -143,7 +143,7 @@ One fact keeps one home in both directions: the BRD links the pre-BRD's market f
 | 17 | `17-for-ppt.md` | Executive slide sequence and 30-second use-case videos | Gated | No |
 | - | `decision-log.md` | Clarification, Marker, and Business review registers (companion file, created on first use) | As needed | No |
 
-For a new `whole` BRD with at most six use cases and one or two personas, 05 and `06x` may collapse into one chunk, `05-user-journeys-and-use-cases.md` (`chunking.md`). In `parts` and on a re-chunk, they stay separate.
+For a new `whole` BRD with at most six use cases and one or two personas, 05 and `06x` collapse into one chunk, `05-user-journeys-and-use-cases.md` (`chunking.md`). In `parts` and on a re-chunk, they stay separate.
 
 **How the chunks relate:**
 
@@ -237,7 +237,7 @@ flowchart LR
 - The engineering factors come from the owner-approved defaults appendix, `reference/policy-appendix.md`, pre-filled as `Estimated` for a person to confirm per group.
 - The chunk templates mark each engine fragment with `<!-- ENGINE-FRAGMENT: <name> -->`; the fragment is pasted unchanged, and a wrong value is fixed in the project state and recomputed, never in the chunk.
 - G3 needs every line of the G3 checklist ticked (`Done`, or `N/A` with a reason) and each applicable role of the Standard's sign-off register signed; one person may hold several roles. `Approved with conditions` lets the SDD start when every condition (`COND-NN`) has an owner and a due date. Only a named person grants a time-bound exception (`EXC-NN`) that lets an `Open` hard entry pass.
-- One update, one version: a content change after G3 sends G3 back to `Review`, and every applicable role signs again.
+- One update, one version: a content change after G3 sends G3 back to `Review`, and every applicable role signs again. A new BRD version that changes nothing in the Pre-SDD is recorded without new signatures.
 
 **What to expect:**
 
@@ -332,7 +332,7 @@ flowchart LR
 
 ## 5. Business reviewer (`business-reviewer-unifier`)
 
-**Optional, after the SDD.** Worth running when the product is complex, sensitive, or high-stakes (for example money, personal data, health, or regulated work): the panel goes deeper than each skill's own review and makes the product stronger. Its place is after the SDD and before the LLD: the whole panel, architect included, then has the BRD, Pre-SDD, and SDD to challenge, and its fixes stay in documents before the LLD and the code build on them. It can still run at any point. Simple or medium, non-sensitive products can skip it. A full SDD build ends by asking you whether to run it, with a recommendation. When you skip it, no other skill waits on it, and its board row stays `Not started`.
+**Optional, after the SDD.** Worth running when the product is complex, sensitive, or high-stakes (for example money, sensitive personal data, health, or regulated work): the panel goes deeper than each skill's own review and makes the product stronger. Its place is after the SDD and before the LLD: the whole panel, architect included, then has the BRD, Pre-SDD, and SDD to challenge, and its fixes stay in documents before the LLD and the code build on them. It can still run at any point. Simple or medium, non-sensitive products can skip it. A full SDD build ends by asking you whether to run it, with a recommendation. When you skip it, no other skill waits on it, and its board row stays `Not started`.
 
 **Purpose:** a multi-angle adversarial review panel over business and design documents (pure-business docs, domain identification, service boundaries, project preparation, a pre-BRD when there is one, BRDs, a Pre-SDD when there is one, SDDs), driven to resolution. It is the cross-document panel; it is separate from the single reviewer pass built into each authoring skill.
 
@@ -450,7 +450,7 @@ flowchart LR
 - **Nobody grades their own work.** Before a task is Done, a pre-flight script runs every mechanical check (clean tree, commit trailers, owned items, test suites, lesson checks, task isolation, risk floor). Then a fresh, read-only auditor reviews only that task's commits, on a clean export, layer by layer: API, DB migrations, frontend, logs and audit trail, security, tests, and the cross-layer trace from UI field to migration and back. `In progress` straight to `Done` is illegal; only you can waive an audit, and the waiver opens a major gap.
 - **Gates, not reminders.** `start` refuses a task whose dependencies are not Done (or Verified) and prints the blocking chain; an override needs your own words in chat and is logged as a `forced-start` gap. An ownership index and a code grep stop the same class, table, route, or screen from being built twice.
 - **Existing code counts, but is never assumed.** `init` inventories the pages, endpoints, and migrations already in the repo, and `plan` matches them to LLD units. Matched code is `Adopted`, which is not Done until it passes an audit; its dependents stay blocked until then.
-- **Drift gets caught.** `sync` compares the documents' versions with the plan's baseline and marks tasks citing a changed anchor `Stale`; owned code that disappears becomes a `code-drift` gap, and code no task owns becomes `untracked-code`.
+- **Drift gets caught.** `sync` compares the documents' versions with the plan's baseline and marks the tasks whose own cited item changed `Stale`; owned code that disappears becomes a `code-drift` gap, and code no task owns becomes `untracked-code`.
 - **It learns.** Audit failures, reopens, your corrections, and closed bugs become lessons with a mechanical check, replayed before the next matching task; a direction change gets a `changes.md` row before any code follows it.
 - **Any agent can pick it up.** Every state change is written to disk at once, so Claude, Codex, Kimi, or a person continues from `./tracking/` alone.
 
@@ -490,7 +490,7 @@ flowchart LR
     ir -->|"fresh audit PASS"| dn["Done"]
     ir -->|"audit FAIL:<br/>fix list, gaps, lessons"| ip
     dn -->|"verify: each cited AC<br/>proven by a test"| vf["Verified"]
-    dn -.->|"sync: a cited anchor changed"| ds["Done-stale"]
+    dn -.->|"sync: the cited item changed"| ds["Done-stale"]
 ```
 
 **Summary:** a task moves forward only through gates: `start` checks dependencies and ownership, `done` needs a passing pre-flight, and only a fresh auditor's PASS sets `Done`. Existing code enters as `Adopted` and still needs the audit, and a later document change sends a finished task to `Done-stale` for re-planning.

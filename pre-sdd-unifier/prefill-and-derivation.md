@@ -145,7 +145,7 @@ A factor on an entry marked `N/A` is not filled. A new appendix version updates 
 | Row | Default |
 |---|---|
 | OPS-04 | `dev, test, stage, prod`, plus `dr` while a REL-05 entry holds `site`, `region`, or `provider` |
-| CAP-08 | `Ingress edge; successful and failed requests measured separately` |
+| CAP-08 | `Ingress edge; successful and failed requests measured separately`; when CAP-07.1 has a `measured_at`, that point replaces `Ingress edge`, so that both rows name one measurement point. A signed Pre-SDD keeps the default it was signed with |
 
 A person confirms the derived values, the factors, and the defaults with their group, or replaces any of them with the project's own value. The factors go with the Capacity and Data groups, OPS-04 with Operations, and CAP-08 with Capacity.
 

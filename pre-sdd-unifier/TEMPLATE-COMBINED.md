@@ -2,7 +2,7 @@
 
 **Project / Product Name:** [Project Name] <!-- HDR-01, as chunk 01 holds it. -->
 **Version:** [X.X] <!-- The current Pre-SDD version (project.pre_sdd_version); the file name carries the same. -->
-**Engine:** pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.1.0] <!-- As `cli.mjs --version` prints them. -->
+**Engine:** pre-sdd-engine [3.1.0], skill pre-sdd-unifier [1.2.0] <!-- As `cli.mjs --version` prints them. -->
 **Author:** E2E Architect (pre-sdd-unifier)
 **Confirmer:** [Name of the person whose answers and confirmations this run records; one line per person who answered]
 **Signers:** [Each G3 signer with the roles they signed, or "Not signed"] <!-- From chunk 11; writing a signature here bumps nothing. -->
@@ -138,81 +138,81 @@
 
 **Solution name**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-01.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-01.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-02
 
 **Business sponsor**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-03
 
 **Product owner**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-04
 
 **Lead architect**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-05
 
 **Architecture review authority**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-06
 
 **Business budget owner**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-07
 
 **Change type**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-08
 
 **Intended target**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-09
 
 **Source platforms**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-10
 
 **Migration direction**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 <!-- /ENGINE-FRAGMENT -->
 
 ## 1.2 Outcome and Why
@@ -313,13 +313,15 @@ Each register row is a `### <ROW-ID>` heading, its title in bold (the Standard's
 | **Entry** | The row ID, a dot, and the entry number (`REL-03.2`). |
 | **Label** | The journey, transaction type, failure scope, dataset, workload, or external system the entry answers; blank for a row with one entry. |
 | **Value, Unit, Window** | The value with its unit and observation window. A value the sources do not give reads `TBD`, never zero. |
+| **Measured at** | Where the value is measured (client, ingress edge, backend, whole workflow). |
 | **Priority** | Must, Should, or Could. |
 | **Kind** | `hard` (a guardrail), `target` (negotiable), `forecast`, or `assumption`. An `Open` hard entry blocks the gate unless a named person grants a time-bound exception (chunk 11). |
+| **Verification** | How acceptance is tested, and by whom. |
 | **Status** | `Open`, `Estimated`, `Confirmed` (with who and when), or `N/A` (with a reason). |
 | **Source** | `BRD: KEY/ID`, `Derived: CALC-NN from <items>`, `Answer: <who>, <UTC date>`, `Default: <appendix or rule>`, a policy label, or `Import: Studio v2.2`. |
 | **Owner, Due** | The owner code (B, E, D, Sec, Ops, Fin, Legal) and, for an `Open` entry, the owner's name and the due date. |
 
-The sizing factors that refine a row (for example the calls per transaction under CAP-02) are listed under that row with their own status and source. The header rows `HDR-01` to `HDR-10` are in chunk 01, and the migration overlay rows `OVL-01` to `OVL-12` in chunk 08.
+The sizing factors that refine a row (for example the calls per transaction under CAP-02) are listed under that row with their own status and source. The header rows `HDR-01` to `HDR-10` are in chunk 01. When the migration overlay applies, its rows `OVL-01` to `OVL-12` are in chunk 08.
 
 
 ## 3.1 Business (BUS-01 to BUS-08)
@@ -331,65 +333,65 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Problem, business outcome and KPI with baseline, target, deadline**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### BUS-02
 
 **Critical user journeys, failure impact and journey priorities**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-03
 
 **In/out of scope; dependencies; MVP versus later phases**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-04
 
 **Revenue/loss or safety impact per outage and per degraded minute**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-05
 
 **Launch date, hard deadlines, blackout/change windows**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-06
 
 **Countries, users, contracts and accessibility/localization commitments**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-07
 
 **Explicit prohibitions / non-goals (e.g., forbidden data movement)**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### BUS-08
 
 **Commercial/legal obligations to customers and penalty conditions**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| BUS-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BUS-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -404,97 +406,97 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Transactions by type: normal and peak TPS, and define what a transaction counts**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### CAP-02
 
 **API request rate (RPS), reads/writes, retries, fan-out, requests per business transaction**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-03
 
 **DAU/MAU, peak simultaneously active users, sessions and session duration**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-04
 
 **Hourly/daily/weekly peaks, seasonality, campaign and burst size/duration**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-05
 
 **Forecasted growth by period and confidence, major future feature/product launches**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-06
 
 **Payload/request/response sizes, file/object sizes, compression assumptions**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-07
 
 **p50, p95, p99 (and p99.9 if justified) per critical journey; units and observation window**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-08
 
 **Define where latency is measured (client end-to-end, ingress, service, batch completion) and what counts as failure**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-09
 
 **Max queue age, processing deadline, freshness, end-to-end batch completion and backlog recovery target**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-10
 
 **Read/write mix, hot keys, expensive operations, query/report schedules**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-11
 
 **Expected request failures/timeouts/retry behavior at dependencies and load-shedding tolerance**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-11.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-11.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### CAP-12
 
 **Resource-intensive AI/ML/media jobs if in scope: model size, token/compute demand, jobs and deadlines**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| CAP-12.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CAP-12.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -509,81 +511,81 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Availability SLO per user journey; denominator, service window, and measurement period**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### REL-02
 
 **SLA to customers vs internal SLO; what failures/exclusions count; penalties**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-03
 
 **RTO per service/journey and disaster scenario: acceptable elapsed time to restored usable service**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-04
 
 **RPO per dataset/transaction and disaster scenario: acceptable age of last recoverable data point**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-05
 
 **Scope of recoverable failure: process, node, rack, site, AZ, region, ransomware, vendor failure**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-06
 
 **Maximum tolerable business interruption, minimum service during degradation, manual fallback and reconciliation**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-07
 
 **Recovery sequence and dependencies: authentication, payments, ledger, reporting, etc.**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-08
 
 **Approved planned downtime, maintenance restrictions, deployment and upgrade windows**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-09
 
 **Frequency and accepted evidence for restore, failover, failback and cyber-recovery drills**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### REL-10
 
 **Data durability and correctness expectations distinct from availability**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| REL-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| REL-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -598,73 +600,73 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Business entities, system of record, ownership and data contracts**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### DAT-02
 
 **Starting volume; records/day, GB/day, object size, peak writes and retention horizon**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-03
 
 **Sensitivity classification: PII, financial, confidential, secrets, public**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-04
 
 **Residency, allowed processing/storage/backup locations and cross-border restrictions**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-05
 
 **Consistency, freshness, correctness, ordering and atomicity by operation**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-06
 
 **Retention, records hold, archive, deletion, portability and right-to-erasure requirements**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-07
 
 **Multi-tenancy model, tenant isolation level, noisy-neighbor tolerance, tenants and growth**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-08
 
 **Reporting, analytics, batch exports, reconciliation frequency and data latency**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### DAT-09
 
 **Restore granularity (tenant/table/whole system), point-in-time needs and recovery verification**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| DAT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DAT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -679,65 +681,65 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Laws, contracts, certifications and organization policies actually applicable; control mappings**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### SEC-02
 
 **Actors, partner identities, workforce, machine principals, customer identity sources**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-03
 
 **Threat/risk classification, acceptable residual risk and adversary concerns**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-04
 
 **Encryption at rest/in transit, BYOK/HYOK, key custody, rotation, certificate requirements**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-05
 
 **Audit events, non-repudiation, investigation and evidence retention**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-06
 
 **Vulnerability, patch, pen-test, SBOM/supply-chain and incident reporting obligations**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-07
 
 **Required separation of duties, privileged access, break glass and tenant/customer administration**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### SEC-08
 
 **Third-party processor/subprocessor and vendor risk restrictions**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SEC-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SEC-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -752,73 +754,73 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Catalogue of upstream/downstream systems, owner, interface, business criticality**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### INT-02
 
 **Synchronous API vs event/file/batch, update frequency, order and delivery expectations**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-03
 
 **External API quotas, latencies, SLAs, maintenance and rate limits**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-04
 
 **Failure behavior: reject, retry, queue, compensate, or manual handling**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-05
 
 **Consistency and ordering guarantees, duplicate tolerance, maximum delay**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-06
 
 **Existing public IP, allowlists, firewall change process, proxies, DNS and certificate dependencies**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-07
 
 **Client geography, edge locations, remote branches, IoT and intermittent/offline operation**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-08
 
 **Address ranges, DNS zones, IP overlap, IPv4/IPv6, routing and private connectivity constraints**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-09
 
 **External SLA dependencies; legal or operational inability to move a peer system**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -833,65 +835,65 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Support hours, user hours, incident severities, response and escalation commitments**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### OPS-02
 
 **Team skills, support model, managed-service restrictions and ownership boundaries**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-03
 
 **Release frequency, rollback tolerance and change-freeze windows**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-04
 
 **Environments needed: dev, test, perf, stage, prod, DR; isolation and test data rules**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-05
 
 **Logging/tracing/metric retention, event cardinality, alerting and forensic search**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-06
 
 **Business continuity runbooks, escalation matrix and authority to invoke failover**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-07
 
 **Changeover, reversibility, customer communication and decommissioning expectations**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OPS-08
 
 **Testing scope: load, soak, chaos/fault injection, DR, security, compliance, accessibility**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OPS-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OPS-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -906,49 +908,49 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **One-time implementation/migration budget and recurring annual/monthly run-cost envelope**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### ECO-02
 
 **CapEx/OpEx preferences, currency, commitment period, chargeback unit**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### ECO-03
 
 **TCO horizon and required benefits (cost, speed, risk, flexibility)**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### ECO-04
 
 **Delivery deadline, acceptable delivery risk, available people and vendor approval duration**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### ECO-05
 
 **Environmental/energy footprint goals if applicable, measurement expectations**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### ECO-06
 
 **Exit portability expectations, vendor lock-in tolerance and contract termination rights**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ECO-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ECO-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 
@@ -1168,109 +1170,109 @@ The sizing factors that refine a row (for example the calls per transaction unde
 
 **Source → target**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-01.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-01.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-01.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-01.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-02
 
 **Migration objective**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-02.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-02.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-02.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-02.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-03
 
 **Workload group**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-03.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-03.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-03.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-03.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-04
 
 **7R strategy**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-04.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-04.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-04.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-04.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-05
 
 **Current-state baseline**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-05.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-05.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-05.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-05.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-06
 
 **Destination fit**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-06.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-06.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-06.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-06.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-07
 
 **Transition and data plan**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-07.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-07.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-07.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-07.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-08
 
 **Network/cutover plan**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-08.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-08.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-08.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-08.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-09
 
 **Downtime contract**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-09.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-09.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-09.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-09.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-10
 
 **Fallback**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-10.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-10.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-10.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-10.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-11
 
 **Acceptance criteria**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-11.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-11.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-11.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-11.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-12
 
 **Decommission criteria**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-12.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-12.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-12.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-12.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 <!-- /ENGINE-FRAGMENT -->
 
 ## 8.2 Workloads and 7R
@@ -1573,7 +1575,7 @@ The sizing factors that refine a row (for example the calls per transaction unde
 | Authorized to start the SDD | [Yes / No] |
 | Authorized for a light SDD only | [Yes; only when the Gate reads Light - unsigned: omit the row otherwise] |
 | Signers | [Role: name, decision, YYYY-MM-DD, one per applicable role; a stand-in marked as one; or "Not signed"] |
-| Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.1.0] |
+| Engine | pre-sdd-engine [3.1.0], skill pre-sdd-unifier [1.2.0] |
 
 **How the SDD reads this gate:**
 

@@ -24,7 +24,8 @@ Any of these writes a gap **and** its DU row in the same step (SKILL.md rule 1a,
 | `plan` coverage check | an in-scope UC/AC/spec has no LLD unit | `plan-gap` |
 | `discover` / `sync` | adopted code does something no doc describes and the user kept it | `doc-update` |
 
-A gap whose Owner is brd-, pre-sdd-, sdd- or lld-unifier always has a DU. A gap without a DU is a lint FAIL (P15).
+A gap whose Owner is brd-, pre-sdd-, sdd- or lld-unifier always has a DU. A gap without a DU is a lint FAIL (P15),
+except a `doc-changed` gap that `sync` opened for a change from above (gap-rules.md): its Found cell names `sync`.
 
 ## 2. Who is right: code or doc (decided before any queue row)
 
@@ -37,6 +38,7 @@ code is fixed by a task.
 | Two docs contradict | the higher doc wins (SoW > BRD > SDD > LLD); the lower one is updated | `doc-conflict` |
 | A decider exists: user quote in chat, a CHG row, an accepted audit finding (`accepted by user`) | doc follows the decider | `direction` |
 | A contract the code needs is missing from the LLD (plan-gap) | LLD gets the field; the task waits for it | `contract` |
+| The doc is out of date and the code is right: `verify` shows it and a decider confirms it, or `discover` / `sync` adopted code that the user kept | doc follows code | `doc-update` |
 | The code contradicts the doc, no decider | **not a DU**: `code-drift`, fix the code | - |
 
 Never queue a DU whose only reason is "the code already does it this way". That turns the spec into a
@@ -61,8 +63,8 @@ Check upward mechanically, never by feel:
 | `BRD` | what a user sees or a business rule: UC flow, AC, BR, UI text, role/permission, validation the user meets | "a resume can be re-uploaded only once a day" |
 | `SoW` | scope or commercial terms | a feature dropped or added |
 
-A DU of level `SDD` also updates the LLD; `BRD` updates BRD, SDD (when §7.3 or a contract cites the anchor)
-and LLD. Each doc changed is listed in the DU's Docs column.
+A DU of level `SDD` also updates the LLD; `BRD` updates BRD, the Pre-SDD (when the project has one and it states
+or cites the changed fact), SDD (when §7.3 or a contract cites the anchor) and LLD. Each doc changed is listed in the DU's Docs column.
 
 **Ripple:** an anchor cited by another feature's docs (`INT-` link, shared contract) → one more DU for that
 key, same level rules, `Parent` = this DU. List the ripple before dispatch; never edit another key's docs
@@ -95,12 +97,12 @@ anchor joins the open DU's What column); every DU links its gap and its task (or
 
 - **When:** right after a DU row is written with status `Queued`, if no worker is `Running`. Also at the start
   of every tracker command: `Queued` rows and no live worker → dispatch.
-- **How:** Agent tool, `general-purpose`, `run_in_background: true`. The tracker does not wait: it goes back
+- **How:** a general-purpose sub-agent that runs in the background. The tracker does not wait: it goes back
   to the task. Outside Claude Code: run the worker as a separate pass at the end of the command.
 - **One writer at a time.** The worker drains the queue: when it finishes, any newer `Queued` rows go to the
   next worker. Never two workers, never a worker and a human edit on the same doc file.
 - **Batching:** all `Queued` DUs of the same doc file go in one edit and one commit, applied in ID order.
-- **Order:** top-down per DU: SoW → BRD → SDD → LLD, so a lower doc always cites a higher text that exists.
+- **Order:** top-down per DU, from the highest document it affects: SoW → BRD → Pre-SDD → SDD → LLD, so a lower doc always cites a higher text that exists.
 
 ### Worker prompt (fill the `<…>`)
 
@@ -115,17 +117,18 @@ Docs root: <path>. Owning skill per doc: brd-unifier / pre-sdd-unifier / sdd-uni
   Claude Code); a skill with no such path: follow its matching row in full, as read from that file. No SKILL.md on this
   machine: apply directly under the rules below.
 Rules:
-- Edit only the listed anchors and the higher anchors listed with them. Never rename or delete a heading
-  anchor: add a new one, or mark the old text "Superseded by <DU-ID>".
-- Top-down: SoW, BRD, SDD, LLD. Keep every keyed ID (UC, AC, BR, INT, TC).
+- Edit only the listed anchors, the higher anchors listed with them, and every other place in the same document
+  that states the same fact (grep the old value and the ID). List those places in your reply. Never rename or
+  delete a heading anchor: add a new one, or mark the old text "Superseded by <DU-ID>".
+- Top-down: SoW, BRD, Pre-SDD, SDD, LLD. Keep every keyed ID (UC, AC, BR, INT, TC).
 - Each changed doc: bump the minor version on its master/cover and add one changelog row that names the
   DU ID and the changed anchors.
 - Commit in the docs repo, one commit per doc file batch, last paragraph: `Docs: <KEY/DU-NNN>[, …]`.
   Never push. Never touch code or tracking/. Where the owning skill's row and these rules differ, the row wins
   for the doc's content and version; these rules win for scope and the commit.
 - A point you cannot apply without inventing design or business intent: stop that DU and say why.
-Reading: open only the listed anchors (grep the heading, read that section by line range); never read a whole doc file.
-Reply: per DU: APPLIED <commit sha> <docs + new versions> | NO CHANGE <section that states it> |
+Reading: open only the listed anchors and the places the grep finds (read them by line range); never read a whole doc file.
+Reply: per DU: APPLIED <commit sha> <docs + new versions> <other places that stated the same fact> | NO CHANGE <section that states it> |
 DECLINED <owning skill> <reason> | STOPPED <reason>.
 ```
 
@@ -156,7 +159,8 @@ When a worker reports (or a `team` request ends `Done`, § 6a), the tracker sets
 (Agent tool, faster model, background), one verifier per worker batch, given the commit shas and the DU rows; it reads the
 diff (`git show`) and only the sections it touches, never whole doc files. Nobody grades their own work (rule 8). It checks, with evidence:
 
-1. The docs diff touches only the DU's anchors; no anchor renamed or removed (grep the old anchors).
+1. The docs diff touches only the DU's anchors and the places the worker listed, each of which states the same
+   fact; no place still states the old one as current (grep it); no anchor renamed or removed (grep the old anchors).
 2. Higher docs still agree with the lower ones at those anchors (no new contradiction).
 3. For `fill-silence` / `contract` / `doc-update`: the doc now matches the code at the cited `file:line`.
 4. Version bumped and changelog row present, naming the DU. A `No change` DU (§ 6a) has no diff: check instead that
@@ -171,7 +175,7 @@ and a `doc-gap` (major) for the user. Verdict rows go in the DU's Verified colum
 1. Run `sync <KEY>` (sync-and-drift.md). A version bump made by a DU needs no baseline question: the decision
    was made; move the baseline and note the DU IDs.
 2. The task that raised the DU is **not** marked `Stale` by its own DU (the doc now matches its code).
-   Every other task citing a changed anchor goes `Stale` / `Done-stale` as usual.
+   Every other task whose own cited item changed goes `Stale` / `Done-stale` as usual.
 3. Close the DU's gap with the docs commit and the new version as evidence.
 
 ## 9. Gates
@@ -190,7 +194,8 @@ and a `doc-gap` (major) for the user. Verdict rows go in the DU's Verified colum
 - A `Running` DU (`solo` run mode) whose worker reported nothing (stopped, failed, or no notification after 30 minutes) → back
   to `Queued`, attempt + 1; the next command redispatches it.
 - Worker STOPPED a DU → `Waiting-decision` with the reason; it appears under "Needs your decision" in standup.
-- Docs repo has uncommitted changes before dispatch → do not dispatch; open a `doc-gap` (blocker for the
+- Docs repo has uncommitted changes before dispatch, other than in the two files the tracker itself
+  writes there (`unifier-status.md` and `traceability-map.md`) → do not dispatch; open a `doc-gap` (blocker for the
   queue) and show the files. Never overwrite someone's doc edit.
 
 ## 11. Consistency is measured

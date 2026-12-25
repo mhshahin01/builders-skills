@@ -388,7 +388,7 @@ As in `chunks/05-data-model.md` § 8.6 (with the Personal-data inventory).
 
 Idempotency scope, Status Codes and Traced entry points: as in `chunks/06-api-contracts.md` § 9.1.
 
-API ID: the SDD §15 HTTP contract (Type Internal or External) the endpoint implements, linked; `-` for an endpoint no §15 contract covers. Every row has one block in §9.2. A call a service makes to a provider is not a §9.1 row: it is recorded in the §12.3 Instances table, and the provider's contract (its SDD §15 entry, or the provider LLD) holds the block. A client is the one that the HTTP client rows of §6.5.1 give that service. Permission tokens are SDD §16 tokens, verbatim. An endpoint whose SDD contract has no token copies the SDD's cell verbatim (`None - public`); any reason goes in §9.3, never in the cell (never `- (<reason>)`).
+API ID: the SDD §15 HTTP contract (Type Internal, External, or Client inbound) the endpoint implements, linked; `-` for an endpoint no §15 contract covers. Every row has one block in §9.2. A call a service makes to a provider is not a §9.1 row: it is recorded in the §12.3 Instances table, and the provider's contract (its SDD §15 entry, or the provider LLD) holds the block. A client is the one that the HTTP client rows of §6.5.1 give that service. Permission tokens are SDD §16 tokens, verbatim. An endpoint whose SDD contract has no token copies the SDD's cell verbatim (`None - public`); any reason goes in §9.3, never in the cell (never `- (<reason>)`).
 
 ## 9.2 Request / Response Shapes
 
@@ -404,7 +404,7 @@ API ID: the SDD §15 HTTP contract (Type Internal or External) the endpoint impl
 | Path and query parameters | Each parameter: name, where, type, required, constraints | Omitted |
 | Request body | The record, and each field: name, type, required, constraints; the body limit when it differs from the default of §12.6a | The request record, and each field in the same table |
 | Responses | Each success status: meaning, body record, response headers; then each body record's fields | The response record, and each field in the same table |
-| Errors | Each error status of the row that is not a shared error: Problem Details `type`, `errorCode`, when | Each error the operation raises: `errorCode`, when. No status and no `type` |
+| Errors | Each error status of the row that is not a shared error: Problem Details `type`, `errorCode`, when, and the consumer action | Each error the operation raises: `errorCode`, when, and the consumer action. No status and no `type` |
 | Idempotency | `Required` or `N/A` as the row says, then the key, the dedup window, what a repeat returns, and for `Required` what a repeat after the dedup window returns (§12.2 Replay after TTL) | The key and what a repeated call returns, and `Transaction` as the row says |
 | Authentication, Permission token | The scheme; the SDD §16 token, verbatim | The token, verbatim, checked at the port |
 
@@ -490,11 +490,11 @@ API ID: the SDD §15 HTTP contract (Type Internal or External) the endpoint impl
 
 **Errors** (RFC 9457 Problem Details; `type` and `errorCode` as the owner's Error Handling table, `chunks/04-implementation-template.md` § 7.7)
 
-| Status | Problem Details `type` | `errorCode` | When |
-|--------|------------------------|-------------|------|
-| 400 | `https://errors.example.com/foo/validation` | `VALIDATION_FAILED` | Bean Validation or a domain rule fails; `errors[]` lists each field |
-| 409 | `https://errors.example.com/idempotency/conflict` | `CONFLICT` | The key is in flight on another request, or was used with a different body |
-| 422 | `https://errors.example.com/foo/[rule]` | `[DOMAIN_CODE]` | [The domain rule the request breaks] |
+| Status | Problem Details `type` | `errorCode` | When | Consumer action |
+|--------|------------------------|-------------|------|-----------------|
+| 400 | `https://errors.example.com/foo/validation` | `VALIDATION_FAILED` | Bean Validation or a domain rule fails; `errors[]` lists each field | [Correct the fields; do not retry unchanged] |
+| 409 | `https://errors.example.com/idempotency/conflict` | `CONFLICT` | The key is in flight on another request, or was used with a different body | [What the SDD contract says] |
+| 422 | `https://errors.example.com/foo/[rule]` | `[DOMAIN_CODE]` | [The domain rule the request breaks] | [What the SDD contract says] |
 
 <!-- Repeat the block for each §9.1 row of the group, in the row order, and the group for each service. -->
 
@@ -527,9 +527,9 @@ API ID: the SDD §15 HTTP contract (Type Internal or External) the endpoint impl
 
 **Errors raised** (typed errors carrying the `errorCode`; no status and no `type`)
 
-| Error | `errorCode` | When |
-|-------|-------------|------|
-| `[DomainError]` | `[DOMAIN_CODE]` | [Condition] |
+| Error | `errorCode` | When | Consumer action |
+|-------|-------------|------|-----------------|
+| `[DomainError]` | `[DOMAIN_CODE]` | [Condition] | [What the SDD contract says] |
 
 ## 9.3 Authentication & Authorisation
 
@@ -642,7 +642,7 @@ The tracing library, with its Status, is the row of §6.3 or §6.5.1; this secti
 | Attribute | `use_case` on the server or consumer span of every entry point SDD §7.3 lists for an in-scope use case, and the same key in the log MDC | [LLD convention / SDD §11.4] |
 | Value | The use case ID as §7.3 writes it, with its BRD key (`REFUNDS/UC-04`). An entry point §7.3 lists under several use cases carries all of them in one string, in §7.3 order, joined by commas without spaces (`REFUNDS/UC-02,REFUNDS/UC-04`) | SDD §7.3 |
 | Lookup | Match one use case as a whole comma-delimited token, e.g. regex `(^\|,)REFUNDS/UC-04(,\|$)`; never equality (misses shared entry points) or a substring (it also matches a longer ID that contains the one searched for) | LLD convention |
-| Set by | A project annotation, `@UseCase("[KEY]/UC-NN")`, on the controller method, listener, or scheduled method; one aspect puts the value into the SLF4J MDC and onto the current span (OpenTelemetry `Span.current().setAttribute`), and afterwards removes only the `use_case` key it set (§12.7 Mandatory fields) | LLD convention |
+| Set by | A project annotation, `@UseCase("[KEY]/UC-NN")`, on the controller method, listener, or scheduled method; one aspect, or a plain interceptor when the project has no AOP library (for example a Spring MVC `HandlerInterceptor` for controllers), puts the value into the SLF4J MDC and onto the current span (OpenTelemetry `Span.current().setAttribute`), and afterwards removes only the `use_case` key it set (§12.7 Mandatory fields) | LLD convention |
 | Not set | Platform endpoints (health, actuator, sign-in); an endpoint the LLD proposes that SDD §7.3 does not list | LLD convention |
 | Frontend | `screen` and `use_case` from the active route's data on every error report and RUM span (§17.3); `use_case` joins the route's `useCases` in the Value form when present; a screen-only Workflow route has no `use_case` | LLD convention |
 
@@ -778,6 +778,8 @@ Runs from and the Deferred line: as in `chunks/13-testing.md` § 16.8.
 -->
 
 > **Convention:** one spec per BRD use case, named `e2e/[key-lowercase]-uc-NN-[title-slug].spec.ts`. Every test carries its keyed use case and test case IDs as tags: Playwright `test('[TC name]', { tag: ['@[KEY]/UC-NN', '@[KEY]/TC-[AREA]-NN'] }, async ({ page }) => { ... })`; a backend REST harness (JUnit 5) uses `@Tag("[KEY]/UC-NN")` and `@Tag("[KEY]/TC-[AREA]-NN")`. To re-run a failing UAT case or a production regression: `npx playwright test --grep "@[KEY]/TC-[AREA]-NN"`, or the JUnit Platform tag filter (the `groups` parameter of Maven Surefire or Failsafe).
+>
+> **JUnit file names:** `<Class>Test` for a unit test and `<Class>IT` for an integration test, for example `FooServiceImplTest` and `FooRepositoryIT`.
 
 | Spec | Use cases (BRD) | UAT/BAT test cases (BRD) | Parts covered | Runner | Runs from |
 |------|-----------------|--------------------------|---------------|--------|-----------|

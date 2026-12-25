@@ -20,73 +20,73 @@ PART OF: Pre-SDD - [Project Name]
 
 **Catalogue of upstream/downstream systems, owner, interface, business criticality**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [Must / Should / Could] | [hard / target / forecast / assumption] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-01.1 | [journey, scope, dataset, workload or system; blank for a single entry] | [value, or TBD] | [unit] | [window] | [where it is measured] | [Must / Should / Could] | [hard / target / forecast / assumption] | [how acceptance is tested, and by whom] | [Open / Estimated / Confirmed / N/A] | [`BRD: KEY/ID` / `Derived: CALC-NN from <items>` / `Answer: <who>, <date>` / `Default: <appendix or rule>`] | [B / E / D / Sec / Ops / Fin / Legal] | [YYYY-MM-DD] |
 
 ### INT-02
 
 **Synchronous API vs event/file/batch, update frequency, order and delivery expectations**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-03
 
 **External API quotas, latencies, SLAs, maintenance and rate limits**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-04
 
 **Failure behavior: reject, retry, queue, compensate, or manual handling**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-05
 
 **Consistency and ordering guarantees, duplicate tolerance, maximum delay**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-06
 
 **Existing public IP, allowlists, firewall change process, proxies, DNS and certificate dependencies**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-07
 
 **Client geography, edge locations, remote branches, IoT and intermittent/offline operation**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-08
 
 **Address ranges, DNS zones, IP overlap, IPv4/IPv6, routing and private connectivity constraints**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### INT-09
 
 **External SLA dependencies; legal or operational inability to move a peer system**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| INT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| INT-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 <!-- /ENGINE-FRAGMENT -->
 

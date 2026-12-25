@@ -43,7 +43,7 @@ const factorRows = {
 const landingTargets = ['Project Type', 'Q3', 'Q7', 'Q8', '§6 Notes', '§8.3', '§8.6', '§8.7', '§11', '§18', '§18.5', '§19', '§20'];
 
 test('versions_matchGlobalConstraints', () => {
-  assert.deepEqual([E.ENGINE_VERSION, E.SKILL_VERSION, E.STATE_SCHEMA_VERSION, E.BLUEPRINT_SCHEMA_VERSION], ['3.0.0', '1.1.0', '3.0.0', '2.0.0']);
+  assert.deepEqual([E.ENGINE_VERSION, E.SKILL_VERSION, E.STATE_SCHEMA_VERSION, E.BLUEPRINT_SCHEMA_VERSION], ['3.1.0', '1.2.0', '3.0.0', '2.0.0']);
 });
 
 test('GROUPS_namesAndChunkLetters_matchPlan', () => {

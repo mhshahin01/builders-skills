@@ -1,28 +1,28 @@
 {
   "skill": "lld-unifier",
-  "version": "1.2",
-  "commit": "fd7062b5c0a47a32622f0f89ac390d23b2379042",
+  "version": "1.3",
+  "commit": "2eca536c147ea7528acc737fd038d948f8421ea7",
   "date": "2026-12-25",
   "files": [
     {
       "path": "design-a/LLD-Template-Sections-v1.0.pptx",
-      "bytes": 181273,
-      "sha256": "1ee85d03c8ad34bbe320a063c8b0e1bb29deca1e4805171a6360802b9c5a6d0f"
+      "bytes": 181402,
+      "sha256": "65d1947d61bd06d87bc80c1fd2bf120cb45ce76c7589e614ce3f00ad70022aee"
     },
     {
       "path": "design-a/LLD-Template-v1.0.docx",
-      "bytes": 530775,
-      "sha256": "66f73452012ca8a8b36d2503bad5fadffb1a42fa49939a5712a85b4366bcaa08"
+      "bytes": 531153,
+      "sha256": "18b106902dd990c28be8ad5dd9e8ce574ff17f3971f6d89e0ad658cf9fd6efc0"
     },
     {
       "path": "design-b/LLD-Template-Sections-v1.0.pptx",
-      "bytes": 227659,
-      "sha256": "7fa45f0808913cc6c391b56b26d089e12ede535d1730f1bbcb74669698c37af4"
+      "bytes": 227788,
+      "sha256": "b123539a82349e27c3f2c1128e0afbd82935cf9a38e5d966df0b856895c8598f"
     },
     {
       "path": "design-b/LLD-Template-v1.0.docx",
-      "bytes": 539691,
-      "sha256": "76326f69b67f98eb800665e0bf713f4b0804d54277fdb9fc8a71298453e4ea28"
+      "bytes": 540094,
+      "sha256": "8dfac4337c47e4c84240d6169f39e8ead7869329e2db49f22044817abbf06a01"
     }
   ]
 }

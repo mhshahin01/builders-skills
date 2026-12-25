@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 (2026-12-25)
+
+Skill version 1.2.0. The project state format and what the content hash covers do not change, so a signed Pre-SDD stays signed. The blueprint schema names the engine version of each calculation: run `compute` once on an older project before `validate` checks its blueprint.
+
+- `set-brd` takes `unaffected: true` with a `reason`: a person records a newer, `Approved` version of a listed BRD that changes nothing in the Pre-SDD. The sign-offs that were valid just before it move to the new content hash, and the history keeps the reason and the roles. What the hash covers does not change.
+- The register tables show two more columns, `Measured at` and `Verification`. Both fields were already in the project state.
+- The CAP-08 default starts with the `measured_at` of CAP-07.1 when it has one, and with `Ingress edge` otherwise.
+- A project default that is already filled (OPS-04, CAP-08) stays as it is while the Pre-SDD holds valid sign-offs, so that a new engine never makes a signed Pre-SDD unsigned.
+- The on-premises network diagram says `DMZ / L7 LB` for a single fault zone, and `Redundant DMZ / L7 LB` for every other topology.
+
 ## 3.0.0 (in progress)
 
 - Imported the Studio v2.2 sources, blueprint schema, handoff validator, and the two v2.2 example exports as the starting point and as golden test data. Details are in the section "Imported from Studio v2.2" below.

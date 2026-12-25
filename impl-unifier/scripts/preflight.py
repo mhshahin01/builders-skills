@@ -442,7 +442,7 @@ def hung_classes(out):
     """Surefire prints `Running X` when a class starts and `Tests run: ... - in X` when it ends: the classes
     started but never ended are the ones that hung."""
     started = re.findall(r"\[INFO\] Running (\S+)", out)
-    ended = set(re.findall(r"Tests run: .* - in (\S+)", out))
+    ended = set(re.findall(r"Tests run: .* --? in (\S+)", out))
     return [c.rsplit(".", 1)[-1] for c in started if c not in ended]
 
 
@@ -454,7 +454,7 @@ def failed_classes(out, report_files=()):
     """Simple names of the test classes that failed or errored, from surefire console lines or JUnit XML reports."""
     names = set(c.rsplit(".", 1)[-1] for c in re.findall(r"<<< (?:FAILURE|ERROR)!\s*-+\s*in (\S+)", out))
     names |= set(c.rsplit(".", 1)[-1] for c in re.findall(
-        r"Tests run: .*(?:Failures: [1-9]|Errors: [1-9]).* - in (\S+)", out))
+        r"Tests run: .*(?:Failures: [1-9]|Errors: [1-9]).* --? in (\S+)", out))
     for f in report_files:
         try:
             x = open(f, encoding="utf-8", errors="replace").read()
@@ -499,6 +499,23 @@ def flake_rerun(classes, code_root, mode):
     return True, "flake: %s failed in the run and passed alone (tracking/flakes.md)" % ", ".join(passed)
 
 
+COUNTS = "%d run, %d failures, %d errors, %d skipped"
+
+
+def test_counts(out):
+    """Test counts of a Maven run, summed over its modules' summary lines (a summary with skipped tests is printed as
+    WARNING), or '' when the output holds none."""
+    found = re.findall(r"^\[(?:INFO|WARNING|ERROR)\] +Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+)(?:, Flakes: \d+)?\s*$",
+                       out, re.M)
+    return COUNTS % tuple(sum(int(x) for x in c) for c in zip(*found)) if found else ""
+
+
+def sum_counts(details):
+    """The counts of several run_related details added up, or '' when one of them has none."""
+    found = [re.search(r"(\d+) run, (\d+) failures, (\d+) errors, (\d+) skipped", d) for d in details]
+    return COUNTS % tuple(sum(int(x) for x in c) for c in zip(*(m.groups() for m in found))) if all(found) and found else ""
+
+
 def run_related(by_cmd, code_root, cancel=None, run_root=None):
     """Runs each command of related_tests; returns [(result, command dir, detail)]. A class that fails in the set but
     passes alone once is a flake (flake_rerun): WARN, not FAIL."""
@@ -522,8 +539,10 @@ def run_related(by_cmd, code_root, cancel=None, run_root=None):
             ok, why = flake_rerun(failed_classes(out), code_root, "related")
             if ok:
                 res, tail = WARN, why + " · " + tail
+        counts = test_counts(out)
+        shown = counts if res == OK and counts else " · ".join(x for x in (counts, tail) if x)
         rows.append((res, cmd.split("&&")[0].strip(), "%d classes · %ds · %s" % (
-            len(classes), time.time() - t0, tail or "exit %d" % rc)))
+            len(classes), time.time() - t0, shown or "exit %d" % rc)))
     return rows
 
 
@@ -552,7 +571,8 @@ def quick_tests(cfg, tracking, code_root, rel_tracking, repo_prefix, tasks, extr
         if failed:
             cache.pop(key, None)
         else:
-            cache[key] = {"tree": tree, "detail": ", ".join("%s %d" % kv for kv in why.items())}
+            cache[key] = {"tree": tree, "detail": " · ".join(x for x in (
+                ", ".join("%s %d" % kv for kv in why.items()), sum_counts([d for _, _, d in rows])) if x)}
         json.dump(cache, open(cache_path, "w", encoding="utf-8", newline="\n"), indent=1)
     print("\n%s: %s" % ("OWN" if own_only else "QUICK", "FAIL" if failed else "PASS"))
     return 1 if failed else 0
@@ -683,7 +703,7 @@ def test_command(cfg, code_root, path):
     while d and not os.path.exists(os.path.join(code_root, d, "pom.xml")):
         d = os.path.dirname(d)
     if os.path.exists(os.path.join(code_root, d, "pom.xml")):
-        return "cd %s && mvn -B -q -o test -Dtest={tests} -Dsurefire.failIfNoSpecifiedTests=false" % (d or ".")
+        return "cd %s && mvn -B -o test -Dtest={tests} -Dsurefire.failIfNoSpecifiedTests=false" % (d or ".")
     return ""
 
 
@@ -961,6 +981,8 @@ def doc_updates_row(tracking, card, full, lint):
         if (cell(cells, g_type).strip() in DOC_GAP_TYPES and not cell(cells, g_status).startswith("Closed")
                 and re.search(r"\b(" + pattern + r")\b", cell(cells, g_found))
                 and not DU_ID.search(cell(cells, g_owner)) and "DU-" not in cell(cells, g_owner)):
+            if cell(cells, g_type).strip() == "doc-changed" and re.search(r"\bsync\b", cell(cells, g_found)):
+                continue
             bad.append("%s (%s) has no DU: queue it (doc-impact-rules.md § 1)" % (cells[0], cell(cells, g_type)))
     if bad:
         return FAIL, "P15 doc updates", "; ".join(bad)

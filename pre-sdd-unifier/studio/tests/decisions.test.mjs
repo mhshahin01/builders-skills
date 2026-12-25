@@ -403,6 +403,56 @@ test('applyPatch_setBrdNewKey_added', () => {
   refused(state, { op: 'set-brd', key: 'REFUNDS', status: 5 }, person, 'BRD REFUNDS: status takes text, or blank for none; got 5.');
 });
 
+test('applyPatch_setBrdUnaffected_signoffsKept', () => {
+  const signed = apply(approvedState(), [{ op: 'set-brd', ...BRD, status: 'Approved' }]);
+  const again = apply(signed, ROLES.map((role) => ({ op: 'sign', role, decision: 'Approved' })));
+  const g3 = (state) => E.gateStatus(state, E.compute(state, { now: LATER }), { now: LATER }).g3.status;
+  assert.deepEqual([g3(signed), g3(again)], ['Review', 'Approved']);
+  const op = { op: 'set-brd', key: 'REFUNDS', version: '1.6', status: 'Approved', unaffected: true, reason: ' Only a screen label changed ' };
+  const { state: kept, changes } = changesOf(again, [op]);
+  assert.equal(g3(kept), 'Approved');
+  assert.equal(kept.project.brds[0].version, '1.6');
+  assert.notEqual(E.contentHash(kept), E.contentHash(again));
+  assert.deepEqual(kept.gate.signoffs, again.gate.signoffs.map((x) => ({ ...x, content_hash: E.contentHash(kept) })), 'who signed, when and how stay as they were');
+  assert.deepEqual(changes, [{ at: NOW, actor: PERSON, op: 'set-brd', target: 'project.brds.REFUNDS', from: again.project.brds[0], to: { ...again.project.brds[0], version: '1.6' }, reason: `Nothing in this Pre-SDD changes: Only a screen label changed; sign-offs kept: ${ROLES.join(', ')}` }]);
+  assert.equal(g3(apply(again, [{ op: 'set-brd', key: 'REFUNDS', version: '1.6' }])), 'Review', 'without unaffected, every role signs again');
+  assert.equal(g3(apply(again, [{ op: 'set', entry: 'BUS-01.1', value: 'Another outcome' }, op])), 'Review', 'a content change in the same batch still needs new sign-offs');
+  assert.equal(g3(apply(signed, [op])), 'Review', 'a sign-off that was already out of date stays out of date');
+  const reopened = changesOf({ ...again, gate: { ...again.gate, reopened: { at: LATER, by: 'Dana Reyes', reason: 'A late question' } } }, [op]);
+  assert.equal(reopened.changes[0].reason, 'Nothing in this Pre-SDD changes: Only a screen label changed', 'sign-offs older than the reopening are not kept');
+  const unsigned = changesOf(apply(fresh(), [{ op: 'set-brd', key: 'REFUNDS', status: 'Approved' }]), [op]).changes;
+  assert.equal(unsigned[0].reason, 'Nothing in this Pre-SDD changes: Only a screen label changed');
+});
+
+test('applyDefaults_signedPreSdd_keepsFilledProjectDefault', () => {
+  const state = approvedState();
+  const cap08 = entry(state, 'CAP-08.1');
+  Object.assign(cap08, { value: 'Ingress edge; successful and failed requests measured separately', status: 'Estimated', source: { type: 'default', text: 'Default: project rule CAP-08' }, confirmed_by: null, confirmed_at: null });
+  entry(state, 'CAP-07.1').measured_at = 'Client browser';
+  const signed = apply(state, ROLES.map((role) => ({ op: 'sign', role, decision: 'Approved' })));
+  const value = (s) => entry(E.applyDefaults(s, { now: NOW }).state, 'CAP-08.1').value;
+  assert.equal(value(signed), cap08.value);
+  assert.equal(value(apply(signed, [{ op: 'set', entry: 'BUS-01.1', value: 'Another outcome' }])), 'Client browser; successful and failed requests measured separately', 'a content change ends the sign-offs, so the default follows CAP-07.1');
+});
+
+test('applyPatch_setBrdUnaffectedWrongInput_refused', () => {
+  const state = apply(fresh(), [{ op: 'set-brd', key: 'REFUNDS', status: 'Approved' }]);
+  const op = { op: 'set-brd', key: 'REFUNDS', version: '1.6', status: 'Approved', unaffected: true, reason: 'Only a screen label changed' };
+  const { status, ...noStatus } = op;
+  const { version, ...noVersion } = op;
+  for (const part of [noStatus, noVersion]) refused(state, part, person, 'BRD REFUNDS: unaffected needs the new version and its status.');
+  refused(state, { ...op, version: '1.4' }, person, 'BRD REFUNDS: unaffected takes a newer version; 1.4 is not above 1.5.');
+  assert.equal(apply(state, [{ ...op, version: '1.10' }]).project.brds[0].version, '1.10');
+  refused(state, { ...op, unaffected: 'yes' }, person, 'BRD REFUNDS: unaffected is true or false; got "yes".');
+  refused(state, { ...op, unaffected: false }, person, 'BRD REFUNDS: a reason goes with unaffected: true only.');
+  refused(state, { ...op, reason: ' ' }, person, 'BRD REFUNDS: say why the new version changes nothing in this Pre-SDD (reason).');
+  refused(state, { ...op, path: 'other.md' }, person, 'BRD REFUNDS: unaffected takes a new version and status only, never a new path.');
+  refused(state, { ...op, status: 'Draft' }, person, 'BRD REFUNDS: only an Approved version is recorded as unaffected; its status is "Draft".');
+  refused(state, { ...op, key: 'NEW', path: 'new.md', status: 'Approved' }, person, 'BRD NEW is not listed yet; a new BRD changes what this Pre-SDD covers, so record it without unaffected.');
+  refused(state, op, agent, MSG.brdAgent);
+  refused(withPolicy(), op, policy, MSG.brdPolicy);
+});
+
 test('applyPatch_setBrdByAgent_refused', () => {
   const state = withPolicy();
   refused(state, { op: 'set-brd', key: 'REFUNDS', version: '1.6' }, agent, MSG.brdAgent);

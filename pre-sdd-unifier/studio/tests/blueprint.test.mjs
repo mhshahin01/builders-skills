@@ -332,7 +332,7 @@ test('writers_sharedText_threeZeroHouseText', () => {
   assert.equal(E.mermaid(d).split('\n')[1], '  %% Infra - PROPOSED / NOT AN APPROVED DESIGN');
   assert.doesNotMatch(E.mermaid(d), /`/);
   const x = E.drawio({ infrastructure: d }, { now: NOW });
-  assert.match(x, /agent="Pre-SDD Architecture Studio 3\.0\.0"/);
+  assert.match(x, /agent="Pre-SDD Architecture Studio 3\.1\.0"/);
   assert.match(x, /value="App - Tier `x` \(PROPOSED\)"/);
   assert.match(x, /modified="2026-10-23T11:01:02\.000Z"/);
   const logical = E.buildDiagrams({ ...E.defaults }, E.calculations(E.defaults), E.selectArchitecture(E.defaults, E.calculations(E.defaults)), 'logical', { extras: [] });

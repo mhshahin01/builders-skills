@@ -34,7 +34,7 @@ SIZE: never skipped. When the deployment is simple (for example one deployable o
 
 ### 8.6.2 Deployables per Environment
 
-<!-- One row per deployable: each §13 row of Type `service`; one row for the single deployable of a modular monolith or hybrid core, with its modules in the second cell; and each other deployable that a §6 row or an ADR names (for example the web frontend), with that row or ADR in the second cell. A cell names where the deployable runs in that environment (its cluster, or the managed service), or `-` when it does not run there. The columns are the environments of §19 (before §19 is written, the §11.3 promotion path). Replicas and the rollout strategy stay in §11.3 and each §17.X Deployment Strategy. -->
+<!-- One row per deployable: each §13 row of Type `service`; one row for the single deployable of a modular monolith or hybrid core, with its modules in the second cell; and each other deployable that a §6 row or an ADR names (for example the web frontend), with that row or ADR in the second cell. A cell names where the deployable runs in that environment (its cluster, or the managed service), or `-` when it does not run there. The columns are the environments of §19 (before §19 is written, the §11.3 promotion path). With a Pre-SDD that locks the environment names (`PSDD/OPS-04`), use exactly those names, in its order, in place of the names shown here. Replicas and the rollout strategy stay in §11.3 and each §17.X Deployment Strategy. -->
 
 | Deployable | §13 rows or source | Dev | SIT | UAT | Prod |
 |------------|--------------------|-----|-----|-----|------|

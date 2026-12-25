@@ -32,7 +32,7 @@ before a phase is closed).
   high-risk code needs at least `medium`). `high` → `medium` needs the P9 evidence on the card; going below
   the P9 floor needs the user's words (quoted on the card).
 - A FAIL audit is always re-audited at `high`, as a **delta re-audit** (§ 1c).
-- Auditors run in the foreground (`run_in_background: false`), so no turn ends with an audit in flight.
+- Auditors run in the foreground: the tracker waits for the verdict, so no turn ends with an audit in flight.
 - **Read-only.** It may read, grep, run tests and check commands; it may not edit code, docs or tracking
   files. The tracker writes its findings.
 - It takes the review roles in turn: **backend/API**, **DBA**, **frontend**, **SRE/observability**,
@@ -218,7 +218,7 @@ Everything else is **minor** (a gap, never a FAIL): card text, wrong commit cite
 clause → method rows, lesson lines on the card, ownership.md wording, a decision that fills an LLD silence
 without contradicting it (the tracker queues it as a `fill-silence` DU before setting Done, per L-045 and
 doc-impact-rules.md § 1), naming,
-log level, an extra test that would be nice. Code that **contradicts** the LLD is never paperwork: that is
+log level, a missing extra test. Code that **contradicts** the LLD is never paperwork: that is
 big point 3.
 
 **Test strength comes from the Test map.** The card's Test map names, for every Design check invariant
@@ -226,6 +226,10 @@ big point 3.
 (for a race or at-most-once rule, the interleaving test, not a neighbour)? A wrong test is major (big point 6).
 At most 5 hands-on probes (deleting a guard line in the export and running its test), the ones most likely to
 break a cited AC; a surviving probe is major.
+
+**A missing test** is major when a big point needs it: a cited AC (5), a Design check item (6), a race or
+at-most-once rule (4), or the failure path of an external call (7). It is minor when it is an extra test that no
+big point needs.
 
 Finding → gap type: missing layer work = `layer-miss`; missing/wrong logs, metrics, audit trail, events =
 `obs-gap`; differs from doc = `code-drift`; defect = `bug`; no test = `untested-ac`; outside Owns =
@@ -283,7 +287,7 @@ Pre-flight report: <path> for head <sha>. Reject it if its sha is not the head a
 `python <skill>/scripts/preflight.py --tracking <tracking> --task <KEY/T-NNN> --audit-mode` yourself;
 INFO and SKIPPED rows were not checked by the script: verify them. Tests (§ 3a item 3): reuse the
 pre-flight counts if line 1 head is the task head, its `P5 reuse` row says reusable (re-check that the code
-equals the tree the report names) and the `P5 related tests` row is zero failures/errors/skipped; then run the test classes this task added or changed
+equals the tree the report names) and the `P5 related tests` row prints counts with zero failures, errors and skipped (a row with no counts is not reusable, which is always so for a `## Removal suites` command that prints no Maven totals); then run the test classes this task added or changed
 plus those covering its commits (risk high: run them twice only when the task owns concurrency or timing logic, § 3a; add one hands-on probe of a key invariant
 from the card's ## Design check). Otherwise run the related set yourself. State which in the report's Tests line.
 Targeted spec runs: build `--include` paths from the project's angular.json test `include` entries (they

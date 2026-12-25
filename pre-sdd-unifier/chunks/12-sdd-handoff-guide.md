@@ -27,7 +27,7 @@ AUDIENCE: sdd-unifier (the Software Architect). It reads this chunk first, then 
 | Authorized to start the SDD | [Yes / No] |
 | Authorized for a light SDD only | [Yes; only when the Gate reads Light - unsigned: omit the row otherwise] |
 | Signers | [Role: name, decision, YYYY-MM-DD, one per applicable role; a stand-in marked as one; or "Not signed"] |
-| Engine | pre-sdd-engine [3.0.0], skill pre-sdd-unifier [1.1.0] |
+| Engine | pre-sdd-engine [3.1.0], skill pre-sdd-unifier [1.2.0] |
 
 **How the SDD reads this gate:**
 

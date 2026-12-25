@@ -1,6 +1,6 @@
 # Pre-SDD Unifier
 
-Version 1.1 (2026-12-25).
+Version 1.2 (2026-12-25).
 
 Stage 3 of the chain, and the E2E Architect (Software Development & Delivery) hop between `brd-unifier` and `sdd-unifier` (BRD, then Pre-SDD, then SDD): it runs a Pre-SDD for one system from its finished BRDs, settles the numbers and the shape, and locks them for the SDD through a G3 sign-off per role. A G3-signed Pre-SDD is required for every new SDD built from BRDs (`sdd-unifier` step 2a). Part of Enterprise Builders Studio (EBS) (see the repo-root `README.md` for the full lifecycle).
 
@@ -108,7 +108,7 @@ node "<skill>/studio/build.mjs" [--state <state.json>] [--out <file.html>]
 | `unwrap` | Splits a save file into `project-state.json` (normalized) and `studio-blueprint.json` |
 | `diff` | Compares two blueprints part by part |
 | `embed` | Builds the Studio with a project state inside |
-| `--version` | Prints `engine 3.0.0, skill 1.1.0` |
+| `--version` | Prints `engine 3.1.0, skill 1.2.0` |
 
 - Exit codes: 0 ok, 1 differences (`diff` only), 2 invalid input or failed validation, 3 usage.
 - Every command that reads a state runs the state gate (`normalizeState`) first.
@@ -140,14 +140,14 @@ Every version the engine stamps is a constant on one line near the top of `studi
 
 | Constant | Value | Stamped into |
 |---|---|---|
-| `ENGINE_VERSION` | `3.0.0` | The engine and Studio version: the state's `engine_version`, the blueprint's `sources.engine.version`, each calculation's `rule_version`, the preview manifest, the Studio agent name, `--version` |
-| `SKILL_VERSION` | `1.1.0` | The blueprint's `sources.skill.version`, `--version` |
+| `ENGINE_VERSION` | `3.1.0` | The engine and Studio version: the state's `engine_version`, the blueprint's `sources.engine.version`, each calculation's `rule_version`, the preview manifest, the Studio agent name, `--version` |
+| `SKILL_VERSION` | `1.2.0` | The blueprint's `sources.skill.version`, `--version` |
 | `STATE_SCHEMA_VERSION` | `3.0.0` | The state's `schema_version`; the generator writes it as the schema's `const` |
 | `BLUEPRINT_SCHEMA_VERSION` | `2.0.0` | The blueprint's `schema_version`; the generator writes it as the schema's `const` |
 
 The policy appendix has its own version, `1`: `APPENDIX.version` in `engine.js` and the `Version:` line of [reference/policy-appendix.md](reference/policy-appendix.md). The test `APPENDIX_values_matchPolicyAppendixFile` keeps the two equal, and every default the engine fills cites `Default: policy appendix v1`. A change to the appendix needs the owner's approval and a new appendix version.
 
-To bump a version: change the constant, regenerate a schema whose version changed, rebuild the Studio, run the tests, and add the change to [studio/CHANGELOG.md](studio/CHANGELOG.md), whose current section is `3.0.0 (in progress)`.
+To bump a version: change the constant, regenerate a schema whose version changed, rebuild the Studio, run the tests, and add the change to [studio/CHANGELOG.md](studio/CHANGELOG.md), whose current section is `3.1.0 (2026-12-25)`.
 
 ## Running the tests
 

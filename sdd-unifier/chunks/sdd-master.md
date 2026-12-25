@@ -175,7 +175,7 @@ Each `13x` service chunk contains these sub-sections in order:
 | 18.3 Peak Scenarios | [14-performance-and-capacity.md](./14-performance-and-capacity.md) |
 | 18.4 Stress Testing Strategy | [14-performance-and-capacity.md](./14-performance-and-capacity.md) |
 | 18.5 NFR Targets (each BRD NFR: technical target, where realised; a recovery NFR's RPO and RTO: §8.6.4) | [14-performance-and-capacity.md](./14-performance-and-capacity.md) |
-| 19. Environments (Dev/SIT/UAT/Prod) | [15-environments.md](./15-environments.md) |
+| 19. Environments | [15-environments.md](./15-environments.md) |
 | 20.1 Common Operations (runbook procedures) | [16-operations-runbook.md](./16-operations-runbook.md) |
 | 20.2 Diagnostics Cheatsheet | [16-operations-runbook.md](./16-operations-runbook.md) |
 | 20.3 On-Call | [16-operations-runbook.md](./16-operations-runbook.md) |
@@ -235,7 +235,7 @@ Each `13x` service chunk contains these sub-sections in order:
 |   +-- 13a-service-[slug].md ........... full spec for service 1 (events match 10, APIs match 11, roles match 12)
 |   +-- [13b, 13c, ...] ................. one chunk per additional service
 +-- 14-performance-and-capacity.md ...... load, throughput, peaks, stress testing
-+-- 15-environments.md .................. Dev / SIT / UAT / Prod
++-- 15-environments.md .................. One row per environment
 +-- 16-operations-runbook.md ............ procedures, diagnostics, on-call
 +-- 17-appendix-and-wishlist.md ......... references + future platform enhancements
 +-- 18-open-items-and-clarifications.md . reviewer findings with recommended answers (post-generation)

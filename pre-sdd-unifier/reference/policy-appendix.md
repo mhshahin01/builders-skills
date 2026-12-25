@@ -34,7 +34,10 @@ Approved with the build plan by Mahmoud (owner) on 2026-10-23 (UTC).
 |---|---|---|
 | OPS-04 | `dev, test, stage, prod` | No REL-05 entry holds `site`, `region` or `provider` |
 | OPS-04 | `dev, test, stage, prod, dr` | A REL-05 entry holds `site`, `region` or `provider` |
-| CAP-08 | `Ingress edge; successful and failed requests measured separately` | Always |
+| CAP-08 | `Ingress edge; successful and failed requests measured separately` | CAP-07.1 has no `measured_at` |
+| CAP-08 | `<point>; successful and failed requests measured separately` | CAP-07.1 has a `measured_at`, `<point>` |
+
+The second CAP-08 row makes both items name one measurement point. The owner approved this addition on 2026-12-25 (UTC). It keeps appendix version 1, because that version stands in the source text of the seven factors, and none of them changed. While a Pre-SDD holds valid sign-offs, the engine does not change a project default that is already filled.
 
 Every project pre-fills these two items as `Estimated`, of kind assumption, with the source `Default: project rule OPS-04` or `Default: project rule CAP-08`.
 

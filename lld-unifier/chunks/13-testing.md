@@ -71,7 +71,7 @@ class OutboxPublisherTest {
 ```java
 @SpringBootTest
 @Testcontainers
-class FooApiIntegrationTest {
+class FooApiIT {
   @Container static PostgreSQLContainer<?> db = ...;
   @Container static KafkaContainer kafka = ...;
 
@@ -123,6 +123,8 @@ The Deferred line lists every case that cannot run until a later phase or slice 
 -->
 
 > **Convention:** one spec per BRD use case, named `e2e/[key-lowercase]-uc-NN-[title-slug].spec.ts`. Every test carries its keyed use case and test case IDs as tags: Playwright `test('[TC name]', { tag: ['@[KEY]/UC-NN', '@[KEY]/TC-[AREA]-NN'] }, async ({ page }) => { ... })`; a backend REST harness (JUnit 5) uses `@Tag("[KEY]/UC-NN")` and `@Tag("[KEY]/TC-[AREA]-NN")`. To re-run a failing UAT case or a production regression: `npx playwright test --grep "@[KEY]/TC-[AREA]-NN"`, or the JUnit Platform tag filter (the `groups` parameter of Maven Surefire or Failsafe).
+>
+> **JUnit file names:** `<Class>Test` for a unit test and `<Class>IT` for an integration test, for example `FooServiceImplTest` and `FooRepositoryIT`.
 
 | Spec | Use cases (BRD) | UAT/BAT test cases (BRD) | Parts covered | Runner | Runs from |
 |------|-----------------|--------------------------|---------------|--------|-----------|

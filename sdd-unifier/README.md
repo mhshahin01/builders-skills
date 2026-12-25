@@ -1,6 +1,6 @@
 # SDD Unifier
 
-Version 1.5 (2026-12-25).
+Version 1.6 (2026-12-25).
 
 The solution design skill: it generates, transforms, or derives a Solution Design Document (SDD) into the house template, owning the entire technical HOW (stage 4 of the lifecycle). It acts as the Software Architect (Software Development & Delivery). Part of Enterprise Builders Studio (EBS) (see the repo-root `README.md` for the full lifecycle).
 

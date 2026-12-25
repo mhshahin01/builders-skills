@@ -115,7 +115,7 @@ test('APPENDIX_keys_drivePolicyRuleOnFactRows', () => {
 test('policyAppendix_projectRuleTable_matchesEngineDefaults', () => {
   const text = readText(appendixPath);
   const rows = tableRows(text, RULE_HEADER);
-  assert.equal(rows.length, 3, 'the project-rule table holds three rows');
+  assert.equal(rows.length, 4, 'the project-rule table holds four rows');
   const code = (cell) => [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
   const ops04For = (scope) => entry(E.applyDefaults(apply(fresh(), [{ op: 'set', entry: 'REL-05.1', value: scope }], person), { now: NOW }).state, 'OPS-04.1').value;
   const drScopes = rowById('REL-05').enumValues.filter((scope) => ops04For(scope).endsWith(', dr'));
@@ -125,12 +125,25 @@ test('policyAppendix_projectRuleTable_matchesEngineDefaults', () => {
     ['OPS-04', [entry(plain, 'OPS-04.1').value]],
     ['OPS-04', [ops04For('region')]],
     ['CAP-08', [entry(plain, 'CAP-08.1').value]],
+    ['CAP-08', [entry(E.applyDefaults(apply(fresh(), [{ op: 'set', entry: 'CAP-07.1', measured_at: '<point>' }], person), { now: NOW }).state, 'CAP-08.1').value]],
   ]);
-  assert.deepEqual([code(rows[0][2]), code(rows[1][2]), rows[2][2]], [drScopes, drScopes, 'Always']);
+  assert.deepEqual([code(rows[0][2]), code(rows[1][2])], [drScopes, drScopes]);
+  assert.match(rows[2][2], /^CAP-07\.1 has no `measured_at`$/);
+  assert.match(rows[3][2], /^CAP-07\.1 has a `measured_at`, `<point>`$/);
   assert.match(rows[0][2], /^No REL-05 entry holds /);
   assert.match(rows[1][2], /^A REL-05 entry holds /);
   assert.ok(text.includes('Approved with the build plan by Mahmoud (owner) on 2026-10-23 (UTC)'), 'approval line');
   for (const id of ['OPS-04.1', 'CAP-08.1']) assert.ok(text.includes(entry(plain, id).source.text), id);
+});
+
+test('applyDefaults_cap07MeasurementPoint_usedForCap08', () => {
+  const measured = apply(fresh(), [{ op: 'set', entry: 'CAP-07.1', measured_at: 'Client browser' }], person);
+  const { state } = E.applyDefaults(measured, { now: NOW });
+  assert.equal(entry(state, 'CAP-08.1').value, 'Client browser; successful and failed requests measured separately');
+  const moved = E.applyDefaults(apply(state, [{ op: 'set', entry: 'CAP-07.1', measured_at: null }], person), { now: NOW }).state;
+  assert.equal(entry(moved, 'CAP-08.1').value, 'Ingress edge; successful and failed requests measured separately');
+  const confirmed = apply(state, [{ op: 'confirm', entry: 'CAP-08.1' }, { op: 'set', entry: 'CAP-07.1', measured_at: 'API gateway' }], person);
+  assert.equal(entry(E.applyDefaults(confirmed, { now: NOW }).state, 'CAP-08.1').value, 'Client browser; successful and failed requests measured separately', 'a confirmed value stays');
 });
 
 test('applyDefaults_newState_fillsSevenFactorsEstimated', () => {

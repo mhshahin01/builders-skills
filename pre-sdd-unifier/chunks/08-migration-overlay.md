@@ -21,109 +21,109 @@ PART OF: Pre-SDD - [Project Name]
 
 **Source → target**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-01.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-01.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-01.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-01.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-02
 
 **Migration objective**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-02.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-02.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-02.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-02.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-03
 
 **Workload group**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-03.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-03.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-03.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-03.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-04
 
 **7R strategy**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-04.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-04.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-04.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-04.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-05
 
 **Current-state baseline**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-05.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-05.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-05.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-05.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-06
 
 **Destination fit**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-06.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-06.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-06.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-06.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-07
 
 **Transition and data plan**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-07.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-07.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-07.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-07.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-08
 
 **Network/cutover plan**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-08.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-08.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-08.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-08.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-09
 
 **Downtime contract**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-09.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-09.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-09.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-09.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-10
 
 **Fallback**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-10.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-10.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-10.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-10.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-11
 
 **Acceptance criteria**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-11.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-11.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-11.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-11.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### OVL-12
 
 **Decommission criteria**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| OVL-12.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
-| OVL-12.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OVL-12.1 | [WL-01 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| OVL-12.2 | [WL-02 workload name] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 <!-- /ENGINE-FRAGMENT -->
 
 ## 8.2 Workloads and 7R

@@ -154,7 +154,7 @@ test('newState_minimal_hasEveryRowOpenWithOnePrimary', () => {
   const state = fresh();
   const { register, ...rest } = state;
   assert.deepEqual(rest, {
-    kind: 'pre-sdd-project-state', schema_version: '3.0.0', engine_version: '3.0.0',
+    kind: 'pre-sdd-project-state', schema_version: '3.0.0', engine_version: '3.1.0',
     project: { name: 'Refunds platform', slug: 'refunds-platform', pre_sdd_version: '1.0', brds: [BRD] },
     run: { mode: 'full', input: 'prompt', light: false, stage: 1, group: 'BUS', policy: null },
     options: { list: [], weights: null, horizon_months: null },

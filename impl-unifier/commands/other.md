@@ -86,8 +86,8 @@ blocked chains, open gaps by severity. Mermaid progress optional.
 
 ## sync
 
-Follow `sync-and-drift.md`: doc version bump → find changed anchors → mark citing tasks `Stale`
-(Done / Verified ones become `Done-stale`) and open `doc-changed` gaps, except anchors a DU changed for the task that
+Follow `sync-and-drift.md`: doc version bump → find changed items → mark the tasks whose own
+cited item changed `Stale` (Done / Verified ones become `Done-stale`) and open `doc-changed` gaps, except anchors a DU changed for the task that
 raised it (doc-impact-rules.md § 8); owned files missing or moved → `code-drift`;
 code with no owning task (new top-level classes, migrations, routes) → `untracked-code`. Then re-run the
 inventory and diff it (discovery-rules.md § 5).
@@ -158,10 +158,15 @@ item settled) goes through the documents chain in the same change. The tracker c
 each doc point is a gap and a `KEY/DU-NNN` row (doc-impact-rules.md §§ 1-5), and the DU's impact level names the
 documents it reaches. The gates of doc-impact-rules.md § 9 decide which task waits for it.
 
+**Highest first, then down.** For a change the tracker carries, the first hop is the highest document it affects,
+and the change then goes down the chain (doc-impact-rules.md § 6, Order). A document the change does not affect
+is skipped. An update that starts in another skill follows that skill's own chain step: it updates its own
+document, hands up what a higher document must state, and then goes down.
+
 | Change starts at | Hops, in this order | A hop runs when |
 |---|---|---|
-| Code or the LLD (an implementation decision, an LLD update) | lld-unifier, then sdd-unifier, then pre-sdd-unifier, then brd-unifier, then impl-unifier (`sync`, and `plan` for new scope) | the next document states the changed fact otherwise, or must state it (a contract, a behaviour rule, a business rule), and the tracker hop when it cites or realises the changed item |
-| The SDD | sdd-unifier, then brd-unifier when a business rule changes, and lld-unifier for every child LLD the change reaches, then impl-unifier (`sync`, and `plan` for new scope) | the same |
+| Code, or a decision on an LLD point that the tracker carries | brd-unifier, then pre-sdd-unifier, then sdd-unifier, then lld-unifier, then impl-unifier (`sync`, and `plan` for new scope) | the document states the changed fact otherwise, or must state it (a contract, a behaviour rule, a business rule), and the tracker hop when it cites or realises the changed item |
+| A decision on an SDD point | brd-unifier when a business rule changes, then pre-sdd-unifier when a locked Pre-SDD item changes, then sdd-unifier, then lld-unifier for every child LLD the change reaches, then impl-unifier (`sync`, and `plan` for new scope) | the same |
 | The BRD (a use case, business rule, persona, integration or screen added, changed or removed) | brd-unifier, then pre-sdd-unifier, then sdd-unifier, then lld-unifier, then impl-unifier (`sync`, and `plan` for new scope) | the next document cites or realises the changed item |
 
 - **One route, two run modes** (the board's Run mode line). Each hop runs through its owning skill; the tracker

@@ -837,7 +837,7 @@
           "pattern": "^CALC-\\d{2}$"
         },
         "rule_version": {
-          "const": "3.0.0"
+          "const": "3.1.0"
         },
         "label": {
           "$ref": "#/$defs/text"

@@ -166,7 +166,7 @@ PART OF: LLD - [Project Name]
 | `service` | Static configuration (the deployable name) | The encoder, at start-up | Always set |
 | `traceId`, `spanId` | The current span | The tracing library's log context bridge: set when a span starts, removed when it ends | Set inside a request or message; absent on start-up and shutdown lines |
 | `correlationId` | The correlation header, or a new UUID when absent | The correlation filter (§ 12.6 Filter chain): set on entry, removed on exit | [Set inside a request; `-` elsewhere] |
-| `use_case` | The `@UseCase` value (§ 12.8) | The § 12.8 aspect | Absent |
+| `use_case` | The `@UseCase` value (§ 12.8) | The § 12.8 aspect or interceptor | Absent |
 | `event`, `attrs` | The log call | Each call site | [The framework's logger name and message] |
 
 > **Convention:** whoever sets a log context key removes only the keys it set, and restores a value it replaced, so an inner scope never drops an outer key. Every SDD §11.4 field has a row; a field whose source the LLD cannot name is an open item up to the SDD (18), never dropped.
@@ -187,7 +187,7 @@ PART OF: LLD - [Project Name]
 | Attribute | `use_case` on the server or consumer span of every entry point SDD §7.3 lists for an in-scope use case, and the same key in the log MDC | [LLD convention / SDD §11.4] |
 | Value | The use case ID as §7.3 writes it, with its BRD key (`REFUNDS/UC-04`). An entry point §7.3 lists under several use cases carries all of them in one string, in §7.3 order, joined by commas without spaces (`REFUNDS/UC-02,REFUNDS/UC-04`) | SDD §7.3 |
 | Lookup | Match one use case as a whole comma-delimited token, e.g. regex `(^\|,)REFUNDS/UC-04(,\|$)`; never equality (misses shared entry points) or a substring (it also matches a longer ID that contains the one searched for) | LLD convention |
-| Set by | A project annotation, `@UseCase("[KEY]/UC-NN")`, on the controller method, listener, or scheduled method; one aspect puts the value into the SLF4J MDC and onto the current span (OpenTelemetry `Span.current().setAttribute`), and afterwards removes only the `use_case` key it set (§ 12.7 Mandatory fields) | LLD convention |
+| Set by | A project annotation, `@UseCase("[KEY]/UC-NN")`, on the controller method, listener, or scheduled method; one aspect, or a plain interceptor when the project has no AOP library (for example a Spring MVC `HandlerInterceptor` for controllers), puts the value into the SLF4J MDC and onto the current span (OpenTelemetry `Span.current().setAttribute`), and afterwards removes only the `use_case` key it set (§ 12.7 Mandatory fields) | LLD convention |
 | Not set | Platform endpoints (health, actuator, sign-in); an endpoint the LLD proposes that SDD §7.3 does not list | LLD convention |
 | Frontend | `screen` and `use_case` from the active route's data on every error report and RUM span (`14-frontend.md` § 17.3); `use_case` joins the route's `useCases` in the Value form when present; a screen-only Workflow route has no `use_case` | LLD convention |
 

@@ -16,7 +16,7 @@
 | In progress | Blocked | a new blocker gap or dependency regression |
 | Blocked | In progress | blocker closed |
 | Done | Verified | `verify` proves all cited ACs |
-| Done / Verified | Done-stale | `sync` finds a cited doc anchor changed |
+| Done / Verified | Done-stale | `sync` finds the task's own cited item changed (sync-and-drift.md step 3) |
 | any | Stale | `sync` (not started yet) |
 | Stale / Done-stale | Planned / Done | re-plan accepts the change, or rework task done |
 | any | Dropped | re-plan removed it; reason required |

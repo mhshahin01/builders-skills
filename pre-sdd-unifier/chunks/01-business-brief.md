@@ -20,81 +20,81 @@ PART OF: Pre-SDD - [Project Name]
 
 **Solution name**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-01.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-01.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-02
 
 **Business sponsor**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-02.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-03
 
 **Product owner**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-03.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-04
 
 **Lead architect**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-04.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-05
 
 **Architecture review authority**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-05.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-06
 
 **Business budget owner**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-06.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-07
 
 **Change type**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-07.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-08
 
 **Intended target**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-08.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-09
 
 **Source platforms**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-09.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 
 ### HDR-10
 
 **Migration direction**
 
-| Entry | Label | Value | Unit | Window | Priority | Kind | Status | Source | Owner | Due |
-|---|---|---|---|---|---|---|---|---|---|---|
-| HDR-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
+| Entry | Label | Value | Unit | Window | Measured at | Priority | Kind | Verification | Status | Source | Owner | Due |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HDR-10.1 | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] | [...] |
 <!-- /ENGINE-FRAGMENT -->
 
 ## 1.2 Outcome and Why

@@ -45,7 +45,7 @@ For G5 evidence, name the missing Step 5 use-case diagrams or qualifying flowcha
 
 **When the gate is shut** (the normal state on a first run, and always while `14-todo.md` does not exist yet)
 
-1. Do not write 15, 16, or 17. Do not write drafts, previews, outlines, or "provisional" versions of them either, **in a file or in the chat**. `Provisional (TD-NN)` is a status for a gap found while writing with the gate open; it is never a way to write early.
+1. Do not write 15, 16, or 17. Do not write drafts, previews, outlines, or "provisional" versions of them either, **in a file or in the chat**. `Provisional (TD-NN)` is a status for a gap found while writing with the gate open, or for a fact already open before it in a light run; it is never a way to write early.
 2. Set the state of each of them in the three places of Re-lock (below). A chunk that does not exist is `Locked`. An existing chunk keeps its state unless Re-lock makes it `Stale`, so a chunk whose own new item shut the gate stays `Provisional (TD-NN)`. Their rows in Downstream outputs (`14-todo.md`) name the failed conditions.
 3. Tell the user exactly what is still open: the steps that are not `Complete` and the `TD-NN`, `OI-NN`, `CF-NN`, markers, or mockup rows behind each. Name the next action.
 4. If the user asks to generate them anyway, explain the rule and repeat the list. Do not generate. The product manager's own confirmation, or a named stand-in's (SKILL.md step 8, Stand-ins), is valid evidence for steps 3 and 4 (record it with the date); it is not a way around steps 1, 2, or 5.
@@ -64,7 +64,7 @@ For G5 evidence, name the missing Step 5 use-case diagrams or qualifying flowcha
 
 Setting the state is a status mark, not a write: a shut gate allows it, and nothing else in the chunk changes. The chunks are refreshed only when the gate is open again.
 
-**`Provisional` or `Stale`?** `Provisional (TD-NN)`: the item was raised by writing that very chunk, so the chunk names the gap inside itself. `Stale`: anything that happened after the chunk was finished (a BRD edit that changes its source meaning, a new item from any other source). A chunk can be both; then it shows `Stale`.
+**`Provisional` or `Stale`?** `Provisional (TD-NN)`: the chunk names the gap inside itself, because the item was raised by writing that very chunk, or because the chunk depends on a fact that was already open before it was written (a person-only fact in a light run). `Stale`: anything that happened after the chunk was finished (a BRD edit that changes its source meaning, a new item from any other source). A chunk can be both; then it shows `Stale`.
 
 **Where they are written**
 
@@ -94,7 +94,7 @@ In COMBINED mode, the two sections are added to the combined file only when the 
 
 4. **Status line on 15, 16, 17.** Each opens with one status:
    - `Up to date`: written with the gate open and nothing pending.
-   - `Provisional (TD-NN)`: a gap found while writing it. Only the affected task, test case, slide, or video carries the label and the TD reference.
+   - `Provisional (TD-NN)`: a gap found while writing it, or a fact already open before it (a light run). Only the affected task, test case, slide, or video carries the label and the TD reference.
    - `Stale`: a change listed in § Refresh triggers, such as a BRD content change or a new or deferred open item, came after it was written. It is locked until the gate is open again.
 
    Setting `Stale` is a status mark, not a write, so a shut gate allows it (§ The delivery gate, Re-lock).
@@ -709,4 +709,4 @@ Run the first block whenever chunk 14 is written or updated. Run the second bloc
 - [ ] G1 and G2 were checked against the files before the prototype, before 15, and again before 16. G1 allows only person-only facts to stay open. G3-G5 read `Skipped (light run)`.
 - [ ] Chunk 17 was not written, and its Downstream outputs row reads `Locked`.
 - [ ] Chunk 16 names the prototype in its Design reference, has cases for every decision point and outcome of the `06*` flows, and reads `None (light run)` for flowchart branches.
-- [ ] Every answer the light run took carries its `Light run: ...` decider in `decision-log.md`, and every person-only fact left open has its `TD-NN` row.
+- [ ] Every answer the light run took carries its `Light run: ...` decider in `decision-log.md`, and every person-only fact left open has its `TD-NN` row. An optional reviewer question stays a reviewer note, with no `TD-NN` row (§ Step 1).

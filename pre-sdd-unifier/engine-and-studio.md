@@ -189,7 +189,7 @@ node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" embed "D:
 node "C:/Users/Dana Lee/.claude/skills/pre-sdd-unifier/studio/cli.mjs" --version
 ```
 
-It prints `engine 3.0.0, skill 1.1.0`. Run it once per run; chunk 00 and the handoff guide record the engine version.
+It prints `engine 3.1.0, skill 1.2.0`. Run it once per run; chunk 00 and the handoff guide record the engine version.
 
 ### Exit codes
 
@@ -266,7 +266,7 @@ One patch, one actor. The person's answers go in a patch under their name. The s
 | `add-workload` | `name` | Anyone | A workload `WL-NN` (never used again once removed), with its entry on every OVL row |
 | `rename-workload` | `id`, `name` | Anyone | Renames a workload |
 | `remove-workload` | `id` | Anyone | Removes a workload and its OVL entries. Refused while any of them holds a value or a factor value or is `Confirmed` or `N/A` (mark them `N/A` instead). Also refused for `WL-01`, which holds the primary entries (rename it instead), and for the last workload, overlay on or off |
-| `set-brd` | `key`, `path`, `version`, `status` | A person or a fixture owner | Adds a source BRD or records its new version and status |
+| `set-brd` | `key`, `path`, `version`, `status`, `unaffected`, `reason` | A person or a fixture owner | Adds a source BRD or records its new version and status. With `unaffected: true`, a `reason`, the `version` and the `status`, it records a newer, `Approved` version of a listed BRD that changes nothing in this Pre-SDD, and the valid sign-offs stay valid (`gates-and-signoff.md` § Change after G3) |
 | `remove-brd` | `key` | A person or a fixture owner | Drops a source BRD, never the last |
 | `set-version` | `version` | Anyone but an answer policy | Bumps the Pre-SDD version (`X.Y`, greater than the current one, major then minor compared as numbers) |
 | `decide` | `topology`, `dr`, `reason`, `option` | A person or a fixture owner; never the agent or an answer policy | The stage 4 decisions: a topology override, a DR override per failure scope (a blank, `auto`, or `undetermined` value removes it), their reason (required when the op adds or changes an override; cleared when none remains), and the chosen option, which must pass every hard check. `option: null` clears the choice |

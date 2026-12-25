@@ -11,7 +11,7 @@ const chunksDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'chu
 const DASH = /[\u2013\u2014]/;
 const REGISTER = ['03a-register-business.md', '03b-register-capacity.md', '03c-register-reliability.md', '03d-register-data.md', '03e-register-security.md', '03f-register-integration.md', '03g-register-operations.md', '03h-register-economics.md'];
 const NAMES = ['01-header.md', '02-classification.md', ...REGISTER, '04-calculations.md', '05-target-shape.md', '07-options.md', '08-overlay.md', '09-rule-trace.md', '10-validation.md', '11-gate.md', '12-locked-items.md'];
-const ENTRY_HEAD = ['Entry', 'Label', 'Value', 'Unit', 'Window', 'Priority', 'Kind', 'Status', 'Source', 'Owner', 'Due'];
+const ENTRY_HEAD = ['Entry', 'Label', 'Value', 'Unit', 'Window', 'Measured at', 'Priority', 'Kind', 'Verification', 'Status', 'Source', 'Owner', 'Due'];
 const BRD = (text) => ({ type: 'brd', text });
 
 function frag(state, now = NOW) {
@@ -55,7 +55,7 @@ function reliability() {
   let state = newProject();
   state = apply(state, [{ op: 'set', entry: 'REL-03.1', value: 600 }, { op: 'confirm', entry: 'REL-03.1' }, { op: 'add', row: 'REL-03', label: 'Refund payout', scope: 'region' }]);
   state = apply(state, [{ op: 'set', entry: 'REL-03.2', value: 1800, source: BRD('BRD: REFUNDS/NFR-04') }], agent);
-  state = apply(state, [{ op: 'set', entry: 'REL-03.2', owner_name: 'Dana Reyes', due: '2026-12-01', window: 'per incident' }]);
+  state = apply(state, [{ op: 'set', entry: 'REL-03.2', owner_name: 'Dana Reyes', due: '2026-12-01', window: 'per incident', measured_at: 'Refund service', verification: 'Restore drill, by Ops' }]);
   return E.applyDefaults(state, { now: NOW }).state;
 }
 
@@ -65,9 +65,9 @@ test('fragments_register_rowsAndValues', () => {
   assert.deepEqual(Object.keys(f), NAMES.filter((name) => name !== '08-overlay.md'));
   const rel = f['03c-register-reliability.md'];
   assert.deepEqual(headOf(rel, 'Entry'), ENTRY_HEAD);
-  assert.deepEqual(rowOf(rel, 'REL-03.1'), ['REL-03.1', 'TBD', '600', 's', 'TBD', 'TBD', 'target', 'Confirmed (Mahmoud, 2026-10-23T11:01:02Z)', 'Answer: Mahmoud, 2026-10-23', 'B', 'TBD']);
-  assert.deepEqual(rowOf(rel, 'REL-03.2'), ['REL-03.2', 'Refund payout; scope region', '1,800', 's', 'per incident', 'TBD', 'target', 'Estimated', 'BRD: REFUNDS/NFR-04', 'B (Dana Reyes)', '2026-12-01']);
-  assert.deepEqual(rowOf(rel, 'REL-04.1').slice(2, 4).concat(rowOf(rel, 'REL-04.1')[7]), ['TBD', 's', 'Open']);
+  assert.deepEqual(rowOf(rel, 'REL-03.1'), ['REL-03.1', 'TBD', '600', 's', 'TBD', 'TBD', 'TBD', 'target', 'TBD', `Confirmed (${person.name}, 2026-10-23T11:01:02Z)`, `Answer: ${person.name}, 2026-10-23`, 'B', 'TBD']);
+  assert.deepEqual(rowOf(rel, 'REL-03.2'), ['REL-03.2', 'Refund payout; scope region', '1,800', 's', 'per incident', 'Refund service', 'TBD', 'target', 'Restore drill, by Ops', 'Estimated', 'BRD: REFUNDS/NFR-04', 'B (Dana Reyes)', '2026-12-01']);
+  assert.deepEqual(rowOf(rel, 'REL-04.1').slice(2, 4).concat(rowOf(rel, 'REL-04.1')[9]), ['TBD', 's', 'Open']);
   const lines = rel.split('\n');
   assert.ok(lines.findIndex((l) => l.startsWith('| REL-03.1 |')) < lines.findIndex((l) => l.startsWith('| REL-03.2 |')), 'entries in number order');
   const cap = f['03b-register-capacity.md'];
@@ -202,14 +202,14 @@ test('fragments_lockedItems_saysWhatEachEntryMeasuresAndWhoOwnsIt', () => {
     const reg = register(id.split('.')[0]);
     const entry = rowOf(reg.text, id);
     assert.equal(measures, entry[1] === 'TBD' ? reg.title : `${reg.title}; ${entry[1]}`, `${id} measures what its register row and entry say`);
-    if (entry[9] !== 'TBD') assert.equal(owner, entry[9], `${id} owner as the register prints it`);
+    if (entry[11] !== 'TBD') assert.equal(owner, entry[11], `${id} owner as the register prints it`);
   }
   assert.deepEqual(rowOf(text, 'REL-03.1').slice(0, 3), ['REL-03.1', 'RTO per service/journey and disaster scenario: acceptable elapsed time to restored usable service', '600 s']);
   assert.equal(rowOf(text, 'REL-03.2')[1], 'RTO per service/journey and disaster scenario: acceptable elapsed time to restored usable service; Refund payout; scope region');
   assert.match(rowOf(text, 'REL-04.1')[1], /^RPO per dataset/);
   assert.deepEqual(rowOf(text, 'INT-06.1').slice(1, 5), ['Existing public IP, allowlists, firewall change process, proxies, DNS and certificate dependencies', 'TBD', 'Open', 'E+Sec (Dana Reyes)']);
   assert.deepEqual([rowOf(text, 'HDR-07.1')[1], rowOf(text, 'REL-03.1')[4]], ['Change type', 'B (Dana Reyes)']);
-  assert.equal(rowOf(register('REL-03').text, 'REL-03.2')[9], 'TBD');
+  assert.equal(rowOf(register('REL-03').text, 'REL-03.2')[11], 'TBD');
   assert.equal(rowOf(text, 'REL-03.2')[4], 'B', 'the row owner stands in when the entry has none');
 });
 

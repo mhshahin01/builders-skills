@@ -106,8 +106,8 @@ and no full-suite run (user, 2026-11-17): the `--quick` set is the only test gat
    tracking folder before committing it.
 3. Set `In review`. Build the auditor's inputs with `preflight.py --tracking <t> --audit-pack KEY/T-NNN`
    and name the printed file in the prompt. **Run the audit** (audit-rules.md) - mandatory; an agent cannot skip it, only the user
-   in chat (then record `audit skipped by user: "<quote>"` in History and open a major gap). Launch the auditor
-   with `run_in_background: false`: the turn waits for the verdict and goes straight on to Done.
+   in chat (then record `audit skipped by user: "<quote>"` in History and open a major gap). Run the auditor
+   in the foreground: the turn waits for the verdict and goes straight on to Done.
    - The audit runs on a **clean export** of the task's last commit (audit-rules.md § 1a), never on the
      working tree, and sees **only this task's commits** (§ 1, input 3).
    - **Depth follows the task's Risk** (audit-rules.md § 1): `high` → strongest model, full prompt;

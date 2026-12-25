@@ -41,6 +41,16 @@ gates, full table or index lists). List here only what those three cannot find.
 |---|---|
 | <e.g. ModuleArchitectureTest> | <module and adapter boundaries> |
 
+## Removal suites
+
+The test command per path, needed only when no `pom.xml` stands above the test (Gradle, npm) or `mvn` is not the
+command to run. `{tests}` stands for the class names. The first row also runs the always-run tests when the code
+has no `pom.xml`.
+
+| Path prefix | Command |
+|---|---|
+| <e.g. app/src/> | <e.g. ./gradlew test, with the filter your build takes for {tests}> |
+
 ## Verify worktree
 
 | Item | Value |
@@ -118,6 +128,7 @@ Slice is `-` for keys in layer mode. In slice mode, a second table follows: `| S
 | Phase / Layer | P2 Review mode / domain |
 | Slice | - (slice mode: `KEY/S-NN` title) |
 | depends_on | AUTOAPPLY/T-009 (CapCalculator), AUTOAPPLY/T-011 (match repository) |
+| Rework of | - (a rework or fix task: the tasks it corrects, with the CHG or gap; status-rules.md § Rework rule) |
 | Unblocks | AUTOAPPLY/T-017, AUTOAPPLY/T-022 |
 | Size | M (one session) |
 | Risk | high (concurrency: send-record claim) |
@@ -152,6 +163,7 @@ Route a new match to Quick Review or drop it, per Review-mode rules.
 
 <!-- Lint format (preflight --lint P8): Owns = one `- kind `name`` per line (kind is one word: class, interface,
      file, table, endpoint, migration...); file paths are full and repo-relative (no `...`, no globs).
+     A rework task that adds nothing writes `- none` under Owns.
      Touches = one file (or directory ending in /) per line, in backticks, then ` - reason`. -->
 
 
@@ -354,7 +366,7 @@ Failed. `Verified`: the verifier's verdict and date. A failed verification appen
 ~~~markdown
 | ID | Date | What changed (from → to) | Decided by | Why | Affected | Supersedes | Follow-up | Status |
 |---|---|---|---|---|---|---|---|---|
-| CHG-002 | 2026-10-19 | Score threshold per user → per mode | user: "make it per mode" | Hybrid needs its own bar | T-014 (Done-stale), table autoapply.profile | Plan decision #3, L-002 | T-041 rework; GAP-007 → DU-006 (direction, BRD) | Active |
+| CHG-002 | 2026-10-19 | Score threshold per user → per mode | user: "make it per mode" | Hybrid needs its own bar | T-014 (Done-stale), table autoapply.profile | Plan decision #3, L-002 | T-041 (`Rework of` T-014); GAP-007 → DU-006 (direction, BRD) | Active |
 ~~~
 
 ## Audit report `tracking/AUTOAPPLY/audits/T-014-audit-1.md`

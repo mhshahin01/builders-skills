@@ -45,6 +45,7 @@ and no full-suite run (user, 2026-11-17): the `--quick` set is the only test gat
    seed or alter (P16), and the covering tests of its changed classes (those naming them or in their package).
    P12 also names any test that still pins a schema's previous highest migration. Green here before the pre-flight. A passing `--quick` is kept with its code tree: the pre-flight reports
    **P5 related tests** `reused from --quick` while the code is the same, instead of running them again.
+   A test class with no test command, or no related test at all, is a FAIL (config.md `## Removal suites`).
    Every full-suite failure so far (T-006 pinned version, T-007 second bean, T-009 ArchUnit, T-029 pinned row
    count) sat in this set, which is why it stands for the full suites.
    Report files the scripts write under `tracking/` (pre-flight) need no commit before the next run:

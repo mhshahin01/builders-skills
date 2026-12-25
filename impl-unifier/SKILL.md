@@ -244,9 +244,9 @@ reading rows. Script reports are read as their FAIL/WARN rows only.
 ## Quality checks before finishing any write
 
 - [ ] Every task has: keyed ID, phase, layer, Doc refs (≥ 1 LLD anchor, ≥ 1 BRD UC/AC or a stated
-      reason why none - e.g. infra), Why, Owns, depends_on, DoD, Tests.
+      reason why none - e.g. infra), Why, Owns (a rework task may own nothing), depends_on, DoD, Tests.
 - [ ] Dependency graph has no cycles; every depends_on ID exists.
-- [ ] No item owned by two non-Dropped tasks.
+- [ ] No item owned by two non-Dropped tasks; no task in both `Rework of` and `depends_on` of one card.
 - [ ] Every link resolves (file + anchor).
 - [ ] `index.md` regenerated (in a wave: after the last verdict; status rows always current) and equal to the task cards.
 - [ ] Coverage: every in-scope UC/AC/e2e spec has a task, or an open gap says why not.

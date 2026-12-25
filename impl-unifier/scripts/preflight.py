@@ -229,7 +229,7 @@ def owned_items(card_md):
     items, bad = [], []
     for line in section(card_md, "Owns").splitlines():
         s = line.strip()
-        if not s:
+        if not s or s.lower() == "- none":
             continue
         m = re.match(r"^[-*] (\w+) (.+)$", s)
         names = re.findall(r"`([^`]+)`", re.sub(r"\([^)]*\)", "", s))  # text in parentheses is a note
@@ -244,6 +244,13 @@ def owned_items(card_md):
                 if part:
                     items.append((kind, part))
     return items, bad
+
+
+def rework_of(card, full, tracking):
+    """(tasks the card's `Rework of` row names, those of them that are not another task's card)."""
+    refs = re.findall(r"[\w-]+/T-\d+", table_value(card, "Rework of") or "")
+    return refs, [r for r in refs if r == full or not glob.glob(
+        os.path.join(tracking, r.split("/")[0], "tasks", r.split("/")[1] + "-*.md"))]
 
 
 def brace_expand(p):
@@ -369,7 +376,7 @@ def related_tests(cfg, tracking, code_root, rel_tracking, repo_prefix, tasks, ex
     """The tests a task can break, cheapest first: its own test classes, config.md '## Always-run tests', the test
     classes that name a table its migrations write (migration_neighbours), and the covering tests of its changed
     production classes (covering_tests). Returns ({test command: {simple class name}}, {reason: count}) or
-    (None, error)."""
+    (None, error). The classes under the command "" have no test command: run_related fails them."""
     always = [r[0].strip().strip("`") for r in table_rows(section(cfg, "Always-run tests")) if r and r[0].strip()]
     paths = {fq: rel for fq, (rel, _) in test_sources(code_root).items()}
     picked, why = {}, {}
@@ -404,21 +411,27 @@ def related_tests(cfg, tracking, code_root, rel_tracking, repo_prefix, tasks, ex
             add(paths.get(fq, fq), "design-check neighbour")
         for fq in sorted(covering_tests(code_root, list_consumers(code_root, prod), set())):
             add(paths.get(fq, fq), "list consumer")
-    by_cmd = {}
+    by_cmd, loose = {}, set()
     for ref in picked:
         cls = os.path.splitext(os.path.basename(ref))[0] if "/" in ref else ref.rsplit(".", 1)[-1]
         if not java_test_class(ref) and "/" in ref:
             continue  # a support file under src/test (no Test/IT suffix) is not a test class
-        by_cmd.setdefault(test_command(cfg, code_root, ref) if "/" in ref else "", set()).add(cls)
-    default = next((c for c in by_cmd if c), "")
-    if not default:
-        for d in sorted(glob.glob(os.path.join(code_root, "*", "pom.xml"))):
-            default = test_command(cfg, code_root, os.path.relpath(d, code_root).replace("\\", "/"))
-            break
-    by_cmd.setdefault(default, set()).update(by_cmd.pop("", set()))
-    return {c: v for c, v in by_cmd.items() if c and v}, why
+        if "/" in ref:
+            by_cmd.setdefault(test_command(cfg, code_root, ref), set()).add(cls)
+        else:
+            loose.add(cls)
+    if loose:
+        default = next((c for c in by_cmd if c), "")
+        poms = sorted(glob.glob(os.path.join(code_root, "*", "pom.xml"))) + glob.glob(os.path.join(code_root, "pom.xml"))
+        if not default and poms:
+            default = test_command(cfg, code_root, os.path.relpath(poms[0], code_root).replace("\\", "/"))
+        if not default:
+            default = next((r[1] for r in table_rows(section(cfg, "Removal suites")) if len(r) >= 2), "")
+        by_cmd.setdefault(default, set()).update(loose)
+    return by_cmd, why
 
 
+NO_RELATED = "no related test found: the task needs at least one test class"
 QUICK_TIMEOUT = int(os.environ.get("PREFLIGHT_QUICK_TIMEOUT", "900"))  # a healthy --quick takes 2-6 min
 
 
@@ -488,6 +501,10 @@ def run_related(by_cmd, code_root, cancel=None, run_root=None):
     passes alone once is a flake (flake_rerun): WARN, not FAIL."""
     rows = []
     for cmd, classes in by_cmd.items():
+        if not cmd:
+            rows.append((FAIL, "no test command", "%d classes not run: %s; name their path and command in config.md "
+                         "`## Removal suites`" % (len(classes), ", ".join(sorted(classes)))))
+            continue
         t0 = time.time()
         rc, out = sh(cmd.replace("{tests}", ",".join(sorted(classes))), run_root or code_root, QUICK_TIMEOUT, cancel)
         if rc == 124:
@@ -517,6 +534,9 @@ def quick_tests(cfg, tracking, code_root, rel_tracking, repo_prefix, tasks, extr
         return 1
     print("# Quick tests · %s" % ", ".join("%s %d" % kv for kv in why.items()))
     rows = run_related(by_cmd, code_root)
+    if not rows:
+        rows = [(INFO, "own tests", "the task has no own test class yet") if own_only else
+                (FAIL, "related tests", NO_RELATED)]
     for r, where, detail in rows:
         print("| %s | quick %s | %s |" % (r, where, detail))
     failed = any(r == FAIL for r, _, _ in rows)
@@ -659,8 +679,8 @@ def test_command(cfg, code_root, path):
     d = os.path.dirname(path)
     while d and not os.path.exists(os.path.join(code_root, d, "pom.xml")):
         d = os.path.dirname(d)
-    if d and os.path.exists(os.path.join(code_root, d, "pom.xml")):
-        return "cd %s && mvn -B -q -o test -Dtest={tests} -Dsurefire.failIfNoSpecifiedTests=false" % d
+    if os.path.exists(os.path.join(code_root, d, "pom.xml")):
+        return "cd %s && mvn -B -q -o test -Dtest={tests} -Dsurefire.failIfNoSpecifiedTests=false" % (d or ".")
     return ""
 
 
@@ -1571,7 +1591,10 @@ def main():
         for line in bad:
             rows.append((FAIL, "P4 Owns line", "does not parse as - kind `name`: " + line[:120]))
         if not items:
-            rows.append((FAIL, "P4 owns", "no owned items parsed"))
+            refs, wrong = rework_of(card, full, tracking)
+            rows.append((FAIL, "P4 owns", "`Rework of` names no card of another task: " + ", ".join(wrong)) if wrong else
+                        (OK, "P4 owns", "rework of %s: owns nothing new; P8 checks its Touches" % ", ".join(refs))
+                        if refs else (FAIL, "P4 owns", "no owned items parsed"))
         for kind, name in items:
             r, detail, paths = check_owned(kind, name, code_root)
             owned.update(paths)
@@ -1725,7 +1748,7 @@ def main():
             tests = [(r, "P5 related tests", "%s: %s" % (where, d))
                      for r, where, d in run_related(by_cmd or {}, code_root)]
         if not tests:
-            tests = [(FAIL, "P5 related tests", "no related test found: the task needs at least one test class")]
+            tests = [(FAIL, "P5 related tests", NO_RELATED)]
         stack = (lambda r: (r[0], "P6 local stack", r[1]))(check_stack(cfg, code_root))
     # P5 is the related tests
     p5 = FAIL if any(t[0] == FAIL and t[1].startswith("P5") for t in tests) else (INFO if a.audit_mode or a.lint else OK)

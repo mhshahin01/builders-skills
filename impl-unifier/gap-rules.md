@@ -6,7 +6,7 @@
 | plan-gap | In-scope UC/AC/spec has no LLD unit or no task | lld-unifier (DU) or tracker (task) | DU for the LLD unit, or add task |
 | doc-update | Code is right, doc is out of date or silent (doc-impact-rules.md § 2 decided) | owning doc skill (DU) | DU applied by the doc worker |
 | code-drift | Code behaves differently from the doc | tracker | fix task |
-| bug | Code defect against its own task's DoD | tracker | fix task (depends_on the original) |
+| bug | Code defect against its own task's DoD | tracker | fix task (`Rework of` the original, status-rules.md § Rework rule) |
 | untested-ac | AC with no proving test | tracker | test task |
 | missing-dep | Needs a task from another feature/platform that doesn't exist | other key | cross-key task |
 | double-build | Same item owned or coded twice | tracker | merge; one task Dropped |

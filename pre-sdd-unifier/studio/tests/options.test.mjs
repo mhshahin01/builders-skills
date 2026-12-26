@@ -9,7 +9,7 @@ const E = loadEngine();
 const schemaPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'schema', 'project-state.schema.json');
 const NOW = '2026-10-23T11:01:02Z';
 const LATER = '2026-10-24T08:30:00Z';
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const fixture = { type: 'fixture', name: 'Dana Reyes', label: '' };
@@ -234,7 +234,7 @@ test('setHorizon_blank_clearsToNull', () => {
   const set = E.applyPatch(fresh(), [{ op: 'set-horizon', value: 36 }], person, { now: NOW });
   assert.deepEqual(set.errors, []);
   assert.equal(set.state.options.horizon_months, 36);
-  assert.deepEqual(set.changes, [{ at: NOW, actor: { type: 'person', name: 'Mahmoud', label: 'Mahmoud' }, op: 'set-horizon', target: 'options.horizon_months', from: null, to: 36, reason: null }]);
+  assert.deepEqual(set.changes, [{ at: NOW, actor: { type: 'person', name: 'Morgan', label: 'Morgan' }, op: 'set-horizon', target: 'options.horizon_months', from: null, to: 36, reason: null }]);
   assert.deepEqual(set.state.history, set.changes);
   for (const value of ['', '   ', null]) {
     const cleared = E.applyPatch(set.state, [{ op: 'set-horizon', value }], fixture, { now: LATER });
@@ -506,12 +506,12 @@ test('setScore_agentOverConfirmed_refused', () => {
   let state = apply(withPolicy(), [option('One region, multi-AZ'), score('OPT-01', 'nfr_fit', 4)], agent);
   state = apply(state, [{ op: 'confirm', option: 'OPT-01', criterion: 'nfr_fit' }], person);
   const op = score('OPT-01', 'nfr_fit', 2);
-  const byMahmoud = /^OPT-01\.nfr_fit was confirmed by Mahmoud; only a person may change a confirmed score, so ask them, or record the question as an unknown\.$/;
-  rejected(state, op, agent, byMahmoud);
+  const byMorgan = /^OPT-01\.nfr_fit was confirmed by Morgan; only a person may change a confirmed score, so ask them, or record the question as an unknown\.$/;
+  rejected(state, op, agent, byMorgan);
   rejected(state, op, policy, /an answer policy never sets a score/);
-  rejected(state, { ...op, value: 4, reason: 'Scored 4 on nfr_fit' }, agent, byMahmoud);
+  rejected(state, { ...op, value: 4, reason: 'Scored 4 on nfr_fit' }, agent, byMorgan);
   const changed = apply(state, [op], person, LATER);
-  assert.deepEqual(changed.options.list[0].scores.nfr_fit, { value: 2, reason: 'Scored 2 on nfr_fit', status: 'Estimated', by: 'Mahmoud', at: LATER });
+  assert.deepEqual(changed.options.list[0].scores.nfr_fit, { value: 2, reason: 'Scored 2 on nfr_fit', status: 'Estimated', by: 'Morgan', at: LATER });
   assert.equal(apply(state, [op], fixture).options.list[0].scores.nfr_fit.by, 'Fixture: Dana Reyes (test-run policy)');
   assert.equal(apply(changed, [score('OPT-01', 'nfr_fit', 3)], agent).options.list[0].scores.nfr_fit.value, 3);
   rejected(changed, score('OPT-01', 'nfr_fit', 3), policy, /an answer policy never sets a score/);
@@ -562,7 +562,7 @@ test('normalizeState_confirmedCostOrScoreWithoutWho_demotedWithAdvisory', (t) =>
   state = apply(state, [cost('OPT-01', 'one_time', 100000), cost('OPT-01', 'monthly', 5000), { op: 'confirm', option: 'OPT-01', cost: 'monthly' }, { op: 'confirm', option: 'OPT-01', criterion: 'operability' }], person);
   const raw = structuredClone(state);
   Object.assign(raw.options.list[0].one_time, { status: 'Confirmed', by: null, at: null });
-  Object.assign(raw.options.list[0].scores.nfr_fit, { status: 'Confirmed', by: 'Mahmoud', at: 'yesterday' });
+  Object.assign(raw.options.list[0].scores.nfr_fit, { status: 'Confirmed', by: 'Morgan', at: 'yesterday' });
   Object.assign(E.primaryEntry(raw, 'CAP-01'), { value: 864000, status: 'Confirmed', confirmed_by: '  ', confirmed_at: NOW });
   Object.assign(E.primaryEntry(raw, 'HDR-08'), { value: 'cloud', status: 'Confirmed', confirmed_by: null, confirmed_at: null });
   const before = JSON.stringify(raw);
@@ -582,7 +582,7 @@ test('normalizeState_confirmedCostOrScoreWithoutWho_demotedWithAdvisory', (t) =>
     [LATER, 'agent', 'normalize', 'HDR-08.1', { status: 'Confirmed', confirmed_by: null, confirmed_at: null }, { status: 'Estimated', confirmed_by: null, confirmed_at: null }, 'Confirmed without who and when'],
     [LATER, 'agent', 'normalize', 'CAP-01.1', { status: 'Confirmed', confirmed_by: null, confirmed_at: NOW }, { status: 'Estimated', confirmed_by: null, confirmed_at: null }, 'Confirmed without who and when'],
     [LATER, 'agent', 'normalize', 'OPT-01.one_time', { status: 'Confirmed', by: null, at: null }, { status: 'Estimated', by: null, at: null }, 'Confirmed without who and when'],
-    [LATER, 'agent', 'normalize', 'OPT-01.nfr_fit', { status: 'Confirmed', by: 'Mahmoud', at: null }, { status: 'Estimated', by: null, at: null }, 'Confirmed without who and when'],
+    [LATER, 'agent', 'normalize', 'OPT-01.nfr_fit', { status: 'Confirmed', by: 'Morgan', at: null }, { status: 'Estimated', by: null, at: null }, 'Confirmed without who and when'],
   ]);
   assert.deepEqual(E.normalizeState(normal, { now: LATER }).advisories, []);
   assert.deepEqual(E.normalizeState(state, { now: LATER }), { state, advisories: [] });

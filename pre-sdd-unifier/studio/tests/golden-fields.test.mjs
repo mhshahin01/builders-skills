@@ -102,7 +102,7 @@ test('toCalcInputs_importedGolden_roundTripsV22Inputs', () => {
 });
 
 test('toCalcInputs_naConfirmedAndBrdKeys_mappedForV22', () => {
-  const person = { type: 'person', name: 'Mahmoud', label: '' };
+  const person = { type: 'person', name: 'Morgan', label: '' };
   const ops = [
     { op: 'confirm', entry: 'CAP-01.1' },
     { op: 'na', entry: 'DAT-04.1', reason: 'No residency rule applies' },

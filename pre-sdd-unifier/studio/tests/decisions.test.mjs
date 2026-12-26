@@ -10,11 +10,11 @@ const schemaPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'schema',
 const NOW = '2026-10-26T10:00:00Z';
 const LATER = '2026-10-27T09:00:00Z';
 const BRD = { key: 'REFUNDS', path: '../brd-refunds-portal/refunds-portal-brd-master.md', version: '1.5', status: 'Draft' };
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const fixture = { type: 'fixture', name: 'Dana Reyes', label: '' };
-const PERSON = { type: 'person', name: 'Mahmoud', label: 'Mahmoud' };
+const PERSON = { type: 'person', name: 'Morgan', label: 'Morgan' };
 const AGENT = { type: 'agent', name: 'E2E Architect', label: 'E2E Architect' };
 const FIXTURE_LABEL = 'Fixture: Dana Reyes (test-run policy)';
 const SET_POLICY = { op: 'set-policy', policy: { label: 'test-run policy', stand_ins: ['Approver'] } };
@@ -318,7 +318,7 @@ test('applyPatch_setOverlayByAgentWithCite_recorded', () => {
   const { state, changes } = changesOf(fresh(), [{ op: 'set-overlay', applies: true, source: 'samecloud', cite: { type: 'brd', text: '  BRD: REFUNDS/MIG-01 ' } }], agent);
   assert.deepEqual([state.register.overlay.applies, state.register.overlay.source], [true, 'samecloud']);
   assert.deepEqual(changes, [{ at: NOW, actor: AGENT, op: 'set-overlay', target: 'register.overlay', from: { applies: false, source: 'unknown' }, to: { applies: true, source: 'samecloud' }, reason: 'Cited (brd): BRD: REFUNDS/MIG-01' }]);
-  for (const cite of [undefined, null, 'BRD: REFUNDS/MIG-01', { type: 'answer', text: 'Mahmoud' }, { type: 'brd', text: '  ' }, { type: 'brd' }]) refused(fresh(), { op: 'set-overlay', applies: true, ...(cite === undefined ? {} : { cite }) }, agent, MSG.citeNeeded);
+  for (const cite of [undefined, null, 'BRD: REFUNDS/MIG-01', { type: 'answer', text: 'Morgan' }, { type: 'brd', text: '  ' }, { type: 'brd' }]) refused(fresh(), { op: 'set-overlay', applies: true, ...(cite === undefined ? {} : { cite }) }, agent, MSG.citeNeeded);
 });
 
 test('applyPatch_addWorkload_nextIdAndOvlEntries', () => {

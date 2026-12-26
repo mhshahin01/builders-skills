@@ -5,7 +5,7 @@ import { loadEngine, goldenCase, readText, digest } from './helpers.mjs';
 const E = loadEngine();
 const NOW = '2026-10-23T11:01:02Z';
 const OPTS = { now: NOW, name: 'Refunds platform', slug: 'refunds-platform' };
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const fixture = { type: 'fixture', name: 'Fixture Owner', label: '' };
 const OWNER = 'Lead architect / responsible owner';
 const DR_FAMILY = ['DR-03', 'DR-06', 'DR-ZERO-01', 'DR-ZERO-02', 'DATA-07', 'DATA-08', 'SLO-15'];
@@ -213,7 +213,7 @@ test('validateState_expiredException_blocker', () => {
 });
 
 test('validateState_exceptionByStandInPolicyOrFixture_notValid', () => {
-  const labels = ['Stand-in: Approver (test-run policy, set by Mahmoud, 2026-10-23)', 'Policy: test-run policy (set by Mahmoud, 2026-10-23)', 'Fixture: Fixture Owner (test-run policy)', 'stand-in: approver', '  '];
+  const labels = ['Stand-in: Approver (test-run policy, set by Morgan, 2026-10-23)', 'Policy: test-run policy (set by Morgan, 2026-10-23)', 'Fixture: Fixture Owner (test-run policy)', 'stand-in: approver', '  '];
   for (const by of labels) {
     const state = apply(fresh(), [exception('DAT-04.1')]);
     state.gate.exceptions[0].granted_by = by;
@@ -221,7 +221,7 @@ test('validateState_exceptionByStandInPolicyOrFixture_notValid', () => {
     assert.ok(open && open.msg.includes('EXC-01 does not lift it'), JSON.stringify(by));
   }
   const named = apply(fresh(), [exception('DAT-04.1')]);
-  assert.equal(named.gate.exceptions[0].granted_by, 'Mahmoud');
+  assert.equal(named.gate.exceptions[0].granted_by, 'Morgan');
   assert.ok(!blockerIds(named).includes('OPEN-DAT-04.1'));
   assert.equal(E.applyPatch(fresh(), [exception('DAT-04.1')], fixture, { now: NOW }).errors.length, 1, 'applyPatch refuses a fixture grant');
 });
@@ -264,9 +264,9 @@ test('validateState_targetOpen_notBlocker', () => {
 
 test('validateState_hardLeftOpenByPerson_blockerNamesPerson', () => {
   const left = apply(fresh(), [{ op: 'set', entry: 'DAT-04.1', value: '' }]);
-  assert.deepEqual([E.primaryEntry(left, 'DAT-04').status, E.primaryEntry(left, 'DAT-04').source], ['Open', { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23 (left open)' }]);
+  assert.deepEqual([E.primaryEntry(left, 'DAT-04').status, E.primaryEntry(left, 'DAT-04').source], ['Open', { type: 'answer', text: 'Answer: Morgan, 2026-10-23 (left open)' }]);
   const open = validation(left).blockers.find((b) => b.id === 'OPEN-DAT-04.1');
-  assert.equal(open.msg, 'DAT-04.1 is a hard constraint that Mahmoud left open on 2026-10-23; give its value, or mark it N/A with a reason, or have a named person grant a time-bound exception.');
+  assert.equal(open.msg, 'DAT-04.1 is a hard constraint that Morgan left open on 2026-10-23; give its value, or mark it N/A with a reason, or have a named person grant a time-bound exception.');
   const byFixture = apply(fresh(), [{ op: 'set', entry: 'DAT-04.1', value: '' }], fixture);
   const fixtureOpen = validation(byFixture).blockers.find((b) => b.id === 'OPEN-DAT-04.1');
   assert.ok(fixtureOpen.msg.startsWith('DAT-04.1 is a hard constraint that Fixture: Fixture Owner (test-run policy) left open;'), fixtureOpen.msg);

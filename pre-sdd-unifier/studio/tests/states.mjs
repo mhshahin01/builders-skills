@@ -5,7 +5,7 @@ const E = loadEngine();
 
 export const NOW = '2026-10-23T11:01:02Z';
 export const LATER = '2026-10-24T08:30:00Z';
-export const person = { type: 'person', name: 'Mahmoud', label: '' };
+export const person = { type: 'person', name: 'Morgan', label: '' };
 export const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 export const BRDS = [
   { key: 'REFUNDS', path: 'brd-refunds/refunds-brd-master.md', version: '1.5', status: 'Approved' },

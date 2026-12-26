@@ -10,13 +10,13 @@ const schemaPath = join(dirname(fileURLToPath(import.meta.url)), '..', 'schema',
 const NOW = '2026-10-23T11:01:02Z';
 const LATER = '2026-10-24T08:30:00Z';
 const OPTS = { now: NOW, name: 'Refunds platform', slug: 'refunds-platform' };
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const fixture = { type: 'fixture', name: 'Dana Reyes', label: '' };
 const ENGINE = { type: 'agent', name: 'pre-sdd-engine', label: 'pre-sdd-engine' };
-const POLICY_LABEL = 'Policy: test-run policy (set by Mahmoud, 2026-10-23)';
-const STAND_IN = 'Stand-in: Approver (test-run policy, set by Mahmoud, 2026-10-23)';
+const POLICY_LABEL = 'Policy: test-run policy (set by Morgan, 2026-10-23)';
+const STAND_IN = 'Stand-in: Approver (test-run policy, set by Morgan, 2026-10-23)';
 const FIXTURE_LABEL = 'Fixture: Dana Reyes (test-run policy)';
 const RESPONSIBLE = 'Lead architect / responsible owner';
 const SET_POLICY = { op: 'set-policy', policy: { label: 'test-run policy', stand_ins: ['Approver'] } };
@@ -274,7 +274,7 @@ test('normalizeState_scoreWithUndefinedKey_throwsNamingKey', () => {
   let base = apply(fresh(), [{ op: 'set-option', name: 'One region, multi-AZ' }, { op: 'set-score', option: 'OPT-01', criterion: 'nfr_fit', value: 4, reason: 'Meets p99 at the stated peak' }], agent);
   base = apply(base, [{ op: 'set-cost', option: 'OPT-01', cost: 'one_time', value: 100000 }, { op: 'confirm', option: 'OPT-01', criterion: 'nfr_fit' }]);
   passesGate(base, 'a cost and a confirmed score as the ops write them');
-  rejectedByGate(edited(base, (s) => { s.options.list[0].scores.nfr_fit.source = { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }; }), 'OPT-01.nfr_fit holds source, which a score does not take; a score holds value, reason, status, by and at, so remove it.');
+  rejectedByGate(edited(base, (s) => { s.options.list[0].scores.nfr_fit.source = { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }; }), 'OPT-01.nfr_fit holds source, which a score does not take; a score holds value, reason, status, by and at, so remove it.');
   rejectedByGate(edited(base, (s) => { Object.assign(s.options.list[0].one_time, { source: { type: 'brd', text: 'BRD: REFUNDS 09' }, note: 'From the quote' }); }), 'OPT-01.one_time holds source and note, which a cost does not take; a cost holds value, status, by and at, so remove them.');
   rejectedByGate(edited(base, (s) => { s.options.list[0].scores.speed = { value: 3, reason: 'Quick', status: 'Estimated', by: 'E2E Architect', at: NOW }; }), `OPT-01.scores holds speed, which is not a criterion; key each score by one of the criteria ${CRITERIA}, or remove it.`);
   const { $defs } = JSON.parse(readText(schemaPath));
@@ -290,10 +290,10 @@ test('normalizeState_unknownWithoutStatus_throws', () => {
   rejectedByGate(withUnknowns({ ...question, status: false }), 'QD-01 has status false; the status of an unknown is open or closed.');
   const closing = "a closed unknown records its resolution, who closed it (closed_by) and when (closed_at, a UTC timestamp), so add them, or set status: 'open'.";
   rejectedByGate(withUnknowns({ ...question, status: 'closed' }), `QD-01 is closed without a resolution, closed_by and closed_at; ${closing}`);
-  rejectedByGate(withUnknowns({ ...question, status: 'closed', resolution: '  ', closed_by: 'Mahmoud', closed_at: '2026-10-23T13:01:02+02:00' }), `QD-01 is closed without a resolution and closed_at; ${closing}`);
+  rejectedByGate(withUnknowns({ ...question, status: 'closed', resolution: '  ', closed_by: 'Morgan', closed_at: '2026-10-23T13:01:02+02:00' }), `QD-01 is closed without a resolution and closed_at; ${closing}`);
   rejectedByGate(withUnknowns({ ...question, status: 'open', resolution: 'The finance team', closed_by: null }), "QD-01 is open but holds resolution; an open unknown holds no resolution, closed_by or closed_at, so remove it, or set status: 'closed'.");
   rejectedByGate(withUnknowns({ ...question, status: 'open' }, null, { ...question, id: ' QD-03 ' }), 'unknowns[1] is not an unknown; an unknown is an object with id, entry, question, impact, owner, due and status.', NO_STATUS('QD-03'));
-  passesGate(withUnknowns({ ...question, status: 'open' }, { ...question, id: 'QD-02', status: 'open', resolution: null, closed_by: null, closed_at: null }, { ...question, id: 'QD-03', status: 'closed', resolution: 'The finance team', closed_by: 'Mahmoud', closed_at: NOW }), 'open and closed unknowns that keep the rule');
+  passesGate(withUnknowns({ ...question, status: 'open' }, { ...question, id: 'QD-02', status: 'open', resolution: null, closed_by: null, closed_at: null }, { ...question, id: 'QD-03', status: 'closed', resolution: 'The finance team', closed_by: 'Morgan', closed_at: NOW }), 'open and closed unknowns that keep the rule');
 });
 
 test('normalizeState_signoffFieldsDisagree_throwsNamingRole', () => {
@@ -365,7 +365,7 @@ test('normalizeState_severalProblems_oneErrorListsEach', () => {
     s.decisions.dr_overrides = { region: 'localHA' };
     s.decisions.topology_override = 'sideways';
     s.options.weights.values.speed = 1;
-    s.options.list[0].one_time.source = { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' };
+    s.options.list[0].one_time.source = { type: 'answer', text: 'Answer: Morgan, 2026-10-23' };
     s.register.items['REL-05'][1].primary = true;
     Object.assign(s.register.items['CAP-01'][0], { status: 'Confirmed', confirmed_by: POLICY_LABEL, confirmed_at: NOW });
     s.register.header['HDR-08'][0].primary = false;
@@ -472,7 +472,7 @@ test('applyPatch_addUnknown_agentAllowedNextQdId', () => {
   assert.deepEqual(second.unknowns[1], { id: 'QD-02', entry: null, question: 'Who owns the refund ledger?', impact: null, owner: null, due: null, status: 'open' });
   for (const actor of [person, fixture]) assert.equal(apply(second, [{ ...bare, impact: '', owner: '  ', due: '', entry: '' }], actor).unknowns[2].id, 'QD-03', actor.type);
   const numbered = edited(second, (s) => {
-    s.unknowns[0] = { ...s.unknowns[0], id: 'QD-07', status: 'closed', resolution: 'Region', closed_by: 'Mahmoud', closed_at: NOW };
+    s.unknowns[0] = { ...s.unknowns[0], id: 'QD-07', status: 'closed', resolution: 'Region', closed_by: 'Morgan', closed_at: NOW };
     s.unknowns[1].id = 'QD-03';
   });
   assert.equal(apply(numbered, [bare], agent).unknowns[2].id, 'QD-08', 'one above the highest number, a closed unknown included');
@@ -504,9 +504,9 @@ test('applyPatch_closeUnknown_personRecordsResolution', () => {
   const open = asked.unknowns[0];
   const result = E.applyPatch(asked, [{ op: 'close-unknown', id: 'QD-01', resolution: '  Region: the standby covers the loss of eu-west-1  ' }], person, { now: LATER });
   assert.deepEqual(result.errors, []);
-  const closed = { ...open, status: 'closed', resolution: 'Region: the standby covers the loss of eu-west-1', closed_by: 'Mahmoud', closed_at: LATER };
+  const closed = { ...open, status: 'closed', resolution: 'Region: the standby covers the loss of eu-west-1', closed_by: 'Morgan', closed_at: LATER };
   assert.deepEqual(result.state.unknowns, [closed]);
-  assert.deepEqual(result.changes, [{ at: LATER, actor: { type: 'person', name: 'Mahmoud', label: 'Mahmoud' }, op: 'close-unknown', target: 'QD-01', from: open, to: closed, reason: null }]);
+  assert.deepEqual(result.changes, [{ at: LATER, actor: { type: 'person', name: 'Morgan', label: 'Morgan' }, op: 'close-unknown', target: 'QD-01', from: open, to: closed, reason: null }]);
   passesGate(result.state, 'an unknown the op closes');
   assert.equal(apply(result.state, [{ op: 'add-unknown', question: 'Who owns the refund ledger?' }], agent).unknowns[1].id, 'QD-02');
   const byFixture = apply(asked, [{ op: 'close-unknown', id: 'QD-01', resolution: 'Region' }], fixture).unknowns[0];
@@ -520,7 +520,7 @@ test('applyPatch_closeUnknown_personRecordsResolution', () => {
 test('applyPatch_closeUnknownTwice_refused', () => {
   const asked = apply(apply(fresh(), [SET_POLICY]), [{ op: 'add-unknown', question: 'Which failure scope does the warm standby cover?' }], agent);
   const closed = apply(asked, [{ op: 'close-unknown', id: 'QD-01', resolution: 'Region' }]);
-  for (const actor of [person, fixture]) refused(closed, { op: 'close-unknown', id: 'QD-01', resolution: 'Region again' }, actor, 'QD-01 is already closed by Mahmoud; if the question comes back, add a new unknown.');
+  for (const actor of [person, fixture]) refused(closed, { op: 'close-unknown', id: 'QD-01', resolution: 'Region again' }, actor, 'QD-01 is already closed by Morgan; if the question comes back, add a new unknown.');
   refused(closed, { op: 'close-unknown', id: 'QD-01', resolution: 'Region again' }, policy, 'An answer policy never closes an unknown; ask the person who owns QD-01 to answer it.');
   refused(closed, { op: 'close-unknown', id: 'QD-01', resolution: 'Region again' }, agent, 'An agent never closes an unknown; ask the person who owns QD-01 to answer it.');
 });

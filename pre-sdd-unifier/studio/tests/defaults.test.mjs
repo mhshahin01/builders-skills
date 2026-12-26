@@ -11,8 +11,8 @@ const appendixPath = join(studioDir, '..', 'reference', 'policy-appendix.md');
 const schemaPath = join(studioDir, 'schema', 'project-state.schema.json');
 const NOW = '2026-10-23T11:01:02Z';
 const LATER = '2026-10-24T08:30:00Z';
-const APPROVED = { version: '1', approved_by: 'Mahmoud (owner)', approved_at: '2026-10-23', values: { utilization: 0.65, networkOverhead: 1.2, indexFactor: 1.4, copies: 2, meanLatencyMs: 120, callsPerTxn: 3, requestFactor: 1.1 } };
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const APPROVED = { version: '1', approved_by: 'the skill owner', approved_at: '2026-10-23', values: { utilization: 0.65, networkOverhead: 1.2, indexFactor: 1.4, copies: 2, meanLatencyMs: 120, callsPerTxn: 3, requestFactor: 1.1 } };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const ENGINE = { type: 'agent', name: 'pre-sdd-engine', label: 'pre-sdd-engine' };
@@ -21,7 +21,7 @@ const CAP02_SOURCE = { type: 'derived', text: 'Derived: CALC-03 from CAP-01, CAP
 const DAT02_SOURCE = { type: 'derived', text: 'Derived: CALC-10 from CAP-01, DAT-02' };
 const NO_SOURCE = { type: 'none', text: '' };
 const PROJECT_DEFAULT = 'Decision 11: project default';
-const LEFT_OPEN = { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23 (left open)' };
+const LEFT_OPEN = { type: 'answer', text: 'Answer: Morgan, 2026-10-23 (left open)' };
 const OLD_APPENDIX = { type: 'default', text: 'Default: policy appendix v0' };
 const FACTOR_HEADER = ['Factor', 'Key', 'Default', 'Unit'];
 const RULE_HEADER = ['Row', 'Default', 'When'];
@@ -132,7 +132,7 @@ test('policyAppendix_projectRuleTable_matchesEngineDefaults', () => {
   assert.match(rows[3][2], /^CAP-07\.1 has a `measured_at`, `<point>`$/);
   assert.match(rows[0][2], /^No REL-05 entry holds /);
   assert.match(rows[1][2], /^A REL-05 entry holds /);
-  assert.ok(text.includes('Approved with the build plan by Mahmoud (owner) on 2026-10-23 (UTC)'), 'approval line');
+  assert.ok(text.includes('Approved with the build plan by the skill owner on 2026-10-23 (UTC)'), 'approval line');
   for (const id of ['OPS-04.1', 'CAP-08.1']) assert.ok(text.includes(entry(plain, id).source.text), id);
 });
 
@@ -166,7 +166,7 @@ test('applyDefaults_confirmedFactor_untouched', () => {
   const answered = apply(fresh(), [{ op: 'set-factor', entry: 'CAP-04.1', factor: 'utilization', value: 0.7 }], person);
   const state = apply(answered, [{ op: 'confirm', entry: 'CAP-04.1', factor: 'utilization' }], person);
   const held = entry(state, 'CAP-04.1').factors.utilization;
-  assert.deepEqual([held.value, held.status, held.confirmed_by], [0.7, 'Confirmed', 'Mahmoud']);
+  assert.deepEqual([held.value, held.status, held.confirmed_by], [0.7, 'Confirmed', 'Morgan']);
   const { state: after, changes } = E.applyDefaults(state, { now: LATER });
   assert.deepEqual(entry(after, 'CAP-04.1').factors.utilization, held);
   const targets = changes.filter((c) => c.op === 'set-factor').map((c) => c.target);
@@ -621,7 +621,7 @@ test('engineExports_nameKindsSourceTexts_matchWhatTheEngineWrites', () => {
   assert.deepEqual(E.ENGINE_KIND, { derived: 'forecast', default: 'assumption' });
   assert.deepEqual(E.ENGINE_SOURCE_TEXTS, ['Default: policy appendix v1', 'Default: project rule OPS-04', 'Default: project rule CAP-08', 'Derived: CALC-03 from CAP-01, CAP-04, CAP-02', 'Derived: CALC-10 from CAP-01, DAT-02']);
   assert.ok(Object.isFrozen(E.ENGINE_KIND) && Object.isFrozen(E.ENGINE_SOURCE_TEXTS));
-  const person = { type: 'person', name: 'Mahmoud' };
+  const person = { type: 'person', name: 'Morgan' };
   let s = E.applyPatch(E.newState({ name: 'X', slug: 'x', now: NOW }), [{ op: 'set', entry: 'CAP-01.1', value: 864000 }, { op: 'set', entry: 'CAP-04.1', value: 5 }, { op: 'set', entry: 'REL-05.1', value: 'region' }, { op: 'set-factor', entry: 'DAT-02.1', factor: 'storedKB', value: 2 }, { op: 'set-factor', entry: 'DAT-02.1', factor: 'retentionDays', value: 365 }, { op: 'set-factor', entry: 'DAT-02.1', factor: 'initialGB', value: 100 }], person, { now: NOW }).state;
   const defaults = E.applyDefaults(s, { now: NOW });
   const derived = E.derive(defaults.state, { now: NOW });

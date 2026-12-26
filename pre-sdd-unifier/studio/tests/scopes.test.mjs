@@ -8,7 +8,7 @@ import { loadEngine, digest } from './helpers.mjs';
 const E = loadEngine();
 const examplesDir = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'examples');
 const NOW = '2026-10-23T11:01:02Z';
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const CONFLICT_IDS = ['CONFLICT-region', 'CONFLICT-zone', 'CONFLICT-site', 'CONFLICT-active-dr', 'CONFLICT-provider', 'CONFLICT-zeroRTO-topology', 'CONFLICT-zeroRTO-strategy', 'CONFLICT-cyber-zero', 'CONFLICT-rpo0'];
 const TOPOLOGIES = ['undetermined', 'single', 'multiAZ', 'multiAZActive', 'regional', 'active'];
 const AZ_REGION = { scopes: ['az', 'region'], rto: [['az', 5], ['region', 600]], rpo: [['az', 0], ['region', 60]] };

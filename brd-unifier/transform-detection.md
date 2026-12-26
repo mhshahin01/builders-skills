@@ -102,7 +102,7 @@ Treat the same as SoW transformation but skip SoW-specific mappings (no commerci
 
 Signs:
 
-- Speaker attributions ("Mahmoud:", "@user said:", "From: ... Sent: ...").
+- Speaker attributions ("Morgan:", "@user said:", "From: ... Sent: ...").
 - Conversational tone, jumps between topics.
 - Decisions and action items mixed with discussion.
 

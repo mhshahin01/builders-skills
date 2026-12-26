@@ -18,7 +18,7 @@ const LATER = '2026-10-24T08:30:00Z';
 const AT = ['--now', NOW];
 const BRD_PATH = 'C:/Work Files/brd@refunds/refunds-brd-master.md';
 const REL_PATH = '../brd-reseller@2/reseller-brd-master.md';
-const person = { type: 'person', name: 'Mahmoud' };
+const person = { type: 'person', name: 'Morgan' };
 const agent = { type: 'agent', name: 'pre-sdd-unifier' };
 const HOSTILE = "</script><!-- $& $' \u2028 \u2029 /* UI */ /* ENGINE */ /* STYLES */ /* PROJECT_STATE */ x";
 const STATE_SCHEMA = join(studioDir, 'schema', 'project-state.schema.json');
@@ -121,7 +121,7 @@ test('cli_derive_applyPatch_printsSummary', (t) => {
   assert.equal(run.code, 0, run.err);
   assert.deepEqual(Object.keys(run.summary), ['changes', 'errors', 'counts', 'gate', 'notes']);
   assert.deepEqual(run.summary.errors, []);
-  assert.deepEqual(run.summary.changes.map((c) => [c.target, c.actor.name]), [['CAP-01.1', 'Mahmoud'], ['CAP-04.1', 'Mahmoud'], ['CAP-02.1', 'pre-sdd-engine']]);
+  assert.deepEqual(run.summary.changes.map((c) => [c.target, c.actor.name]), [['CAP-01.1', 'Morgan'], ['CAP-04.1', 'Morgan'], ['CAP-02.1', 'pre-sdd-engine']]);
   const state = readJson(stateFile);
   assert.equal(E.primaryEntry(state, 'CAP-02').value, 165);
   assert.equal(E.primaryEntry(state, 'CAP-02').source.text, 'Derived: CALC-03 from CAP-01, CAP-04, CAP-02');
@@ -218,7 +218,7 @@ test('cli_derive_invalidState_exit2PlainWords', (t) => {
 test('cli_derive_normalizesFirst_notesAdvisory', (t) => {
   const { stateFile } = project(t);
   const state = readJson(stateFile);
-  Object.assign(E.primaryEntry(state, 'BUS-01'), { value: 'Faster refunds', status: 'Confirmed', source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' } });
+  Object.assign(E.primaryEntry(state, 'BUS-01'), { value: 'Faster refunds', status: 'Confirmed', source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' } });
   writeJson(stateFile, state);
   const run = derive(stateFile);
   assert.equal(run.code, 0, run.err);
@@ -348,7 +348,7 @@ test('cli_validate_pick_printsPickedFileFirst', (t) => {
 test('cli_unwrap_saveWrapper_writesStateAndBlueprint', (t) => {
   const { stateFile, root } = project(t);
   const { state, model } = computed(stateFile);
-  Object.assign(E.primaryEntry(state, 'BUS-01'), { value: 'Faster refunds', status: 'Confirmed', source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' } });
+  Object.assign(E.primaryEntry(state, 'BUS-01'), { value: 'Faster refunds', status: 'Confirmed', source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' } });
   const save = E.saveWrapper(state, model, { now: NOW });
   const file = writeJson(join(root, 'My Downloads', 'pre-sdd-refunds-platform-state-20261023T110102Z.json'), save);
   const studio = join(root, 'unwrapped studio');

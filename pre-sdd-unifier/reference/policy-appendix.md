@@ -12,7 +12,7 @@ This file is that separately approved policy appendix. It holds the engineering 
 
 ## Engineering factors
 
-Approved by Mahmoud (owner) on 2026-10-23 (UTC).
+Approved by the skill owner on 2026-10-23 (UTC).
 
 | Factor | Key | Default | Unit |
 |---|---|---|---|
@@ -28,7 +28,7 @@ The key is the factor's name in the project state. A unit of × is a multiplier.
 
 ## Project-rule defaults
 
-Approved with the build plan by Mahmoud (owner) on 2026-10-23 (UTC).
+Approved with the build plan by the skill owner on 2026-10-23 (UTC).
 
 | Row | Default | When |
 |---|---|---|

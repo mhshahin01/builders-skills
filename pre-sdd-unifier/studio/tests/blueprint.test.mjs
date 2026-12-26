@@ -112,7 +112,7 @@ test('handoffBlueprint_signedState_approvedAndAuthorized', (t) => {
   const bp = blueprintOf(state);
   const g = bp.governance;
   assert.deepEqual([g.pre_sdd_gate, g.gate_status, g.authorized_to_start_sdd, g.approved_at], ['G3', 'approved', true, NOW]);
-  assert.deepEqual(g.signoffs.map((x) => [x.role, x.name, x.decision, x.at, x.stand_in, x.counted, x.applicable, x.na_reason]), ROLES.map((role) => [role, 'Mahmoud', 'Approved', NOW, false, true, true, null]));
+  assert.deepEqual(g.signoffs.map((x) => [x.role, x.name, x.decision, x.at, x.stand_in, x.counted, x.applicable, x.na_reason]), ROLES.map((role) => [role, 'Morgan', 'Approved', NOW, false, true, true, null]));
   assert.deepEqual(Object.keys(g), ['pre_sdd_gate', 'gate_status', 'signoffs', 'conditions', 'exceptions', 'approved_at', 'authorized_to_start_sdd']);
   assert.ok(!('approved_by' in g));
   assert.deepEqual([bp.validation.export_status, bp.validation.sdd_source_intake], ['approved_technical_handoff', 'ready_for_reconciliation']);
@@ -182,7 +182,7 @@ test('handoffBlueprint_dat07_inRequirements', () => {
   const na = blueprintOf(apply(state, [{ op: 'na', entry: 'DAT-09.1', reason: 'No tenant-level restore' }])).requirements.find((r) => r.id === 'DAT-09.1');
   assert.deepEqual([na.status, na.value, na.na_reason], ['not_applicable', null, 'No tenant-level restore']);
   const confirmed = bp.requirements.find((r) => r.id === 'CAP-01.1');
-  assert.deepEqual([confirmed.status, confirmed.value, confirmed.confirmed_by], ['confirmed', 864000, 'Mahmoud']);
+  assert.deepEqual([confirmed.status, confirmed.value, confirmed.confirmed_by], ['confirmed', 864000, 'Morgan']);
   const blank = bp.requirements.find((r) => r.id === 'CAP-03.1');
   assert.deepEqual([blank.value, blank.status, blank.window, blank.proposal], [null, 'open', null, null]);
 });
@@ -231,7 +231,7 @@ test('handoffBlueprint_conditionsAndExceptions_recorded', () => {
   const bp = blueprintOf(state, LATER);
   assert.deepEqual([bp.governance.gate_status, bp.governance.pre_sdd_gate, bp.validation.export_status], ['conditionally_approved', 'G3', 'approved_technical_handoff']);
   assert.deepEqual(bp.governance.conditions, [{ id: 'COND-01', text: CONDITION.text, owner: 'SRE lead', due: '2026-12-01' }]);
-  assert.deepEqual(bp.governance.exceptions.map((x) => [x.id, x.entry, x.granted_by, x.valid]), [['EXC-01', 'SEC-06.1', 'Mahmoud', true], ['EXC-02', 'SEC-07.1', 'Mahmoud', false]]);
+  assert.deepEqual(bp.governance.exceptions.map((x) => [x.id, x.entry, x.granted_by, x.valid]), [['EXC-01', 'SEC-06.1', 'Morgan', true], ['EXC-02', 'SEC-07.1', 'Morgan', false]]);
   assert.deepEqual(Object.keys(bp.governance.exceptions[0]), ['id', 'entry', 'reason', 'granted_by', 'granted_at', 'expires', 'review', 'valid']);
   const blocked = blueprintOf(resign(apply(approvedState(), [{ ...CONDITION, due: '' }])), LATER);
   assert.deepEqual([blocked.governance.gate_status, blocked.validation.export_status], ['blocked', 'provisional']);

@@ -5,12 +5,12 @@ import { loadEngine } from './helpers.mjs';
 const E = loadEngine();
 const NOW = '2026-10-23T11:01:02Z';
 const LATER = '2026-10-24T08:30:00Z';
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const fixture = { type: 'fixture', name: 'Dana Reyes', label: '' };
-const STAND_IN = 'Stand-in: Approver (test-run policy, set by Mahmoud, 2026-10-23)';
-const POLICY_LABEL = 'Policy: test-run policy (set by Mahmoud, 2026-10-23)';
+const STAND_IN = 'Stand-in: Approver (test-run policy, set by Morgan, 2026-10-23)';
+const POLICY_LABEL = 'Policy: test-run policy (set by Morgan, 2026-10-23)';
 const FIXTURE_LABEL = 'Fixture: Dana Reyes (test-run policy)';
 const SET_POLICY = { op: 'set-policy', policy: { label: 'test-run policy', stand_ins: ['Approver'] } };
 const ROLES = E.SIGNOFF_ROLES.filter((role) => !role.overlayOnly).map((role) => role.key);
@@ -107,7 +107,7 @@ test('gateStatus_allRolesApproved_approvedAndAuthorized', () => {
   assert.deepEqual(model.options.list.map((o) => [o.id, o.hardPass]), [['OPT-01', true]]);
   assert.deepEqual(model.scopes.map((s) => [s.entry, s.strategy]), [['REL-05.1', 'localHA']]);
   assert.equal(state.register.overlay.applies, false);
-  assert.deepEqual(state.gate.signoffs.map((x) => [x.role, x.name, x.decision, x.stand_in]), ROLES.map((role) => [role, 'Mahmoud', 'Approved', false]));
+  assert.deepEqual(state.gate.signoffs.map((x) => [x.role, x.name, x.decision, x.stand_in]), ROLES.map((role) => [role, 'Morgan', 'Approved', false]));
   const got = E.gateStatus(state, model, { now: NOW });
   assert.deepEqual(got, APPROVED);
   assert.deepEqual(Object.keys(got), ['g0', 'g1', 'g2', 'g3', 'label', 'authorized']);
@@ -194,7 +194,7 @@ test('gateStatus_missingApplicableRole_notSigned', () => {
 test('gateStatus_migrationOwnerNoOverlay_notRequired', () => {
   assert.deepEqual(gate(approvedState()), APPROVED, 'no migration owner sign-off while the overlay does not apply');
   const ignored = approvedState();
-  ignored.gate.signoffs.push({ role: 'migration_owner', applicable: true, na_reason: null, name: 'Mahmoud', decision: 'Rejected', at: '2026-10-22T09:00:00Z', content_hash: `sha256:${'0'.repeat(64)}`, stand_in: false });
+  ignored.gate.signoffs.push({ role: 'migration_owner', applicable: true, na_reason: null, name: 'Morgan', decision: 'Rejected', at: '2026-10-22T09:00:00Z', content_hash: `sha256:${'0'.repeat(64)}`, stand_in: false });
   ignored.gate.reopened = { at: '2026-10-23T00:00:00Z', by: 'E2E Architect', reason: 'Chunk 08 changed' };
   assert.deepEqual(gate(ignored), APPROVED, 'its records are ignored entirely: a rejection, another content hash, a time before the reopening');
   const overlay = migrating([{ op: 'set', entry: 'OVL-04.1', value: 'Rehost' }]);
@@ -263,7 +263,7 @@ test('gateStatus_staleStandInPolicy_notCounted', () => {
   assert.equal(nextDay.run.policy.set_at, LATER);
   assert.deepEqual(gate(nextDay, LATER), notSigned, 'the same label set on another day is another policy');
   const again = apply(relabelled, [{ op: 'sign', role: 'finance_procurement', decision: 'Approved' }], policy, LATER);
-  assert.equal(again.gate.signoffs.at(-1).name, 'Stand-in: Approver (second policy, set by Mahmoud, 2026-10-24)');
+  assert.equal(again.gate.signoffs.at(-1).name, 'Stand-in: Approver (second policy, set by Morgan, 2026-10-24)');
   assert.deepEqual(gate(again, LATER), APPROVED, 'signed again under the current policy, it counts');
 });
 
@@ -322,7 +322,7 @@ test('gateStatus_reopened_backToReview', () => {
   assert.ok(subSecond.gate.signoffs[0].at > half, 'as text, the sign-offs read later');
   assert.deepEqual(gate(subSecond).g3.problems, [reopenText(half, reason, ROLES)], 'as instants, they came 500 ms before the reopening');
   const offset = approvedState();
-  offset.gate.reopened = { at: '2026-10-23T12:00:00+02:00', by: 'Mahmoud', reason };
+  offset.gate.reopened = { at: '2026-10-23T12:00:00+02:00', by: 'Morgan', reason };
   assert.ok(offset.gate.signoffs[0].at < offset.gate.reopened.at, 'as text, the sign-offs read earlier');
   assert.deepEqual(gate(offset), APPROVED, 'as instants, the reopening came an hour before them');
   const mark = apply(approvedState(), [{ op: 'sign', role: 'network_owner', applicable: false, reason: 'No network change' }]);
@@ -385,7 +385,7 @@ test('gateStatus_rejectedRole_blocked', () => {
   const records = both.gate.signoffs;
   records.push(records.splice(records.findIndex((x) => x.role === 'security_and_privacy_compliance'), 1)[0]);
   assert.ok(records.findIndex((x) => x.role === 'data_owner') < records.findIndex((x) => x.role === 'security_and_privacy_compliance'), 'the data owner record now comes first');
-  assert.deepEqual(gate(both).g3.problems, ['Security and privacy/compliance is Rejected, signed by Lena Brandt.', 'Data owner is Rejected, signed by Mahmoud.'], 'in sign-off register order');
+  assert.deepEqual(gate(both).g3.problems, ['Security and privacy/compliance is Rejected, signed by Lena Brandt.', 'Data owner is Rejected, signed by Morgan.'], 'in sign-off register order');
   const marked = approvedState();
   Object.assign(marked.gate.signoffs.find((x) => x.role === 'network_owner'), { applicable: false, na_reason: 'No network change', decision: 'Rejected' });
   assert.throws(() => gate(marked), { name: 'Error', message: 'The project state cannot be read:\n- Sign-off network_owner is marked not applicable (applicable: false) but gives the decision "Rejected"; set decision to null, or set applicable to true to keep the decision.' }, 'a not-applicable mark that also says Rejected is a gate rejection, so the rejection is never dropped silently');
@@ -397,7 +397,7 @@ test('gateStatus_checklistLineNotDone_notSigned', () => {
   assert.deepEqual(gate(state, LATER), { ...APPROVED, g3: { status: 'Not signed', missingRoles: [], problems: [`G3-10 is Open: ${text('G3-10')}`] }, label: 'G2', authorized: false }, 'N/A with a reason passes; a line taken back is Open');
   const handMade = structuredClone(state);
   handMade.gate.checklist['G3-09'].na_reason = '  ';
-  handMade.gate.checklist['G3-10'] = { status: 'Pending', na_reason: null, by: 'Mahmoud', at: NOW };
+  handMade.gate.checklist['G3-10'] = { status: 'Pending', na_reason: null, by: 'Morgan', at: NOW };
   assert.deepEqual(gate(resign(handMade), LATER).g3.problems, [`G3-09 is N/A without a reason: ${text('G3-09')}`, `G3-10 is Open: ${text('G3-10')}`]);
   const none = approvedState();
   none.gate.checklist = {};
@@ -514,7 +514,7 @@ test('gateStatus_criticalFactorEstimated_notSigned', () => {
   const storeKind = (value) => ({ op: 'set-factor', entry: 'DAT-01.1', factor: 'storeKind', value });
   const state = resign(apply(approvedState(), [storeKind('document')]));
   const entry = E.primaryEntry(state, 'DAT-01');
-  assert.deepEqual([entry.status, entry.confirmed_by, entry.confirmed_at, entry.factors.storeKind.status], ['Confirmed', 'Mahmoud', NOW, 'Estimated']);
+  assert.deepEqual([entry.status, entry.confirmed_by, entry.confirmed_at, entry.factors.storeKind.status], ['Confirmed', 'Morgan', NOW, 'Estimated']);
   assert.deepEqual(gate(state, LATER), { ...APPROVED, g3: { status: 'Not signed', missingRoles: [], problems: [factorText('DAT-01.1.storeKind', 'Estimated')] }, label: 'G2', authorized: false });
   const critical = (s, now = LATER) => gate(s, now).g3.problems.filter((p) => p.startsWith('Critical '));
   const both = resign(apply(approvedState(), [{ op: 'set', entry: 'DAT-01.1', value: 'Refund ledger and its audit trail' }, storeKind('document')]));
@@ -580,7 +580,7 @@ test('gateStatus_reviewBeatsNotSigned_precedence', () => {
   const others = ROLES.filter((key) => key !== 'network_owner');
   assert.deepEqual(gate(missing, LATER).g3, { status: 'Review', missingRoles: ['network_owner'], problems: [staleText(others), 'Network owner has not signed.', critical] });
   const rejected = apply(missing, [{ op: 'sign', role: 'data_owner', decision: 'Rejected' }], person, LATER);
-  assert.deepEqual(gate(rejected, LATER).g3, { status: 'Blocked', missingRoles: ['network_owner'], problems: ['Data owner is Rejected, signed by Mahmoud.', staleText(others.filter((key) => key !== 'data_owner')), 'Network owner has not signed.', critical] }, 'Blocked comes before both');
+  assert.deepEqual(gate(rejected, LATER).g3, { status: 'Blocked', missingRoles: ['network_owner'], problems: ['Data owner is Rejected, signed by Morgan.', staleText(others.filter((key) => key !== 'data_owner')), 'Network owner has not signed.', critical] }, 'Blocked comes before both');
   const g1 = apply(state, [{ op: 'set', entry: 'OPS-01.1', due: '' }], person, LATER);
   assert.deepEqual(gate(g1, LATER).g3, { status: 'Review', missingRoles: [], problems: [staleText(ROLES), 'G1 is not met.', critical] }, 'Review comes before an earlier gate not met');
 });
@@ -607,19 +607,19 @@ test('gateStatus_doesNotMutate', () => {
 
 test('sign_policyOverPersonSignoff_refused', () => {
   const state = apply(approvedState(), [SET_POLICY]);
-  const tail = "an answer policy's stand-in never replaces a person's sign-off, so ask Mahmoud.";
-  refused(state, { op: 'sign', role: 'business_sponsor', decision: 'Approved with conditions' }, policy, `business_sponsor was signed by Mahmoud; ${tail}`);
+  const tail = "an answer policy's stand-in never replaces a person's sign-off, so ask Morgan.";
+  refused(state, { op: 'sign', role: 'business_sponsor', decision: 'Approved with conditions' }, policy, `business_sponsor was signed by Morgan; ${tail}`);
   refused(state, { op: 'sign', role: 'business_sponsor', applicable: false, reason: 'The sponsor delegated it' }, policy, 'A stand-in never marks a role not applicable, because it signs only when its conditions hold; ask the person who holds business_sponsor to mark it not applicable.');
   const marked = apply(state, [{ op: 'sign', role: 'network_owner', applicable: false, reason: 'No network change' }]);
-  refused(marked, { op: 'sign', role: 'network_owner', decision: 'Approved' }, policy, `network_owner was marked not applicable by Mahmoud; ${tail}`);
+  refused(marked, { op: 'sign', role: 'network_owner', decision: 'Approved' }, policy, `network_owner was marked not applicable by Morgan; ${tail}`);
   const unflagged = structuredClone(state);
   delete unflagged.gate.signoffs[0].stand_in;
-  refused(unflagged, { op: 'sign', role: 'business_sponsor', decision: 'Approved' }, policy, `business_sponsor was signed by Mahmoud; ${tail}`);
+  refused(unflagged, { op: 'sign', role: 'business_sponsor', decision: 'Approved' }, policy, `business_sponsor was signed by Morgan; ${tail}`);
   const standIn = withStandIn();
   const again = apply(standIn, [{ op: 'sign', role: 'finance_procurement', decision: 'Approved with conditions' }], policy, LATER);
   assert.deepEqual(again.gate.signoffs.at(-1), { role: 'finance_procurement', applicable: true, na_reason: null, name: STAND_IN, decision: 'Approved with conditions', at: LATER, content_hash: E.contentHash(again), stand_in: true }, "the stand-in replaces a stand-in's record");
   const byPerson = apply(standIn, signOps(['finance_procurement']), person, LATER);
-  assert.deepEqual([byPerson.gate.signoffs.at(-1).name, byPerson.gate.signoffs.at(-1).stand_in], ['Mahmoud', false], "a person replaces a stand-in's record");
+  assert.deepEqual([byPerson.gate.signoffs.at(-1).name, byPerson.gate.signoffs.at(-1).stand_in], ['Morgan', false], "a person replaces a stand-in's record");
   const other = apply(state, signOps(['business_sponsor'], 'Rejected'), { type: 'person', name: 'Jane Doe', label: '' }, LATER);
   assert.deepEqual([other.gate.signoffs[0].name, other.gate.signoffs[0].decision], ['Jane Doe', 'Rejected'], "a person replaces another person's record");
 });
@@ -629,11 +629,11 @@ test('sign_personOverStandIn_replacesRecord', () => {
   const own = (state) => state.gate.signoffs.filter((x) => x.role === 'finance_procurement');
   assert.deepEqual(own(standIn).map((x) => [x.name, x.stand_in]), [[STAND_IN, true]]);
   const signed = apply(standIn, signOps(['finance_procurement']), person, LATER);
-  assert.deepEqual(own(signed), [{ role: 'finance_procurement', applicable: true, na_reason: null, name: 'Mahmoud', decision: 'Approved', at: LATER, content_hash: E.contentHash(signed), stand_in: false }], "the role holds one record, the person's");
+  assert.deepEqual(own(signed), [{ role: 'finance_procurement', applicable: true, na_reason: null, name: 'Morgan', decision: 'Approved', at: LATER, content_hash: E.contentHash(signed), stand_in: false }], "the role holds one record, the person's");
   assert.deepEqual([signed.gate.signoffs.length, signed.gate.signoffs.map((x) => x.role)], [standIn.gate.signoffs.length, standIn.gate.signoffs.map((x) => x.role)], 'the record is replaced in place');
   assert.deepEqual([signed.history.at(-1).from, signed.history.at(-1).to], [own(standIn)[0], own(signed)[0]]);
   assert.deepEqual(gate(signed, LATER), APPROVED);
-  refused(signed, { op: 'sign', role: 'finance_procurement', decision: 'Approved with conditions' }, policy, "finance_procurement was signed by Mahmoud; an answer policy's stand-in never replaces a person's sign-off, so ask Mahmoud.");
+  refused(signed, { op: 'sign', role: 'finance_procurement', decision: 'Approved with conditions' }, policy, "finance_procurement was signed by Morgan; an answer policy's stand-in never replaces a person's sign-off, so ask Morgan.");
 });
 
 test('check_policyOverPersonTick_refused', () => {

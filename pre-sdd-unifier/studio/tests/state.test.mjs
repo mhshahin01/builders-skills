@@ -12,12 +12,12 @@ const schemaPath = join(studioDir, 'schema', 'project-state.schema.json');
 const NOW = '2026-10-23T11:01:02Z';
 const LATER = '2026-10-24T08:30:00Z';
 const BRD = { key: 'REFUNDS', path: '../brd-refunds-portal/refunds-portal-brd-master.md', version: '1.5', status: 'Draft' };
-const POLICY = { label: 'test-run policy', set_by: 'Mahmoud', set_at: '2026-10-23T09:00:00Z', stand_ins: ['Approver'] };
-const POLICY_LABEL = 'Policy: test-run policy (set by Mahmoud, 2026-10-23)';
-const STAND_IN = 'Stand-in: Approver (test-run policy, set by Mahmoud, 2026-10-23)';
+const POLICY = { label: 'test-run policy', set_by: 'Morgan', set_at: '2026-10-23T09:00:00Z', stand_ins: ['Approver'] };
+const POLICY_LABEL = 'Policy: test-run policy (set by Morgan, 2026-10-23)';
+const STAND_IN = 'Stand-in: Approver (test-run policy, set by Morgan, 2026-10-23)';
 const FIXTURE_LABEL = 'Fixture: Dana Reyes (test-run policy)';
-const LEFT_OPEN = { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23 (left open)' };
-const person = { type: 'person', name: 'Mahmoud', label: '' };
+const LEFT_OPEN = { type: 'answer', text: 'Answer: Morgan, 2026-10-23 (left open)' };
+const person = { type: 'person', name: 'Morgan', label: '' };
 const agent = { type: 'agent', name: 'E2E Architect', label: '' };
 const policy = { type: 'policy', name: 'test-run policy', label: 'test-run policy' };
 const fixture = { type: 'fixture', name: 'Dana Reyes', label: '' };
@@ -227,7 +227,7 @@ test('applyPatch_setBlankNumber_keepsNullAndOpen', () => {
     assert.equal(after.status, 'Open');
     assert.deepEqual(after.source, LEFT_OPEN);
     assert.deepEqual(result.changes.map((c) => [c.target, c.from, c.to]), [['REL-04.1',
-      { value: 60, status: 'Estimated', source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' } },
+      { value: 60, status: 'Estimated', source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' } },
       { value: null, status: 'Open', source: LEFT_OPEN }]]);
   }
   const factor = apply(fresh(), [{ op: 'set-factor', entry: 'CAP-02.1', factor: 'callsPerTxn', value: 3 }], person);
@@ -258,7 +258,7 @@ test('applyPatch_setZeroRpo_keepsZero', () => {
     const after = entry(apply(fresh(), [{ op: 'set', entry: 'REL-04.1', value: zero }], person), 'REL-04.1');
     assert.equal(after.value, 0, JSON.stringify(zero));
     assert.equal(after.status, 'Estimated');
-    assert.deepEqual(after.source, { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' });
+    assert.deepEqual(after.source, { type: 'answer', text: 'Answer: Morgan, 2026-10-23' });
   }
 });
 
@@ -329,10 +329,10 @@ test('timeInputs_withoutOffset_rejected', () => {
 test('timeInputs_offsetOrDate_giveUtc', () => {
   const ops = [{ op: 'set', entry: 'REL-04.1', value: 60 }];
   const offset = E.applyPatch(fresh(), ops, person, { now: '2026-10-23T11:01:02+02:00' });
-  assert.deepEqual([offset.changes[0].at, entry(offset.state, 'REL-04.1').source.text], ['2026-10-23T09:01:02Z', 'Answer: Mahmoud, 2026-10-23']);
+  assert.deepEqual([offset.changes[0].at, entry(offset.state, 'REL-04.1').source.text], ['2026-10-23T09:01:02Z', 'Answer: Morgan, 2026-10-23']);
   assert.equal(E.saveFileName('refunds-platform', '2026-10-23T11:01:02+02:00'), 'pre-sdd-refunds-platform-state-20261023T090102Z.json');
   const east = E.applyPatch(fresh(), ops, person, { now: '2026-10-24T01:30:00+05:30' });
-  assert.deepEqual([east.changes[0].at, entry(east.state, 'REL-04.1').source.text], ['2026-10-23T20:00:00Z', 'Answer: Mahmoud, 2026-10-23']);
+  assert.deepEqual([east.changes[0].at, entry(east.state, 'REL-04.1').source.text], ['2026-10-23T20:00:00Z', 'Answer: Morgan, 2026-10-23']);
   assert.equal(E.applyPatch(fresh(), ops, person, { now: new Date('2026-10-23T11:01:02.250Z') }).changes[0].at, '2026-10-23T11:01:02.250Z');
   assert.equal(E.applyPatch(fresh(), ops, person, { now: new Date(NOW) }).changes[0].at, NOW);
   assert.equal(E.newState({ name: 'Refunds platform', now: new Date(NOW) }).project.slug, 'refunds-platform');
@@ -348,9 +348,9 @@ test('applyPatch_personRelabelsConfirmed_becomesEstimated', () => {
   const result = E.applyPatch(state, [{ op: 'set', entry: 'REL-03.2', label: 'Status page' }], dana, { now: LATER });
   assert.deepEqual(result.errors, []);
   const after = entry(result.state, 'REL-03.2');
-  assert.deepEqual([after.label, after.value, after.status, after.confirmed_by, after.confirmed_at, after.source], ['Status page', 900, 'Estimated', null, null, { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }]);
+  assert.deepEqual([after.label, after.value, after.status, after.confirmed_by, after.confirmed_at, after.source], ['Status page', 900, 'Estimated', null, null, { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }]);
   assert.deepEqual([result.changes[0].from, result.changes[0].to], [
-    { label: 'Refund request', status: 'Confirmed', confirmed_by: 'Mahmoud', confirmed_at: NOW },
+    { label: 'Refund request', status: 'Confirmed', confirmed_by: 'Morgan', confirmed_at: NOW },
     { label: 'Status page', status: 'Estimated', confirmed_by: null, confirmed_at: null },
   ]);
   for (const change of [{ scope: 'region' }, { window: 'per year' }, { measured_at: 'client' }, { priority: 'Could' }, { verification: 'Restore drill' }, { evidence: 'BIA notes' }, { kind: 'hard', reason: 'Contract term' }]) {
@@ -370,7 +370,7 @@ test('applyPatch_assignmentChange_keepsConfirmed', () => {
     const result = E.applyPatch(state, [{ op: 'set', entry: 'REL-01.1', owner: 'B+Ops', owner_name: 'Dana', due: '2026-12-01' }], actor, { now: LATER });
     assert.deepEqual(result.errors, [], actor.type);
     const after = entry(result.state, 'REL-01.1');
-    assert.deepEqual([after.owner, after.owner_name, after.due, after.status, after.confirmed_by, after.confirmed_at], ['B+Ops', 'Dana', '2026-12-01', 'Confirmed', 'Mahmoud', NOW], actor.type);
+    assert.deepEqual([after.owner, after.owner_name, after.due, after.status, after.confirmed_by, after.confirmed_at], ['B+Ops', 'Dana', '2026-12-01', 'Confirmed', 'Morgan', NOW], actor.type);
   }
 });
 
@@ -399,7 +399,7 @@ test('applyPatch_agentReshapesOption_costsAndScoresEstimated', () => {
   const byPerson = apply(state, [{ op: 'set-option', option: 'OPT-01', shape: { network: 'private' } }], person);
   assert.deepEqual([byPerson.options.list[0].one_time.status, byPerson.options.list[0].scores.one_time_cost.status], ['Estimated', 'Estimated']);
   const again = apply(result.state, [{ op: 'confirm', option: 'OPT-01', cost: 'one_time' }], person, LATER);
-  assert.deepEqual(again.options.list[0].one_time, { value: 100000, status: 'Confirmed', by: 'Mahmoud', at: LATER });
+  assert.deepEqual(again.options.list[0].one_time, { value: 100000, status: 'Confirmed', by: 'Morgan', at: LATER });
 });
 
 test('applyPatch_renameOption_costsAndScoresEstimated', () => {
@@ -466,7 +466,7 @@ test('applyPatch_policyOpensConfirmedEntry_rejected', () => {
 test('applyPatch_acceptProposalOnConfirmed_rejected', () => {
   const state = apply(withPolicy(), [{ op: 'propose', entry: 'REL-01.1', value: 99.9, reason: 'Forty-three minutes a month' }], agent);
   const confirmed = JSON.parse(JSON.stringify(state));
-  Object.assign(entry(confirmed, 'REL-01.1'), { value: 99.95, status: 'Confirmed', source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }, confirmed_by: 'Mahmoud', confirmed_at: NOW });
+  Object.assign(entry(confirmed, 'REL-01.1'), { value: 99.95, status: 'Confirmed', source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }, confirmed_by: 'Morgan', confirmed_at: NOW });
   for (const actor of [policy, person]) rejected(confirmed, { op: 'accept-proposal', entry: 'REL-01.1' }, actor, /REL-01\.1 is Confirmed; a proposal is accepted only while the entry is Open/);
   const closed = apply(state, [{ op: 'na', entry: 'REL-01.1', reason: 'Internal tool' }], person);
   rejected(closed, { op: 'accept-proposal', entry: 'REL-01.1' }, person, /REL-01\.1 is N\/A; a proposal is accepted only while the entry is Open/);
@@ -502,7 +502,7 @@ test('applyPatch_agentWrites_estimatedWithSourceOnly', () => {
     assert.deepEqual([after.value, after.status, after.source, after.confirmed_by], [864000, 'Estimated', { type, text: `${type} text` }, null], type);
   }
   rejected(fresh(), { op: 'set', entry: 'CAP-01.1', value: 864000 }, agent, /agent cites its source/);
-  rejected(fresh(), { op: 'set', entry: 'CAP-01.1', value: 864000, source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' } }, agent, /agent cites its source/);
+  rejected(fresh(), { op: 'set', entry: 'CAP-01.1', value: 864000, source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' } }, agent, /agent cites its source/);
   rejected(fresh(), { op: 'set-factor', entry: 'CAP-02.1', factor: 'callsPerTxn', value: 3 }, agent, /agent cites its source/);
   rejected(fresh(), { op: 'set', entry: 'CAP-01.1', value: 864000, source: fromBrd('BRD: REFUNDS/NFR-02') }, person, /Only an agent cites a source/);
   rejected(fresh(), { op: 'check', id: 'G3-01', status: 'Done' }, agent, /agent never ticks the G3 checklist/);
@@ -525,10 +525,10 @@ test('applyPatch_personConfirm_setsWhoAndWhen', () => {
   const result = E.applyPatch(state, [{ op: 'confirm', entry: 'REL-01.1' }], person, { now: LATER });
   assert.deepEqual(result.errors, []);
   const after = entry(result.state, 'REL-01.1');
-  assert.deepEqual([after.status, after.confirmed_by, after.confirmed_at, after.value, after.source], ['Confirmed', 'Mahmoud', LATER, 99.9, fromBrd('BRD: REFUNDS/NFR-01')]);
+  assert.deepEqual([after.status, after.confirmed_by, after.confirmed_at, after.value, after.source], ['Confirmed', 'Morgan', LATER, 99.9, fromBrd('BRD: REFUNDS/NFR-01')]);
   assert.deepEqual(result.changes, [{
-    at: LATER, actor: { type: 'person', name: 'Mahmoud', label: 'Mahmoud' }, op: 'confirm', target: 'REL-01.1',
-    from: { status: 'Estimated', confirmed_by: null, confirmed_at: null }, to: { status: 'Confirmed', confirmed_by: 'Mahmoud', confirmed_at: LATER }, reason: null,
+    at: LATER, actor: { type: 'person', name: 'Morgan', label: 'Morgan' }, op: 'confirm', target: 'REL-01.1',
+    from: { status: 'Estimated', confirmed_by: null, confirmed_at: null }, to: { status: 'Confirmed', confirmed_by: 'Morgan', confirmed_at: LATER }, reason: null,
   }]);
   assert.deepEqual(result.state.history.at(-1), result.changes[0]);
   assert.equal(entry(state, 'REL-01.1').status, 'Estimated');
@@ -550,12 +550,12 @@ test('applyPatch_policyActor_needsRunPolicy', () => {
 test('applyPatch_setPolicyByPerson_stored', () => {
   const result = E.applyPatch(fresh(), [{ op: 'set-policy', policy: { label: ' test-run policy ', stand_ins: ['Approver'] } }], person, { now: LATER });
   assert.deepEqual(result.errors, []);
-  const stored = { label: 'test-run policy', set_by: 'Mahmoud', set_at: LATER, stand_ins: ['Approver'] };
+  const stored = { label: 'test-run policy', set_by: 'Morgan', set_at: LATER, stand_ins: ['Approver'] };
   assert.deepEqual(result.state.run.policy, stored);
-  assert.deepEqual(result.changes, [{ at: LATER, actor: { type: 'person', name: 'Mahmoud', label: 'Mahmoud' }, op: 'set-policy', target: 'run.policy', from: null, to: stored, reason: null }]);
+  assert.deepEqual(result.changes, [{ at: LATER, actor: { type: 'person', name: 'Morgan', label: 'Morgan' }, op: 'set-policy', target: 'run.policy', from: null, to: stored, reason: null }]);
   assert.deepEqual(result.state.history, result.changes);
   const acted = entry(apply(result.state, [{ op: 'set', entry: 'REL-01.1', value: 99.9 }], policy, LATER), 'REL-01.1');
-  assert.deepEqual(acted.source, { type: 'policy', text: 'Policy: test-run policy (set by Mahmoud, 2026-10-24)' });
+  assert.deepEqual(acted.source, { type: 'policy', text: 'Policy: test-run policy (set by Morgan, 2026-10-24)' });
   const byFixture = apply(fresh(), [{ op: 'set-policy', policy: { label: 'test-run policy', stand_ins: [] } }], fixture);
   assert.deepEqual(byFixture.run.policy, { label: 'test-run policy', set_by: 'Dana Reyes', set_at: NOW, stand_ins: [] });
   const invalid = [
@@ -580,7 +580,7 @@ test('applyPatch_setPolicyByAgent_rejected', () => {
 test('applyPatch_setPolicyNull_clears', () => {
   const state = withPolicy();
   const before = state.run.policy;
-  assert.deepEqual(before, { label: 'test-run policy', set_by: 'Mahmoud', set_at: NOW, stand_ins: ['Approver'] });
+  assert.deepEqual(before, { label: 'test-run policy', set_by: 'Morgan', set_at: NOW, stand_ins: ['Approver'] });
   const result = E.applyPatch(state, [{ op: 'set-policy', policy: null }], person, { now: LATER });
   assert.deepEqual(result.errors, []);
   assert.equal(result.state.run.policy, null);
@@ -669,7 +669,7 @@ test('applyPatch_acceptProposalByPerson_confirmedWithAnswerSource', () => {
   const after = entry(apply(state, [{ op: 'accept-proposal', entry: 'REL-01.1' }], person, LATER), 'REL-01.1');
   assert.deepEqual(
     [after.value, after.status, after.source, after.confirmed_by, after.confirmed_at, after.proposal],
-    [99.9, 'Confirmed', { type: 'answer', text: 'Answer: Mahmoud, 2026-10-24 (proposal accepted)' }, 'Mahmoud', LATER, null],
+    [99.9, 'Confirmed', { type: 'answer', text: 'Answer: Morgan, 2026-10-24 (proposal accepted)' }, 'Morgan', LATER, null],
   );
   rejected(fresh(), { op: 'accept-proposal', entry: 'REL-01.1' }, person, /no proposal/);
 });
@@ -700,7 +700,7 @@ test('applyPatch_policyAcceptProposalOnLeftOpenEntry_rejected', () => {
 
 test('applyPatch_personAcceptProposalOnLeftOpenEntry_allowed', () => {
   const { leftOpen } = leftOpenWithProposal();
-  for (const [actor, name] of [[person, 'Mahmoud'], [{ type: 'person', name: 'Dana', label: '' }, 'Dana']]) {
+  for (const [actor, name] of [[person, 'Morgan'], [{ type: 'person', name: 'Dana', label: '' }, 'Dana']]) {
     const result = E.applyPatch(leftOpen, [{ op: 'accept-proposal', entry: 'REL-01.1' }], actor, { now: LATER });
     assert.deepEqual(result.errors, [], name);
     const after = entry(result.state, 'REL-01.1');
@@ -723,7 +723,7 @@ test('applyPatch_proposeOnFactRow_rejected', () => {
 test('applyPatch_naWithoutReason_rejected', () => {
   for (const op of [{ op: 'na', entry: 'CAP-12.1' }, { op: 'na', entry: 'CAP-12.1', reason: '  ' }]) rejected(fresh(), op, person, /N\/A needs a reason/);
   const after = entry(apply(fresh(), [{ op: 'na', entry: 'CAP-12.1', reason: 'No AI or media jobs in scope' }], person), 'CAP-12.1');
-  assert.deepEqual([after.status, after.na_reason, after.value, after.source], ['N/A', 'No AI or media jobs in scope', null, { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }]);
+  assert.deepEqual([after.status, after.na_reason, after.value, after.source], ['N/A', 'No AI or media jobs in scope', null, { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }]);
 });
 
 test('applyPatch_naByAgent_rejected', () => {
@@ -735,7 +735,7 @@ test('applyPatch_naByPolicyOnFactRow_rejected', () => {
   const op = { op: 'na', entry: 'CAP-12.1', reason: 'No AI or media jobs in scope' };
   rejected(withPolicy(), op, policy, /^An answer policy never marks an item N\/A; ask the person who owns CAP-12\.1 to mark it N\/A with the reason\.$/);
   const byPerson = entry(apply(withPolicy(), [op], person), 'CAP-12.1');
-  assert.deepEqual([byPerson.status, byPerson.source], ['N/A', { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }]);
+  assert.deepEqual([byPerson.status, byPerson.source], ['N/A', { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }]);
   const byFixture = entry(apply(withPolicy(), [op], fixture), 'CAP-12.1');
   assert.deepEqual([byFixture.status, byFixture.na_reason, byFixture.source], ['N/A', 'No AI or media jobs in scope', { type: 'fixture', text: FIXTURE_LABEL }]);
 });
@@ -782,7 +782,7 @@ test('applyPatch_kindChangeWithReason_recordedInHistory', () => {
   const result = E.applyPatch(fresh(), [{ op: 'set', entry: 'BUS-01.1', kind: 'hard', reason }], person, { now: NOW });
   assert.deepEqual(result.errors, []);
   assert.equal(entry(result.state, 'BUS-01.1').kind, 'hard');
-  assert.deepEqual(result.state.history, [{ at: NOW, actor: { type: 'person', name: 'Mahmoud', label: 'Mahmoud' }, op: 'set', target: 'BUS-01.1', from: { kind: 'target' }, to: { kind: 'hard' }, reason }]);
+  assert.deepEqual(result.state.history, [{ at: NOW, actor: { type: 'person', name: 'Morgan', label: 'Morgan' }, op: 'set', target: 'BUS-01.1', from: { kind: 'target' }, to: { kind: 'hard' }, reason }]);
   const kept = apply(result.state, [{ op: 'set', entry: 'BUS-01.1', value: 'Refunds in one day' }], person);
   assert.equal(entry(kept, 'BUS-01.1').kind, 'hard');
 });
@@ -842,7 +842,7 @@ test('applyPatch_personReplacesDerivedValueWithoutKind_kindReturnsToDefault', ()
   const result = E.applyPatch(derivedCap02(), [{ op: 'set', entry: 'CAP-02.1', value: 170 }], person, { now: NOW });
   assert.deepEqual(result.errors, []);
   const after = entry(result.state, 'CAP-02.1');
-  assert.deepEqual([after.value, after.status, after.source, after.kind], [170, 'Estimated', { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }, 'target']);
+  assert.deepEqual([after.value, after.status, after.source, after.kind], [170, 'Estimated', { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }, 'target']);
   assert.deepEqual(result.changes.map((c) => [c.from.kind, c.to.kind]), [[undefined, undefined], ['forecast', 'target']]);
   const byBrd = entry(apply(derivedCap02(), [{ op: 'set', entry: 'CAP-02.1', value: 180, source: fromBrd('BRD: REFUNDS/NFR-05') }], agent), 'CAP-02.1');
   assert.deepEqual([byBrd.value, byBrd.kind], [180, 'target']);
@@ -883,7 +883,7 @@ test('applyPatch_agentResendsSameDerivedValue_keepsKind', () => {
 test('applyPatch_personTypesSameDerivedValue_takesOverWithDefaultKind', () => {
   const result = E.applyPatch(derivedCap02(), [{ op: 'set', entry: 'CAP-02.1', value: '165' }], person, { now: LATER });
   assert.deepEqual(result.errors, []);
-  const answer = { type: 'answer', text: 'Answer: Mahmoud, 2026-10-24' };
+  const answer = { type: 'answer', text: 'Answer: Morgan, 2026-10-24' };
   const after = entry(result.state, 'CAP-02.1');
   assert.deepEqual([after.value, after.status, after.source, after.kind], [165, 'Estimated', answer, 'target']);
   assert.deepEqual(result.changes.map((c) => [c.from, c.to, c.reason]), [[{ source: DERIVED_CAP02 }, { source: answer }, null], [{ kind: 'forecast' }, { kind: 'target' }, null]]);
@@ -954,8 +954,8 @@ test('applyPatch_signOff_storesContentHashAndStandIn', () => {
   const hash = E.contentHash(state);
   const signed = apply(state, [{ op: 'sign', role: 'business_sponsor', decision: 'Approved' }, { op: 'sign', role: 'migration_owner', applicable: false, reason: 'No migration overlay' }], person);
   assert.deepEqual(signed.gate.signoffs, [
-    { role: 'business_sponsor', applicable: true, na_reason: null, name: 'Mahmoud', decision: 'Approved', at: NOW, content_hash: hash, stand_in: false },
-    { role: 'migration_owner', applicable: false, na_reason: 'No migration overlay', name: 'Mahmoud', decision: null, at: NOW, content_hash: hash, stand_in: false },
+    { role: 'business_sponsor', applicable: true, na_reason: null, name: 'Morgan', decision: 'Approved', at: NOW, content_hash: hash, stand_in: false },
+    { role: 'migration_owner', applicable: false, na_reason: 'No migration overlay', name: 'Morgan', decision: null, at: NOW, content_hash: hash, stand_in: false },
   ]);
   const stood = apply(signed, [{ op: 'sign', role: 'data_owner', decision: 'Approved with conditions' }], policy, LATER);
   assert.deepEqual(stood.gate.signoffs.map((s) => s.role), ['business_sponsor', 'migration_owner', 'data_owner']);
@@ -980,8 +980,8 @@ test('applyPatch_exceptionByStandIn_rejected', () => {
   rejected(fresh(), { ...op, entry: 'DAT-04.2' }, person, /DAT-04 has no entry 2/);
   const granted = apply(fresh(), [op, { ...op, entry: 'SEC-01.1' }], person);
   assert.deepEqual(granted.gate.exceptions, [
-    { id: 'EXC-01', entry: 'DAT-04.1', reason: 'Residency review is booked', granted_by: 'Mahmoud', granted_at: NOW, expires: '2026-12-31', review: '2026-12-15' },
-    { id: 'EXC-02', entry: 'SEC-01.1', reason: 'Residency review is booked', granted_by: 'Mahmoud', granted_at: NOW, expires: '2026-12-31', review: '2026-12-15' },
+    { id: 'EXC-01', entry: 'DAT-04.1', reason: 'Residency review is booked', granted_by: 'Morgan', granted_at: NOW, expires: '2026-12-31', review: '2026-12-15' },
+    { id: 'EXC-02', entry: 'SEC-01.1', reason: 'Residency review is booked', granted_by: 'Morgan', granted_at: NOW, expires: '2026-12-31', review: '2026-12-15' },
   ]);
 });
 
@@ -1002,9 +1002,9 @@ test('applyPatch_optionCostsAndWeights_comeFromPerson', () => {
   rejected(scored, { op: 'confirm', option: 'OPT-01', criterion: 'reversibility' }, agent, /agent never confirms/);
   const done = apply(scored, [cost, weights, { op: 'confirm', option: 'OPT-01', cost: 'monthly' }, { op: 'confirm', option: 'OPT-01', criterion: 'reversibility' }], person, LATER);
   const [option] = done.options.list;
-  assert.deepEqual(option.monthly, { value: 5000, status: 'Confirmed', by: 'Mahmoud', at: LATER });
-  assert.deepEqual(option.scores.reversibility, { value: 2, reason: 'Managed services tie the data tier to one provider', status: 'Confirmed', by: 'Mahmoud', at: LATER });
-  assert.deepEqual(done.options.weights, { values: { one_time_cost: 3, reversibility: 2 }, approved_by: 'Mahmoud', approved_at: LATER });
+  assert.deepEqual(option.monthly, { value: 5000, status: 'Confirmed', by: 'Morgan', at: LATER });
+  assert.deepEqual(option.scores.reversibility, { value: 2, reason: 'Managed services tie the data tier to one provider', status: 'Confirmed', by: 'Morgan', at: LATER });
+  assert.deepEqual(done.options.weights, { values: { one_time_cost: 3, reversibility: 2 }, approved_by: 'Morgan', approved_at: LATER });
   rejected(done, { op: 'confirm', option: 'OPT-01', cost: 'monthly' }, policy, /answer policy never confirms a cost/);
 });
 
@@ -1016,17 +1016,17 @@ test('applyPatch_everyOp_appliesAndRecordsHistory', () => {
   assert.deepEqual([entry(state, 'BUS-01.1').status, entry(state, 'BUS-01.1').value], ['Open', null]);
   assert.equal(entry(state, 'DAT-02.1').factors.storedKB.value, 2);
   assert.deepEqual(state.gate.checklist, {
-    'G3-09': { status: 'N/A', na_reason: 'Greenfield: no existing estate', by: 'Mahmoud', at: NOW },
-    'G3-01': { status: 'Done', na_reason: null, by: 'Mahmoud', at: NOW },
+    'G3-09': { status: 'N/A', na_reason: 'Greenfield: no existing estate', by: 'Morgan', at: NOW },
+    'G3-01': { status: 'Done', na_reason: null, by: 'Morgan', at: NOW },
   });
   assert.deepEqual(state.gate.conditions, [{ id: 'COND-01', text: 'Load test before go-live', owner: 'SRE lead', due: '2026-12-01' }]);
   assert.deepEqual(state.gate.reopened, { at: NOW, by: 'E2E Architect', reason: 'Chunk 05 changed after review' });
-  assert.deepEqual(state.gate.signoffs.map((s) => [s.role, s.name, s.stand_in]), [['business_sponsor', 'Mahmoud', false], ['migration_owner', 'Mahmoud', false], ['data_owner', STAND_IN, true]]);
+  assert.deepEqual(state.gate.signoffs.map((s) => [s.role, s.name, s.stand_in]), [['business_sponsor', 'Morgan', false], ['migration_owner', 'Morgan', false], ['data_owner', STAND_IN, true]]);
   assert.equal(state.options.list[0].shape.data, 'relational, strongly consistent');
   assert.deepEqual([entry(state, 'SEC-01.1').status, state.history.at(-1).op, state.history.at(-1).target], ['Estimated', 'normalize', 'SEC-01.1']);
   assert.deepEqual(state.unknowns, [
     { id: 'QD-01', entry: 'REL-05.1', question: 'Which failure scope does the warm standby cover?', impact: 'DR strategy for the region scope', owner: 'Lead architect', due: '2026-11-01', status: 'open' },
-    { id: 'QD-02', entry: null, question: 'Who owns the refund ledger?', impact: null, owner: null, due: null, status: 'closed', resolution: 'The finance team owns it', closed_by: 'Mahmoud', closed_at: NOW },
+    { id: 'QD-02', entry: null, question: 'Who owns the refund ledger?', impact: null, owner: null, due: null, status: 'closed', resolution: 'The finance team owns it', closed_by: 'Morgan', closed_at: NOW },
   ]);
   const ops = new Set(state.history.map((c) => c.op));
   assert.equal(engineOps().length, 38);
@@ -1043,18 +1043,18 @@ test('normalizeState_confirmedWithoutWho_downgradedWithAdvisory', () => {
   ], person);
   const raw = JSON.parse(JSON.stringify(state));
   Object.assign(entry(raw, 'CAP-01.1'), { status: 'Confirmed', confirmed_by: null, confirmed_at: null });
-  Object.assign(entry(raw, 'CAP-02.1').factors.callsPerTxn, { status: 'Confirmed', confirmed_by: 'Mahmoud', confirmed_at: 'yesterday' });
+  Object.assign(entry(raw, 'CAP-02.1').factors.callsPerTxn, { status: 'Confirmed', confirmed_by: 'Morgan', confirmed_at: 'yesterday' });
   const before = JSON.stringify(raw);
   const { state: normal, advisories } = E.normalizeState(raw, { now: LATER });
   assert.equal(JSON.stringify(raw), before);
   assert.deepEqual(advisories.map((a) => [a.id, a.entry, a.owner]), [['STATUS-CAP-01.1', 'CAP-01.1', 'B+E'], ['STATUS-CAP-02.1.callsPerTxn', 'CAP-02.1', 'B+E']]);
   for (const advisory of advisories) assert.match(advisory.msg, /Confirmed without who confirmed it and when/);
   assert.deepEqual([entry(normal, 'CAP-01.1').status, entry(normal, 'CAP-01.1').confirmed_by, entry(normal, 'CAP-01.1').confirmed_at], ['Estimated', null, null]);
-  assert.deepEqual(entry(normal, 'CAP-02.1').factors.callsPerTxn, { value: 3, status: 'Estimated', source: { type: 'answer', text: 'Answer: Mahmoud, 2026-10-23' }, confirmed_by: null, confirmed_at: null });
+  assert.deepEqual(entry(normal, 'CAP-02.1').factors.callsPerTxn, { value: 3, status: 'Estimated', source: { type: 'answer', text: 'Answer: Morgan, 2026-10-23' }, confirmed_by: null, confirmed_at: null });
   assert.deepEqual(entry(normal, 'REL-01.1'), entry(state, 'REL-01.1'));
   assert.deepEqual(normal.history.slice(-2).map((c) => [c.at, c.op, c.target, c.from, c.to]), [
     [LATER, 'normalize', 'CAP-01.1', { status: 'Confirmed', confirmed_by: null, confirmed_at: null }, { status: 'Estimated', confirmed_by: null, confirmed_at: null }],
-    [LATER, 'normalize', 'CAP-02.1.callsPerTxn', { status: 'Confirmed', confirmed_by: 'Mahmoud', confirmed_at: null }, { status: 'Estimated', confirmed_by: null, confirmed_at: null }],
+    [LATER, 'normalize', 'CAP-02.1.callsPerTxn', { status: 'Confirmed', confirmed_by: 'Morgan', confirmed_at: null }, { status: 'Estimated', confirmed_by: null, confirmed_at: null }],
   ]);
   assert.deepEqual(E.normalizeState(normal, { now: LATER }).advisories, []);
   assert.deepEqual(E.normalizeState(state, { now: LATER }), { state, advisories: [] });
@@ -1201,7 +1201,7 @@ test('projectStateSchema_invalidState_rejected', (t) => {
   state.register.items['BUS-01'][0].status = 'Approved';
   state.register.items['REL-04'][0].value = 'sixty';
   state.register.items['CAP-01'][0].factors.turbo = { value: 2, status: 'Open', source: { type: 'none', text: '' }, confirmed_by: null, confirmed_at: null };
-  state.run.policy = { label: 'test-run policy', set_by: 'Mahmoud', set_at: '2026-10-23 09:00', stand_ins: [] };
+  state.run.policy = { label: 'test-run policy', set_by: 'Morgan', set_at: '2026-10-23 09:00', stand_ins: [] };
   state.extra = true;
   delete state.register.items['ECO-06'];
   const errors = checkSchema(t, state);

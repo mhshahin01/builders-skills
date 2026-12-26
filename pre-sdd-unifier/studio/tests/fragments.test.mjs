@@ -361,7 +361,7 @@ test('fragments_classification_tierAndExample', () => {
   const head = (state) => frag(state)['02-classification.md'];
   const text = head(approvedState());
   assert.deepEqual(headOf(text, 'Item'), ['Item', 'Value', 'Source']);
-  assert.deepEqual(rowOf(text, 'Change type (HDR-07)'), ['Change type (HDR-07)', 'greenfield', 'Answer: Mahmoud, 2026-10-23']);
+  assert.deepEqual(rowOf(text, 'Change type (HDR-07)'), ['Change type (HDR-07)', 'greenfield', 'Answer: Morgan, 2026-10-23']);
   assert.deepEqual(rowOf(text, 'Path code'), ['Path code', 'GF-CL', 'Engine']);
   assert.deepEqual(rowOf(text, 'Recovery tier'), ['Recovery tier', 'none', 'Engine']);
   assert.deepEqual(rowOf(text, 'Closest worked example'), ['Closest worked example', 'none', 'Engine']);
@@ -386,14 +386,14 @@ test('fragments_gateAndValidation_registersAndUnknowns', () => {
   for (const title of ['Blockers', 'Conflicts', 'Advisories', 'Unknowns']) assert.ok(val.includes(`**${title}**\n\n`), title);
   assert.ok(val.includes('\n| ID | Question | Entry | Impact | Owner | Due | Status | Resolution |\n'));
   assert.deepEqual(rowOf(val, 'QD-01'), ['QD-01', 'Which region hosts the DR copy?', 'DAT-04.1', 'DR location', 'Dana Reyes', '2026-11-30', 'open', 'TBD']);
-  assert.deepEqual(rowOf(val, 'QD-02'), ['QD-02', 'Is the archive in scope?', 'none', 'TBD', 'Omar Haddad', 'TBD', 'closed', 'Out of scope for phase 1 (closed by Mahmoud, 2026-10-23T11:01:02Z)']);
+  assert.deepEqual(rowOf(val, 'QD-02'), ['QD-02', 'Is the archive in scope?', 'none', 'TBD', 'Omar Haddad', 'TBD', 'closed', 'Out of scope for phase 1 (closed by Morgan, 2026-10-23T11:01:02Z)']);
   const gate = frag(approvedState())['11-gate.md'];
   assert.deepEqual(rowOf(gate, 'G3 Approve'), ['G3 Approve', 'Approved', 'None']);
   assert.ok(gate.includes('**Gate label:** G3 Approved'));
   const roles = E.SIGNOFF_ROLES.filter((role) => !role.overlayOnly);
-  for (const role of roles) assert.deepEqual(rowOf(gate, role.label), [role.label, 'Mahmoud', 'Approved', NOW, 'Counted'], role.key);
+  for (const role of roles) assert.deepEqual(rowOf(gate, role.label), [role.label, 'Morgan', 'Approved', NOW, 'Counted'], role.key);
   assert.ok(!gate.includes(E.SIGNOFF_ROLES.find((role) => role.overlayOnly).label));
-  assert.deepEqual(rowOf(gate, 'G3-11').slice(2), ['Done', 'TBD', 'Mahmoud', NOW]);
+  assert.deepEqual(rowOf(gate, 'G3-11').slice(2), ['Done', 'TBD', 'Morgan', NOW]);
   const unsigned = frag(approvedState({ roles: [] }))['11-gate.md'];
   assert.deepEqual(rowOf(unsigned, roles[0].label), [roles[0].label, 'TBD', 'Not signed', 'TBD', 'Not counted']);
 });
